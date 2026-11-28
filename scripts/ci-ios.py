@@ -1,26 +1,94 @@
-"""Compile Release, then run demo UI tests on an available iOS 26.1+ simulator."""
+"""Run Release and/or demo UI checks; CI runs each UI shard in its own job."""
 from pathlib import Path
+import argparse
 import json
 import re
 import subprocess
+import time
 
-root = Path(__file__).resolve().parents[1]
-devices = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"]))
-candidates = []
-for runtime, entries in devices["devices"].items():
-    version = re.search(r"iOS-(\d+)-(\d+)", runtime)
-    if not version or tuple(map(int, version.groups())) < (26, 1):
-        continue
-    candidates.extend(device for device in entries if device["isAvailable"] and "iPhone" in device["name"])
-if not candidates:
-    raise SystemExit("An iOS 26.1+ iPhone Simulator runtime is required.")
-device = next((item for item in candidates if item["state"] == "Booted"), candidates[0])
-if device["state"] != "Booted":
-    subprocess.run(["xcrun", "simctl", "boot", device["udid"]], check=True)
-subprocess.run(["xcrun", "simctl", "bootstatus", device["udid"], "-b"], check=True)
-base = ["xcodebuild", "-project", str(root / "Echoes.xcodeproj"), "-scheme", "Echoes",
-        "-derivedDataPath", str(root / ".ci-deriveddata"),
-        "CODE_SIGNING_ALLOWED=NO", "COMPILATION_CACHE_ENABLE_CACHING=NO"]
-subprocess.run(base + ["-configuration", "Release", "-destination", "generic/platform=iOS", "build"], check=True)
-subprocess.run(base + ["-configuration", "Debug", "-destination", "platform=iOS Simulator,id=" + device["udid"],
-                      "-parallel-testing-enabled", "NO", "test"], check=True)
+ROOT = Path(__file__).resolve().parents[1]
+# Whole classes keep their real process-restart/Keychain scenarios together.
+UI_SHARDS = (
+    ("EchoesUITests", "GatewayCommunityUITests", "GatewayProfileUITests",
+     "GatewayDeletionUITests", "GatewaySettingsUITests"),
+    ("GatewayAvatarEditorUITests", "GatewayAvatarUITests", "PrivateSDKProbeUITests"),
+    ("GatewayAvatarReviewUITests", "GatewayReportReviewUITests"),
+    ("GatewayAvatarReportUITests", "GatewayAvatarReportReviewUITests",
+     "GatewayReportJournalStorageUITests", "GatewayAvatarReportJournalStorageUITests",
+     "GatewayAvatarReportReviewJournalStorageUITests"),
+)
+
+
+def validate_shards(root=ROOT, shards=UI_SHARDS):
+    """A new, removed or duplicate class must never silently reduce CI coverage."""
+    classes = []
+    for path in sorted((root / "EchoesUITests").glob("*.swift")):
+        source = path.read_text()
+        classes.extend(re.findall(r"\bclass\s+(\w+)\s*:\s*XCTestCase\b", source))
+    assigned = [name for group in shards for name in group]
+    if (not classes or len(classes) != len(set(classes)) or
+            len(assigned) != len(set(assigned)) or set(classes) != set(assigned) or
+            any(not group for group in shards)):
+        raise ValueError("UI shards must include every XCTestCase class exactly once.")
+
+
+def select_simulator(devices):
+    candidates = []
+    for runtime, entries in devices["devices"].items():
+        version = re.search(r"iOS-(\d+)-(\d+)", runtime)
+        if not version or tuple(map(int, version.groups())) < (26, 1):
+            continue
+        candidates.extend(device for device in entries
+                          if device["isAvailable"] and "iPhone" in device["name"])
+    if not candidates:
+        raise ValueError("An iOS 26.1+ iPhone Simulator runtime is required.")
+    return next((item for item in candidates if item["state"] == "Booted"), candidates[0])
+
+
+def run(mode="all", shard=None, root=ROOT):
+    if mode not in ("all", "release", "ui") or (shard is not None and
+            (mode != "ui" or isinstance(shard, bool) or not isinstance(shard, int) or
+             not 0 <= shard < len(UI_SHARDS))):
+        raise ValueError("A shard is valid only for UI mode and must be between 0 and 3.")
+    if mode != "release":
+        validate_shards(root)
+    base = ["xcodebuild", "-project", str(root / "Echoes.xcodeproj"), "-scheme", "Echoes",
+            "-derivedDataPath", str(root / ".ci-deriveddata"),
+            "CODE_SIGNING_ALLOWED=NO", "COMPILATION_CACHE_ENABLE_CACHING=NO"]
+    if mode in ("all", "release"):
+        # Release never boots, discovers or depends on a Simulator.
+        subprocess.run(base + ["-configuration", "Release", "-destination",
+                              "generic/platform=iOS", "build"], check=True)
+    if mode in ("all", "ui"):
+        devices = json.loads(subprocess.check_output(
+            ["xcrun", "simctl", "list", "devices", "available", "-j"]))
+        device = select_simulator(devices)
+        if device["state"] != "Booted":
+            subprocess.run(["xcrun", "simctl", "boot", device["udid"]], check=True)
+        subprocess.run(["xcrun", "simctl", "bootstatus", device["udid"], "-b"], check=True)
+        selected = [] if shard is None else [
+            "-only-testing:EchoesUITests/" + name for name in UI_SHARDS[shard]]
+        print("UI selection: " + (", ".join(UI_SHARDS[shard]) if shard is not None else "all"), flush=True)
+        subprocess.run(base + ["-configuration", "Debug", "-destination",
+                              "platform=iOS Simulator,id=" + device["udid"],
+                              "-destination-timeout", "60", "-parallel-testing-enabled", "NO",
+                              "-test-timeouts-enabled", "YES",
+                              "-maximum-test-execution-time-allowance", "180"] + selected + ["test"], check=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mode", choices=("all", "release", "ui"), default="all")
+    parser.add_argument("--shard", type=int, choices=range(len(UI_SHARDS)))
+    args = parser.parse_args()
+    if args.shard is not None and args.mode != "ui":
+        parser.error("--shard requires --mode ui")
+    started = time.monotonic()
+    try:
+        run(args.mode, args.shard)
+    finally:
+        print(f"CI iOS mode={args.mode} shard={args.shard}: {time.monotonic() - started:.1f}s", flush=True)
+
+
+if __name__ == "__main__":
+    main()

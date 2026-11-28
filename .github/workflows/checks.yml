@@ -4,6 +4,9 @@ on:
   pull_request:
 permissions:
   contents: read
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   backend:
     runs-on: ubuntu-latest
@@ -18,6 +21,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "25"
+      - run: python3 scripts/test_ci_ios.py
       - run: npm --prefix gateway ci --ignore-scripts
       - run: npm --prefix gateway audit --audit-level=moderate
       - run: node --test gateway/test/*.test.mjs
@@ -27,12 +31,41 @@ jobs:
       - run: npm --prefix backend audit --audit-level=moderate
       - run: npm run test:backend
       - run: npm run test:integration
-  ios:
+  ios-unit:
     runs-on: macos-latest
-    timeout-minutes: 35
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - run: swift test --package-path EchoesCore
       - run: swift test --package-path EchoesCloudKit
       - run: python3 scripts/test_cloudkit_preflight.py
-      - run: python3 scripts/ci-ios.py
+  ios-release:
+    runs-on: macos-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/ci-ios.py --mode release
+  ios-ui:
+    name: iOS UI (${{ matrix.shard }})
+    runs-on: macos-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/ci-ios.py --mode ui --shard ${{ matrix.shard }}
+  ios:
+    if: always()
+    needs: [ios-unit, ios-release, ios-ui]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require every iOS check
+        env:
+          UNIT_RESULT: ${{ needs.ios-unit.result }}
+          RELEASE_RESULT: ${{ needs.ios-release.result }}
+          UI_RESULT: ${{ needs.ios-ui.result }}
+        run: |
+          test "$UNIT_RESULT:$RELEASE_RESULT:$UI_RESULT" = success:success:success

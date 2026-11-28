@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "date": "2026-11-28",
+  "baseCommit": "7eeb18c7cb7ce796308b46d4521b826945dca5aa",
+  "status": "local_validation_passed_remote_acceptance_pending",
+  "baselineObserved": {
+    "workflowRunID": 46166103843,
+    "url": "https://github.com/Alexxy360/Echoes/actions/runs/46166103843",
+    "sourceCommit": "592218d0fac1fa21d9f60b8a415644ce4aa04345",
+    "backend": {
+      "conclusion": "success",
+      "durationSeconds": 104
+    },
+    "ios": {
+      "conclusion": "cancelled",
+      "jobLimitMinutes": 35,
+      "startedAtUTC": "2026-11-28T16:37:01Z",
+      "completedAtUTC": "2026-11-28T17:12:48Z",
+      "coreTests": "success",
+      "cloudKitTests": "success",
+      "preflight": "success",
+      "combinedScript": {
+        "startedAtUTC": "2026-11-28T16:41:31Z",
+        "completedAtUTC": "2026-11-28T17:12:15Z",
+        "conclusion": "cancelled"
+      }
+    },
+    "fullLogsInspected": false,
+    "reasonFullLogsNotInspected": "GitHub sign-in required; public job metadata and annotations suffice to identify combined-step timeout",
+    "exactSlowTestOrBuildKnown": false
+  },
+  "implementation": {
+    "modes": [
+      "all",
+      "release",
+      "ui"
+    ],
+    "defaultStillRunsReleaseAndAllUI": true,
+    "UIShards": 4,
+    "testClasses": 15,
+    "testMethods": 104,
+    "methodsPerShard": [
+      26,
+      24,
+      26,
+      28
+    ],
+    "duplicateOrMissingClassRejected": true,
+    "separateSwiftPackageJob": true,
+    "separateReleaseJob": true,
+    "requiredIOSAggregatePreserved": true,
+    "matrixFailFast": false,
+    "obsoleteSameRefRunsCancelled": true,
+    "individualTestMaximumSeconds": 180,
+    "jobTimeoutIncreased": false,
+    "newRetryPolicy": false,
+    "permissions": "contents:read",
+    "standardHostedRunnersOnly": true,
+    "newArtifactOrCacheStorage": false
+  },
+  "localValidation": {
+    "scriptContractTests": {
+      "passed": 8,
+      "failed": 0
+    },
+    "invalidReleaseShardCLI": {
+      "exitCode": 2,
+      "providerOrDeviceIO": false
+    },
+    "workflowYAMLParsed": true,
+    "release": {
+      "passed": true,
+      "unsigned": true,
+      "durationSeconds": 69.5,
+      "logSHA256": "dda524f6dcba8fa1230b5d7a4282ab3b6042b9b7978a68bf22293565ab9325de"
+    },
+    "uiShard0": {
+      "passed": true,
+      "expectedMethods": 26,
+      "executedMethods": 26,
+      "failed": 0,
+      "durationSeconds": 420.7,
+      "testExecutionSeconds": 384.144,
+      "simulator": "iPhone 17 Pro",
+      "iOS": "26.1",
+      "logSHA256": "9dcf96f415448678608f21e6d3283ec9682d0d56099a3ea3cfee7923273dbe51",
+      "onlyAssignedClassesExecuted": true
+    },
+    "aggregateGateCombinations": 64,
+    "aggregateAcceptsOnlyAllSuccess": true
+  },
+  "remoteNewRun": {
+    "verified": false
+  },
+  "lifecycleTrial": {
+    "nativePhoneRelaunched": false,
+    "cloudflareOrCloudKitChanged": false,
+    "notBeforeWarsaw": "2026-11-29T20:00:46.203+01:00",
+    "deadlineWarsaw": "2026-11-30T01:29:00+01:00",
+    "windowExtended": false
+  },
+  "runtimeProductCodeChanged": false,
+  "phoneInstalled": false,
+  "firebaseRemoved": false,
+  "testFlightUploaded": false,
+  "paidServicesEnabled": false,
+  "sources": [
+    "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+    "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations",
+    "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+  ],
+  "sourceSHA256": {
+    ".github/workflows/checks.yml": "a801b698c77936a1d7487c600b21a5667f10eeb62ce807ccd4cff528bec783e4",
+    "scripts/ci-ios.py": "214f4ad2497e57e8b03e1133006674667fcc7b8e589361f21467de3f12aa50e4",
+    "scripts/test_ci_ios.py": "f0a37c79a4439ada677ed58b51f4201aa8fded5b42e29d5e6410fb9937f15e91"
+  }
+}
