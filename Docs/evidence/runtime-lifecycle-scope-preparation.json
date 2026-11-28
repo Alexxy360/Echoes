@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "date": "2026-11-28",
+  "baseCommit": "14129b1083d432fe845f975bed064baf44d64cc0",
+  "state": "prepared_only_not_authorized_or_executed",
+  "purePreparation": [
+    "gateway/scripts/runtime-trial-inspection-plan.mjs",
+    "gateway/test/runtime-trial-inspection-plan.test.mjs"
+  ],
+  "sourceSHA256": {
+    "gateway/scripts/runtime-trial-inspection-plan.mjs": "d72970874af5989147876d165d3c18b4e16a57a329667406307be119b1d2d742",
+    "gateway/test/runtime-trial-inspection-plan.test.mjs": "44148795d8e6049ac8a4ebf21f7e5a7b8d2796b71737f85632892bdbb6525961"
+  },
+  "tests": {
+    "node22": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "newCases": 2,
+      "log": "/private/tmp/echoes-lifecycle-scope-node22-focus.log",
+      "sha256": "28933d1ad0a09e830e4ea19265d8a91da822d9727f294a573ab34944a77353c3"
+    },
+    "node24": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "newCases": 2,
+      "log": "/private/tmp/echoes-lifecycle-scope-node24-focus.log",
+      "sha256": "bbbd3c64ef10b1460d2fe780f32e8617340de8c5a942871222575f70e81b624c"
+    }
+  },
+  "lastFullGatewayRegression": {
+    "commit": "14129b1083d432fe845f975bed064baf44d64cc0",
+    "node22": 1027,
+    "node24": 1027,
+    "skips": 0,
+    "notRepeatedForPurePlanner": true
+  },
+  "unsignedDebugDeviceBuild": {
+    "log": "/private/tmp/echoes-lifecycle-inactive-device-debug-build.log",
+    "sha256": "2e0ab603b7eeaeaaac0ad16ed7228ea23ac69cf9894628c7f30ea3f5354b9ba7",
+    "result": "BUILD SUCCEEDED",
+    "signed": false,
+    "installed": false
+  },
+  "readOnlyCloudflareObservation": {
+    "date": "2026-11-28",
+    "currentPlan": "Free",
+    "priceShown": "$0",
+    "existingServices": [
+      "echoes-community-development",
+      "echoes-development-probe"
+    ],
+    "lifecycleServicePresent": false,
+    "communityServiceHasActiveRoutes": false,
+    "workersSubdomain": "2rnd2bt6rd.workers.dev",
+    "settingsChanged": false,
+    "tokensCreated": false
+  },
+  "deviceReadOnlyObservation": {
+    "model": "iPhone 15 Pro",
+    "os": "27.2.1",
+    "tunnelState": "disconnected",
+    "installationAttempted": false
+  },
+  "liveCycleAccepted": false,
+  "secretsTransferred": false,
+  "checkpointCreated": false,
+  "phoneTestPerformed": false
+}

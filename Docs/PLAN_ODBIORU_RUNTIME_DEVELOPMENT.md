@@ -24,3 +24,5 @@ Debug Simulator i unsigned Release: BUILD SUCCEEDED. Po instalacji w wcześniej 
 [Dowody, SHA źródeł, logów i zrzutów](evidence/runtime-development-preparation.json). Nie ponawiano wcześniejszych, niezmienionych testów jednostkowych pakietów Swift; ten etap obejmuje kompilacje i obserwację ekranu, bez logowania, telefonu, CloudKit lub nowych zdalnych uprawnień.
 
 **Dalej krok 5:** przygotować kompletny zakres i obsługę jednej próby cyklu konta. Musi obejmować rzeczywiste odczekanie 24 godzin, odnowienie i revoke przez istniejące komponenty, własny świeży backend accountID oraz bezpieczne zakończenie/cleanup. Zanim poprosimy o zgodę, potrzebne są gotowe inwentarz, aktywacja, limity i procedura dowodów. Obecny plik konfiguracyjny nie daje takiej zgody.
+
+Zakres kroku5 jest przygotowany w [ZAKRES_CYKLU_KONTA_DEVELOPMENT.md](ZAKRES_CYKLU_KONTA_DEVELOPMENT.md), z istniejącym Runtime, bez nowego endpointu diagnostycznego. Lokalny generator nie wykonuje SQL/sieci; zgoda na wykonanie nadal nie została udzielona. [Wynik przygotowania](evidence/runtime-lifecycle-scope-preparation.json).
