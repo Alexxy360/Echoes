@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "date": "2026-11-28",
+  "baseCommit": "afaa4af48b8963e38ac9a6f9aaa994121eaa6206",
+  "status": "real_login_verified_waiting_for_24h_renewal",
+  "userExplicitFiveSecretConsentReceived": true,
+  "previousRejectionsResolvedBySpecificUserAnswer": true,
+  "runtimeSourceCommit": "14129b1083d432fe845f975bed064baf44d64cc0",
+  "cloudflare": {
+    "service": "echoes-lifecycle-development",
+    "namespaceID": "bd06dae982424319823d1a2cad3f56b2",
+    "objectName": "echoes-auth-authority-development-v1",
+    "objectIDObserved": false,
+    "namedStudioScopeVerified": true,
+    "deployedVersionID": "8415d82c7fdf4125b72ec733296fac71",
+    "moduleSHA256": "03ccd172efe0e50a2b6f19c4f3156bbdb192c35061af49062d59e113f563751c",
+    "routeEnabled": true,
+    "previewEnabled": false,
+    "logsEnabled": false,
+    "secretNames": [
+      "APPLE_SIGNIN_PRIVATE_KEY",
+      "CLOUDKIT_PRIVATE_KEY",
+      "REFRESH_KEYS_JSON",
+      "RENEWAL_KEYS_JSON",
+      "REQUEST_BUDGET_KEY"
+    ],
+    "enabledFeatures": [
+      "GATEWAY_ENABLED",
+      "PUBLIC_RECORDS_ENABLED",
+      "ACCOUNT_DELETION_ENABLED"
+    ],
+    "communityAndAvatarsEnabled": false,
+    "plan": "Free",
+    "otherServicesModified": false
+  },
+  "initialRequest": {
+    "status": 503,
+    "error": "PUBLIC_REGISTRY_UNVERIFIED",
+    "challengeIssued": false
+  },
+  "bootstrap": {
+    "exactTrialCheckpoint": true,
+    "hostedAccountsBefore": 0,
+    "hostedRecordsBefore": 0,
+    "hostedConfirmedBefore": false,
+    "hostedPendingBefore": false,
+    "localProviderCalls": 3,
+    "absenceCreateExactLookupVerified": true,
+    "recordStillExists": true,
+    "cleanupCompleted": false,
+    "productionChanged": false
+  },
+  "native": {
+    "model": "iPhone 15 Pro",
+    "iOS": "27.2.1",
+    "existingProfileAndCertificateReused": true,
+    "activeSignedAppInstalledAndLaunched": true,
+    "authenticationOnlyUIDuringWait": true,
+    "fullProductRuntimeUsed": true,
+    "userReportedReady": true,
+    "nativeUUIDMatchesHostedAccount": true,
+    "accountIDKeptPrivate": true,
+    "newAccountCount": 1,
+    "generation": 0,
+    "appleRevision": 1,
+    "appleReauthRequired": false,
+    "appleLeased": false,
+    "renewalProofSequence": 0,
+    "registeredRecords": 0,
+    "stoppedAndProcessAbsent": true,
+    "signedOut": false,
+    "dataErased": false,
+    "GPSMusicPhotoOrPrivateProfileUsed": false
+  },
+  "window": {
+    "originalStartUTC": "2026-11-28T18:29:40Z",
+    "originalDeadlineUTC": "2026-11-30T00:29:40Z",
+    "effectiveDeadlineUTC": "2026-11-30T00:29:00Z",
+    "effectiveDeadlineWarsaw": "2026-11-30T01:29:00+01:00",
+    "narrowedSeconds": 40,
+    "resetOrExtended": false,
+    "initialAppleVerifiedUTC": "2026-11-28T19:00:46.203000+00:00",
+    "renewalNotBeforeUTC": "2026-11-29T19:00:46.203000+00:00",
+    "renewalNotBeforeWarsaw": "2026-11-29T20:00:46.203000+01:00",
+    "actual24hWaitStarted": true,
+    "renewalAfter24hPassed": false
+  },
+  "temporaryDeploymentToken": {
+    "countCreated": 1,
+    "limitedToThisWorker": true,
+    "revoked": true,
+    "verifyHTTPStatus": 401,
+    "localValueRemoved": true,
+    "noReplacementCreated": true
+  },
+  "openChecks": [
+    "24h Apple OAuth refresh and native cold restoration",
+    "native deletion with real public erasure and server Apple revoke",
+    "post-trial active binding and route removal",
+    "conditional cleanup of own empty checkpoint",
+    "ordinary-account A/B and other full-migration gates"
+  ],
+  "codeChanged": false,
+  "testsRepeated": false,
+  "cloudKitProductionChanged": false,
+  "firebaseChanged": false,
+  "testFlightUploaded": false,
+  "paidServicesEnabled": false,
+  "privateEvidenceSHA256": {
+    "explicit-transfer-consent.json": "f3e4eca5e86764085ed2c09fd2d15616a337552070a3ed8ee1aa8c39bfb4e366",
+    "operator-v2-explicit-consent.mjs": "a472258f94b27c93d9fe8ee8c3e84abe5637e0122d966a399061d7ecda2169c5",
+    "activation-upload-intent.json": "4a52e571d8c5039b8b0792a9cbe3e09e166157a3936f3056a1e15b4bd3de530e",
+    "activation-receipt.json": "9bcc0374bc55e14780dea0b651d15813f7d60f2d43e94203fc5c24f6a4550555",
+    "initial-challenge-intent.json": "3609c303e6841c91116d4ad9c1ace772394ab11b564a10a3978193c0faa71510",
+    "initial-challenge-receipt.json": "49be3886ed68d81552b8f77e574b0fa954f31cc43fe08a10312fdb927c7eaa3c",
+    "bootstrap-intent.json": "cb42bd8a9e51c1d7a7766fc8149a3bfbd4258e8304aaca03ec9dc3281693fd19",
+    "bootstrap-absent.json": "4b0c7464530ee510800b235c4c718aec84ed7b9ebd7e1e78d72faf975f730a2f",
+    "bootstrap-created.json": "0690277d09f5773a9d5f2550a144b98bd127501535bae036251eac51683b94c2",
+    "bootstrap-receipt.json": "15d02db0c3b8dbbaa3a895870532c68cd92ed411358ec8da0092c57a9b2df907",
+    "active-signing-receipt.json": "7b4fd958004b1abdb4423ee64d68a640c01ca99452b93c9abda2f1944bc6862a",
+    "install-active.json": "5c2eb6029b39324f9d668246dc6959b86189d2483aed8b6413f186b32993d99d",
+    "initial-session-observation.json": "6bb9012bc60fb5d90390d5187445666bf33a3ad6321461e21fbbb4f214931639",
+    "24h-wait-started.json": "7312abe4e3f38a7e2aebc354ad8b3e68ab7a3975822edafc987a446982655bc2",
+    "deployment-token-revoked.json": "158c4d9ddc29720ad49b4f1af7f8410b7cc44d2603bce4d41e47b9cfd08269e4"
+  },
+  "screenshots": {
+    "echoes-lifecycle-active-deployed.jpg": "5873d3e88a4a64cb3b38c582d0be02b384bf16c3a698e33777ba1108fc84a04b",
+    "echoes-lifecycle-token-revoked.jpg": "edd2d02b3004b97dd1791c613abedd4d4b6d3c8faa34e2e5c591aa96c7920d48"
+  }
+}

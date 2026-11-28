@@ -1,6 +1,6 @@
 # Jedna próba rzeczywistego cyklu konta — zakres do zatwierdzenia
 
-**Bieżący wynik:** [zasoby i telefon przygotowane; transfer pięciu sekretów zatrzymany przez automatyczną kontrolę](WYNIK_PRZYGOTOWANIA_CYKLU_KONTA.md). Opis poniżej jest pierwotnym zakresem, a jego bieżącą realizację podaje raport.
+**Bieżący wynik:** [transfer i prawdziwe logowanie wykonane; trwa oczekiwanie na rzeczywiste 24 h](WYNIK_CYKLU_KONTA_DEVELOPMENT.md). Odnowienie nie wcześniej niż 29 listopada 20:01; efektywny deadline skrócono do 30 listopada 01:29:00 Europe/Warsaw. Opis poniżej zachowuje pierwotny zakres i jego historię; bieżącą realizację podaje raport.
 
 
 Stan: 28 listopada 2026. Przygotowanie po `14129b1`; **pierwotnie przygotowany zakres; bieżący wynik poniżej**. Celem jest pierwszy pełny przebieg klient → bramka → Apple/CloudKit: logowanie, zimny start, odnowienie po prawdziwej dobie i usunięcie własnego nowego konta. Nie zalicza to jeszcze całej aplikacji ani zwykłych A/B.
@@ -46,3 +46,5 @@ Pozostają pełne profile/mapa/czat/zdjęcia, dwa zwykłe konta, kontakt wsparci
 ## Aktualizacja wykonania
 
 Właściciel28listopada odpowiedział „zgadzam sie”. Zasoby/nieaktywny Debug przygotowano; automatyczna kontrola odrzuciła transfer sekretów jako niewystarczająco jednoznacznie potwierdzony. **Aktualny stan i stały deadline:** [WYNIK_PRZYGOTOWANIA_CYKLU_KONTA.md](WYNIK_PRZYGOTOWANIA_CYKLU_KONTA.md). Pierwotna kopia zaakceptowanego zakresu SHA27a25082… pozostaje prywatnie zachowana. Dalsza aktywacja oczekuje na konkretne potwierdzenie pięciu sekretów i destination; nie wolno traktować opisu przygotowania jako dowodu zaliczenia próby.
+
+Po późniejszej jednoznacznej zgodzie na dokładnie pięć sekretów i destination wykonano aktywację, bootstrap i logowanie. Rozpoczęto prawdziwą dobę bez przesuwania pierwotnego okna; termin jedynie skrócony o 40 s. Tymczasowy token wycofany/401/lokalna wartość usunięta. [Aktualny stan i następne kroki](WYNIK_CYKLU_KONTA_DEVELOPMENT.md).

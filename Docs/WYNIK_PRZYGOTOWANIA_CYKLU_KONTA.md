@@ -1,5 +1,7 @@
 # Przygotowanie próby konta — wynik 28 listopada 2026
 
+**Raport historyczny etapu przygotowania.** Po późniejszej dokładnej zgodzie transfer i logowanie zostały wykonane; [bieżący wynik cyklu](WYNIK_CYKLU_KONTA_DEVELOPMENT.md). Poniższy opis zachowuje stan wcześniejszych odmów.
+
 Stan: utworzono zasoby i przygotowano telefon; **backend nieaktywny, klucze Apple nieprzekazane, logowanie i dobowe oczekiwanie nierozpoczęte**. [Dowody](evidence/runtime-lifecycle-development-preparation-executed.json).
 
 ## Wykonane działania
