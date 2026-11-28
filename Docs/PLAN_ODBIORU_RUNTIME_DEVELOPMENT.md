@@ -26,3 +26,5 @@ Debug Simulator i unsigned Release: BUILD SUCCEEDED. Po instalacji w wcześniej 
 **Dalej krok 5:** przygotować kompletny zakres i obsługę jednej próby cyklu konta. Musi obejmować rzeczywiste odczekanie 24 godzin, odnowienie i revoke przez istniejące komponenty, własny świeży backend accountID oraz bezpieczne zakończenie/cleanup. Zanim poprosimy o zgodę, potrzebne są gotowe inwentarz, aktywacja, limity i procedura dowodów. Obecny plik konfiguracyjny nie daje takiej zgody.
 
 Zakres kroku5 jest przygotowany w [ZAKRES_CYKLU_KONTA_DEVELOPMENT.md](ZAKRES_CYKLU_KONTA_DEVELOPMENT.md), z istniejącym Runtime, bez nowego endpointu diagnostycznego. Lokalny generator nie wykonuje SQL/sieci; zgoda na wykonanie nadal nie została udzielona. [Wynik przygotowania](evidence/runtime-lifecycle-scope-preparation.json).
+
+Krok5 rozpoczęty28listopada: [rzeczywiste zasoby i nieaktywny telefon gotowe](WYNIK_PRZYGOTOWANIA_CYKLU_KONTA.md), transfer sekretów zatrzymany przez automatyczną kontrolę do jawnego potwierdzenia pięciu nazw i usługi. Jedno okno od28listopada19:29:40CET do30listopada01:29:40CET, bez resetu; rzeczywiste logowanie i doba jeszcze nie rozpoczęte.

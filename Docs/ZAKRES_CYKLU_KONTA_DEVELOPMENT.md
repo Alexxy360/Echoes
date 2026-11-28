@@ -1,6 +1,9 @@
 # Jedna próba rzeczywistego cyklu konta — zakres do zatwierdzenia
 
-Stan: 28 listopada 2026. Przygotowanie po `14129b1`; **próba niezatwierdzona i niewykonana**. Celem jest pierwszy pełny przebieg klient → bramka → Apple/CloudKit: logowanie, zimny start, odnowienie po prawdziwej dobie i usunięcie własnego nowego konta. Nie zalicza to jeszcze całej aplikacji ani zwykłych A/B.
+**Bieżący wynik:** [zasoby i telefon przygotowane; transfer pięciu sekretów zatrzymany przez automatyczną kontrolę](WYNIK_PRZYGOTOWANIA_CYKLU_KONTA.md). Opis poniżej jest pierwotnym zakresem, a jego bieżącą realizację podaje raport.
+
+
+Stan: 28 listopada 2026. Przygotowanie po `14129b1`; **pierwotnie przygotowany zakres; bieżący wynik poniżej**. Celem jest pierwszy pełny przebieg klient → bramka → Apple/CloudKit: logowanie, zimny start, odnowienie po prawdziwej dobie i usunięcie własnego nowego konta. Nie zalicza to jeszcze całej aplikacji ani zwykłych A/B.
 
 ## Stały zakres
 
@@ -39,3 +42,7 @@ Zatrzymać przy innym namespace/kontenerze/środowisku, danych poza inwentarzem,
 Nie wykonano instalacji, tworzenia usługi/rekordu ani transferu sekretów. [Dowody przygotowania](evidence/runtime-lifecycle-scope-preparation.json): 9/9 focus obu Node, w tym dwa nowe testy generatora na rzeczywistym lokalnym SQLite; ostatnia pełna regresja 1027/1027 dotyczy `14129b1`. iPhone 15 Pro jest obecnie odłączony; podłączenie/FaceID zgłosić dopiero przy gotowym wdrożeniu.
 
 Pozostają pełne profile/mapa/czat/zdjęcia, dwa zwykłe konta, kontakt wsparcia, pełny odbiór retencji i cutover Firebase/Release. Bez CloudKit Production, publikacji TestFlight, cudzych danych, usuwania Firebase i opłat.
+
+## Aktualizacja wykonania
+
+Właściciel28listopada odpowiedział „zgadzam sie”. Zasoby/nieaktywny Debug przygotowano; automatyczna kontrola odrzuciła transfer sekretów jako niewystarczająco jednoznacznie potwierdzony. **Aktualny stan i stały deadline:** [WYNIK_PRZYGOTOWANIA_CYKLU_KONTA.md](WYNIK_PRZYGOTOWANIA_CYKLU_KONTA.md). Pierwotna kopia zaakceptowanego zakresu SHA27a25082… pozostaje prywatnie zachowana. Dalsza aktywacja oczekuje na konkretne potwierdzenie pięciu sekretów i destination; nie wolno traktować opisu przygotowania jako dowodu zaliczenia próby.
