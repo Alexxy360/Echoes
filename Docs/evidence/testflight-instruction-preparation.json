@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "date": "2026-11-28",
+  "baseCommit": "6bbab1f6d9d6b129ef073481d49fef5f47f15896",
+  "documentationPrepared": true,
+  "testFlightBuildReady": false,
+  "profileReview": "source review only; no new provider/UI acceptance",
+  "sourceEvidenceSHA256": {
+    "Echo/EchoApp.swift": "cd90a78a3c924b0784c49d02dbd3123b3ab7d6154edd7e400c37a8e9cc0ede75",
+    "Echo/Services/AppServices.swift": "3c0452ab3c8b44d1a985011cbd8b8bfb7424e1f0963dd97734fbbbafc2d288df",
+    "Echo/Services/GatewayDevelopmentRuntime.swift": "033cdb50333cb53e5ccedadf7a8a4f8fafdcf0455e963e3df24b284988d15c50",
+    "Echo/Echo.entitlements": "b784587f3b7673d065442fe7910fc38c006ee69b8fb8f502733ee452a372e746",
+    "Echo/Views/WelcomeView.swift": "c4491c1616487c93dd36237e4f48b8e2c0d70b58e5097158de739fc8132a1a94",
+    "Echo/Views/SettingsView.swift": "d31efdb6503aac474a20701bafc3b5a23f32865c8d9d7e43528995512bf8e5dc",
+    "EchoesCloudKit/Sources/EchoesCloudKit/PrivateProfileStore.swift": "9aa868d7122ea4b78891e617881a31646c6805a9e7cad29aa314d9d35d6a4bf9",
+    "gateway/src/gateway-runtime.mjs": "1d58ec38fd6d7a414ee38496a233be5634bb44942c7b517ba03d74defd977350",
+    "gateway/src/cloudkit-public-client.mjs": "6aa16254b0fc9168d0a6eb4aff82398cb7639943983eef3cf33320dce3114951"
+  },
+  "releaseSourcePreflight": {
+    "command": "python3 scripts/cloudkit-preflight.py --entitlements Echo/Echo.entitlements --container iCloud.mpvEcho.Echo --environment Production --strict",
+    "exitCode": 2,
+    "expectedStatus": "needs-configuration",
+    "log": "/private/tmp/echoes-release-source-preflight-20261128.json",
+    "sha256": "574f4ed6d43571fba09cf07b4153a98707a6e9ff9b426c13a7ecb103e11f1766",
+    "signedArchiveInspected": false,
+    "profileSupplied": false,
+    "result": {
+      "status": "needs-configuration",
+      "environment": "Production",
+      "checks": {
+        "appEntitlements": [
+          "CloudKit service entitlement is missing.",
+          "The verified container is not explicitly allowed by these entitlements.",
+          "The signed container environment does not match the requested environment."
+        ],
+        "provisioningProfile": [
+          "A matching provisioning profile has not been supplied."
+        ]
+      },
+      "liveCloudKitVerified": false,
+      "note": "Even matching entitlements do not prove container access, roles, or two-account isolation."
+    }
+  },
+  "officialSourcesRead": [
+    "https://developer.apple.com/library/archive/documentation/DataManagement/Conceptual/CloudKitQuickStart/TestingYourApp/TestingYourApp.html",
+    "https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/",
+    "https://developer.apple.com/app-store/review/guidelines/",
+    "https://developer.apple.com/app-store/app-privacy-details/"
+  ],
+  "codeChanged": false,
+  "testsRepeated": false,
+  "externalStateChanged": false,
+  "productionConfigured": false,
+  "uploadedOrInvitedTesters": false,
+  "documentReview": {
+    "relativeLinksResolved": 26,
+    "scenarios": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "T11",
+      "T12",
+      "T13",
+      "T14"
+    ],
+    "futureTestsExecuted": false
+  },
+  "documentSHA256": {
+    "README.md": "35b4e1f5c38eb2c19bdf88965fd48421cd4245bdf8fa5a445fd626e483490f28",
+    "EchoesCloudKit/README.md": "fdbb692cff2565831d16bebd2f43f32c4f91317368527afdd6f789054932221e",
+    "Docs/INSTRUKCJA_KONTROLOWANYCH_TESTOW_TESTFLIGHT.md": "28bcb5627fa271f030259c757d50f8bd521d169fdc2ff6f70ecedcfe28a2dab8"
+  }
+}

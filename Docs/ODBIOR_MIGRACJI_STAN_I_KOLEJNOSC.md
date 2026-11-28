@@ -30,7 +30,7 @@ Wyniki starszych dokumentów odnoszą się do ich dat i etapów. Bieżąca liczb
 | R-07 urządzenia i pełny UI | Gotowy przepływ i realny restart/offline/tło/konto, GPS/Muzyka/zgody/VoiceOver, fizyczna pamięć/CPU/bateria | Nowy konkretny zakres podpisania/instalacji i testów; dawne okna telefonu wygasły. Dwa sprzętowe skipy pozostają niezaliczone |
 | R-08 proces moderacji/prywatność | Działający operator, zgłoszenia/blokowanie, kontakt i dokumenty odpowiadające faktycznej usłudze | Kontakt wsparcia pozostaje „później” zgodnie z decyzją właściciela; nie wymyślać danych. Kontakt wymagany przed dystrybucją |
 | R-09 przełączenie/SDK Firebase | Dopiero po kluczowym odbiorze działający nowy zwykły AppServices, demo/regresja, Debug/Release bez SDK Firebase, właściwa prywatność | Osobny spójny etap kodu; stare dane/usługi zachowane, inwentarz i procedura wyłączenia bez automatycznego usuwania |
-| R-10 przygotowanie wydania | Przejrzany schemat/rule/indexy, właściwe podpisywanie, instrukcja testów/ograniczeń/rollback i wynik dwóch kont | Przygotować lokalny artefakt i listę działań. Promocja CloudKitProduction i wysłanie TestFlight nie wynikają z samego push ani z tej mapy |
+| R-10 przygotowanie wydania | Przejrzany schemat/rule/indexy, właściwe podpisywanie, instrukcja testów/ograniczeń/rollback i wynik dwóch kont | [Instrukcja z14scenariuszami przygotowana](INSTRUKCJA_KONTROLOWANYCH_TESTOW_TESTFLIGHT.md). Źródła nadal Firebase/DEBUG-only; strict preflight szablonu Release nie ma CloudKit (nie badano podpisanego archiwum). Artefakt dystrybucyjny i odbiór otwarte. Promocja CloudKitProduction i wysłanie TestFlight nie wynikają z samego push ani z tej mapy |
 
 ## Kolejność pracy
 
