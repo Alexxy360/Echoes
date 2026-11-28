@@ -7,10 +7,10 @@ import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { createHash } from "node:crypto";
-import { bundleCommunityDevelopment } from "../scripts/bundle-community-development.mjs";
+import { bundleCommunityDevelopment, bundleLifecycleDevelopment } from "../scripts/bundle-community-development.mjs";
 const runtime = createRequire(import.meta.url)("workerd");
 
-test("actual inactive deployment bundle loads its static Wasm modules in workerd and refuses community operations", async t => {
+for (const lifecycle of [false, true]) test("actual inactive " + (lifecycle ? "isolated lifecycle" : "community") + " deployment bundle loads its static Wasm modules in workerd and refuses community operations", async t => {
   const parent = await mkdtemp(join(tmpdir(), "echoes-deployment-proof-"));
   let child;
   t.after(async () => {
@@ -21,7 +21,7 @@ test("actual inactive deployment bundle loads its static Wasm modules in workerd
     }
     await rm(parent, { recursive: true, force: true });
   });
-  const report = await bundleCommunityDevelopment(parent), directory = report.directory;
+  const report = await (lifecycle ? bundleLifecycleDevelopment : bundleCommunityDevelopment)(parent), directory = report.directory;
   for (const [name, expected] of Object.entries(report.files)) {
     const bytes = await readFile(join(directory, name));
     assert.equal(bytes.length, expected.bytes);
@@ -29,10 +29,14 @@ test("actual inactive deployment bundle loads its static Wasm modules in workerd
   }
   const metadata = JSON.parse(await readFile(join(directory, "metadata.json"), "utf8"));
   assert.equal(report.inactive, true); assert.equal(report.deployed, false);
+  assert.equal(report.target, lifecycle ? "echoes-lifecycle-development" : "echoes-community-development");
   assert.equal(metadata.main_module, "index.mjs");
   assert.deepEqual(metadata.migrations, { new_tag: "community-v1", new_sqlite_classes: ["CommunityAuthority"] });
   assert.equal(metadata.bindings.some(item => item.type === "secret_text"), false);
   assert.equal(metadata.bindings.find(item => item.name === "GATEWAY_ENABLED").text, "0");
+  const trial = metadata.bindings.find(item => item.name === "GATEWAY_TRIAL_ID");
+  if (lifecycle) assert.equal(trial.text, "373e6e88-9751-4cdd-aa50-80d0da85f4a2");
+  else assert.equal(trial, undefined);
   await mkdir(join(directory, "state"));
   // Only model the platform's HTTPS URL. The packaged production module is unchanged.
   await writeFile(join(directory, "verify.mjs"), 'import worker from "./index.mjs"; export { CommunityAuthority } from "./index.mjs"; export default { fetch(request, env, ctx) { const url = new URL(request.url); return worker.fetch(new Request("https://synthetic-disabled.invalid" + url.pathname + url.search, request), env, ctx); } };');
@@ -44,7 +48,7 @@ const config :Workerd.Config = (services = [
   (name = "jpeg_decoder.wasm", wasm = embed "jpeg_decoder.wasm"),
   (name = "jpeg_encoder.wasm", wasm = embed "jpeg_encoder.wasm")
  ], compatibilityDate = "2026-07-30", compatibilityFlags = ["nodejs_compat", "enable_request_signal"], globalOutbound = "deny",
- bindings = [(name = "COMMUNITY_AUTHORITY", durableObjectNamespace = "CommunityAuthority")],
+ bindings = [(name = "COMMUNITY_AUTHORITY", durableObjectNamespace = "CommunityAuthority"),${metadata.bindings.filter(item => item.type === "plain_text").map(item => `(name = ${JSON.stringify(item.name)}, text = ${JSON.stringify(item.text)})`).join(",")}],
  durableObjectNamespaces = [(className = "CommunityAuthority", uniqueKey = "echoes-deployment-proof", enableSql = true)],
  durableObjectStorage = (localDisk = "storage"))),
  (name = "storage", disk = (path = ${JSON.stringify(join(directory, "state"))}, writable = true)),

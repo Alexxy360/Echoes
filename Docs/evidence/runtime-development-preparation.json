@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "date": "2026-11-28",
+  "baseCommit": "0d80f9c4990eea7ecb2ed22020ec2e0e49df07e8",
+  "status": "local_preparation_verified_not_deployed",
+  "sourceSHA256": {
+    "Echo/EchoApp.swift": "cd90a78a3c924b0784c49d02dbd3123b3ab7d6154edd7e400c37a8e9cc0ede75",
+    "gateway/scripts/bundle-community-development.mjs": "af0d914e78031d9b8114b1f80b8062c2fd5fd14a9c10377366c4bf142e87a680",
+    "gateway/src/gateway-runtime.mjs": "1d58ec38fd6d7a414ee38496a233be5634bb44942c7b517ba03d74defd977350",
+    "gateway/src/gateway-trial-scope.mjs": "162ae498d0701391ef70bba9f64d19fa19998784cbe593f0a54a31437294df20",
+    "gateway/src/lifecycle-worker.mjs": "ecc3652feba52820c3f664273463001b5b7b16f71497959b09abb94f0bbc657e",
+    "gateway/test/community-deployment-bundle.test.mjs": "884fa33d55df6e70d1caec2b0918822c79c91e775125cbdc96e4755bf1c88709",
+    "gateway/test/gateway-trial-scope.test.mjs": "029150650aa9cf5d5891c4a312c58814e42681791ba1521945f97c4d76d6b74c",
+    "gateway/test/lifecycle-worker.test.mjs": "e213de501f79351fb4528c0409ada85b05f3c9732fa1fb98b66578c4dd308530",
+    "gateway/test/support/public-record-fixture.mjs": "da3e7e3e412b73d2310de7d37a14331cf21790ea56b703a7ad87e09a915d140b",
+    "gateway/test/support/workerd-image-harness.mjs": "87f5f40536b6895bcfc36106f2d53cb30ebcc427ab96da735291a58360433a76",
+    "gateway/test/support/lifecycle-worker-proof.mjs": "06aa86b573a7ce176059f2494287b6617f2df6af8bb747cf27a5787c0e062c9d",
+    "gateway/wrangler.lifecycle.jsonc": "61c2435f6a444553b1d83df032061d92b72d51e0bbddd86ee9509b4c819c6cc4",
+    "Docs/fixtures/runtime-trial-debug-inactive.plist": "99282f6e499a0bab51de14e6bb46b292c896d3fb8aa4b2fd7bf19cf96cc0c64a"
+  },
+  "gatewayTests": {
+    "node22": {
+      "version": "22.23.5",
+      "tests": 1027,
+      "passed": 1027,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "log": "/private/tmp/echoes-lifecycle-preparation-node22-final.log",
+      "sha256": "1474b54cb13fc950fe5eb951b75ced645daae035eb91272e8cc71841deb5f464",
+      "provider": "synthetic; local SQLite/workerd/loopback; no live Apple/Cloudflare"
+    },
+    "node24": {
+      "version": "24.22.3",
+      "tests": 1027,
+      "passed": 1027,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "log": "/private/tmp/echoes-lifecycle-preparation-node24-final.log",
+      "sha256": "85b42a214e2bb80702dbb0be550b840e23043ace9074bd18264662a9b9604d67",
+      "provider": "synthetic; local SQLite/workerd/loopback; no live Apple/Cloudflare"
+    }
+  },
+  "localWorkerd": {
+    "packagedTargets": [
+      "echoes-community-development",
+      "echoes-lifecycle-development"
+    ],
+    "inactiveOperationsDenied": true,
+    "missingTrialCreatesNoSQLTables": true,
+    "validTrialRoutesToActualRuntime": true,
+    "checkpointOutboundDeniedThenAuthRefused": "PUBLIC_UNAVAILABLE",
+    "liveProviderAcceptance": false
+  },
+  "builds": {
+    "Debug": {
+      "result": "BUILD SUCCEEDED",
+      "log": "/private/tmp/echoes-lifecycle-inactive-debug-build-fixed.log",
+      "sha256": "4595dfae49261d689f436c2db1e8610d462564d7beadf1b590d1c37049534c70",
+      "phoneInstalled": false
+    },
+    "Release": {
+      "result": "BUILD SUCCEEDED",
+      "log": "/private/tmp/echoes-lifecycle-preparation-release-build.log",
+      "sha256": "af3c50bf7bd97e5bcc0fad654a2102bc6770162be2ba99a2c73c1dd2b61bde5b",
+      "phoneInstalled": false
+    }
+  },
+  "format": {
+    "command": "xcrun swift-format lint --configuration .swift-format Echo/EchoApp.swift",
+    "exitCode": 0
+  },
+  "simulator": {
+    "device": "iPhone 17 Pro",
+    "runtime": "iOS 26.1",
+    "bundleID": "mpvEcho.Echo",
+    "launchEnvironmentSelectors": false,
+    "launches": [
+      {
+        "pid": 91115,
+        "image": "/private/tmp/echoes-lifecycle-inactive-first-launch.png",
+        "sha256": "098c23140900d80c58ff30c3cb53fe94ed6e384d9f60a128cd497d3204544d09"
+      },
+      {
+        "pid": 91337,
+        "image": "/private/tmp/echoes-lifecycle-inactive-cold-restart.png",
+        "sha256": "5f0fe3707e870b9b6395c013ee6d31c185692138b74218efcab5bbbfe862667e"
+      }
+    ],
+    "observedScreen": "Logowanie nieaktywne",
+    "observedAppleConsentOrPermissionSheet": false,
+    "activationEnabled": false,
+    "processStoppedAfterInspection": true,
+    "networkCapturePerformed": false
+  },
+  "releaseIsolation": {
+    "trialFlagsAbsentFromPlistAndExecutable": true,
+    "lifecycleOriginAbsentFromExecutable": true,
+    "executableSHA256": "1080bb22883a1cf245557492c5e7c94349abb635acc94343cedc516875b294c5"
+  },
+  "bundle": {
+    "target": "echoes-lifecycle-development",
+    "directory": "/private/tmp/echoes-community-bundle-qmYGfM",
+    "inactive": true,
+    "deployed": false,
+    "networkRequests": 0,
+    "ordinaryAppCutover": false,
+    "modules": [
+      "index.mjs",
+      "jpeg_decoder.wasm",
+      "jpeg_encoder.wasm"
+    ],
+    "files": {
+      "THIRD_PARTY_NOTICES.txt": {
+        "bytes": 31798,
+        "sha256": "7aa36e3027a47263e05a0a6b974be1c6a92c17675f6e68078bc049bcfb7b212f"
+      },
+      "index.mjs": {
+        "bytes": 775748,
+        "sha256": "03ccd172efe0e50a2b6f19c4f3156bbdb192c35061af49062d59e113f563751c"
+      },
+      "jpeg_decoder.wasm": {
+        "bytes": 166470,
+        "sha256": "a7c4b12169817e779ff4af137981393ae924944e167ad1bd95747c9199162d3e"
+      },
+      "jpeg_encoder.wasm": {
+        "bytes": 52375,
+        "sha256": "414534c47e59f8b0bd0d8b1a2cd325400611521b98315e02cb00a2a93d7bd448"
+      },
+      "metadata.json": {
+        "bytes": 3227,
+        "sha256": "9598a60837302a47c06b42a208b457e6f1fd5f01851808d9a90390d4680ab985"
+      }
+    }
+  },
+  "trial": {
+    "id": "373e6e88-9751-4cdd-aa50-80d0da85f4a2",
+    "checkpoint": "community-registry-checkpoint-trial-v1-373e6e88-9751-4cdd-aa50-80d0da85f4a2",
+    "service": "echoes-lifecycle-development",
+    "createdRemotely": false,
+    "secretsTransferred": false,
+    "activationOrPhoneApprovalRequested": false
+  },
+  "protectedUserProjectSHA256": "740d486097d43f074f0e44b40d51eab2268224fabc95969536e9bed7c6248e66",
+  "notAccepted": [
+    "real Apple OAuth refresh after 24h",
+    "real server Apple OAuth revoke",
+    "ordinary-account A/B",
+    "full protected avatar publication/read/stale-rights policy",
+    "hosted alarm/retention/PITR/Free CPU",
+    "full device UI/GPS/music",
+    "ordinary AppServices cutover and removal of Firebase",
+    "TestFlight readiness"
+  ]
+}

@@ -7,8 +7,9 @@ import { once } from "node:events";
 import { build } from "esbuild";
 const require = createRequire(import.meta.url), runtime = require("workerd");
 
-export async function avatarWorker({ communityEntry = false, retentionEntry = false, reportEntry = false } = {}) {
-  if ([communityEntry, retentionEntry, reportEntry].filter(Boolean).length > 1) throw new Error("Choose one synthetic worker entry");
+export async function avatarWorker({ communityEntry = false, retentionEntry = false, reportEntry = false, lifecycleEntry = false, envBindings = {} } = {}) {
+  if ([communityEntry, retentionEntry, reportEntry, lifecycleEntry].filter(Boolean).length > 1) throw new Error("Choose one synthetic worker entry");
+  if (Object.entries(envBindings).some(([name, text]) => !/^[A-Z0-9_]+$/.test(name) || typeof text !== "string" || text.length > 16384)) throw new Error("Synthetic text bindings required");
   const directory = await mkdtemp(join(tmpdir(), "echoes-codec-workerd-"));
   let child, stderr = "";
   const stop = async () => {
@@ -22,9 +23,11 @@ export async function avatarWorker({ communityEntry = false, retentionEntry = fa
   try {
     const bundle = join(directory, "entry.mjs");
     await mkdir(join(directory, "state"));
-    const entry = reportEntry ? "./report-review-worker.mjs" : retentionEntry ? "./public-retention-worker.mjs" : communityEntry ? "./community-disabled-worker.mjs" : "./avatar-normalizer-worker.mjs";
-    const objectClass = reportEntry ? "ReportProofAuthority" : retentionEntry ? "RetentionProofAuthority" : communityEntry ? "CommunityAuthority" : "AvatarCodecTestAuthority";
-    const objectBinding = reportEntry ? "REPORTS" : retentionEntry ? "RETENTION" : communityEntry ? "COMMUNITY_AUTHORITY" : "CODEC";
+    const entry = lifecycleEntry ? "./lifecycle-worker-proof.mjs" : reportEntry ? "./report-review-worker.mjs" : retentionEntry ? "./public-retention-worker.mjs" : communityEntry ? "./community-disabled-worker.mjs" : "./avatar-normalizer-worker.mjs";
+    const objectClass = lifecycleEntry ? "LifecycleProofAuthority" : reportEntry ? "ReportProofAuthority" : retentionEntry ? "RetentionProofAuthority" : communityEntry ? "CommunityAuthority" : "AvatarCodecTestAuthority";
+    const objectBinding = lifecycleEntry ? "LIFECYCLE" : reportEntry ? "REPORTS" : retentionEntry ? "RETENTION" : communityEntry ? "COMMUNITY_AUTHORITY" : "CODEC";
+    const texts = Object.entries(envBindings).map(([name, text]) => `(name = ${JSON.stringify(name)}, text = ${JSON.stringify(text)})`).join(",");
+    const authorityAlias = lifecycleEntry ? `,(name = "COMMUNITY_AUTHORITY", durableObjectNamespace = "${objectClass}")` : "";
     await build({ entryPoints: [new URL(entry, import.meta.url).pathname], outfile: bundle,
       bundle: true, format: "esm", platform: "node", target: "es2022", external: ["node:*", "cloudflare:*"],
       plugins: [{ name: "static-avatar-wasm", setup(builder) {
@@ -47,7 +50,7 @@ const config :Workerd.Config = (
     (name = "jpeg_decoder.wasm", wasm = embed "decoder.wasm"),
     (name = "jpeg_encoder.wasm", wasm = embed "encoder.wasm")
    ], compatibilityDate = "2026-07-30", compatibilityFlags = ["nodejs_compat", "enable_request_signal"],
-   globalOutbound = "deny", bindings = [(name = "${objectBinding}", durableObjectNamespace = "${objectClass}")],
+   globalOutbound = "deny", bindings = [(name = "${objectBinding}", durableObjectNamespace = "${objectClass}")${authorityAlias}${texts ? "," + texts : ""}],
    durableObjectNamespaces = [(className = "${objectClass}", uniqueKey = "echoes-synthetic-codec-test", enableSql = true)],
    durableObjectStorage = (localDisk = "storage")
   )),

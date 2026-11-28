@@ -455,3 +455,9 @@ Lokalnie poprawiono value-only Asset zgodnie z przykładem Apple oraz bounded, z
 ### R-03b — rzeczywisty transport dwóch wariantów zaliczony
 
 [Drugi inwentarz zakończony sukcesem](WYNIK_SERII_PLIKOW_DEVELOPMENT.md) kodem bc7d817: rzeczywiste granty/upload/receipty/create/lookup/settled/CAS-CONFLICT/2download-SHA/warunkowe cleanup-NOT_FOUND. Cała seria65API/4uploady/2pobrania/5506B w pierwotnym wspólnym oknie, oba inwentarze zużyte,0pending,permity usunięte. Ostatnia pełna regresja1021obuNode; późniejsza bezpieczna diagnostyka samych hostów22focusobuNode, bez dodatkowej sieci. Listy Runtime nadal puste; historyczny chosen download host nie został zachowany. Pełne R-03 sesje/publikacja/3km/stare prawa, R-04 OAuth/hosting, R-05A-B, R-06retencja i R-09AppServices nadal wymagają odbioru; migracja nie jest zakończona. Nie traktować zaliczenia transportu jako zgody na transfer kluczy do hostingu, Production lub TestFlight.
+
+## Przygotowanie kolejnego odbioru Runtime — R-04d-prep
+
+28 listopada 2026: wykonano kroki1–4 [planu odbioru Runtime](PLAN_ODBIORU_RUNTIME_DEVELOPMENT.md). Zaufany trial UUID wybiera dokładny izolowany checkpoint, zmiana scope odcina IO; osobny przyszły Worker/namespace wymaga UUID i używa istniejącego Runtime. Pakiety pozostają nieaktywne, bez sekretów, usług zdalnych i tras. Trwała flaga Debug wybiera Gateway bez Firebase init także po zimnym starcie. Końcowe1027/1027obuNode,0skip, lokalny workerd/DO i oba nieaktywne pakiety; Debug Simulator/unsignedRelease/strict1 poprawne, dwa zimne starty obejrzane, Release bez flag/origin. [Dowody](evidence/runtime-development-preparation.json).
+
+Następny krok5: przygotować pełny konkretny zakres rzeczywistego cyklu konta, odczekania24h, refresh i revoke/usuwania przez produkcyjne komponenty. Obecne przygotowanie nie daje zgody na nową usługę, sekrety, telefon lub CloudKit. R-04/R-05/R-06/R-07/R-09 i pozostałe bramki nadal otwarte; nie zaliczać lokalnych modeli jako odbioru.

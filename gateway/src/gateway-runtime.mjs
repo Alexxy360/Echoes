@@ -23,6 +23,7 @@ import { PublicRecordRegistry } from "./public-record-registry.mjs";
 import { CloudKitPublicRepository } from "./public-record-repository.mjs";
 import { PublicRegistryCheckpoint } from "./public-registry-checkpoint.mjs";
 import { CommunityState } from "./community-state.mjs";
+import { gatewayCheckpointName } from "./gateway-trial-scope.mjs";
 import { CommunityCoordinator } from "./community-coordinator.mjs";
 import { AvatarPolicyState } from "./avatar-policy-state.mjs";
 import { CommunityAvatarReferences } from "./community-avatar-references.mjs";
@@ -52,6 +53,8 @@ import { avatarReportPaths, avatarReportAdmission, avatarReportDeadline, avatarR
 
 export const authorityName = "echoes-auth-authority-development-v1";
 export function activeGatewayConfiguration(env, now = Date.now()) {
+  let checkpointName;
+  try { checkpointName = gatewayCheckpointName(env); } catch { return null; }
   if (!Number.isSafeInteger(now) || now < 0 || env.GATEWAY_ENABLED !== "1" || env.GATEWAY_ENVIRONMENT !== "development" ||
       env.CLOUDKIT_CONTAINER !== "iCloud.mpvEcho.Echo" || env.CLOUDKIT_ENVIRONMENT !== "development" ||
       !["0", "1"].includes(env.ACCOUNT_DELETION_ENABLED) ||
@@ -93,7 +96,7 @@ export function activeGatewayConfiguration(env, now = Date.now()) {
     if (env.AVATAR_READ_ENABLED === "1" || env.AVATAR_REVIEW_ENABLED === "1" || env.AVATAR_OWNER_PREVIEW_ENABLED === "1" || env.AVATAR_REPORT_REVIEW_ENABLED === "1") hosts = avatarDownloadHosts(env.AVATAR_DOWNLOAD_HOSTS_JSON);
     if (env.AVATAR_UPLOAD_ENABLED === "1") uploadHosts = avatarDownloadHosts(env.AVATAR_UPLOAD_HOSTS_JSON);
   } catch { return null; }
-  return Object.freeze({ deadline, avatarReportReviewEnabled: env.AVATAR_REPORT_REVIEW_ENABLED === "1", avatarReportReviewers: avatarReportOperators, avatarReportCancelEnabled: env.AVATAR_REPORT_CANCEL_ENABLED === "1", avatarReportEnabled: env.AVATAR_REPORT_ENABLED === "1", reportReviewEnabled: env.REPORT_REVIEW_ENABLED === "1", reportReviewers: reportOperators, avatarOwnerPreviewEnabled: env.AVATAR_OWNER_PREVIEW_ENABLED === "1", avatarReviewEnabled: env.AVATAR_REVIEW_ENABLED === "1", avatarReviewers: reviewers, avatarReadEnabled: env.AVATAR_READ_ENABLED === "1", avatarDownloadHosts: hosts,
+  return Object.freeze({ deadline, checkpointName, avatarReportReviewEnabled: env.AVATAR_REPORT_REVIEW_ENABLED === "1", avatarReportReviewers: avatarReportOperators, avatarReportCancelEnabled: env.AVATAR_REPORT_CANCEL_ENABLED === "1", avatarReportEnabled: env.AVATAR_REPORT_ENABLED === "1", reportReviewEnabled: env.REPORT_REVIEW_ENABLED === "1", reportReviewers: reportOperators, avatarOwnerPreviewEnabled: env.AVATAR_OWNER_PREVIEW_ENABLED === "1", avatarReviewEnabled: env.AVATAR_REVIEW_ENABLED === "1", avatarReviewers: reviewers, avatarReadEnabled: env.AVATAR_READ_ENABLED === "1", avatarDownloadHosts: hosts,
     avatarUploadEnabled: env.AVATAR_UPLOAD_ENABLED === "1", avatarUploadHosts: uploadHosts, deletionEnabled: env.ACCOUNT_DELETION_ENABLED === "1",
     publicRecordsEnabled: env.PUBLIC_RECORDS_ENABLED === "1", retentionEnabled: env.PUBLIC_RETENTION_ENABLED === "1", communityEnabled: env.COMMUNITY_ENABLED === "1" });
 }
@@ -113,6 +116,10 @@ export function createGatewayRuntime(storage, env, { clock = Date.now, fetchImpl
   try {
     const config = activeGatewayConfiguration(env, clock());
     if (!config || (config.deletionEnabled && !config.publicRecordsEnabled && typeof erasePublicDataBatch !== "function")) throw new Error();
+    const currentConfiguration = () => {
+      const active = activeGatewayConfiguration(env, clock());
+      return active?.checkpointName === config.checkpointName ? active : null;
+    };
     if (!config.publicRecordsEnabled && hasRegistryCheckpoint(storage)) throw new Error();
     if (config.publicRecordsEnabled && createPublicKey(env.CLOUDKIT_PRIVATE_KEY).export({ type: "spki", format: "der" })
       .equals(createPublicKey(env.APPLE_SIGNIN_PRIVATE_KEY).export({ type: "spki", format: "der" }))) throw new Error();
@@ -126,7 +133,7 @@ export function createGatewayRuntime(storage, env, { clock = Date.now, fetchImpl
     let checkpoint;
     const guardedFetch = (request, options) => {
       const signal = options?.signal ?? request?.signal;
-      if (signal?.aborted || !activeGatewayConfiguration(env, clock()) || !checkpoint && hasRegistryCheckpoint(storage)) throw new Error("Gateway is inactive.");
+      if (signal?.aborted || !currentConfiguration() || !checkpoint && hasRegistryCheckpoint(storage)) throw new Error("Gateway is inactive.");
       return fetchImplementation(request, options);
     };
     const providerFetch = async (request, options) => {
@@ -140,21 +147,21 @@ export function createGatewayRuntime(storage, env, { clock = Date.now, fetchImpl
     const authentication = new AuthenticationState(storage, { clock, renewalProofs });
     let publicRecords, community, communityState, avatarReader, avatarPublication, avatarWithdrawal, avatarReview, avatarOwnerPreview, reportReview, avatarReports, avatarReportReview;
     let publicClient, retentionState, retentionProcessor;
-    const isRetentionEnabled = () => activeGatewayConfiguration(env, clock())?.retentionEnabled === true;
+    const isRetentionEnabled = () => currentConfiguration()?.retentionEnabled === true;
     const isAvatarReadEnabled = () => {
-      const active = activeGatewayConfiguration(env, clock());
+      const active = currentConfiguration();
       return active?.avatarReadEnabled === true && active.avatarDownloadHosts.join() === config.avatarDownloadHosts.join();
     };
     const isAvatarOwnerPreviewEnabled = () => {
-      const active = activeGatewayConfiguration(env, clock());
+      const active = currentConfiguration();
       return active?.avatarOwnerPreviewEnabled === true && active.avatarDownloadHosts.join() === config.avatarDownloadHosts.join();
     };
     const isAvatarUploadEnabled = () => {
-      const active = activeGatewayConfiguration(env, clock());
+      const active = currentConfiguration();
       return active?.avatarUploadEnabled === true && active.avatarUploadHosts.join() === config.avatarUploadHosts.join();
     };
     const isAvatarReviewEnabled = () => {
-      const active = activeGatewayConfiguration(env, clock());
+      const active = currentConfiguration();
       return active?.avatarReviewEnabled === true && active.avatarDownloadHosts.join() === config.avatarDownloadHosts.join()
         && active.avatarReviewers.join() === config.avatarReviewers.join();
     };
@@ -162,10 +169,10 @@ export function createGatewayRuntime(storage, env, { clock = Date.now, fetchImpl
       if (!isAvatarReviewEnabled() || !config.avatarReviewers.includes(id)) return false;
       communityState.assertActive(id); return true;
     };
-    const isAvatarReportCancelEnabled = () => activeGatewayConfiguration(env, clock())?.avatarReportCancelEnabled === true;
-    const isAvatarReportEnabled = () => activeGatewayConfiguration(env, clock())?.avatarReportEnabled === true;
+    const isAvatarReportCancelEnabled = () => currentConfiguration()?.avatarReportCancelEnabled === true;
+    const isAvatarReportEnabled = () => currentConfiguration()?.avatarReportEnabled === true;
     const isReportReviewEnabled = () => {
-      const active = activeGatewayConfiguration(env, clock());
+      const active = currentConfiguration();
       return active?.reportReviewEnabled === true && active.reportReviewers.join() === config.reportReviewers.join();
     };
     const isReportReviewer = id => {
@@ -173,7 +180,7 @@ export function createGatewayRuntime(storage, env, { clock = Date.now, fetchImpl
       communityState.assertActive(id); return true;
     };
     const isAvatarReportReviewEnabled = () => {
-      const active = activeGatewayConfiguration(env, clock());
+      const active = currentConfiguration();
       return active?.avatarReportReviewEnabled === true && active.avatarReportReviewers.join() === config.avatarReportReviewers.join() && active.avatarDownloadHosts.join() === config.avatarDownloadHosts.join();
     };
     const isAvatarReportReviewer = id => {
@@ -184,8 +191,9 @@ export function createGatewayRuntime(storage, env, { clock = Date.now, fetchImpl
     if (config.publicRecordsEnabled) {
       const registry = new PublicRecordRegistry(storage, { clock });
       const client = new CloudKitPublicClient({ container: env.CLOUDKIT_CONTAINER, environment: env.CLOUDKIT_ENVIRONMENT,
+        checkpointName: config.checkpointName,
         keyID: env.CLOUDKIT_KEY_ID, privateKeyPEM: env.CLOUDKIT_PRIVATE_KEY, clock, fetchImplementation: guardedFetch,
-        isEnabled: () => activeGatewayConfiguration(env, clock())?.publicRecordsEnabled === true });
+        isEnabled: () => currentConfiguration()?.publicRecordsEnabled === true });
       checkpoint = new PublicRegistryCheckpoint({ registry, client });
       publicClient = client;
       if (config.retentionEnabled) {
@@ -252,7 +260,7 @@ export function createGatewayRuntime(storage, env, { clock = Date.now, fetchImpl
     const maintenance = {
       schedule: () => localMaintenance.schedule(),
       alarm: options => {
-        const active = activeGatewayConfiguration(env, clock());
+        const active = currentConfiguration();
         return localMaintenance.alarm({ processor: active?.deletionEnabled ? options?.processor : undefined,
           retention: active?.retentionEnabled ? retention : undefined,
           providerBusy: () => providerWork.isOccupied || retentionProcessor?.isOccupied === true || reportReview?.isOccupied === true || avatarReportReview?.isOccupied === true || avatarReports?.isOccupied === true });
@@ -271,7 +279,7 @@ export function createGatewayRuntime(storage, env, { clock = Date.now, fetchImpl
           return receipt;
         } : erasePublicDataBatch }) : undefined;
     const processor = localProcessor ? { step: deletionID => providerWork.run(async () => {
-      if (activeGatewayConfiguration(env, clock())?.deletionEnabled !== true) throw new Error("Gateway is inactive.");
+      if (currentConfiguration()?.deletionEnabled !== true) throw new Error("Gateway is inactive.");
       if (checkpoint) { await checkpoint.verify(); return afterCheckpoint(() => localProcessor.step(deletionID)); }
       return localProcessor.step(deletionID);
     }) } : undefined;
@@ -280,8 +288,8 @@ export function createGatewayRuntime(storage, env, { clock = Date.now, fetchImpl
       avatarReader, isAvatarReadEnabled, avatarOwnerPreview, isAvatarOwnerPreviewEnabled,
       avatarPublication, isAvatarUploadEnabled, avatarWithdrawal, isAvatarWithdrawalEnabled,
       avatarReview, isAvatarReviewEnabled, isAvatarReviewer, avatarReports, isAvatarReportEnabled, isAvatarReportCancelEnabled, reportReview, isReportReviewEnabled, isReportReviewer, avatarReportReview, isAvatarReportReviewEnabled, isAvatarReportReviewer, clock,
-      community, isCommunityEnabled: () => activeGatewayConfiguration(env, clock())?.communityEnabled === true,
-      isEnabled: () => activeGatewayConfiguration(env, clock()) !== null && (checkpoint !== undefined || !hasRegistryCheckpoint(storage)) });
+      community, isCommunityEnabled: () => currentConfiguration()?.communityEnabled === true,
+      isEnabled: () => currentConfiguration() !== null && (checkpoint !== undefined || !hasRegistryCheckpoint(storage)) });
     return Object.freeze({ handle, maintenance, processor, publicRecords });
   } catch { throw new Error("Gateway configuration is unavailable."); }
 }

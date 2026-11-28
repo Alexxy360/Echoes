@@ -9,14 +9,15 @@ struct EchoApp: App {
     @State private var services: AppServices
 
     #if DEBUG
-        private static var isAuthenticationTrial: Bool {
+        private static var isDevelopmentGatewayTrial: Bool {
             Bundle.main.object(forInfoDictionaryKey: "EchoesGatewayAuthenticationTrial") as? Bool == true
+                || Bundle.main.object(forInfoDictionaryKey: "EchoesGatewayDevelopmentTrial") as? Bool == true
         }
     #endif
 
     init() {
         #if DEBUG
-            if Self.isAuthenticationTrial
+            if Self.isDevelopmentGatewayTrial
                 || ProcessInfo.processInfo.environment["ECHOES_PRIVATE_PROFILE_SDK_TEST"] == "1"
                 || ProcessInfo.processInfo.environment["ECHOES_AVATAR_REPORT_REVIEW_UI_PREVIEW"] != nil
                 || ProcessInfo.processInfo.environment["ECHOES_REPORT_REVIEW_UI_PREVIEW"] != nil
@@ -42,7 +43,7 @@ struct EchoApp: App {
     var body: some Scene {
         WindowGroup {
             #if DEBUG
-                if Self.isAuthenticationTrial {
+                if Self.isDevelopmentGatewayTrial {
                     GatewayAuthCheckView()
                 } else if ProcessInfo.processInfo.environment["ECHOES_PRIVATE_PROFILE_SDK_TEST"] == "1" {
                     PrivateProfileSDKProbeView()

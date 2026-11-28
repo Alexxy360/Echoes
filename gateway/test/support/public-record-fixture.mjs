@@ -25,6 +25,7 @@ export function publicClient(fetchImplementation, options = {}) {
 export class PublicCloudKitModel {
   records = new Map(); requests = []; sequence = 0;
   controls = new Map(); checkpointRequests = [];
+  constructor({ checkpointName = checkpointRecordName } = {}) { this.checkpointName = checkpointName; }
   before; after; beforeCheckpoint; afterCheckpoint;
   async fetch(request, options) {
     const url = new URL(request.url), raw = await request.text(), body = JSON.parse(raw);
@@ -60,8 +61,8 @@ export class PublicCloudKitModel {
       return await this.after?.({ ...call, response }) ?? response;
     }
     const names = operation === "lookup" ? body.records.map(row => row.recordName) : body.operations.map(row => row.record.recordName);
-    const control = names.includes(checkpointRecordName);
-    if (control) assert.deepEqual(names, [checkpointRecordName]);
+    const control = names.includes(this.checkpointName);
+    if (control) assert.deepEqual(names, [this.checkpointName]);
     (control ? this.checkpointRequests : this.requests).push(call);
     const store = control ? this.controls : this.records;
     const override = await (control ? this.beforeCheckpoint?.(call) : this.before?.(call));
@@ -87,10 +88,10 @@ export class PublicCloudKitModel {
     return await (control ? this.afterCheckpoint?.({ ...call, response }) : this.after?.({ ...call, response })) ?? response;
   }
 }
-export async function publicFixture({ bootstrap = true, ...options } = {}) {
-  const f = fixture(options), model = new PublicCloudKitModel();
+export async function publicFixture({ bootstrap = true, checkpointName = checkpointRecordName, ...options } = {}) {
+  const f = fixture(options), model = new PublicCloudKitModel({ checkpointName });
   const registry = new PublicRecordRegistry(f.storage, { clock: f.clock });
-  const client = publicClient((...args) => model.fetch(...args), { clock: f.clock });
+  const client = publicClient((...args) => model.fetch(...args), { clock: f.clock, checkpointName });
   const checkpoint = new PublicRegistryCheckpoint({ registry, client });
   const repository = new CloudKitPublicRepository({ registry, client, checkpoint, authentication: f.state, clock: f.clock });
   const deletions = new AccountDeletionState(f.storage, { clock: f.clock });

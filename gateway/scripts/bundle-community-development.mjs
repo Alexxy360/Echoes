@@ -3,6 +3,7 @@ import { join, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { build } from "esbuild";
+import { isolatedGatewayScope } from "../src/gateway-trial-scope.mjs";
 
 const root = new URL("../", import.meta.url);
 const wasm = new Map([
@@ -10,10 +11,11 @@ const wasm = new Map([
   ["jpeg-encoder-wasm/jpeg_encoder_bg.wasm", { name: "jpeg_encoder.wasm", source: "node_modules/jpeg-encoder-wasm/pkg/esm/jpeg_encoder_bg.wasm" }],
 ]);
 /** Build the actual entry point, never the synthetic test entry. No credentials or network. */
-export async function bundleCommunityDevelopment(parent) {
+async function bundleReviewedDevelopment(parent, lifecycle) {
   if (typeof parent !== "string" || !isAbsolute(parent)) throw new Error("Absolute output parent required");
-  const config = JSON.parse(await readFile(new URL("wrangler.community.jsonc", root), "utf8"));
-  if (config.name !== "echoes-community-development" || config.main !== "src/community-worker.mjs" ||
+  const config = JSON.parse(await readFile(new URL(lifecycle ? "wrangler.lifecycle.jsonc" : "wrangler.community.jsonc", root), "utf8"));
+  if (config.name !== (lifecycle ? "echoes-lifecycle-development" : "echoes-community-development") ||
+      config.main !== (lifecycle ? "src/lifecycle-worker.mjs" : "src/community-worker.mjs") || lifecycle && !isolatedGatewayScope(config.vars) ||
       config.workers_dev !== false || config.preview_urls !== false || config.observability?.enabled !== false ||
       config.vars.GATEWAY_ENVIRONMENT !== "development" || config.vars.CLOUDKIT_ENVIRONMENT !== "development" ||
       Object.entries(config.vars).some(([name, value]) => typeof value !== "string" || name.endsWith("_ENABLED") && value !== "0")) {
@@ -51,7 +53,9 @@ export async function bundleCommunityDevelopment(parent) {
   await writeFile(join(directory, "manifest.json"), JSON.stringify(report, null, 2) + "\n");
   return report;
 }
+export function bundleCommunityDevelopment(parent) { return bundleReviewedDevelopment(parent, false); }
+export function bundleLifecycleDevelopment(parent) { return bundleReviewedDevelopment(parent, true); }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  if (process.argv.length !== 3) throw new Error("Provide an existing absolute output parent; packaging never deploys");
-  console.log(JSON.stringify(await bundleCommunityDevelopment(process.argv[2]), null, 2));
+  if (!(process.argv.length === 3 || process.argv.length === 4 && process.argv[3] === "--lifecycle")) throw new Error("Provide an existing absolute output parent; packaging never deploys");
+  console.log(JSON.stringify(await (process.argv[3] ? bundleLifecycleDevelopment : bundleCommunityDevelopment)(process.argv[2]), null, 2));
 }
