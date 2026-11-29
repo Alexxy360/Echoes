@@ -58,10 +58,10 @@ def run(mode="all", shard=None, root=ROOT, summary_path=None):
         validate_shards(root)
     base = ["xcodebuild", "-project", str(root / "Echoes.xcodeproj"), "-scheme", "Echoes",
             "-derivedDataPath", str(root / ".ci-deriveddata"),
-            "CODE_SIGNING_ALLOWED=NO", "COMPILATION_CACHE_ENABLE_CACHING=NO"]
+            "COMPILATION_CACHE_ENABLE_CACHING=NO"]
     if mode in ("all", "release"):
         # Release never boots, discovers or depends on a Simulator.
-        subprocess.run(base + ["-configuration", "Release", "-destination",
+        subprocess.run(base + ["CODE_SIGNING_ALLOWED=NO", "-configuration", "Release", "-destination",
                               "generic/platform=iOS", "build"], check=True)
     if mode in ("all", "ui"):
         devices = json.loads(subprocess.check_output(
@@ -71,6 +71,10 @@ def run(mode="all", shard=None, root=ROOT, summary_path=None):
                        if any(item["udid"] == device["udid"] for item in entries))
         environment = json.dumps({"simulator": device["name"], "runtime": runtime, "shard": shard})
         print("UI environment: " + environment, flush=True)
+        if __name__ == "__main__" and os.environ.get("GITHUB_ACTIONS") == "true":
+            # Public annotations remain readable when full logs/job summaries require sign-in.
+            message = environment.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            print("::notice title=iOS UI environment::" + message, flush=True)
         if summary_path:
             try:
                 with Path(summary_path).open("a") as summary:
@@ -83,7 +87,9 @@ def run(mode="all", shard=None, root=ROOT, summary_path=None):
         selected = [] if shard is None else [
             "-only-testing:EchoesUITests/" + name for name in UI_SHARDS[shard]]
         print("UI selection: " + (", ".join(UI_SHARDS[shard]) if shard is not None else "all"), flush=True)
-        subprocess.run(base + ["-configuration", "Debug", "-destination",
+        # Simulator Keychain requires app entitlements. Ad-hoc signing needs no Apple certificate/profile.
+        subprocess.run(base + ["CODE_SIGNING_ALLOWED=YES", "CODE_SIGN_IDENTITY=-",
+                              "-configuration", "Debug", "-destination",
                               "platform=iOS Simulator,id=" + device["udid"],
                               "-destination-timeout", "60", "-parallel-testing-enabled", "NO",
                               "-test-timeouts-enabled", "YES",

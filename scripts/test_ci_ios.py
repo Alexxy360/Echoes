@@ -1,5 +1,6 @@
 """Check UI coverage and CI command boundaries without booting a device."""
 import importlib.util
+import io
 from pathlib import Path
 import json
 import tempfile
@@ -46,6 +47,8 @@ class CIIOSTests(unittest.TestCase):
             command = run.call_args.args[0]
             self.assertIn("Release", command)
             self.assertIn("generic/platform=iOS", command)
+            self.assertIn("CODE_SIGNING_ALLOWED=NO", command)
+            self.assertNotIn("CODE_SIGN_IDENTITY=-", command)
             self.assertEqual(command[-1], "build")
             self.assertTrue(run.call_args.kwargs["check"])
 
@@ -60,6 +63,9 @@ class CIIOSTests(unittest.TestCase):
                 self.assertEqual(command[-1], "test")
                 self.assertIn("Debug", command)
                 self.assertNotIn("Release", command)
+                self.assertIn("CODE_SIGNING_ALLOWED=YES", command)
+                self.assertIn("CODE_SIGN_IDENTITY=-", command)
+                self.assertNotIn("-allowProvisioningUpdates", command)
                 self.assertNotIn("-retry-tests-on-failure", command)
                 classes = [item.split("/", 1)[1] for item in command if item.startswith("-only-testing:")]
                 self.assertEqual(classes, list(ci.UI_SHARDS[shard]))
@@ -110,6 +116,21 @@ class CIIOSTests(unittest.TestCase):
             self.assertIn("iOS-26-1", content)
             self.assertIn('"shard": 4', content)
             self.assertNotIn("test-iphone", content)
+
+    def test_cli_environment_notice_is_escaped_and_imported_test_calls_do_not_publish_it(self):
+        devices = json.loads(json.dumps(DEVICES))
+        devices["devices"][next(iter(devices["devices"]))][0]["name"] = "iPhone %\n::notice::synthetic"
+        for module, expected in [("ci_ios", 0), ("__main__", 1)]:
+            output = io.StringIO()
+            with patch.object(ci, "__name__", module), patch.dict(ci.os.environ, {"GITHUB_ACTIONS": "true"}), patch(
+                    "sys.stdout", output), patch.object(ci.subprocess, "run"), patch.object(
+                    ci.subprocess, "check_output", return_value=json.dumps(devices)):
+                ci.run("ui", 6)
+            notices = [line for line in output.getvalue().splitlines() if line.startswith("::notice")]
+            self.assertEqual(len(notices), expected)
+            if expected:
+                self.assertIn("%25", notices[0])
+                self.assertNotIn("test-iphone", notices[0])
 
 
 if __name__ == "__main__":

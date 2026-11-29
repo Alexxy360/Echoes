@@ -1,0 +1,581 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "baseCommit": "94cac010951cffa930532a84f980789cab03f13a",
+  "remoteRun": {
+    "id": 46213037566,
+    "url": "https://github.com/Alexxy360/Echoes/actions/runs/46213037566",
+    "headSHA": "94cac010951cffa930532a84f980789cab03f13a",
+    "observedAtUTC": "2026-11-29T02:29:37Z",
+    "allCompleted": true,
+    "passed": false,
+    "jobs": [
+      {
+        "id": 141190787104,
+        "name": "backend",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-29T01:50:51Z",
+        "completed_at": "2026-11-29T01:52:32Z"
+      },
+      {
+        "id": 141190787223,
+        "name": "iOS UI (0)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-29T01:50:52Z",
+        "completed_at": "2026-11-29T02:14:34Z"
+      },
+      {
+        "id": 141190787245,
+        "name": "iOS UI (1)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-11-29T01:50:54Z",
+        "completed_at": "2026-11-29T02:27:06Z"
+      },
+      {
+        "id": 141190787257,
+        "name": "iOS UI (4)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-29T01:50:52Z",
+        "completed_at": "2026-11-29T02:12:30Z"
+      },
+      {
+        "id": 141190787268,
+        "name": "ios-unit",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-29T01:50:51Z",
+        "completed_at": "2026-11-29T01:52:34Z"
+      },
+      {
+        "id": 141190787289,
+        "name": "iOS UI (6)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-11-29T01:52:36Z",
+        "completed_at": "2026-11-29T02:04:29Z"
+      },
+      {
+        "id": 141190787292,
+        "name": "ios-release",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-29T01:50:52Z",
+        "completed_at": "2026-11-29T01:54:34Z"
+      },
+      {
+        "id": 141190787293,
+        "name": "iOS UI (5)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-11-29T01:54:38Z",
+        "completed_at": "2026-11-29T02:22:06Z"
+      },
+      {
+        "id": 141190787350,
+        "name": "iOS UI (2)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-29T02:12:32Z",
+        "completed_at": "2026-11-29T02:28:26Z"
+      },
+      {
+        "id": 141190787367,
+        "name": "iOS UI (3)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-29T02:04:31Z",
+        "completed_at": "2026-11-29T02:25:27Z"
+      },
+      {
+        "id": 141199999456,
+        "name": "ios",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-11-29T02:28:28Z",
+        "completed_at": "2026-11-29T02:28:32Z"
+      }
+    ],
+    "failureAnnotations": {
+      "141190787289": [
+        {
+          "path": "EchoesUITests/GatewayAvatarReportJournalStorageUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarReportJournalStorageUITests.swift",
+          "start_line": 34,
+          "start_column": null,
+          "end_line": 34,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarReportJournalStorageUITests testAppKeychainPhotoReportSurvivesProcessTerminationThenRecoversOriginalAttempt] : XCTAssertEqual failed: (\"restart-cleanup-failed\") is not equal to (\"passed\")",
+          "raw_details": ""
+        },
+        {
+          "path": "EchoesUITests/GatewayAvatarReportJournalStorageUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarReportJournalStorageUITests.swift",
+          "start_line": 49,
+          "start_column": null,
+          "end_line": 49,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarReportJournalStorageUITests testAppKeychainPhotoReportSurvivesProcessTerminationThenRecoversOriginalAttempt] : XCTAssertEqual failed: (\"restart-recover-failed\") is not equal to (\"passed\")",
+          "raw_details": ""
+        },
+        {
+          "path": "EchoesUITests/GatewayAvatarReportJournalStorageUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarReportJournalStorageUITests.swift",
+          "start_line": 42,
+          "start_column": null,
+          "end_line": 42,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarReportJournalStorageUITests testAppKeychainPhotoReportSurvivesProcessTerminationThenRecoversOriginalAttempt] : XCTAssertEqual failed: (\"restart-prepare-failed\") is not equal to (\"passed\")",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/.github",
+          "start_line": 7439,
+          "start_column": null,
+          "end_line": 7439,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "EchoesUITests.GatewayAvatarReportJournalStorageUITests testAppKeychainPhotoReportRecoveryCapacityAndExactOwnerCleanup",
+          "raw_details": ""
+        },
+        {
+          "path": "EchoesUITests/GatewayAvatarReportJournalStorageUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarReportJournalStorageUITests.swift",
+          "start_line": 12,
+          "start_column": null,
+          "end_line": 12,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarReportJournalStorageUITests testAppKeychainPhotoReportRecoveryCapacityAndExactOwnerCleanup] : XCTAssertTrue failed",
+          "raw_details": ""
+        },
+        {
+          "path": "EchoesUITests/GatewayAvatarReportJournalStorageUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarReportJournalStorageUITests.swift",
+          "start_line": 11,
+          "start_column": null,
+          "end_line": 11,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarReportJournalStorageUITests testAppKeychainPhotoReportRecoveryCapacityAndExactOwnerCleanup] : XCTAssertEqual failed: (\"cleanup-failed\") is not equal to (\"passed\")",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/.github",
+          "start_line": 7419,
+          "start_column": null,
+          "end_line": 7419,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "EchoesUITests.GatewayAvatarReportJournalStorageUITests testAppKeychainPhotoReportCancellationSurvivesProcessTerminationThenRecoversFence",
+          "raw_details": ""
+        },
+        {
+          "path": "EchoesUITests/GatewayAvatarReportJournalStorageUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarReportJournalStorageUITests.swift",
+          "start_line": 34,
+          "start_column": null,
+          "end_line": 34,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarReportJournalStorageUITests testAppKeychainPhotoReportCancellationSurvivesProcessTerminationThenRecoversFence] : XCTAssertEqual failed: (\"restart-cleanup-failed\") is not equal to (\"passed\")",
+          "raw_details": ""
+        },
+        {
+          "path": "EchoesUITests/GatewayAvatarReportJournalStorageUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarReportJournalStorageUITests.swift",
+          "start_line": 49,
+          "start_column": null,
+          "end_line": 49,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarReportJournalStorageUITests testAppKeychainPhotoReportCancellationSurvivesProcessTerminationThenRecoversFence] : XCTAssertEqual failed: (\"restart-cancel-recover-failed\") is not equal to (\"passed\")",
+          "raw_details": ""
+        },
+        {
+          "path": "EchoesUITests/GatewayAvatarReportJournalStorageUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarReportJournalStorageUITests.swift",
+          "start_line": 42,
+          "start_column": null,
+          "end_line": 42,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarReportJournalStorageUITests testAppKeychainPhotoReportCancellationSurvivesProcessTerminationThenRecoversFence] : XCTAssertEqual failed: (\"restart-cancel-prepare-failed\") is not equal to (\"passed\")",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/.github",
+          "start_line": 1,
+          "start_column": null,
+          "end_line": 1,
+          "end_column": null,
+          "annotation_level": "notice",
+          "title": "",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+          "raw_details": ""
+        }
+      ],
+      "141190787293": [
+        {
+          "path": "EchoesUITests/GatewayAvatarReportReviewUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarReportReviewUITests.swift",
+          "start_line": 24,
+          "start_column": null,
+          "end_line": 24,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarReportReviewUITests testLongestMaterialAndConfirmationRemainReachableAtLargestText] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\")",
+          "raw_details": ""
+        },
+        {
+          "path": "EchoesUITests/GatewayAvatarReportReviewUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarReportReviewUITests.swift",
+          "start_line": 24,
+          "start_column": null,
+          "end_line": 24,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarReportReviewUITests testLongestMaterialAndConfirmationRemainReachableAtLargestText] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\")",
+          "raw_details": ""
+        },
+        {
+          "path": "EchoesUITests/GatewayAvatarReportReviewUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarReportReviewUITests.swift",
+          "start_line": 70,
+          "start_column": null,
+          "end_line": 70,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarReportReviewUITests testLongestMaterialAndConfirmationRemainReachableAtLargestText] : XCTAssertTrue failed - abel: 'Zgłoszenia zdjęć'",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/.github",
+          "start_line": 8732,
+          "start_column": null,
+          "end_line": 8732,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "EchoesUITests.GatewayAvatarReportReviewUITests testDismissAndAcknowledgementCloseOnlyResolvedReport",
+          "raw_details": ""
+        },
+        {
+          "path": "EchoesUITests/GatewayAvatarReportReviewUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarReportReviewUITests.swift",
+          "start_line": 88,
+          "start_column": null,
+          "end_line": 88,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarReportReviewUITests testDismissAndAcknowledgementCloseOnlyResolvedReport] : Failed to tap \"avatar.report.review.acknowledge\" Any: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '\"avatar.report.review.acknowledge\" IN identifiers'`, given input App element pid: 27237",
+          "raw_details": ""
+        },
+        {
+          "path": "EchoesUITests/GatewayAvatarReportReviewUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarReportReviewUITests.swift",
+          "start_line": 70,
+          "start_column": null,
+          "end_line": 70,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarReportReviewUITests testDismissAndAcknowledgementCloseOnlyResolvedReport] : XCTAssertTrue failed -               Other, 0x114f4dcc0, {{16.0, 151.0}, {370.0, 52.0}}",
+          "raw_details": ""
+        },
+        {
+          "path": "EchoesUITests/GatewayAvatarReportReviewUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarReportReviewUITests.swift",
+          "start_line": 24,
+          "start_column": null,
+          "end_line": 24,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarReportReviewUITests testDismissAndAcknowledgementCloseOnlyResolvedReport] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\")",
+          "raw_details": ""
+        },
+        {
+          "path": "EchoesUITests/GatewayAvatarReportReviewUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarReportReviewUITests.swift",
+          "start_line": 24,
+          "start_column": null,
+          "end_line": 24,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarReportReviewUITests testDismissAndAcknowledgementCloseOnlyResolvedReport] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\")",
+          "raw_details": ""
+        },
+        {
+          "path": "EchoesUITests/GatewayAvatarReportReviewUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarReportReviewUITests.swift",
+          "start_line": 70,
+          "start_column": null,
+          "end_line": 70,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarReportReviewUITests testDismissAndAcknowledgementCloseOnlyResolvedReport] : XCTAssertTrue failed - Attributes: Application, 0x1069e52c0, pid: 27237, label: 'Echoes'",
+          "raw_details": ""
+        },
+        {
+          "path": "EchoesUITests/GatewayAvatarReportReviewUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarReportReviewUITests.swift",
+          "start_line": 24,
+          "start_column": null,
+          "end_line": 24,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarReportReviewUITests testDismissAndAcknowledgementCloseOnlyResolvedReport] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\")",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/.github",
+          "start_line": 1,
+          "start_column": null,
+          "end_line": 1,
+          "end_column": null,
+          "annotation_level": "notice",
+          "title": "",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+          "raw_details": ""
+        }
+      ],
+      "141190787245": [
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/.github",
+          "start_line": 1,
+          "start_column": null,
+          "end_line": 1,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "The job has exceeded the maximum execution time of 35m0s",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/.github",
+          "start_line": 9149,
+          "start_column": null,
+          "end_line": 9149,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "EchoesUITests.GatewayAvatarEditorUITests testExistingApprovedPhotoNeedsCurrentPreviewAndSeparateConfirmationWithoutUpload",
+          "raw_details": ""
+        },
+        {
+          "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarEditorUITests.swift",
+          "start_line": 127,
+          "start_column": null,
+          "end_line": 127,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarEditorUITests testExistingApprovedPhotoNeedsCurrentPreviewAndSeparateConfirmationWithoutUpload] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '\"avatar.editor.approvedImage\" IN identifiers'`, given input App element pid: 36938",
+          "raw_details": ""
+        },
+        {
+          "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarEditorUITests.swift",
+          "start_line": 122,
+          "start_column": null,
+          "end_line": 122,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarEditorUITests testExistingApprovedPhotoNeedsCurrentPreviewAndSeparateConfirmationWithoutUpload] : XCTAssertTrue failed",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/.github",
+          "start_line": 7980,
+          "start_column": null,
+          "end_line": 7980,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "EchoesUITests.GatewayAvatarEditorUITests testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation",
+          "raw_details": ""
+        },
+        {
+          "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarEditorUITests.swift",
+          "start_line": 26,
+          "start_column": null,
+          "end_line": 26,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarEditorUITests testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation] : Failed to tap \"avatar.editor.loadApprovedPreview\" Button: No matches found for Elements matching predicate '\"avatar.editor.loadApprovedPreview\" IN identifiers' from input {(",
+          "raw_details": ""
+        },
+        {
+          "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarEditorUITests.swift",
+          "start_line": 23,
+          "start_column": null,
+          "end_line": 23,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarEditorUITests testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation] : XCTAssertTrue failed - fe9b80, {{32.0, 178.0}, {338.0, 1.0}}",
+          "raw_details": ""
+        },
+        {
+          "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarEditorUITests.swift",
+          "start_line": 52,
+          "start_column": null,
+          "end_line": 52,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarEditorUITests testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - er, 0x116370000, {{16.0, 379.0}, {370.0, 40.3}}",
+          "raw_details": ""
+        },
+        {
+          "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarEditorUITests.swift",
+          "start_line": 71,
+          "start_column": null,
+          "end_line": 71,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarEditorUITests testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\")",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/.github",
+          "start_line": 7477,
+          "start_column": null,
+          "end_line": 7477,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "EchoesUITests.GatewayAvatarEditorUITests testApprovedImageExpiresInConfirmationAndRequiresNewExplicitPreview",
+          "raw_details": ""
+        },
+        {
+          "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/EchoesUITests/GatewayAvatarEditorUITests.swift",
+          "start_line": 104,
+          "start_column": null,
+          "end_line": 104,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "-[EchoesUITests.GatewayAvatarEditorUITests testApprovedImageExpiresInConfirmationAndRequiresNewExplicitPreview] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '\"avatar.editor.approvedImage\" IN identifiers'`, given input App element pid: 13822",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/.github",
+          "start_line": 1,
+          "start_column": null,
+          "end_line": 1,
+          "end_column": null,
+          "annotation_level": "notice",
+          "title": "",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+          "raw_details": ""
+        }
+      ],
+      "141199999456": [
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/94cac010951cffa930532a84f980789cab03f13a/.github",
+          "start_line": 9,
+          "start_column": null,
+          "end_line": 9,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "Process completed with exit code 1.",
+          "raw_details": ""
+        }
+      ]
+    }
+  },
+  "localFreshSimulator": {
+    "model": "iPhone 17 Pro",
+    "runtime": "iOS 26.1",
+    "before": {
+      "exitCode": 65,
+      "methods": 3,
+      "assertionFailures": 8,
+      "logSHA256": "324b62fba0cf0d0b110e74f5bec34eef16cfa4cef7048a490dfb453284d9466c"
+    },
+    "securitydOSStatus": -34018,
+    "securitydReason": "Client has neither application-identifier nor keychain-access-groups entitlements",
+    "filteredSecuritydLogSHA256": "6627c600255f1f5d5f708ce1771b1c615cb5b8412da53b885474b5d65c389535",
+    "after": {
+      "exitCode": 0,
+      "methodsPassed": 3,
+      "assertionFailures": 0,
+      "elapsedSeconds": 45.9,
+      "logSHA256": "ad280e6b8eda2485c8e25d668fca29f784baec2e6cd7e1d3647c91826601a9df",
+      "signingIdentity": "ad-hoc",
+      "simulatedApplicationIdentifier": "22YC9RAP4P.mpvEcho.Echo"
+    },
+    "additionalEditorAndPhotoReviewClasses": "running separately; not yet accepted"
+  },
+  "ciChange": {
+    "releaseSigningAllowed": false,
+    "simulatorSigningAllowed": true,
+    "simulatorIdentity": "-",
+    "appleProvisioningUpdatesAllowed": false,
+    "contractTestsPassed": 10,
+    "environmentNoticeOnlyFromActualCLI": true,
+    "importedTestsDoNotPublishMockEnvironment": true,
+    "workflowMessageEscaped": true,
+    "testMethodsAndTimeoutsChanged": false
+  },
+  "sourceSHA256": {
+    "scripts/ci-ios.py": "74941698ba99ae246b37e930232ee03e6056ea30080dec4be5ea2697f467b08f",
+    "scripts/test_ci_ios.py": "af487c3d88ace2a5e0d72b8104b2a796a683d9183cdbf4ff42500edb39c6980e"
+  },
+  "limits": [
+    "Remote corrected signing not yet accepted",
+    "Other Editor/photo-review failures remain open",
+    "No product Keychain changes or reduced protection",
+    "No actual phone or hosting changes"
+  ],
+  "references": [
+    "https://developer.apple.com/library/archive/technotes/tn2415/_index.html",
+    "https://developer.apple.com/documentation/security/errsecmissingentitlement"
+  ]
+}
