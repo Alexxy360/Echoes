@@ -497,3 +497,6 @@ Postęp R-10-fresh-confirmation (29 listopada): potwierdzenia decyzji o zgłosze
 
 
 R-04-cleanup-io (29 listopada): niezmieniony operator własnego checkpointu sprawdzono lokalnie w 30 scenariuszach IO na Node 22/24, z klientem/signerem i atrapami plików/odpowiedzi. Sprawdzone odmowy po niepewnym wyniku i zachowanie jednorazowego znacznika nie zastępują rzeczywistej obserwacji zamknięcia, fsync lub cleanup Development. Bez uruchomienia dostawcy, odczytu PEM i zmiany okna 24 h. [Dowód](evidence/lifecycle-checkpoint-cleanup-io-scenarios.json).
+
+
+R-04-delete-signed-prep (29 listopada): bieżący ograniczony Debug lifecycle skompilowany i osobna kopia podpisana dotychczasowym profilem/certyfikatem; podpis i dokładne entitlements zweryfikowane. Pakiet poza Git, bez instalacji, z tym samym origin/deadline. Najpierw po20:01 odbiór odnowienia starej sesji; dopiero potem instalacja wariantu usuwania. [Dowód przygotowania](evidence/lifecycle-deletion-signed-preparation.json).

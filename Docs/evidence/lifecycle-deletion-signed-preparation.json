@@ -1,0 +1,41 @@
+{
+  "preparedAtUTC": "2026-11-29T13:42:37.268070+00:00",
+  "sourceCommit": "2b9013774e442dc25e74169d1b2b46f372dd60b2",
+  "sourceUnsignedExecutableSHA256": "1d5dc57f4a6edcd39a0e7c7e1c57eda7f780c56b410b782234c43afd97388ca9",
+  "signedExecutableSHA256": "46de416bd84e2b33d6d78a7b088fc5e4edbc5498ceb3e96d110cdb9bcc23e5b7",
+  "signedInfoSHA256": "a530f6e20f88dfbe59fdc6dfd236f9f3fde90134fc3e0432e210fd20e86519ef",
+  "signatureVerified": true,
+  "entitlementsExact": true,
+  "profileSHA256": "20b414328f6217414c354a9f229150b4c46f4e680a11fded6ee0a151625be6de",
+  "existingCertificateSHA1": "6EAB8FE2FF8132671AB6189DD52A7446D0037CDD",
+  "newProfileCreated": false,
+  "authenticationOnlyUI": false,
+  "lifecycleOnlyUI": true,
+  "fullCommunityUI": false,
+  "providerOrigin": "https://echoes-lifecycle-development.2rnd2bt6rd.workers.dev",
+  "expiresAt": "2026-11-30T00:29:00Z",
+  "deadlineExtended": false,
+  "oldSignedAppUnchanged": true,
+  "phoneInstalled": false,
+  "phoneLaunched": false,
+  "mustRenewOriginalInstalledAppAfterUTC": "2026-11-29T19:00:46.203Z",
+  "installationRequiresSuccessfulOriginalSessionRenewal": true,
+  "unsignedBuild": {
+    "exitCode": 0,
+    "elapsedSeconds": 17.2,
+    "logSHA256": "c5bec4c11a19f3461b5a255b83f249533a4d88fc3dfdca5fc51bfaa876803804",
+    "installed": false,
+    "phoneLaunched": false
+  },
+  "schemaVersion": 1,
+  "profileRestrictedToOneExistingPhone": true,
+  "gatewayActivationChanged": false,
+  "testFlightOrProductionChanged": false,
+  "signedBundleKeptOutsideGit": true,
+  "sensorOrNetworkRuntimeAcceptance": false,
+  "unchangedNavigationSourceSHA256": {
+    "Echo/EchoApp.swift": "6fd78c14955adee0e599bde59b29d09b4e48b77f1fabcf767736d35b1b35b400",
+    "Echo/Views/GatewayAuthCheckView.swift": "8667e89b25086b542c9f0832a004d6d4f90df2bfd39c3faf14eff8f1fb974b25"
+  },
+  "navigationMatchesEarlierInactiveSimulatorProof": true
+}

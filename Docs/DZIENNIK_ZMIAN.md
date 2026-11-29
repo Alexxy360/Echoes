@@ -1745,3 +1745,10 @@ Dodatkowy odczyt sprawdzono też względem istniejącego serwera: zastępuje sta
 Dodano ręczne narzędzie testujące niezmieniony prywatny operator sprzątania checkpointu (SHA `b70b5d69…`). 30 scenariuszy przeszło na Node 22.23.5 i 24.22.3, ze zgodnymi wynikami: warunkowy delete/NOT_FOUND, początkowa nieobecność, zmiana checkpointu, błędne/zerwane odpowiedzi, awarie sync, odmowa ponowienia i jeden zwycięzca dwóch równoległych wykonań. Test w VM wykorzystuje rzeczywiste lokalne moduły klienta/signera/walidatorów oraz atrapę IO, bez sieci i rzeczywistego klucza; fingerprint jest świadomie symulowany dla chwilowej pary testowej.
 
 Nie zmieniono oryginalnego operatora, prywatnych plików zamknięcia, hostingu, sekretów lub terminu próby. Rzeczywiste sprzątanie i dobowe odnowienie pozostają niezaliczone. Nie zastępujemy tym rzeczywistego fsync lub operacji CloudKit. [Dowody](evidence/lifecycle-checkpoint-cleanup-io-scenarios.json), [instrukcja](ZAKONCZENIE_CYKLU_KONTA_CHECKPOINT.md). Push tego etapu następuje po końcowym wyniku #141, aby nie anulować trwającego odbioru kodu iOS.
+
+
+## R-04-delete-signed-prep — 2026-11-29 — podpisany wariant po odnowieniu
+
+Zbudowano aktualny Debug urządzenia (17,2 s) i podpisano osobną lokalną kopię dla istniejącej próby lifecycle, tym samym certyfikatem i profilem jednego iPhone’a. Weryfikacja podpisu/całych entitlements przeszła, bez nowego profilu. Przygotowana kopia: auth-only=false, lifecycle=true, zachowane origin/deadline i ograniczone ekrany; usunięty lokalny wyjątek HTTP. Stara podpisana kopia pozostała niezmieniona.
+
+Bez instalacji/uruchomienia telefonu lub zmiany usług. Wersja do usuwania czeka poza Git i może być zainstalowana dopiero po odebraniu odnowienia w starej aplikacji po rzeczywistej dobie. To nie jest wynik odnowienia/usuwania ani test runtime na urządzeniu. [Dowód](evidence/lifecycle-deletion-signed-preparation.json).

@@ -29,3 +29,12 @@ Klucz CloudKit daje dostawcy prawa właściciela całej publicznej bazy Developm
 Dodano wyłącznie w Debug flagę `EchoesGatewayLifecycleTrial`: pokazuje logowanie i usunięcie konta, ukrywa mapę/czat/zgłoszenia/moderację i odmawia ich destynacji. Auth-only zachowuje pierwszeństwo i nadal ukrywa usuwanie. Pełny tryb Development bez tej flagi zachowuje funkcje; Runtime i backend niezmienione. Nieaktywny template ma lifecycle=true i provider enabled=false.
 
 Debug Simulator, unsigned Debug urządzenia i unsigned Release skompilowane; Release bez kluczy Gateway. Zimny start bez env w iPhone17Pro/iOS26.1 pokazał obejrzany ekran „Logowanie nieaktywne”, proces zatrzymany. Nie jest to odbiór zalogowanego ekranu ani usuwania. Przegląd źródeł GPS/Muzyki potwierdził jawne włączenie; nie wykonywano packet/sensor capture. Nowa wersja nie została wgrana ani uruchomiona na fizycznym telefonie. Najpierw wznowić **dotychczasową** wersję po rzeczywistych24h; dopiero po potwierdzeniu odnowienia przygotowany wariant może odsłonić usuwanie, z tym samym kontem/origin/deadline. [Dowód](evidence/lifecycle-debug-navigation-preparation.json).
+
+
+## Podpisany wariant usuwania gotowy lokalnie — 29 listopada
+
+Aktualny Debug urządzenia z ograniczoną nawigacją lifecycle skompilowano (17,2 s) i jego osobną kopię podpisano dotychczasowym certyfikatem/profilem jednego iPhone’a. `codesign --verify --deep --strict` przeszedł; odczytane entitlements są dokładnie zgodne z zatwierdzonym plikiem, CloudKit pozostaje Development. Nie tworzono nowego profilu i nie nadpisano dawnej podpisanej kopii aplikacji.
+
+Przygotowana kopia ma `AuthenticationTrial=false`, `LifecycleTrial=true`, ten sam origin i nieprzesunięty deadline `2026-11-30T00:29:00Z`. Jej ekran udostępnia sesję i usuwanie konta, zachowując ukrycie mapy/czatu/moderacji. Usunięto zbędny lokalny wyjątek HTTP. Podpisany pakiet i prywatny receipt pozostają poza Git; [dowód bez profilu/UDID](evidence/lifecycle-deletion-signed-preparation.json).
+
+**Nie zainstalowano ani nie uruchomiono tego wariantu na telefonie.** Najpierw po 20:01 trzeba wznowić starą, obecnie zainstalowaną aplikację i odebrać rzeczywiste odnowienie: gotowość klienta, to samo konto i wzrost metadanych Apple/proof. Dopiero po tym wolno zastąpić wersję deweloperską przygotowaną kopią i odsłonić usuwanie. Sam poprawny podpis nie zalicza odnowienia, usuwania, zgód ani przechwytywania ruchu/czujników.
