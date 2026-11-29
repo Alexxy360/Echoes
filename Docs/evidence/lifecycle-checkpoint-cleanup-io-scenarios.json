@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "status": "local_operator_io_scenarios_passed_no_provider_execution",
+  "operatorSHA256": "b70b5d6973276ae6cdad2c979792495a3f3c1ac7d081934ac6064d5c0761d34a",
+  "operatorSourceUnchanged": true,
+  "testHarness": "gateway/tools/test-checkpoint-cleanup-operator.mjs",
+  "testHarnessSHA256": "c85478a95d1eb18f6c8a894b508244df87cdaef12d15063eba0df95c7d979706",
+  "reportedScenariosPerRuntime": 30,
+  "runtimeResults": [
+    {
+      "node": "22.23.5",
+      "exitCode": 0,
+      "resultSHA256": "6a5c90ff4d0f7d7325e447f3d87ec32eb027c9d389b05146899c58374e1ac3d7"
+    },
+    {
+      "node": "24.22.3",
+      "exitCode": 0,
+      "resultSHA256": "105519a454f54b3f7591c00c4d62750ea16e4ed7ce4c7263618188377dab5f27"
+    }
+  ],
+  "runtimeResultsStructurallyIdentical": true,
+  "actualNetworkRequests": 0,
+  "actualPrivateKeyReads": 0,
+  "actualCleanupFilesExist": {
+    "checkpoint-cleanup-observation.json": false,
+    "checkpoint-cleanup-attempt.json": false,
+    "checkpoint-cleanup-receipt.json": false
+  },
+  "scenarios": [
+    {
+      "name": "exact conditional delete and verified absence",
+      "simulatedRequests": [
+        "lookup",
+        "delete",
+        "lookup"
+      ],
+      "exitCode": 0,
+      "reportedCode": null,
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "already absent never deletes",
+      "simulatedRequests": [
+        "lookup"
+      ],
+      "exitCode": 0,
+      "reportedCode": null,
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "missing observation",
+      "simulatedRequests": [],
+      "exitCode": 1,
+      "reportedCode": "ENOENT",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "public observation",
+      "simulatedRequests": [],
+      "exitCode": 1,
+      "reportedCode": "PRIVATE_OBSERVATION",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "symlink observation",
+      "simulatedRequests": [],
+      "exitCode": 1,
+      "reportedCode": "PRIVATE_OBSERVATION",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "wrong original inventory",
+      "simulatedRequests": [],
+      "exitCode": 1,
+      "reportedCode": "ORIGINAL_INVENTORY",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "wrong simulated fingerprint",
+      "simulatedRequests": [],
+      "exitCode": 1,
+      "reportedCode": "EXISTING_KEY",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "foreign lookup",
+      "simulatedRequests": [
+        "lookup"
+      ],
+      "exitCode": 1,
+      "reportedCode": "PUBLIC_RESPONSE",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "changed record tag",
+      "simulatedRequests": [
+        "lookup"
+      ],
+      "exitCode": 1,
+      "reportedCode": "LIVE_CHECKPOINT_CHANGED",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "changed checkpoint value",
+      "simulatedRequests": [
+        "lookup"
+      ],
+      "exitCode": 1,
+      "reportedCode": "LIVE_CHECKPOINT_CHANGED",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "observation expires after lookup",
+      "simulatedRequests": [
+        "lookup"
+      ],
+      "exitCode": 1,
+      "reportedCode": "PUBLIC_UNAVAILABLE",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "lost initial lookup",
+      "simulatedRequests": [
+        "lookup"
+      ],
+      "exitCode": 1,
+      "reportedCode": "PUBLIC_UNAVAILABLE",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "delete http",
+      "simulatedRequests": [
+        "lookup",
+        "delete"
+      ],
+      "exitCode": 1,
+      "reportedCode": "DELETE_RESPONSE",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "delete type",
+      "simulatedRequests": [
+        "lookup",
+        "delete"
+      ],
+      "exitCode": 1,
+      "reportedCode": "DELETE_RESPONSE",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "delete json",
+      "simulatedRequests": [
+        "lookup",
+        "delete"
+      ],
+      "exitCode": 1,
+      "reportedCode": "STEP_FAILED",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "delete oversize",
+      "simulatedRequests": [
+        "lookup",
+        "delete"
+      ],
+      "exitCode": 1,
+      "reportedCode": "DELETE_RESPONSE_LIMIT",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "delete brokenBody",
+      "simulatedRequests": [
+        "lookup",
+        "delete"
+      ],
+      "exitCode": 1,
+      "reportedCode": "ECONNRESET",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "delete topError",
+      "simulatedRequests": [
+        "lookup",
+        "delete"
+      ],
+      "exitCode": 1,
+      "reportedCode": "DELETE_UNCONFIRMED",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "delete foreign",
+      "simulatedRequests": [
+        "lookup",
+        "delete"
+      ],
+      "exitCode": 1,
+      "reportedCode": "DELETE_UNCONFIRMED",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "delete conflict",
+      "simulatedRequests": [
+        "lookup",
+        "delete"
+      ],
+      "exitCode": 1,
+      "reportedCode": "DELETE_UNCONFIRMED",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "delete missingAck",
+      "simulatedRequests": [
+        "lookup",
+        "delete"
+      ],
+      "exitCode": 1,
+      "reportedCode": "DELETE_UNCONFIRMED",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "lost delete response",
+      "simulatedRequests": [
+        "lookup",
+        "delete"
+      ],
+      "exitCode": 1,
+      "reportedCode": "ECONNRESET",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "final lookup still present",
+      "simulatedRequests": [
+        "lookup",
+        "delete",
+        "lookup"
+      ],
+      "exitCode": 1,
+      "reportedCode": "FINAL_NOT_FOUND_REQUIRED",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "lost final lookup",
+      "simulatedRequests": [
+        "lookup",
+        "delete",
+        "lookup"
+      ],
+      "exitCode": 1,
+      "reportedCode": "PUBLIC_UNAVAILABLE",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "failed sync checkpoint-cleanup-attempt.json",
+      "simulatedRequests": [],
+      "exitCode": 1,
+      "reportedCode": "EIO",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "failed sync checkpoint-cleanup-request-1.json",
+      "simulatedRequests": [],
+      "exitCode": 1,
+      "reportedCode": "PUBLIC_UNAVAILABLE",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "failed sync checkpoint-cleanup-request-2.json",
+      "simulatedRequests": [
+        "lookup"
+      ],
+      "exitCode": 1,
+      "reportedCode": "EIO",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "failed sync checkpoint-cleanup-receipt.json",
+      "simulatedRequests": [
+        "lookup",
+        "delete",
+        "lookup"
+      ],
+      "exitCode": 1,
+      "reportedCode": "EIO",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "default remains inactive",
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    },
+    {
+      "name": "two executions share one exclusive attempt",
+      "simulatedRequests": [
+        "lookup",
+        "delete",
+        "lookup"
+      ],
+      "actualNetworkRequests": 0,
+      "actualPrivateKeyReads": 0
+    }
+  ],
+  "moduleSourceSHA256": {
+    "public-registry-checkpoint.mjs": "bdcfc031d52f285ed508d5c858ffe7ed310ead6cfaf57f1c59f3174b4eb28556",
+    "public-record-schema.mjs": "431992451da9e326b41dc2ca97092deba73c48838ddd4b41c3acd3d9748c7528",
+    "cloudkit-public-client.mjs": "6aa16254b0fc9168d0a6eb4aff82398cb7639943983eef3cf33320dce3114951",
+    "cloudkit-request.mjs": "8c2bc156f88657afc9effed53eb6bf4f4d52eed6f429f78addd09b7431382ba7",
+    "community-geo.mjs": "0f16e1521a7d24c6ca160062460140ff39fec65c62c931824e10956f868fac7c",
+    "community-domain.mjs": "16db05ba0746d85cf25bd5cf2f797d9123a2fb9d802b6b2c690263a2ed609cfa",
+    "apple-public-keys.mjs": "19884d80aa775f70138d010d8bf4228a545ed052ddc3c078f821a5d76dedb309"
+  },
+  "limitations": [
+    "In-memory filesystem and stubbed provider, not a durability or real CloudKit acceptance test.",
+    "Fingerprint match is simulated for an unregistered ephemeral key; no real private key is read.",
+    "The unchanged operator is evaluated in a VM with its real local client, signer and record validators; no dynamic imports or real fetch are provided.",
+    "No real filesystem fsync, provider timeout, real credentials or CloudKit deletion acceptance is claimed.",
+    "The actual observation and account/checkpoint state still must be read after the ongoing lifecycle trial closes."
+  ],
+  "actualCleanupPassed": false
+}

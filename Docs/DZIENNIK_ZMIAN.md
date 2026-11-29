@@ -1738,3 +1738,10 @@ Sprawdzono istnienie wszystkich odnośników i zachowano SHA dziesięciu odczyta
 - #140 zakończony niepowodzeniem: 5 zadań poprawnych, 5 niepoprawnych i 1 anulowane po limicie czasu. Jego wynik zachowano przed kolejnym push. Lokalny iOS 26.1 nie zastępuje zdalnego 26.4; pełny CI nadal wymaga odbioru. Brak zmian usług, sekretów lub fizycznego telefonu. [Dokładne dowody i SHA](evidence/ci-fresh-confirmation-content.json), [opis CI](CI_IOS_PLAN.md).
 
 Dodatkowy odczyt sprawdzono też względem istniejącego serwera: zastępuje stary receipt i zużywa osobny budżet. Dwa istniejące testy zastępowania/wygaśnięcia i limitu przeszły na Node 22. Nadal 10 inspekcji zgłoszeń/operatora/min i 4 pełne obrazy/konto/min; powtórne anulowanie może wymagać odczekania. Bez podnoszenia limitów lub deklaracji rzeczywistego odbioru hostingu.
+
+
+## R-04-cleanup-io — 2026-11-29 — sprawdzenie operatora przed właściwym sprzątaniem
+
+Dodano ręczne narzędzie testujące niezmieniony prywatny operator sprzątania checkpointu (SHA `b70b5d69…`). 30 scenariuszy przeszło na Node 22.23.5 i 24.22.3, ze zgodnymi wynikami: warunkowy delete/NOT_FOUND, początkowa nieobecność, zmiana checkpointu, błędne/zerwane odpowiedzi, awarie sync, odmowa ponowienia i jeden zwycięzca dwóch równoległych wykonań. Test w VM wykorzystuje rzeczywiste lokalne moduły klienta/signera/walidatorów oraz atrapę IO, bez sieci i rzeczywistego klucza; fingerprint jest świadomie symulowany dla chwilowej pary testowej.
+
+Nie zmieniono oryginalnego operatora, prywatnych plików zamknięcia, hostingu, sekretów lub terminu próby. Rzeczywiste sprzątanie i dobowe odnowienie pozostają niezaliczone. Nie zastępujemy tym rzeczywistego fsync lub operacji CloudKit. [Dowody](evidence/lifecycle-checkpoint-cleanup-io-scenarios.json), [instrukcja](ZAKONCZENIE_CYKLU_KONTA_CHECKPOINT.md). Push tego etapu następuje po końcowym wyniku #141, aby nie anulować trwającego odbioru kodu iOS.

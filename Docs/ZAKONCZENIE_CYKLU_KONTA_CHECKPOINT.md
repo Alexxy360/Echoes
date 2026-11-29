@@ -34,4 +34,15 @@ Najwyżej 3 kolejne operacje na dokładnie jednym ID: exact lookup; po zgodnośc
 
 Niepewny wynik zapisuje się jako incomplete, bez automatycznego nowego attemptu. Przed dalszą operacją rozliczyć intenty/stan i pozostały budżet; nie omijać blokady przez usunięcie pliku. NOT_FOUND dotyczy logicznego rekordu, nie kopii historycznych lub fizycznego usunięcia u dostawcy.
 
-Weryfikacja przygotowania: składnia Node22, 1 poprawny syntetyczny zapis i 16 niepoprawnych odmów; rzeczywiste `execute` bez zapisu zamknięcia odmówiło z 0 żądań i bez utworzenia intentu lub odczytu PEM. Pełnej maszyny awarii IO nie testowano. Żaden z tych wyników nie zalicza jeszcze rzeczywistego sprzątania.
+Weryfikacja przygotowania: składnia Node22, 1 poprawny syntetyczny zapis i 16 niepoprawnych odmów; rzeczywiste `execute` bez zapisu zamknięcia odmówiło z 0 żądań i bez utworzenia intentu lub odczytu PEM. Ten pierwszy odbiór nie obejmował sterowania awariami IO; późniejszy lokalny odbiór opisano poniżej. Żaden z tych wyników nie zalicza jeszcze rzeczywistego sprzątania.
+
+
+## Lokalny odbiór sterowania IO — 29 listopada
+
+Niezmieniony prywatny operator SHA `b70b5d69…` sprawdzono w 30 scenariuszach na Node 22.23.5 i 24.22.3. [Narzędzie testowe](../gateway/tools/test-checkpoint-cleanup-operator.mjs) odczytuje wyłącznie kod operatora i lokalnych modułów. W VM wykonuje ten kod oraz rzeczywisty klient/signer/walidatory, a system plików i odpowiedzi dostawcy zastępuje kontrolowanymi atrapami w pamięci. Dopasowanie fingerprintu jest symulowane dla niezarejestrowanego, chwilowego klucza; prawdziwy PEM nie jest odczytywany i nie powstają żądania do Apple.
+
+Sprawdzono m.in. poprawny warunkowy delete i NOT_FOUND, początkową nieobecność bez delete, zmieniony tag/wartość, obcy rekord, wygaśnięcie obserwacji, zerwanie każdego wywołania, błędną lub zbyt dużą odpowiedź delete, brak ACK i końcową obecność. Cztery awarie sync zachowują znacznik i odmawiają ponowienia bez kolejnych żądań; dwie równoczesne próby mają jednego zwycięzcę. Kontrole sprawdzają konkretne kody odmowy, liczbę i dokładny zakres wywołań oraz zapis receipt dopiero po potwierdzeniu nieobecności.
+
+Uruchomienie jest ręczne, poza zwykłym CI, ponieważ kod operatora pozostaje prywatnie poza repozytorium. Polecenie przyjmuje `--operator` i `--expected-sha256`; użyć Node z `--experimental-vm-modules` oraz dokładnego SHA z dowodu przygotowania. Nie zmieniać operatora lub oczekiwanego SHA tylko po to, aby test przeszedł.
+
+Obie wersje Node dały zgodne strukturalnie wyniki. Po testach oryginalny SHA pozostał bez zmian; rzeczywiste pliki obserwacji/próby/receipt nadal nie istnieją. [Dowody 30 scenariuszy](evidence/lifecycle-checkpoint-cleanup-io-scenarios.json). To nie potwierdza rzeczywistego fsync, czasu dostawcy, klucza lub usunięcia CloudKit. Nie zmieniono usługi, okna ani zachowanej sesji iPhone’a. Właściwe sprzątanie wciąż wymaga zakończenia konta, świeżej obserwacji i braku niepewnych operacji.

@@ -494,3 +494,6 @@ R-08-data-inventory (29 listopada): [inwentarz danych](INWENTARZ_DANYCH_GATEWAY.
 
 
 Postęp R-10-fresh-confirmation (29 listopada): potwierdzenia decyzji o zgłoszeniach i publikacji zatwierdzonego zdjęcia używają osobnego aktualnego odczytu oraz nowego ACK wyświetlenia, przy niezmiennych produkcyjnych terminach 30/90 s. Zmiana treści/wersji/konta odrzuca otwarcie decyzji. Lokalny pakiet: 851 testów raportowanych, 2 sprzętowe skipy, 0 błędów; UI moderacji 6 wybranych metod poprawnych, po korekcie helpera 2 edytora poprawne oraz po korekcie gestu 3 oceny zdjęć poprawne, Release poprawny. Formularz zgłoszenia zdjęcia: 6/7 początkowo, skorygowane 3 dotknięte metody poprawne. #140 zakończony niepowodzeniem i zachowany; kolejny zdalny odbiór pozostaje otwarty. To nie zamyka R-04/R-05/R-06/R-07/R-09 ani TestFlight. [Dowody](evidence/ci-fresh-confirmation-content.json).
+
+
+R-04-cleanup-io (29 listopada): niezmieniony operator własnego checkpointu sprawdzono lokalnie w 30 scenariuszach IO na Node 22/24, z klientem/signerem i atrapami plików/odpowiedzi. Sprawdzone odmowy po niepewnym wyniku i zachowanie jednorazowego znacznika nie zastępują rzeczywistej obserwacji zamknięcia, fsync lub cleanup Development. Bez uruchomienia dostawcy, odczytu PEM i zmiany okna 24 h. [Dowód](evidence/lifecycle-checkpoint-cleanup-io-scenarios.json).
