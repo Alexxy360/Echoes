@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "baseCommit": "167551a3f8ac9a10fccf43711da715cc24918bbe",
+  "status": "local_refinement_passed_remote_failure_diagnosis_still_pending",
+  "reason": "real CI136 UI1 and UI3 exceeded35m; UI2failed without detailed public assertion",
+  "UIShards": [
+    [
+      "EchoesUITests",
+      "GatewayCommunityUITests",
+      "GatewayProfileUITests",
+      "GatewayDeletionUITests",
+      "GatewaySettingsUITests"
+    ],
+    [
+      "GatewayAvatarEditorUITests"
+    ],
+    [
+      "GatewayAvatarUITests",
+      "PrivateSDKProbeUITests"
+    ],
+    [
+      "GatewayAvatarReviewUITests"
+    ],
+    [
+      "GatewayReportReviewUITests"
+    ],
+    [
+      "GatewayAvatarReportReviewUITests"
+    ],
+    [
+      "GatewayAvatarReportUITests",
+      "GatewayReportJournalStorageUITests",
+      "GatewayAvatarReportJournalStorageUITests",
+      "GatewayAvatarReportReviewJournalStorageUITests"
+    ]
+  ],
+  "testMethodsPerShard": [
+    26,
+    16,
+    8,
+    12,
+    14,
+    15,
+    13
+  ],
+  "totalClasses": 15,
+  "totalMethods": 104,
+  "allClassesExactlyOnce": true,
+  "localContractTestsPassed": 8,
+  "localAvatarReview": {
+    "passed": 12,
+    "failed": 0,
+    "durationSeconds": 328.4,
+    "simulator": "iPhone17Pro/iOS26.1",
+    "logSHA256": "f76f5387d059518bd7b2ad4786f52ad57bbfc6e0e996cfe2d160aeddaad4d034"
+  },
+  "localReportReview": {
+    "passed": 14,
+    "failed": 0,
+    "durationSeconds": 360.5,
+    "simulator": "iPhone17Pro/iOS26.1",
+    "logSHA256": "0451036a17860841b34273247fbe176489b65219bb41abedff6f958628bf7536"
+  },
+  "originalRemoteFailureCauseKnown": false,
+  "fullGitHubLogLoginPending": true,
+  "pushed": false,
+  "runtimeProductCodeChanged": false,
+  "physicalPhoneRelaunched": false,
+  "cloudflareOrCloudKitChanged": false,
+  "lifecycleNotBeforeWarsaw": "2026-11-29T20:00:46.203+01:00",
+  "lifecycleDeadlineWarsaw": "2026-11-30T01:29:00+01:00",
+  "windowExtended": false,
+  "paidServicesEnabled": false,
+  "independentTimeoutRefinementReadyForPush": true,
+  "remoteAcceptancePassed": false,
+  "sourceSHA256": {
+    ".github/workflows/checks.yml": "36e9dd08cef0d5bb4a4bb36f99f1a5b300031bab9807720d3437a2a0965d3046",
+    "scripts/ci-ios.py": "6e23328ab716024b0923b85fbb24a0c75df76b8da2e7d7019369d39f4f12f3c9",
+    "scripts/test_ci_ios.py": "5c1707993d59051af35497b81a07f2afe9192ebc18f5457f5e2ada713d7dab84"
+  }
+}

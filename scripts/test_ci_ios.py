@@ -51,7 +51,7 @@ class CIIOSTests(unittest.TestCase):
 
     def test_ui_shards_cover_all_classes_without_release_or_retry(self):
         selected = []
-        for shard in range(4):
+        for shard in range(len(ci.UI_SHARDS)):
             with patch.object(ci.subprocess, "run") as run, patch.object(
                     ci.subprocess, "check_output", return_value=json.dumps(DEVICES)):
                 ci.run("ui", shard)
@@ -76,7 +76,8 @@ class CIIOSTests(unittest.TestCase):
             self.assertFalse(any(item.startswith("-only-testing:") for item in commands[-1]))
 
     def test_invalid_shard_cannot_run_a_build_or_device_command(self):
-        for mode, shard in [("release", 0), ("all", 0), ("ui", -1), ("ui", 4), ("ui", True), ("bad", None)]:
+        for mode, shard in [("release", 0), ("all", 0), ("ui", -1),
+                            ("ui", len(ci.UI_SHARDS)), ("ui", True), ("bad", None)]:
             with patch.object(ci.subprocess, "run") as run, patch.object(ci.subprocess, "check_output") as read:
                 with self.assertRaises(ValueError):
                     ci.run(mode, shard)

@@ -11,9 +11,12 @@ ROOT = Path(__file__).resolve().parents[1]
 UI_SHARDS = (
     ("EchoesUITests", "GatewayCommunityUITests", "GatewayProfileUITests",
      "GatewayDeletionUITests", "GatewaySettingsUITests"),
-    ("GatewayAvatarEditorUITests", "GatewayAvatarUITests", "PrivateSDKProbeUITests"),
-    ("GatewayAvatarReviewUITests", "GatewayReportReviewUITests"),
-    ("GatewayAvatarReportUITests", "GatewayAvatarReportReviewUITests",
+    ("GatewayAvatarEditorUITests",),
+    ("GatewayAvatarUITests", "PrivateSDKProbeUITests"),
+    ("GatewayAvatarReviewUITests",),
+    ("GatewayReportReviewUITests",),
+    ("GatewayAvatarReportReviewUITests",),
+    ("GatewayAvatarReportUITests",
      "GatewayReportJournalStorageUITests", "GatewayAvatarReportJournalStorageUITests",
      "GatewayAvatarReportReviewJournalStorageUITests"),
 )
@@ -49,7 +52,7 @@ def run(mode="all", shard=None, root=ROOT):
     if mode not in ("all", "release", "ui") or (shard is not None and
             (mode != "ui" or isinstance(shard, bool) or not isinstance(shard, int) or
              not 0 <= shard < len(UI_SHARDS))):
-        raise ValueError("A shard is valid only for UI mode and must be between 0 and 3.")
+        raise ValueError(f"A shard is valid only for UI mode and must be between 0 and {len(UI_SHARDS) - 1}.")
     if mode != "release":
         validate_shards(root)
     base = ["xcodebuild", "-project", str(root / "Echoes.xcodeproj"), "-scheme", "Echoes",

@@ -2,7 +2,7 @@
   "version": 1,
   "date": "2026-11-28",
   "baseCommit": "7eeb18c7cb7ce796308b46d4521b826945dca5aa",
-  "status": "local_validation_passed_remote_acceptance_pending",
+  "status": "remote_acceptance_failed_two_ui_timeouts_one_ui_failure",
   "baselineObserved": {
     "workflowRunID": 46166103843,
     "url": "https://github.com/Alexxy360/Echoes/actions/runs/46166103843",
@@ -90,7 +90,180 @@
     "aggregateAcceptsOnlyAllSuccess": true
   },
   "remoteNewRun": {
-    "verified": false
+    "verified": true,
+    "runID": 46182129382,
+    "url": "https://github.com/Alexxy360/Echoes/actions/runs/46182129382",
+    "headSHA": "167551a3f8ac9a10fccf43711da715cc24918bbe",
+    "conclusion": "failure",
+    "allEightPassed": false,
+    "jobs": [
+      {
+        "name": "ios-release",
+        "conclusion": "success",
+        "started_at": "2026-11-28T19:37:21Z",
+        "completed_at": "2026-11-28T19:41:43Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46182129382/job/141093824277",
+        "annotations": []
+      },
+      {
+        "name": "backend",
+        "conclusion": "success",
+        "started_at": "2026-11-28T19:37:20Z",
+        "completed_at": "2026-11-28T19:38:53Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46182129382/job/141093824516",
+        "annotations": []
+      },
+      {
+        "name": "ios-unit",
+        "conclusion": "success",
+        "started_at": "2026-11-28T19:41:46Z",
+        "completed_at": "2026-11-28T19:45:33Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46182129382/job/141093824524",
+        "annotations": []
+      },
+      {
+        "name": "iOS UI (1)",
+        "conclusion": "cancelled",
+        "started_at": "2026-11-28T19:37:21Z",
+        "completed_at": "2026-11-28T20:12:57Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46182129382/job/141093824571",
+        "annotations": [
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/Alexxy360/Echoes/blob/167551a3f8ac9a10fccf43711da715cc24918bbe/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "failure",
+            "title": "",
+            "message": "The job has exceeded the maximum execution time of 35m0s",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/Alexxy360/Echoes/blob/167551a3f8ac9a10fccf43711da715cc24918bbe/.github",
+            "start_line": 11613,
+            "start_column": null,
+            "end_line": 11613,
+            "end_column": null,
+            "annotation_level": "failure",
+            "title": "",
+            "message": "The operation was canceled.",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/Alexxy360/Echoes/blob/167551a3f8ac9a10fccf43711da715cc24918bbe/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+            "raw_details": ""
+          }
+        ]
+      },
+      {
+        "name": "iOS UI (2)",
+        "conclusion": "failure",
+        "started_at": "2026-11-28T19:37:20Z",
+        "completed_at": "2026-11-28T20:09:52Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46182129382/job/141093824588",
+        "annotations": [
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/Alexxy360/Echoes/blob/167551a3f8ac9a10fccf43711da715cc24918bbe/.github",
+            "start_line": 12847,
+            "start_column": null,
+            "end_line": 12847,
+            "end_column": null,
+            "annotation_level": "failure",
+            "title": "",
+            "message": "Process completed with exit code 1.",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/Alexxy360/Echoes/blob/167551a3f8ac9a10fccf43711da715cc24918bbe/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+            "raw_details": ""
+          }
+        ]
+      },
+      {
+        "name": "iOS UI (0)",
+        "conclusion": "success",
+        "started_at": "2026-11-28T19:37:20Z",
+        "completed_at": "2026-11-28T19:57:15Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46182129382/job/141093824607",
+        "annotations": []
+      },
+      {
+        "name": "iOS UI (3)",
+        "conclusion": "cancelled",
+        "started_at": "2026-11-28T19:42:08Z",
+        "completed_at": "2026-11-28T20:17:55Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46182129382/job/141093824700",
+        "annotations": [
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/Alexxy360/Echoes/blob/167551a3f8ac9a10fccf43711da715cc24918bbe/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "failure",
+            "title": "",
+            "message": "The job has exceeded the maximum execution time of 35m0s",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/Alexxy360/Echoes/blob/167551a3f8ac9a10fccf43711da715cc24918bbe/.github",
+            "start_line": 11571,
+            "start_column": null,
+            "end_line": 11571,
+            "end_column": null,
+            "annotation_level": "failure",
+            "title": "",
+            "message": "The operation was canceled.",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/Alexxy360/Echoes/blob/167551a3f8ac9a10fccf43711da715cc24918bbe/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+            "raw_details": ""
+          }
+        ]
+      },
+      {
+        "name": "ios",
+        "conclusion": "failure",
+        "started_at": "2026-11-28T20:17:58Z",
+        "completed_at": "2026-11-28T20:18:03Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46182129382/job/141104842277",
+        "annotations": []
+      }
+    ],
+    "fullFailureLogRead": false,
+    "failedTestIdentified": false,
+    "loginRequestedForFullLogs": true
   },
   "lifecycleTrial": {
     "nativePhoneRelaunched": false,
