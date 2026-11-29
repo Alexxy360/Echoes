@@ -1,0 +1,844 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "runURL": "https://github.com/Alexxy360/Echoes/actions/runs/46208855445",
+  "status": "remote_failed_not_accepted",
+  "observation": {
+    "runID": 46208855445,
+    "headSHA": "d7efe9a1ae7f0dafe57ea693cd21dc0af08ab7af",
+    "observedAtUTC": "2026-11-29T01:49:38Z",
+    "jobs": [
+      {
+        "id": 141177756908,
+        "name": "ios-unit",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-29T00:57:13Z",
+        "completed_at": "2026-11-29T01:01:03Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46208855445/job/141177756908",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:57:13Z",
+            "completed_at": "2026-11-29T00:57:14Z"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:57:14Z",
+            "completed_at": "2026-11-29T00:57:17Z"
+          },
+          {
+            "number": 3,
+            "name": "Run swift test --package-path EchoesCore",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:57:17Z",
+            "completed_at": "2026-11-29T00:57:51Z"
+          },
+          {
+            "number": 4,
+            "name": "Run swift test --package-path EchoesCloudKit",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:57:51Z",
+            "completed_at": "2026-11-29T01:00:57Z"
+          },
+          {
+            "number": 5,
+            "name": "Run python3 scripts/test_cloudkit_preflight.py",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:00:57Z",
+            "completed_at": "2026-11-29T01:00:58Z"
+          },
+          {
+            "number": 10,
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:00:58Z",
+            "completed_at": "2026-11-29T01:00:59Z"
+          },
+          {
+            "number": 11,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:00:59Z",
+            "completed_at": "2026-11-29T01:01:01Z"
+          }
+        ]
+      },
+      {
+        "id": 141177757106,
+        "name": "ios-release",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-29T00:57:12Z",
+        "completed_at": "2026-11-29T01:01:09Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46208855445/job/141177757106",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:57:12Z",
+            "completed_at": "2026-11-29T00:57:13Z"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:57:13Z",
+            "completed_at": "2026-11-29T00:57:16Z"
+          },
+          {
+            "number": 3,
+            "name": "Run python3 scripts/ci-ios.py --mode release",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:57:16Z",
+            "completed_at": "2026-11-29T01:00:57Z"
+          },
+          {
+            "number": 6,
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:00:57Z",
+            "completed_at": "2026-11-29T01:00:59Z"
+          },
+          {
+            "number": 7,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:00:59Z",
+            "completed_at": "2026-11-29T01:01:05Z"
+          }
+        ]
+      },
+      {
+        "id": 141177757119,
+        "name": "backend",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-29T00:57:12Z",
+        "completed_at": "2026-11-29T00:59:02Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46208855445/job/141177757119",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:57:12Z",
+            "completed_at": "2026-11-29T00:57:13Z"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:57:13Z",
+            "completed_at": "2026-11-29T00:57:17Z"
+          },
+          {
+            "number": 3,
+            "name": "Run actions/setup-node@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:57:17Z",
+            "completed_at": "2026-11-29T00:57:20Z"
+          },
+          {
+            "number": 4,
+            "name": "Run actions/setup-java@v6",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:57:20Z",
+            "completed_at": "2026-11-29T00:57:20Z"
+          },
+          {
+            "number": 5,
+            "name": "Run python3 scripts/test_ci_ios.py",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:57:20Z",
+            "completed_at": "2026-11-29T00:57:20Z"
+          },
+          {
+            "number": 6,
+            "name": "Run npm --prefix gateway ci --ignore-scripts",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:57:20Z",
+            "completed_at": "2026-11-29T00:57:23Z"
+          },
+          {
+            "number": 7,
+            "name": "Run npm --prefix gateway audit --audit-level=moderate",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:57:23Z",
+            "completed_at": "2026-11-29T00:57:23Z"
+          },
+          {
+            "number": 8,
+            "name": "Run node --test gateway/test/*.test.mjs",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:57:23Z",
+            "completed_at": "2026-11-29T00:58:25Z"
+          },
+          {
+            "number": 9,
+            "name": "Run npm ci --ignore-scripts",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:58:25Z",
+            "completed_at": "2026-11-29T00:58:32Z"
+          },
+          {
+            "number": 10,
+            "name": "Run npm --prefix backend ci --ignore-scripts",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:58:32Z",
+            "completed_at": "2026-11-29T00:58:35Z"
+          },
+          {
+            "number": 11,
+            "name": "Run npm audit --audit-level=moderate",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:58:35Z",
+            "completed_at": "2026-11-29T00:58:35Z"
+          },
+          {
+            "number": 12,
+            "name": "Run npm --prefix backend audit --audit-level=moderate",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:58:35Z",
+            "completed_at": "2026-11-29T00:58:36Z"
+          },
+          {
+            "number": 13,
+            "name": "Run npm run test:backend",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:58:36Z",
+            "completed_at": "2026-11-29T00:58:38Z"
+          },
+          {
+            "number": 14,
+            "name": "Run npm run test:integration",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:58:38Z",
+            "completed_at": "2026-11-29T00:59:00Z"
+          },
+          {
+            "number": 26,
+            "name": "Post Run actions/setup-java@v6",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:59:00Z",
+            "completed_at": "2026-11-29T00:59:00Z"
+          },
+          {
+            "number": 27,
+            "name": "Post Run actions/setup-node@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:59:00Z",
+            "completed_at": "2026-11-29T00:59:01Z"
+          },
+          {
+            "number": 28,
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:59:01Z",
+            "completed_at": "2026-11-29T00:59:01Z"
+          },
+          {
+            "number": 29,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:59:01Z",
+            "completed_at": "2026-11-29T00:59:01Z"
+          }
+        ]
+      },
+      {
+        "id": 141177757254,
+        "name": "iOS UI (0)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-29T00:57:13Z",
+        "completed_at": "2026-11-29T01:19:11Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46208855445/job/141177757254",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:57:14Z",
+            "completed_at": "2026-11-29T00:57:15Z"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:57:15Z",
+            "completed_at": "2026-11-29T00:57:18Z"
+          },
+          {
+            "number": 3,
+            "name": "Run python3 scripts/ci-ios.py --mode ui --shard 0",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:57:18Z",
+            "completed_at": "2026-11-29T01:18:57Z"
+          },
+          {
+            "number": 6,
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:18:57Z",
+            "completed_at": "2026-11-29T01:18:59Z"
+          },
+          {
+            "number": 7,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:18:59Z",
+            "completed_at": "2026-11-29T01:19:08Z"
+          }
+        ]
+      },
+      {
+        "id": 141177757307,
+        "name": "iOS UI (4)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-11-29T01:01:11Z",
+        "completed_at": "2026-11-29T01:20:16Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46208855445/job/141177757307",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:01:12Z",
+            "completed_at": "2026-11-29T01:01:13Z"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:01:13Z",
+            "completed_at": "2026-11-29T01:01:16Z"
+          },
+          {
+            "number": 3,
+            "name": "Run python3 scripts/ci-ios.py --mode ui --shard 4",
+            "status": "completed",
+            "conclusion": "failure",
+            "started_at": "2026-11-29T01:01:16Z",
+            "completed_at": "2026-11-29T01:19:59Z"
+          },
+          {
+            "number": 6,
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:19:59Z",
+            "completed_at": "2026-11-29T01:20:01Z"
+          },
+          {
+            "number": 7,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:20:01Z",
+            "completed_at": "2026-11-29T01:20:14Z"
+          }
+        ]
+      },
+      {
+        "id": 141177757313,
+        "name": "iOS UI (3)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-11-29T01:01:05Z",
+        "completed_at": "2026-11-29T01:24:55Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46208855445/job/141177757313",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:01:05Z",
+            "completed_at": "2026-11-29T01:01:06Z"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:01:06Z",
+            "completed_at": "2026-11-29T01:01:08Z"
+          },
+          {
+            "number": 3,
+            "name": "Run python3 scripts/ci-ios.py --mode ui --shard 3",
+            "status": "completed",
+            "conclusion": "failure",
+            "started_at": "2026-11-29T01:01:08Z",
+            "completed_at": "2026-11-29T01:24:30Z"
+          },
+          {
+            "number": 6,
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:24:30Z",
+            "completed_at": "2026-11-29T01:24:33Z"
+          },
+          {
+            "number": 7,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:24:33Z",
+            "completed_at": "2026-11-29T01:24:52Z"
+          }
+        ]
+      },
+      {
+        "id": 141177757337,
+        "name": "iOS UI (2)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-29T00:57:13Z",
+        "completed_at": "2026-11-29T01:12:54Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46208855445/job/141177757337",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:57:13Z",
+            "completed_at": "2026-11-29T00:57:15Z"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:57:15Z",
+            "completed_at": "2026-11-29T00:57:19Z"
+          },
+          {
+            "number": 3,
+            "name": "Run python3 scripts/ci-ios.py --mode ui --shard 2",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:57:19Z",
+            "completed_at": "2026-11-29T01:12:34Z"
+          },
+          {
+            "number": 6,
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:12:34Z",
+            "completed_at": "2026-11-29T01:12:35Z"
+          },
+          {
+            "number": 7,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:12:35Z",
+            "completed_at": "2026-11-29T01:12:51Z"
+          }
+        ]
+      },
+      {
+        "id": 141177757338,
+        "name": "iOS UI (5)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-11-29T00:57:13Z",
+        "completed_at": "2026-11-29T01:25:19Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46208855445/job/141177757338",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:57:13Z",
+            "completed_at": "2026-11-29T00:57:14Z"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T00:57:14Z",
+            "completed_at": "2026-11-29T00:57:17Z"
+          },
+          {
+            "number": 3,
+            "name": "Run python3 scripts/ci-ios.py --mode ui --shard 5",
+            "status": "completed",
+            "conclusion": "failure",
+            "started_at": "2026-11-29T00:57:17Z",
+            "completed_at": "2026-11-29T01:24:39Z"
+          },
+          {
+            "number": 6,
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:24:39Z",
+            "completed_at": "2026-11-29T01:24:44Z"
+          },
+          {
+            "number": 7,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:24:44Z",
+            "completed_at": "2026-11-29T01:25:17Z"
+          }
+        ]
+      },
+      {
+        "id": 141177757565,
+        "name": "iOS UI (6)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-11-29T01:19:13Z",
+        "completed_at": "2026-11-29T01:44:10Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46208855445/job/141177757565",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:19:13Z",
+            "completed_at": "2026-11-29T01:19:14Z"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:19:14Z",
+            "completed_at": "2026-11-29T01:19:18Z"
+          },
+          {
+            "number": 3,
+            "name": "Run python3 scripts/ci-ios.py --mode ui --shard 6",
+            "status": "completed",
+            "conclusion": "failure",
+            "started_at": "2026-11-29T01:19:18Z",
+            "completed_at": "2026-11-29T01:43:34Z"
+          },
+          {
+            "number": 6,
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:43:34Z",
+            "completed_at": "2026-11-29T01:43:36Z"
+          },
+          {
+            "number": 7,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:43:36Z",
+            "completed_at": "2026-11-29T01:44:08Z"
+          }
+        ]
+      },
+      {
+        "id": 141177757579,
+        "name": "iOS UI (1)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-11-29T01:12:59Z",
+        "completed_at": "2026-11-29T01:48:59Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46208855445/job/141177757579",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:12:59Z",
+            "completed_at": "2026-11-29T01:13:00Z"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:13:00Z",
+            "completed_at": "2026-11-29T01:13:04Z"
+          },
+          {
+            "number": 3,
+            "name": "Run python3 scripts/ci-ios.py --mode ui --shard 1",
+            "status": "completed",
+            "conclusion": "cancelled",
+            "started_at": "2026-11-29T01:13:04Z",
+            "completed_at": "2026-11-29T01:48:12Z"
+          },
+          {
+            "number": 6,
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:48:12Z",
+            "completed_at": "2026-11-29T01:48:22Z"
+          },
+          {
+            "number": 7,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:48:22Z",
+            "completed_at": "2026-11-29T01:48:56Z"
+          }
+        ]
+      },
+      {
+        "id": 141190357368,
+        "name": "ios",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-11-29T01:49:01Z",
+        "completed_at": "2026-11-29T01:49:05Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46208855445/job/141190357368",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:49:02Z",
+            "completed_at": "2026-11-29T01:49:02Z"
+          },
+          {
+            "number": 2,
+            "name": "Require every iOS check",
+            "status": "completed",
+            "conclusion": "failure",
+            "started_at": "2026-11-29T01:49:02Z",
+            "completed_at": "2026-11-29T01:49:02Z"
+          },
+          {
+            "number": 3,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-11-29T01:49:02Z",
+            "completed_at": "2026-11-29T01:49:02Z"
+          }
+        ]
+      }
+    ],
+    "observerPhase": 2,
+    "polls": 5,
+    "elapsedSeconds": 243.4
+  },
+  "failureAnnotations": {
+    "reportReviewFirstObservation": {
+      "jobID": 141177757307,
+      "class": "GatewayReportReviewUITests",
+      "output": {
+        "title": null,
+        "summary": null,
+        "text": null,
+        "annotations_count": 2,
+        "annotations_url": "https://api.github.com/repos/Alexxy360/Echoes/check-runs/141177757307/annotations"
+      },
+      "annotations": [
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/d7efe9a1ae7f0dafe57ea693cd21dc0af08ab7af/.github",
+          "start_line": 9551,
+          "start_column": null,
+          "end_line": 9551,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "Process completed with exit code 1.",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/Alexxy360/Echoes/blob/d7efe9a1ae7f0dafe57ea693cd21dc0af08ab7af/.github",
+          "start_line": 1,
+          "start_column": null,
+          "end_line": 1,
+          "end_column": null,
+          "annotation_level": "notice",
+          "title": "",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+          "raw_details": ""
+        }
+      ]
+    },
+    "141177757313": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d7efe9a1ae7f0dafe57ea693cd21dc0af08ab7af/.github",
+        "start_line": 9754,
+        "start_column": null,
+        "end_line": 9754,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "Process completed with exit code 1.",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d7efe9a1ae7f0dafe57ea693cd21dc0af08ab7af/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "raw_details": ""
+      }
+    ],
+    "141177757338": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d7efe9a1ae7f0dafe57ea693cd21dc0af08ab7af/.github",
+        "start_line": 10915,
+        "start_column": null,
+        "end_line": 10915,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "Process completed with exit code 1.",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d7efe9a1ae7f0dafe57ea693cd21dc0af08ab7af/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "raw_details": ""
+      }
+    ],
+    "141177757565": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d7efe9a1ae7f0dafe57ea693cd21dc0af08ab7af/.github",
+        "start_line": 8942,
+        "start_column": null,
+        "end_line": 8942,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "Process completed with exit code 1.",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d7efe9a1ae7f0dafe57ea693cd21dc0af08ab7af/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "raw_details": ""
+      }
+    ],
+    "141177757579": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d7efe9a1ae7f0dafe57ea693cd21dc0af08ab7af/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The job has exceeded the maximum execution time of 35m0s",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d7efe9a1ae7f0dafe57ea693cd21dc0af08ab7af/.github",
+        "start_line": 10620,
+        "start_column": null,
+        "end_line": 10620,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The operation was canceled.",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d7efe9a1ae7f0dafe57ea693cd21dc0af08ab7af/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "raw_details": ""
+      }
+    ]
+  },
+  "localRunsDoNotReplaceRemoteAcceptance": true,
+  "failedTestMethodsKnown": false,
+  "remoteSimulatorRuntimeKnown": false,
+  "nextAction": "Publish prepared built-in problem matcher and actual selected environment summary; inspect first concrete failure without skipping tests or changing leases",
+  "fullGitHubLogLoginPending": true,
+  "nativeOrBackendTestMethodsChanged": false,
+  "physicalPhoneRelaunched": false,
+  "lifecycleWindowExtended": false
+}

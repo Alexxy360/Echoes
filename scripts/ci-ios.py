@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse
 import json
+import os
 import re
 import subprocess
 import time
@@ -48,7 +49,7 @@ def select_simulator(devices):
     return next((item for item in candidates if item["state"] == "Booted"), candidates[0])
 
 
-def run(mode="all", shard=None, root=ROOT):
+def run(mode="all", shard=None, root=ROOT, summary_path=None):
     if mode not in ("all", "release", "ui") or (shard is not None and
             (mode != "ui" or isinstance(shard, bool) or not isinstance(shard, int) or
              not 0 <= shard < len(UI_SHARDS))):
@@ -66,6 +67,16 @@ def run(mode="all", shard=None, root=ROOT):
         devices = json.loads(subprocess.check_output(
             ["xcrun", "simctl", "list", "devices", "available", "-j"]))
         device = select_simulator(devices)
+        runtime = next(name for name, entries in devices["devices"].items()
+                       if any(item["udid"] == device["udid"] for item in entries))
+        environment = json.dumps({"simulator": device["name"], "runtime": runtime, "shard": shard})
+        print("UI environment: " + environment, flush=True)
+        if summary_path:
+            try:
+                with Path(summary_path).open("a") as summary:
+                    summary.write("\n### iOS UI environment\n\n```json\n" + environment + "\n```\n")
+            except OSError:
+                print("UI environment summary could not be written; continuing checks.", flush=True)
         if device["state"] != "Booted":
             subprocess.run(["xcrun", "simctl", "boot", device["udid"]], check=True)
         subprocess.run(["xcrun", "simctl", "bootstatus", device["udid"], "-b"], check=True)
@@ -88,7 +99,7 @@ def main():
         parser.error("--shard requires --mode ui")
     started = time.monotonic()
     try:
-        run(args.mode, args.shard)
+        run(args.mode, args.shard, summary_path=os.environ.get("GITHUB_STEP_SUMMARY"))
     finally:
         print(f"CI iOS mode={args.mode} shard={args.shard}: {time.monotonic() - started:.1f}s", flush=True)
 

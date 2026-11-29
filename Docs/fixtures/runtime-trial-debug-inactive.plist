@@ -4,6 +4,8 @@
 <dict>
 	<key>EchoesGatewayAuthenticationTrial</key>
 	<false/>
+	<key>EchoesGatewayLifecycleTrial</key>
+	<true/>
 	<key>EchoesGatewayDevelopment</key>
 	<dict>
 		<key>container</key>

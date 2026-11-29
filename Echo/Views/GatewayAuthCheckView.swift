@@ -18,6 +18,21 @@
             Bundle.main.object(forInfoDictionaryKey: "EchoesGatewayAuthenticationTrial") as? Bool == true
         }
 
+        private var isLifecycleTrial: Bool {
+            isAuthenticationTrial
+                || Bundle.main.object(forInfoDictionaryKey: "EchoesGatewayLifecycleTrial") as? Bool == true
+        }
+
+        private var trialDescription: String {
+            if isAuthenticationTrial {
+                return "Kontrolowana próba logowania i sesji. Potwierdź logowanie w arkuszu Apple."
+            }
+            if isLifecycleTrial {
+                return "Kontrolowana próba sesji i usunięcia konta."
+            }
+            return "Kontrolowany test Development. Mapa i czat używają nowego adaptera; zwykła wersja aplikacji nie jest jeszcze przełączona."
+        }
+
         var body: some View {
             NavigationStack(path: $path) {
                 Group {
@@ -27,16 +42,12 @@
                         let host = runtime.authentication
                         Form {
                             Section("Logowanie Apple") {
-                                Text(
-                                    isAuthenticationTrial
-                                        ? "Kontrolowana próba logowania i sesji. Potwierdź logowanie w arkuszu Apple."
-                                        : "Kontrolowany test Development. Mapa i czat używają nowego adaptera; zwykła wersja aplikacji nie jest jeszcze przełączona."
-                                )
+                                Text(trialDescription)
                                 .font(.caption).foregroundStyle(.secondary)
                                 if host.phase == .ready {
                                     Label("Zalogowano", systemImage: "checkmark.circle")
                                         .accessibilityIdentifier("gateway.auth.ready")
-                                    if isAuthenticationTrial, let accountID = host.accountID {
+                                    if isLifecycleTrial, let accountID = host.accountID {
                                         LabeledContent("Identyfikator testu", value: accountID)
                                             .accessibilityIdentifier("gateway.auth.trialAccount")
                                     }
@@ -68,7 +79,7 @@
                                     }
                                 }
                             }
-                            if !isAuthenticationTrial {
+                            if !isLifecycleTrial {
                                 Section("Okolica — Development") {
                                     Button("Otwórz mapę i czat") {
                                         Task {
@@ -89,16 +100,20 @@
                                         .accessibilityIdentifier(
                                             "gateway.auth.community")
                                 }
+                            }
+                            if !isAuthenticationTrial {
                                 Section("Konto") {
-                                    NavigationLink("Zgłoszenia", value: Destination.reports)
-                                        .disabled(host.phase != .ready || runtime.openingCommunity)
-                                        .accessibilityIdentifier("gateway.auth.reports")
-                                    NavigationLink("Zgłoszenia zdjęć", value: Destination.photoReports)
-                                        .disabled(host.phase != .ready || runtime.openingCommunity)
-                                        .accessibilityIdentifier("gateway.auth.photoReports")
-                                    NavigationLink("Ocena zdjęć", value: Destination.moderation)
-                                        .disabled(host.phase != .ready || runtime.openingCommunity)
-                                        .accessibilityIdentifier("gateway.auth.moderation")
+                                    if !isLifecycleTrial {
+                                        NavigationLink("Zgłoszenia", value: Destination.reports)
+                                            .disabled(host.phase != .ready || runtime.openingCommunity)
+                                            .accessibilityIdentifier("gateway.auth.reports")
+                                        NavigationLink("Zgłoszenia zdjęć", value: Destination.photoReports)
+                                            .disabled(host.phase != .ready || runtime.openingCommunity)
+                                            .accessibilityIdentifier("gateway.auth.photoReports")
+                                        NavigationLink("Ocena zdjęć", value: Destination.moderation)
+                                            .disabled(host.phase != .ready || runtime.openingCommunity)
+                                            .accessibilityIdentifier("gateway.auth.moderation")
+                                    }
                                     NavigationLink("Usuwanie konta", value: Destination.deletion)
                                         .disabled(host.isBusy).accessibilityIdentifier(
                                             "gateway.auth.deletion")
@@ -150,7 +165,9 @@
                 }
                 .navigationTitle("Logowanie — Development")
                 .navigationDestination(for: Destination.self) { destination in
-                    if let runtime, !isAuthenticationTrial {
+                    if let runtime, !isAuthenticationTrial,
+                        !isLifecycleTrial || destination == .deletion
+                    {
                         switch destination {
                         case .reports:
                             ReportReviewView(
@@ -204,7 +221,7 @@
                 runtime?.deletion.authenticationChanged()
             }
             .onChange(of: runtime?.authentication.accountID) { _, accountID in
-                guard isAuthenticationTrial, let accountID, UUID(uuidString: accountID) != nil else {
+                guard isLifecycleTrial, let accountID, UUID(uuidString: accountID) != nil else {
                     return
                 }
                 // This non-secret test identifier binds operator cleanup to the phone's actual login.

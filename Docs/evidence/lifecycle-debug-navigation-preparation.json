@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-29",
+  "baseCommit": "d7efe9a1ae7f0dafe57ea693cd21dc0af08ab7af",
+  "change": "Debug-only lifecycle navigation with authentication-only precedence",
+  "authenticationOnlyHidesDeletion": true,
+  "lifecycleHidesCommunityAndModerationLinks": true,
+  "lifecycleDestinationAllowsOnlyDeletion": true,
+  "legacyFullDevelopmentModePreserved": true,
+  "providerActivationChanged": false,
+  "physicalPhoneLaunchedOrInstalled": false,
+  "earliestPhoneResumeUTC": "2026-11-29T19:00:46.203Z",
+  "effectiveDeadlineUTC": "2026-11-30T00:29:00Z",
+  "builds": [
+    {
+      "configuration": "Debug",
+      "exitCode": 0,
+      "elapsedSeconds": 33.1,
+      "log": "/private/tmp/echoes-lifecycle-ui-debug.log"
+    },
+    {
+      "configuration": "Release",
+      "exitCode": 0,
+      "elapsedSeconds": 11.6,
+      "log": "/private/tmp/echoes-lifecycle-ui-release.log"
+    }
+  ],
+  "simulator": {
+    "model": "iPhone 17 Pro",
+    "runtime": "iOS 26.1",
+    "coldLaunchWithoutEnvironment": true,
+    "providerEnabled": false,
+    "unconfiguredMarkerObserved": true,
+    "unconfiguredScreenVisuallyInspected": true,
+    "appStopped": true,
+    "screenshotSHA256": "0161e7e220e96db598f077baecf74dd3b7825496d5328053157107dad6aa8e30",
+    "authenticatedLifecycleScreenAccepted": false
+  },
+  "releaseGatewayKeysAbsent": true,
+  "sourceReview": {
+    "LocationService": "isActive starts false; authorization delegate calls resume only when active",
+    "MusicService": "constructor reads permission status; player access starts only in explicit enable/refresh",
+    "packetOrSensorCapturePerformed": false
+  },
+  "sourceSHA256": {
+    "Echo/EchoApp.swift": "6fd78c14955adee0e599bde59b29d09b4e48b77f1fabcf767736d35b1b35b400",
+    "Echo/Views/GatewayAuthCheckView.swift": "8667e89b25086b542c9f0832a004d6d4f90df2bfd39c3faf14eff8f1fb974b25",
+    "Docs/fixtures/runtime-trial-debug-inactive.plist": "e72050a5a9489b800f56717ce7edc029b10cdb1a076a09ed6f0f39e653bc1ab7"
+  },
+  "limits": [
+    "No authenticated-screen or live deletion acceptance",
+    "No physical-phone session change",
+    "No claim of packet capture or full migration acceptance"
+  ],
+  "unsignedDeviceBuild": {
+    "configuration": "Debug",
+    "destination": "generic/platform=iOS",
+    "signed": false,
+    "installed": false,
+    "exitCode": 0,
+    "elapsedSeconds": 25.8,
+    "log": "/private/tmp/echoes-lifecycle-ui-device-build.log"
+  }
+}

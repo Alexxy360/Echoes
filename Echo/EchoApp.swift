@@ -11,6 +11,7 @@ struct EchoApp: App {
     #if DEBUG
         private static var isDevelopmentGatewayTrial: Bool {
             Bundle.main.object(forInfoDictionaryKey: "EchoesGatewayAuthenticationTrial") as? Bool == true
+                || Bundle.main.object(forInfoDictionaryKey: "EchoesGatewayLifecycleTrial") as? Bool == true
                 || Bundle.main.object(forInfoDictionaryKey: "EchoesGatewayDevelopmentTrial") as? Bool == true
         }
     #endif

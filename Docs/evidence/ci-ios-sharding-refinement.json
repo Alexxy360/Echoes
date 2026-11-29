@@ -2,7 +2,7 @@
   "version": 1,
   "date": "2026-11-29",
   "baseCommit": "167551a3f8ac9a10fccf43711da715cc24918bbe",
-  "status": "local_refinement_passed_remote_failure_diagnosis_still_pending",
+  "status": "remote_failed_not_accepted",
   "reason": "real CI136 UI1 and UI3 exceeded35m; UI2failed without detailed public assertion",
   "UIShards": [
     [
@@ -64,7 +64,7 @@
   },
   "originalRemoteFailureCauseKnown": false,
   "fullGitHubLogLoginPending": true,
-  "pushed": false,
+  "pushed": true,
   "runtimeProductCodeChanged": false,
   "physicalPhoneRelaunched": false,
   "cloudflareOrCloudKitChanged": false,
@@ -78,5 +78,6 @@
     ".github/workflows/checks.yml": "36e9dd08cef0d5bb4a4bb36f99f1a5b300031bab9807720d3437a2a0965d3046",
     "scripts/ci-ios.py": "6e23328ab716024b0923b85fbb24a0c75df76b8da2e7d7019369d39f4f12f3c9",
     "scripts/test_ci_ios.py": "5c1707993d59051af35497b81a07f2afe9192ebc18f5457f5e2ada713d7dab84"
-  }
+  },
+  "remoteExecutionEvidence": "ci-ios-refined-remote-result.json"
 }

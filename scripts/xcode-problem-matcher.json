@@ -1,0 +1,27 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "echoes-xcode-swift-error",
+      "severity": "error",
+      "pattern": [
+        {
+          "regexp": "^(.+\\.swift):(\\d+):(?:(\\d+):)?\\s+error:\\s+(.+)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        }
+      ]
+    },
+    {
+      "owner": "echoes-xctest-failure",
+      "severity": "error",
+      "pattern": [
+        {
+          "regexp": "^Test Case '-\\[([^\\]\\r\\n]+)\\]' failed \\([0-9.]+ seconds\\)\\.$",
+          "message": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-29",
+  "status": "prepared_not_executed_against_provider",
+  "oneValidSyntheticMetadataAccepted": true,
+  "invalidMetadataCasesRefused": 16,
+  "missingActualClosureRefused": true,
+  "negativeCommandExitCode": 1,
+  "networkRequests": 0,
+  "privateKeyReadInRefusal": false,
+  "attemptFileCreated": false,
+  "wholeIOFailureMachineTested": false,
+  "codeSHA256": "b70b5d6973276ae6cdad2c979792495a3f3c1ac7d081934ac6064d5c0761d34a",
+  "maximumFutureRequests": 3,
+  "targetOnly": "community-registry-checkpoint-trial-v1-373e6e88-9751-4cdd-aa50-80d0da85f4a2",
+  "actualCleanupPassed": false,
+  "doesNotProveProviderPhysicalErasure": true,
+  "finalGuardChecksRepeated": true,
+  "observationBytesHashedWithoutReread": true,
+  "topLevelProviderErrorRejected": true
+}

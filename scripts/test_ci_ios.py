@@ -99,6 +99,18 @@ class CIIOSTests(unittest.TestCase):
                 ci.run()
             read.assert_not_called()
 
+    def test_summary_records_actual_selected_environment_without_device_identifier(self):
+        with tempfile.TemporaryDirectory() as directory:
+            summary = Path(directory) / "summary.md"
+            with patch.object(ci.subprocess, "run"), patch.object(
+                    ci.subprocess, "check_output", return_value=json.dumps(DEVICES)):
+                ci.run("ui", 4, summary_path=summary)
+            content = summary.read_text()
+            self.assertIn("iPhone 17 Pro", content)
+            self.assertIn("iOS-26-1", content)
+            self.assertIn('"shard": 4', content)
+            self.assertNotIn("test-iphone", content)
+
 
 if __name__ == "__main__":
     unittest.main()
