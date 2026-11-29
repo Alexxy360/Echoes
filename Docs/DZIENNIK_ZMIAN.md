@@ -1702,3 +1702,19 @@ Edytor sprawdza teraz całą ramkę i zawartość statusu. Istniejący stały pa
 Dodano wyłącznie przy błędzie ograniczony kontekst syntetycznych ekranów: elapsed, istnienie, enabled, ramka i do 160 znaków label z escapowanym CR/LF. Jeden helper w target UI testów; projekt i kod produktu bez zmian. Guard zniknięcia ekranu/obrazu zgłasza XCTFail przed pobieraniem nieistniejącej ramki; oryginalne asercje pełnej widoczności zachowane. To diagnostyka wskazanych błędów, bez deklaracji ich naprawy.
 
 Pierwsze dwie klasy po zmianie komunikatów: 3 z 3 (133,8 s). Cztery pozostałe wskazane metody po rozszerzeniu helpera: 4 z 4 (271,2 s), Release bez podpisu poprawny (31,2 s), strict format helpera poprawny. Nadal 15 klas / 104 metody, bez pomijania, dodatkowych retry lub nowych progów. Końcowy wynik #139 jeszcze oczekiwany; poprawka widoczności już zapisana w lokalnym 13cbc49. [Dowód](evidence/ci-specific-ui-failure-context.json). Bez telefonu, hostingu, nowych uprawnień/sekretów, Production lub opłat.
+
+## R-10-ci-139 — 2026-11-29 — zakończony przebieg i zweryfikowany push
+
+#139 / 43b2f32 zakończył wszystkie 11 zadań, bez cancelled/timeout: backend, moduły, Release i UI0/UI2/UI3 success; UI1/UI4/UI5/UI6 failure, wymagany ios failure. Adnotacje zachowują konkretne błędy; podpis ad hoc nie naprawia innych scenariuszy. Dopiero po końcu zadania UI0 i aggregate sprawdzony jednorazowy skrypt wykonał normalny push 43b2f32 → cb1ff48. Zdalny HEAD potwierdzony; bez anulowania starego przebiegu, force push lub nowego tokenu. Zmiana projektu użytkownika zachowana.
+
+Nowy #140 / cb1ff48 zawiera poprawkę widoczności i kontekst błędów. Backend i moduły Swift przeszły; pełny wynik UI jeszcze oczekiwany. Nie deklarujemy zaliczenia CI. [Dowody](evidence/ci-specific-ui-failure-context.json).
+
+## R-07-owner-prep — 2026-11-29 — następny rzeczywisty przebieg po cyklu konta
+
+Przygotowano [plan jednego konta](PLAN_PROBY_SPOLECZNOSCIOWEJ_JEDNEGO_KONTA.md): rzeczywisty profil/obecność/dwie wiadomości, restart/offline, alarm bez klienta po 10 min i 2 h oraz erasure niepustego konta. Proponowane osobne okno do 3 h nie zostało uruchomione ani zatwierdzone. Wymaga najpierw zakończenia R-04d z prawdziwą dobą, revoke/usuwaniem i odłączeniem sekretów/checkpointu; brak nowego logowania lub startu telefonu przed 20:01 CET.
+
+Odczyt Cloudflare: Free/$0/Current plan, 0/100000 żądań bieżącego UTC dnia; community nieaktywne, wersja27393579…, namespacec56ebf43…, flagi0, brak tras/sekretów, logs/traces/issues off. Bez mutacji panelu, nowych tokenów lub przekazywania sekretów. Przygotowanie wybiera istniejącą izolowaną lifecycle po jej zakończeniu, ze świeżym trial UUID; nie tworzy następnej usługi. Hashe nieaktywnego rzeczywistego pakietu420c5078… sprawdzone, bez nowej pełnej regresji niezmienionego backendu.
+
+Nowy nieaktywny szablon pełnego Gateway: provider false i wygasły termin, auth/lifecycle false, bez zbędnego wyjątku lokalnego HTTP. Kopię już zbudowanego Debug podpisano ad hoc i zainstalowano wyłącznie na istniejącym izolowanym iPhone17Pro/iOS26.1Simulator. Obejrzany zimny start bez selektora env: „Logowanie nieaktywne”, brak przycisku logowania; proces zatrzymany. Telefon nietknięty. To nie odbiór aktywnego profilu/czatu/retencji ani capture sieci. Pierwsze przygotowanie przerwało się na błędnej nazwie klucza plist przed zapisem szablonu; poprawiono odczyt istniejącego EchoesGatewayDevelopment. Nie dodawano nowych testów dla dokumentacji/szablonu. [Dowód i zrzut](evidence/community-owner-trial-preparation.json).
+
+Nowe docelowe metadane wdrożenia i zakres do konkretnej zgody powstaną na świeżym stanie po R-04d. Nadal brak dwóch zwykłych kont A/B, pełnej moderacji/zdjęć, PITR, kontaktu, przełączenia Release/Firebase i TestFlight. Bez aktualizacji aktywnego Runtime, produkcyjnych danych lub opłat.

@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "observationPreparedAtUTC": "2026-11-29T09:06:23.342354+00:00",
+  "cloudflareReadOnly": {
+    "source": "authenticated dashboard UI on 29 November; before preparing this receipt",
+    "plan": "Free",
+    "priceDisplayed": "$0; Current plan",
+    "workersRequestLimitDisplayed": 100000,
+    "requestsTodayDisplayed": 0,
+    "communityService": "echoes-community-development",
+    "communityNamespaceID": "c56ebf43cfc246edb56e6615987b4c57",
+    "activeVersionPrefix": "27393579",
+    "communityPublicRoutesEnabled": false,
+    "communitySecretsRows": 0,
+    "communityEnabledFlagsAllZero": true,
+    "communityLogsTracesIssuesDisabled": true,
+    "compatibilityDate": "2026-11-14"
+  },
+  "nextTrialPreparation": {
+    "version": 1,
+    "status": "preparation only; no permission or activation",
+    "service": "echoes-lifecycle-development",
+    "newTrialID": "aa319e79-76fb-403c-81fc-668cc6e7b579",
+    "checkpointName": "community-registry-checkpoint-trial-v1-aa319e79-76fb-403c-81fc-668cc6e7b579",
+    "namespaceID": "bd06dae982424319823d1a2cad3f56b2",
+    "objectName": "echoes-auth-authority-development-v1",
+    "sourceCommit": "cb1ff4882d9b4078d72fd907351da999719419f8",
+    "bundleIndexSHA256": "420c50788d78d03ee73d47b92f4ea9f071bfc43ff0c161d9c1d3cdc6c8a5f83a",
+    "sourceBundleStillInactive": true,
+    "proposedWindowSeconds": 10800,
+    "proposedFlags": [
+      "GATEWAY_ENABLED",
+      "ACCOUNT_DELETION_ENABLED",
+      "PUBLIC_RECORDS_ENABLED",
+      "PUBLIC_RETENTION_ENABLED",
+      "COMMUNITY_ENABLED"
+    ],
+    "nativeFixtureSHA256": "3993331be3dad39a3fbdce68f477a590718e39e88473b7d62682310f66f6d19b",
+    "requiresPriorLifecycleClosure": true,
+    "newAppleOrCloudflareKeysGenerated": false,
+    "networkRequestsExecutedByPreparation": 0,
+    "signedOrInstalledOnPhone": false,
+    "createdAtUTC": "2026-11-29T09:06:23.342354+00:00"
+  },
+  "limits": [
+    "No deployment, secret transfer, data writes or phone operations",
+    "Existing lifecycle trial and its deadline unchanged",
+    "Future owner-only trial cannot prove ordinary A/B, blocking between accounts or full moderation",
+    "A new concrete action-time approval is needed after the current lifecycle closes",
+    "Only inactive cold start verified; active account/community/retention still unaccepted"
+  ],
+  "inactiveColdStart": {
+    "model": "iPhone 17 Pro",
+    "runtime": "iOS 26.1",
+    "sourceCommit": "cb1ff4882d9b4078d72fd907351da999719419f8",
+    "noLaunchEnvironmentSelector": true,
+    "codeSignature": "ad-hoc on cloned built Debug",
+    "visualOutcome": "Logowanie nieaktywne; no sign-in control",
+    "providerEnabled": false,
+    "providerExpired": true,
+    "nativeFlags": {
+      "development": true,
+      "lifecycle": false,
+      "authentication": false
+    },
+    "ATSSpecialExceptionRemovedFromTemplate": true,
+    "appStoppedAfterInspection": true,
+    "screenshot": "community-owner-inactive-root.png",
+    "screenshotSHA256": "ae35b99a80c5b521204f150f3b99003173307730756cd1082c9425c99298282c",
+    "packetCapturePerformed": false,
+    "phoneTouched": false
+  }
+}

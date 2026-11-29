@@ -106,5 +106,105 @@
     "EchoesUITests/GatewayAvatarEditorUITests.swift": "f991fc85bb007f7043aa05e3a7dd4720db4132e4eb58e4f2d8eb2d331dd164af",
     "EchoesUITests/GatewayAvatarReportReviewUITests.swift": "7f66ae386fe769ef91ffc1a40de653e9382ec1f7bfad4a1757984280f5fe6861",
     "EchoesUITests/UIFailureContext.swift": "a14e2ca646e8ea78077688824001507bd259047cd78086b140654f363a10bbd9"
-  }
+  },
+  "remoteRun139Final": {
+    "runID": 46241335094,
+    "headSHA": "43b2f32ddd46d31bede13e797c7810f54d8c7d09",
+    "observedAtUTC": "2026-11-29T08:56:15Z",
+    "jobs": [
+      {
+        "id": 141278579468,
+        "name": "backend",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-29T08:10:27Z",
+        "completed_at": "2026-11-29T08:12:15Z"
+      },
+      {
+        "id": 141278579647,
+        "name": "iOS UI (6)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-11-29T08:10:28Z",
+        "completed_at": "2026-11-29T08:32:08Z"
+      },
+      {
+        "id": 141278579697,
+        "name": "ios-release",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-29T08:10:28Z",
+        "completed_at": "2026-11-29T08:13:58Z"
+      },
+      {
+        "id": 141278579708,
+        "name": "iOS UI (0)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-29T08:32:09Z",
+        "completed_at": "2026-11-29T08:55:41Z"
+      },
+      {
+        "id": 141278579736,
+        "name": "ios-unit",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-29T08:10:28Z",
+        "completed_at": "2026-11-29T08:13:09Z"
+      },
+      {
+        "id": 141278579738,
+        "name": "iOS UI (4)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-11-29T08:10:28Z",
+        "completed_at": "2026-11-29T08:22:08Z"
+      },
+      {
+        "id": 141278579740,
+        "name": "iOS UI (1)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-11-29T08:13:11Z",
+        "completed_at": "2026-11-29T08:38:33Z"
+      },
+      {
+        "id": 141278579745,
+        "name": "iOS UI (5)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-11-29T08:10:28Z",
+        "completed_at": "2026-11-29T08:38:05Z"
+      },
+      {
+        "id": 141278579771,
+        "name": "iOS UI (3)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-29T08:14:00Z",
+        "completed_at": "2026-11-29T08:35:15Z"
+      },
+      {
+        "id": 141278579802,
+        "name": "iOS UI (2)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-29T08:22:10Z",
+        "completed_at": "2026-11-29T08:33:43Z"
+      },
+      {
+        "id": 141289715682,
+        "name": "ios",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-11-29T08:55:43Z",
+        "completed_at": "2026-11-29T08:55:46Z"
+      }
+    ],
+    "allCompleted": true,
+    "passed": false,
+    "noCancelledJobs": true
+  },
+  "pushedCommit": "cb1ff4882d9b4078d72fd907351da999719419f8",
+  "followingRunID": 46244950411
 }
