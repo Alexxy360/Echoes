@@ -1,3 +1,4 @@
+import { sqlTableCount } from "./sqlite-schema.mjs";
 import { ModerationRetirementError, moderationRetirementSchema, readModerationRetirement, createModerationRetirement } from "./moderation-decision-retirements.mjs";
 import { avatarDescriptor, avatarDescriptorHash } from "./avatar-record-schema.mjs";
 import { randomUUID } from "node:crypto";
@@ -244,7 +245,7 @@ export class AvatarReportReviewState {
 const maintenanceTables = [["avatar_report_inspections_v1", "reviewer_key", 256], ["avatar_report_decisions_v1", "report_id", 100]];
 function maintenanceContext(storage, clock) {
   const now = clock(); if (!Number.isSafeInteger(now) || now < 0) fail();
-  const count = storage.sql.exec("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('avatar_report_inspections_v1','avatar_report_decisions_v1','avatar_report_review_budgets_v1')").toArray().length;
+  const count = sqlTableCount(storage, ["avatar_report_inspections_v1", "avatar_report_decisions_v1", "avatar_report_review_budgets_v1"]);
   if (count !== 0 && count !== 3) fail();
   return { now, installed: count === 3 };
 }
@@ -281,7 +282,7 @@ export function avatarReportReviewWakeAt(storage, clock = Date.now) {
 /** Called synchronously inside the existing disabled-owner erasure transaction. No provider IO. */
 export function eraseAvatarReportReviews(storage, accountID) {
   if (!id(accountID)) fail("AVATAR_REPORT_REVIEW_INPUT");
-  const count = storage.sql.exec("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('avatar_report_inspections_v1','avatar_report_decisions_v1','avatar_report_review_budgets_v1')").toArray().length;
+  const count = sqlTableCount(storage, ["avatar_report_inspections_v1", "avatar_report_decisions_v1", "avatar_report_review_budgets_v1"]);
   if (count === 0) return;
   if (count !== 3) fail();
   for (const table of ["avatar_report_inspections_v1", "avatar_report_decisions_v1"]) storage.sql.exec(`DELETE FROM ${table}

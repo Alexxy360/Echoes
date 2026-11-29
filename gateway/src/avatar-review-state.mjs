@@ -1,3 +1,4 @@
+import { sqlTableCount } from "./sqlite-schema.mjs";
 import { randomUUID } from "node:crypto";
 import { publicUUID, digest } from "./public-record-schema.mjs";
 
@@ -21,7 +22,7 @@ export function avatarReviewContentHash(value) {
   return digest(JSON.stringify([value.accountID, value.requestID, value.versionID, value.generation, value.payloadHash, value.stagedTag]));
 }
 export async function purgeAvatarReviewReceipts(storage, clock = Date.now) {
-  if (!storage.sql.exec("SELECT name FROM sqlite_master WHERE type='table' AND name='avatar_review_receipts_v1'").toArray().length) return;
+  if (!sqlTableCount(storage, ["avatar_review_receipts_v1"])) return;
   const now = clock(); if (!Number.isSafeInteger(now) || now < 0) throw new AvatarReviewError();
   storage.transactionSync(() => storage.sql.exec(`DELETE FROM avatar_review_receipts_v1 WHERE reviewer_key IN
     (SELECT reviewer_key FROM avatar_review_receipts_v1 WHERE expires_at<=? ORDER BY expires_at LIMIT 256)`, now));

@@ -1,3 +1,4 @@
+import { sqlTableCount } from "./sqlite-schema.mjs";
 import { PublicRecordError, publicUUID, recordIdentity } from "./public-record-schema.mjs";
 import { avatarSelectionDeadline, currentAvatarSelection, expireAvatarSelections, purgeAvatarJobsWithoutRecords } from "./avatar-selection-expiry.mjs";
 
@@ -89,7 +90,7 @@ export function needsAvatarRetirementBackfill(storage) {
 /** Local-only, inside the caller's transaction; never refunds an upload attempt or exposes a receipt. */
 export function expireAvatarTransferReceipts(storage, now, maximum = 100) {
   if (!Number.isSafeInteger(now) || now < 0 || !Number.isInteger(maximum) || maximum < 1 || maximum > 100) throw unavailable();
-  if (!rows(storage, "SELECT name FROM sqlite_master WHERE type='table' AND name='avatar_asset_transfers_v1'").length) return 0;
+  if (!sqlTableCount(storage, ["avatar_asset_transfers_v1"])) return 0;
   const columns = new Set(rows(storage, "PRAGMA table_info(avatar_asset_transfers_v1)").map(row => row.name));
   if (!columns.has("receipt_envelope")) return 0; // Older schema has no encrypted receipts to purge; no provider migration is needed.
   if (!["receipt_expires_at", "record_name", "variant"].every(column => columns.has(column))) throw unavailable();

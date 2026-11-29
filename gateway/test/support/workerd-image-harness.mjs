@@ -7,8 +7,8 @@ import { once } from "node:events";
 import { build } from "esbuild";
 const require = createRequire(import.meta.url), runtime = require("workerd");
 
-export async function avatarWorker({ communityEntry = false, retentionEntry = false, reportEntry = false, lifecycleEntry = false, envBindings = {} } = {}) {
-  if ([communityEntry, retentionEntry, reportEntry, lifecycleEntry].filter(Boolean).length > 1) throw new Error("Choose one synthetic worker entry");
+export async function avatarWorker({ communityEntry = false, retentionEntry = false, reportEntry = false, lifecycleEntry = false, metadataEntry = false, envBindings = {} } = {}) {
+  if ([communityEntry, retentionEntry, reportEntry, lifecycleEntry, metadataEntry].filter(Boolean).length > 1) throw new Error("Choose one synthetic worker entry");
   if (Object.entries(envBindings).some(([name, text]) => !/^[A-Z0-9_]+$/.test(name) || typeof text !== "string" || text.length > 16384)) throw new Error("Synthetic text bindings required");
   const directory = await mkdtemp(join(tmpdir(), "echoes-codec-workerd-"));
   let child, stderr = "";
@@ -23,9 +23,9 @@ export async function avatarWorker({ communityEntry = false, retentionEntry = fa
   try {
     const bundle = join(directory, "entry.mjs");
     await mkdir(join(directory, "state"));
-    const entry = lifecycleEntry ? "./lifecycle-worker-proof.mjs" : reportEntry ? "./report-review-worker.mjs" : retentionEntry ? "./public-retention-worker.mjs" : communityEntry ? "./community-disabled-worker.mjs" : "./avatar-normalizer-worker.mjs";
-    const objectClass = lifecycleEntry ? "LifecycleProofAuthority" : reportEntry ? "ReportProofAuthority" : retentionEntry ? "RetentionProofAuthority" : communityEntry ? "CommunityAuthority" : "AvatarCodecTestAuthority";
-    const objectBinding = lifecycleEntry ? "LIFECYCLE" : reportEntry ? "REPORTS" : retentionEntry ? "RETENTION" : communityEntry ? "COMMUNITY_AUTHORITY" : "CODEC";
+    const entry = metadataEntry ? "./sql-metadata-worker.mjs" : lifecycleEntry ? "./lifecycle-worker-proof.mjs" : reportEntry ? "./report-review-worker.mjs" : retentionEntry ? "./public-retention-worker.mjs" : communityEntry ? "./community-disabled-worker.mjs" : "./avatar-normalizer-worker.mjs";
+    const objectClass = metadataEntry ? "MetadataAuthority" : lifecycleEntry ? "LifecycleProofAuthority" : reportEntry ? "ReportProofAuthority" : retentionEntry ? "RetentionProofAuthority" : communityEntry ? "CommunityAuthority" : "AvatarCodecTestAuthority";
+    const objectBinding = metadataEntry ? "METADATA" : lifecycleEntry ? "LIFECYCLE" : reportEntry ? "REPORTS" : retentionEntry ? "RETENTION" : communityEntry ? "COMMUNITY_AUTHORITY" : "CODEC";
     const texts = Object.entries(envBindings).map(([name, text]) => `(name = ${JSON.stringify(name)}, text = ${JSON.stringify(text)})`).join(",");
     const authorityAlias = lifecycleEntry ? `,(name = "COMMUNITY_AUTHORITY", durableObjectNamespace = "${objectClass}")` : "";
     await build({ entryPoints: [new URL(entry, import.meta.url).pathname], outfile: bundle,

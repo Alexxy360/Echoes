@@ -1,3 +1,4 @@
+import { sqlTableCount } from "./sqlite-schema.mjs";
 import { plain, publicUUID, digest } from "./public-record-schema.mjs";
 const lifetime = 30 * 86400000;
 const table = "avatar_review_decision_retirements_v1";
@@ -43,7 +44,7 @@ export function createAvatarReviewRetirement(storage, query, now) {
   storage.sql.exec(`INSERT INTO ${table} VALUES(?,?,?,?,?,?)`, expected.reviewer, query.decisionID, expected.intent, expected.owner, now, now + lifetime);
   return readAvatarReviewRetirement(storage, query, now);
 }
-const installed = storage => rows(storage, "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", table).length === 1;
+const installed = storage => sqlTableCount(storage, [table]) === 1;
 export async function purgeAvatarReviewRetirements(storage, clock = Date.now) {
   const now = time(clock()); if (!installed(storage)) return;
   storage.transactionSync(() => storage.sql.exec(`DELETE FROM ${table} WHERE rowid IN (SELECT rowid FROM ${table} WHERE expires_at<=? ORDER BY expires_at LIMIT 100)`, now));

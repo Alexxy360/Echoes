@@ -1,3 +1,4 @@
+import { sqlTableCount } from "./sqlite-schema.mjs";
 import { plain, publicUUID, digest } from "./public-record-schema.mjs";
 const lifetime = 30 * 86400000;
 const definitions = Object.freeze({
@@ -51,7 +52,7 @@ export function createModerationRetirement(storage, key, query, now) {
   storage.sql.exec(`INSERT INTO ${table} VALUES(?,?,?,?,?,?)`, query.reviewerKey, query.decisionID, expected, owner ? reportOwnerKey(owner.account_id) : null, now, now + lifetime);
   return readModerationRetirement(storage, key, query, now);
 }
-const installed = (storage, key) => rows(storage, "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", domain(key).table).length === 1;
+const installed = (storage, key) => sqlTableCount(storage, [domain(key).table]) === 1;
 export async function purgeModerationRetirements(storage, clock = Date.now) {
   const now = time(clock());
   storage.transactionSync(() => { for (const key of Object.keys(definitions)) if (installed(storage, key)) {

@@ -53,3 +53,7 @@ Lokalny workerd sam dostarczył natywny alarm do rzeczywistego Runtime/SQLite: t
 Pierwszy zestaw 7 testów Runtime miał 4 błędne asercje fixture: niezmienne wiadomości przechodzą do erased i znikają z kolejki, a dwa logowania pozostawiają dwa refresh tokeny przetwarzane pojedynczo. Poprawiono oczekiwania zgodnie z kontraktem, bez osłabienia produktu. Końcowa pełna regresja jest bez błędów.
 
 Następny CK-05a.4: przygotowanie i kontrolowany odbiór schematu `retentionKey` oraz ról/odrębnej tożsamości serwera w Development, następnie rzeczywiste działanie alarmu i pomiary Free. Nadal otwarte: retencja assetów zdjęć, poufne zgłoszenia/kontakt, dwa zwykłe konta, testy fizyczne i pozostały plan migracji. Nie wykonano nowego wdrożenia, aktywacji, przekazania sekretów, zmian praw/opłat, SDK telefonu, Production, Firebase ani TestFlight. Swift, UI, zależności i CI są niezmienione; ich poprzednich wyników nie liczymy jako nowych przebiegów.
+
+## Pomiar i optymalizacja metadanych — 29 listopada2026
+
+Rzeczywiste418alarmów/581kSQLread ujawniło koszt pracy w tle. Lokalny workerd potwierdził dominujące skany sqlite_master; odczyt schematu PRAGMA obniża porównany alarm1055→41read bez zmiany rytmu, terminów lub mutacji.1032/1032obuNode,3nowe testy, brak aktywacji/zmiany hostingu. [Pełny pomiar, granice i dalszy odbiór](POMIAR_FREE_CYKL_KONTA.md).

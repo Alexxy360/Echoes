@@ -1,3 +1,4 @@
+import { sqlTableCount } from "./sqlite-schema.mjs";
 import { ModerationRetirementError, moderationRetirementSchema, readModerationRetirement, createModerationRetirement } from "./moderation-decision-retirements.mjs";
 import { randomUUID } from "node:crypto";
 import { plain, publicUUID, validTag, digest } from "./public-record-schema.mjs";
@@ -214,7 +215,7 @@ export class CommunityReportReviewState {
 const maintenanceTables = [["community_report_inspections_v1", "reviewer_key", 256], ["community_report_decisions_v1", "report_id", 100]];
 function maintenanceContext(storage, clock) {
   const now = clock(); if (!Number.isSafeInteger(now) || now < 0) fail();
-  const count = storage.sql.exec("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('community_report_inspections_v1','community_report_decisions_v1','community_report_review_budgets_v1')").toArray().length;
+  const count = sqlTableCount(storage, ["community_report_inspections_v1", "community_report_decisions_v1", "community_report_review_budgets_v1"]);
   if (count !== 0 && count !== 3) fail();
   return { now, installed: count === 3 };
 }

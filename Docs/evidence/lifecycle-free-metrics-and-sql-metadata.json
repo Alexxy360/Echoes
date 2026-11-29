@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "baseCommit": "94cac010951cffa930532a84f980789cab03f13a",
+  "hostedObservation": {
+    "observedAtUTCApprox": "2026-11-29T01:54:00Z/2026-11-29T01:57:00Z",
+    "source": "Cloudflare authenticated dashboard UI, read-only",
+    "service": "echoes-lifecycle-development",
+    "activeVersionPrefix": "8415d82c",
+    "namespaceID": "bd06dae982424319823d1a2cad3f56b2",
+    "instanceName": "echoes-auth-authority-development-v1",
+    "instanceID": "5fd0e3b8d38485b3ae7bc6f020c4fd01915336ed9802b1f79f84906e8e199b5a",
+    "worker": {
+      "filter": "Actively deployed versions",
+      "range": "Last24hours",
+      "invocations": 4,
+      "platformErrors": 0,
+      "cpuP50ms": 1.43,
+      "cpuP99ms": 3.88,
+      "memoryP99MB": 3.7
+    },
+    "durableObject": {
+      "filter": "All deployed versions; sole active version8415d82c",
+      "range": "Last24hours",
+      "requests": 426,
+      "alarms": 418,
+      "rpc": 5,
+      "http": 3,
+      "platformErrors": 0,
+      "cpuP50ms": 6.29,
+      "cpuP99ms": 10.6,
+      "durationGBsec": 4.15,
+      "rowsReadDisplayed": "581k",
+      "rowsWritten": 607,
+      "storageUsedDisplayed": "344.06kB",
+      "memoryP99MB": 3.75
+    },
+    "knownApplicationHTTP503StillExists": true,
+    "hostedNewFixMeasured": false,
+    "metricsAreNotLoadOrCapacityAcceptance": true,
+    "visibleTextSHA256": {
+      "echoes-lifecycle-worker-metrics-visible.txt": "f5ebc1b6d2009247577a956f0dd9bb90217cbf88e2a6845d504eb7e3f050054a",
+      "echoes-lifecycle-namespace-overview-visible.txt": "9d344bea64e862806c8f2ba2cad2b55959c7bcd4de2abdaabcc6fea0ba4da24f",
+      "echoes-lifecycle-do-metrics-visible.txt": "7e21da3d7de8ebdd3b3394db9911074080db764c988d47a6cb26d7ab15d3f2a5"
+    },
+    "cpuScreenshotSHA256": "07376aba79428187b7b6469f0adc9543de972568c22dcbb0c90137b08bdf8fb1",
+    "cpuScreenshotContext": "Later proof capture uses All deployed versions; initial active-version measurements are separately preserved in visible text"
+  },
+  "localComparison": {
+    "beforeRows": 1055,
+    "afterRows": 41,
+    "localReductionPercent": 96.11,
+    "nonReplacedStatementsAndCountersUnchanged": true,
+    "nonReplacedStatementCount": 29,
+    "totalQueriesBefore": 42,
+    "totalQueriesAfter": 42
+  },
+  "localMeter": {
+    "actualWorkerdVersion": "1.20260730.1",
+    "outbound": "denied IPv4/IPv6/Unix",
+    "syntheticOnly": true,
+    "initialHarnessMissingAlarmHandlerCorrected": true,
+    "baselineSHA256": "012dcc4b80a5c936b44aaa0ee8e8c82c4fb724e5ba43468a8fafed1a6aab93a0",
+    "afterSHA256": "863c48d05e51b48e72d629ed3f8b849ad6da3d82ad74bbe6851d04a2241a33a8",
+    "meterScriptSHA256": "913845882cffc81305d8487b7d5964ac42f318507f6e9b3183bf0edd891c5949"
+  },
+  "fullRegression": [
+    {
+      "node": "v22.23.5",
+      "exitCode": 0,
+      "elapsedSeconds": 22.0,
+      "summary": {
+        "tests": 1032,
+        "pass": 1032,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "logSHA256": "668e94e6a9fc6438ab4a418bc83a0443b8f6e05ad2f78d00d31832a0cc6999e5"
+    },
+    {
+      "node": "v24.22.3",
+      "exitCode": 0,
+      "elapsedSeconds": 21.5,
+      "summary": {
+        "tests": 1032,
+        "pass": 1032,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "logSHA256": "9d8170365b8cd35f0ce5ef5ddad7c3f0651dc38715179c6fe0379d74e3bd62a2"
+    }
+  ],
+  "newTests": 3,
+  "focusMaintenancePassed": 23,
+  "inactiveBundle": {
+    "indexSHA256": "420c50788d78d03ee73d47b92f4ea9f071bfc43ff0c161d9c1d3cdc6c8a5f83a",
+    "deployed": false
+  },
+  "sourceSHA256": {
+    "gateway/src/sqlite-schema.mjs": "dc43c3ca7787281590e8ea7b6004eef5b2aab29deb4a6d9ac2fb4b4d11d1421a",
+    "gateway/src/avatar-review-state.mjs": "4fea7532d2f9ad420fe516f48b36d6332221bf863ff5d002909e453320fbbfde",
+    "gateway/src/moderation-decision-retirements.mjs": "819f1fd7acaf0018dd7d87a5d070cc3b339e80d5b5611c9efa8e97476d2a523a",
+    "gateway/src/avatar-review-decision-retirements.mjs": "8f86462fe77eb7299c156dd8544faef50bc1d434ecb627be14214c6963612f83",
+    "gateway/src/community-report-review-state.mjs": "b511564b6df6d39848e101b55eb0b3303379d95600c48e286289ecc4f2a066f8",
+    "gateway/src/avatar-report-review-state.mjs": "845a4598529e83bbb9d67e46d03c446a513b0b3ca7787986ed6bb2c8911ca4fe",
+    "gateway/src/avatar-retirement-state.mjs": "ddcfa07639d2f3e36f996d17b9f768f423a3bfc8cd463643cce4add9776e0bfe",
+    "gateway/src/gateway-maintenance.mjs": "d1ae328611f534479dfe56444c357a994056b6cb5be860071087c485c43767ae",
+    "gateway/test/sqlite-schema.test.mjs": "68846594c4c1df7d00bbc91c181ba88dbf4b8684cde412c3f0ecf0fe3d24345c",
+    "gateway/test/sqlite-schema-workerd.test.mjs": "aaa005105b9a186eab6263a8d47f063bb7973ed9d62b56afa94247ae6851f527",
+    "gateway/test/support/sql-metadata-worker.mjs": "e3d1343babb742f4e44de894f4a6277756ee0b452cd90b303db09135d6dfda70",
+    "gateway/test/support/workerd-image-harness.mjs": "3051c198ed834233a9d349b0730ef4f5db0131f5afacdf67db6b729bfc654ec9"
+  },
+  "preserved": {
+    "alarmInterval": true,
+    "authenticationAndRetentionDeadlines": true,
+    "mutationStatements": true,
+    "physicalPhoneStopped": true,
+    "activeHostedRuntime14129b1": true,
+    "lifecycleDeadlineUTC": "2026-11-30T00:29:00Z"
+  },
+  "references": [
+    "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+    "https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/",
+    "https://www.sqlite.org/pragma.html#pragma_table_list"
+  ]
+}

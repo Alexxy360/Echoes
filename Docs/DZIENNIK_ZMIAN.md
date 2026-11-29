@@ -1672,3 +1672,11 @@ Debug Simulator BUILD SUCCEEDED33,1s; unsignedRelease11,6s, bez kluczy Gateway; 
 Odebrano wszystkie11zadań#137/d7efe9a: backend/moduły/Release/UI0/UI2 success, UI3/4/5/6 failureexit1, UI1 cancelled po35m (adnotacja dostawcy), końcowy ios failure. Lokalne12/12 i14/14 nie zastąpiły wyniku hostingu. Metody/assertion i wybrany runtime nadal nieznane; powiadomienie o kolejce nie jest dowodem przyczyny awarii. [Dowód](evidence/ci-ios-refined-remote-result.json).
 
 Po końcu przebiegu przygotowano spójny push adnotacji błędów i rzeczywiście wybranego środowiska (9/9 kontraktów) wraz z ograniczonym lifecycle UI i dokumentacją końcowego cleanup. Nie anulowano bieżących zadań; nie pominięto testów i nie zmieniono progów/lease/retry na podstawie hipotezy. Następny odbiór adnotacji wymaga nowego CI. iPhone, aktywny Runtime Cloudflare i deadline bez zmian; brak nowych kluczy/usług/Production/Firebase/opłat.
+
+## R-06-metrics — 2026-11-29 — rzeczywisty hosting i koszt metadanych SQL
+
+Odczyt panelu lifecycle bez mutacji: Worker4wywołania/platformerrors0/CPU P501,43ms P993,88ms; DO426wywołań,418alarmów/5RPC/3HTTP,581kread/607write,4,15GB-s,344,06kB. Zaokrąglone okno24h, jedna aktywna wersja8415d82c; nie test obciążenia, zero błędów platformy nie usuwa historycznego HTTP503. Po raz pierwszy zaobserwowano ID nazwanej instancji. Zachowano teksty/metadane i poprawiono początkowy zrzut ekranu ładowania na obejrzany wykres. [Raport](POMIAR_FREE_CYKL_KONTA.md), [dowód](evidence/lifecycle-free-metrics-and-sql-metadata.json).
+
+Lokalny meter realnego workerd wykazał1055odczytów/alarm, w tym1014skanów sqlite_master. Nowy wspólny odczyt PRAGMA w8miejscach/7modułach, bez cache lub zmiany mutacji/terminów:41odczytów,−96,11%, nadal42instrukcje;29pozostałych instrukcji/liczników identycznych.3nowe testy, pełne1032/1032obuNode22/24,0skip;23focus alarm/Runtime. Początkowy meter poprawiono o wymagany handler samego narzędzia. Nieaktywny bundle420c5078… zbudowany/niewdrożony. Test workerd wymaga dostępu wyłącznie do lokalnego loopback.
+
+Bez zmiany aktywnego Runtime14129b1, sekretów/flag/tras/SQLite, telefonu, Production/Firebase lub opłat. Alarm nadal60s przy timed rows, Apple24h/deadline bez zmian. Pomiar po wdrożeniu i pełna R-06 nadal wymagane. Lokalny etap przygotowany; bieżącego CI138 nie przerywa samo zapisanie plików.
