@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "baseCommit": "4cb640b8713906792a35e924d3fb8859e290e23a",
+  "status": "local_isolation_accepted_next_trial_prepared_not_activated",
+  "problem": "Trial checkpoint UUID changed but routing still selected the legacy SQLite authority; a completed registry has confirmed metadata and cannot safely bootstrap a different anchor.",
+  "correction": {
+    "configuredTrialSelectsNamedSQLiteInstance": true,
+    "defaultAuthorityUnchanged": true,
+    "HTTPInputCannotSelectInstance": true,
+    "wrongObjectRejectedBeforeSQLAndAlarms": true,
+    "inFlightScopeChangeFenced": true,
+    "oldSQLiteResetOrMigrated": false
+  },
+  "before": {
+    "sandboxLoopbackInitiallyDenied": true,
+    "withLoopbackTests": 2,
+    "passed": 1,
+    "failed": 1,
+    "failure": "Prior trial instance initialized full Runtime tables instead of retaining only its sentinel.",
+    "logSHA256": "282b3b5e0f90f8b4b1ce0c36b640f19fe8955e21b1ead788d72d30e37e063ad7"
+  },
+  "tests": {
+    "newHTTPMethods": 3,
+    "expandedScopeAndWorkerdCases": true,
+    "focusMethods": 36,
+    "focusPassed": 36,
+    "initialFocus": {
+      "passed": 32,
+      "failed": 1,
+      "cause": "Test temporarily expected platform _cf_METADATA even though pre-SQL guard correctly avoided creating it; sentinel-only assertion restored."
+    },
+    "full": {
+      "node22": {
+        "nodeVersion": "v22.23.5",
+        "startedAtUTC": "2026-11-29T21:06:16.956081+00:00",
+        "elapsedSeconds": 28.59,
+        "exitCode": 0,
+        "summary": {
+          "tests": 1035,
+          "pass": 1035,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "logSHA256": "68919db0d4af94e6be1dece7d115733235684dc8417295e56f7e4b642fbdcfa0",
+        "realProviderNetwork": false,
+        "syntheticLocalLoopback": true
+      },
+      "node24": {
+        "nodeVersion": "v24.22.3",
+        "startedAtUTC": "2026-11-29T21:06:12.900810+00:00",
+        "elapsedSeconds": 24.52,
+        "exitCode": 0,
+        "summary": {
+          "tests": 1035,
+          "pass": 1035,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "logSHA256": "dc8f67c37f1e568f715c82b29615a07554db92ae8dbc2e10bb2c2af0d5b9c33b",
+        "realProviderNetwork": false,
+        "syntheticLocalLoopback": true,
+        "summaryParserCorrectedForNode24SpecReporter": true
+      }
+    },
+    "fakeProviderAndIdentity": true,
+    "actualLocalWorkerdSQLiteWasm": true,
+    "realAppleOrCloudflareCalls": 0
+  },
+  "sourceSHA256": {
+    "gateway/src/gateway-trial-scope.mjs": "3af2a8071dbe62661d819bdbf16216e21613885596d20a23e6fac508d77ae440",
+    "gateway/src/gateway-runtime.mjs": "4323a537022ffe5425278c4caed2c4ed739732ea25eab64e0f38c1d02ace4d03",
+    "gateway/src/community-worker.mjs": "00fd9e0d26dd7157ff5bd63ee68cc2b17e5033d7af777e2b95f54012a7ca10fa",
+    "gateway/test/gateway-trial-scope.test.mjs": "1129673043abf0123e614cebc1fdfd7f08c8a3ae5e8ef82c87ff4d32d8fbd44c",
+    "gateway/test/gateway-http.test.mjs": "be2f40e3fc1817465291067d4ca8a660e0829f02ad5f452d7bc3ada2d89867b2",
+    "gateway/test/lifecycle-worker.test.mjs": "afa0bd261b4ce93028eb2383a15ad9047092eab6725267600950888f5f79192e",
+    "gateway/test/support/lifecycle-worker-proof.mjs": "6aac92e30c26da5b4c323d828315cd51ce2ae23f995b40b13f0c6d80ccaee7c4"
+  },
+  "preparation": {
+    "service": "echoes-lifecycle-development",
+    "namespaceID": "bd06dae982424319823d1a2cad3f56b2",
+    "newServiceOrNamespace": false,
+    "newNamedInstance": true,
+    "objectName": "echoes-community-trial-v1-aa319e79-76fb-403c-81fc-668cc6e7b579",
+    "checkpointName": "community-registry-checkpoint-trial-v1-aa319e79-76fb-403c-81fc-668cc6e7b579",
+    "trialID": "aa319e79-76fb-403c-81fc-668cc6e7b579",
+    "notBeforeUTC": "2026-11-29T21:30:00Z",
+    "latestActivationUTC": "2026-11-29T21:45:00Z",
+    "deadlineUTC": "2026-11-30T00:30:00Z",
+    "maximumWindowSeconds": 10800,
+    "metadataSHA256": "9df01afbcfc8edfe37fda759570aff260ab08afd67e23305dad1f4d191269907",
+    "bundleIndexSHA256": "3e5992a337d35c58ef85abd882e5efa12b04abf69b4416ec8676099568c44511",
+    "bundleStillInactiveAndNotDeployed": true,
+    "packagedDefaultMetadataIsNotFutureActivationPayload": true,
+    "activationOperatorSHA256": "35bf3e41e403632078df0de0e0194f437c77f0458b372719e7299d7d90ac1461",
+    "dryRunProviderCalls": 0,
+    "signedApp": {
+      "signedExecutableSHA256": "439c45341bd623c27fe4c2e2ea0226fac21513b340dc693fbf66511c13ed4e35",
+      "signedInfoSHA256": "74745919fbc558dd9da8a73f4b0ef92e80979bb620a6595295e15dbcfff0c45b",
+      "signatureVerified": true,
+      "entitlementsExact": true,
+      "sourceClientCommit": "2b9013774e442dc25e74169d1b2b46f372dd60b2",
+      "installed": false,
+      "launched": false,
+      "fullGatewayUI": true,
+      "GPSMusicRequireUserOptIn": true,
+      "photoFunctionsEnabled": false,
+      "profileReused": true,
+      "newProvisioning": false
+    },
+    "actualPhoneChanged": false,
+    "newTechnicalSecretsLocalOnly": 3,
+    "newAppleKeysCreated": false,
+    "newDeploymentTokenCreated": false,
+    "secretTransferPerformed": false,
+    "activationApproved": false,
+    "providerNetworkRequests": 0,
+    "bootstrapOperatorSHA256": "6e05cf043cdbf8fa8295be99661a70d3bfc2c83ea121aab7a54949168fd5ee44",
+    "bootstrapDryRunRequests": 0,
+    "bootstrapActualExecute": false
+  },
+  "cleanupPolicy": {
+    "emptyPreviousTrialClosed": true,
+    "nextTrialNonemptyRegistryMayRetainErasedMetadata": true,
+    "doNotApplyEmptyRegistryCheckpointCleanerToNonemptyLedger": true,
+    "retainedCheckpointProtectsErasureHistory": true
+  },
+  "limits": [
+    "No new account, profile, GPS, music or messages used in preparation",
+    "Local isolation evidence is not hosted acceptance or A/B",
+    "Owner/admin does not prove ordinary account regional restrictions",
+    "Actual runtime/retention needs separate concrete consent and scope",
+    "No Production, Firebase cutover, paid plan or TestFlight upload"
+  ],
+  "privateEvidenceSHA256": {
+    "preparation.json": "d2aabf5542878f6fd4022e6469c8b1a8d833cbc863f16d6026546f315fa3b906",
+    "active-metadata-without-secrets.json": "9df01afbcfc8edfe37fda759570aff260ab08afd67e23305dad1f4d191269907",
+    "activation-operator.mjs": "35bf3e41e403632078df0de0e0194f437c77f0458b372719e7299d7d90ac1461",
+    "bootstrap-operator.mjs": "6e05cf043cdbf8fa8295be99661a70d3bfc2c83ea121aab7a54949168fd5ee44"
+  }
+}

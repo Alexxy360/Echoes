@@ -1,6 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import { activeGatewayConfiguration, createGatewayRuntime, createGatewayLocalMaintenance,
-  forwardGatewayRequest, handleAuthorityRequest } from "./gateway-runtime.mjs";
+  forwardGatewayRequest, handleAuthorityRequest, isGatewayAuthorityObject } from "./gateway-runtime.mjs";
 import { createWorkerAvatarNormalizer } from "./avatar-codecs-workerd.mjs";
 
 export default { fetch: forwardGatewayRequest };
@@ -9,6 +9,7 @@ export class CommunityAuthority extends DurableObject {
   #runtime;
   constructor(ctx, env) {
     super(ctx, env);
+    if (!isGatewayAuthorityObject(env, ctx.id)) return;
     ctx.blockConcurrencyWhile(async () => {
       if (!activeGatewayConfiguration(env)) return;
       try {
@@ -22,6 +23,7 @@ export class CommunityAuthority extends DurableObject {
     return handleAuthorityRequest(request, { runtime: this.#runtime, env: this.env, objectID: this.ctx.id });
   }
   async alarm() {
+    if (!isGatewayAuthorityObject(this.env, this.ctx.id)) return;
     try {
       const maintenance = this.#runtime?.maintenance ?? createGatewayLocalMaintenance(this.ctx.storage);
       const processor = activeGatewayConfiguration(this.env) ? this.#runtime?.processor : undefined;

@@ -5,6 +5,7 @@ import { RenewalProofs } from "../src/renewal-proofs.mjs";
 import { RefreshCredentialVault } from "../src/refresh-credential-vault.mjs";
 import { createGatewayRuntime, createGatewayLocalMaintenance, activeGatewayConfiguration, authorityName,
   forwardGatewayRequest, handleAuthorityRequest } from "../src/gateway-runtime.mjs";
+import { gatewayAuthorityName } from "../src/gateway-trial-scope.mjs";
 import { createGatewayHTTPHandler } from "../src/gateway-http.mjs";
 import { fixture, hash, start, syntheticCode } from "./support/authentication-fixture.mjs";
 import { PublicCloudKitModel, syntheticPublicKeyConfiguration, publicClient, profileInput } from "./support/public-record-fixture.mjs";
@@ -516,5 +517,68 @@ test("maintenance scheduling failure prevents capability rotation and keeps the 
     f.failAlarm(false);
     assert.equal((await f.call("/v1/account/deletion/status", { deletionID }, statusToken)).status, 200);
     assert.equal(f.db.prepare("SELECT state FROM auth_challenges_v1 WHERE challenge_id=?").get(recovery.body.challengeID).state, "pending");
+  } finally { f.close(); }
+});
+
+
+test("trusted trial UUID routes to its own authority and client selectors cannot choose another instance", async () => {
+  for (const trialID of [randomUUID(), randomUUID()]) {
+    const f = setup(), names = []; let seen;
+    try {
+      f.env.GATEWAY_TRIAL_ID = trialID;
+      const runtime = createGatewayRuntime(f.storage, f.env, f.dependencies);
+      const expected = gatewayAuthorityName(f.env);
+      f.env.COMMUNITY_AUTHORITY = { idFromName(name) { names.push(name); return "id:" + name; }, get(id) {
+        assert.equal(id, "id:" + expected);
+        return { fetch(request) { seen = request; return handleAuthorityRequest(request, { runtime, env: f.env, objectID: id, clock: f.clock }); } };
+      } };
+      const request = f.request("/v1/auth/challenge", { purpose: "login" }, undefined, { headers: {
+        "CF-Connecting-IP": "192.0.2.17", "X-Echoes-Trial-ID": randomUUID(), "X-Echoes-Authority": authorityName,
+      } });
+      Object.defineProperty(request, "cf", { value: { colo: "WAW" } });
+      const response = await forwardGatewayRequest(request, f.env, { clock: f.clock });
+      assert.equal(response.status, 200);
+      assert.ok(names.length >= 2); assert.ok(names.every(name => name === expected));
+      assert.equal(seen.headers.has("X-Echoes-Trial-ID"), false); assert.equal(seen.headers.has("X-Echoes-Authority"), false);
+      const before = names.length;
+      assert.equal((await forwardGatewayRequest(f.request("/v1/auth/challenge?trial=" + randomUUID()), f.env, { clock: f.clock })).status, 400);
+      assert.equal(names.length, before);
+      assert.equal(f.counts().externalCalls, 0);
+    } finally { f.close(); }
+  }
+});
+
+test("authority rejects the legacy or previous trial object before dispatching any request", async () => {
+  const f = setup(); let invoked = 0;
+  try {
+    f.env.GATEWAY_TRIAL_ID = randomUUID();
+    f.env.COMMUNITY_AUTHORITY = { idFromName: name => "id:" + name };
+    const expected = gatewayAuthorityName(f.env), runtime = { handle() { invoked++; return Response.json({ ok: true }); } };
+    const request = () => f.request("/v1/auth/challenge", { purpose: "login" }, undefined, { headers: { "X-Echoes-Request-Budget": "a".repeat(64) } });
+    for (const objectID of ["id:" + authorityName, "id:echoes-community-trial-v1-" + randomUUID(), "other-object"]) {
+      assert.equal((await handleAuthorityRequest(request(), { runtime, env: f.env, objectID, clock: f.clock })).status, 503);
+    }
+    assert.equal(invoked, 0);
+    assert.equal((await handleAuthorityRequest(request(), { runtime, env: f.env, objectID: "id:" + expected, clock: f.clock })).status, 200);
+    f.env.GATEWAY_TRIAL_ID = randomUUID();
+    assert.equal((await handleAuthorityRequest(request(), { runtime, env: f.env, objectID: "id:" + expected, clock: f.clock })).status, 503);
+    assert.equal(invoked, 1);
+  } finally { f.close(); }
+});
+
+test("trusted scope change while awaiting an authority response closes the edge without returning old material", async () => {
+  const f = setup();
+  try {
+    f.env.GATEWAY_TRIAL_ID = randomUUID(); const expected = gatewayAuthorityName(f.env);
+    f.env.COMMUNITY_AUTHORITY = { idFromName: name => "id:" + name, get(id) {
+      assert.equal(id, "id:" + expected);
+      return { async fetch() { f.env.GATEWAY_TRIAL_ID = randomUUID(); return Response.json({ privateMaterial: "previous-trial-content" }); } };
+    } };
+    const request = f.request("/v1/auth/challenge", { purpose: "login" }, undefined, { headers: { "CF-Connecting-IP": "192.0.2.17" } });
+    Object.defineProperty(request, "cf", { value: { colo: "WAW" } });
+    const response = await forwardGatewayRequest(request, f.env, { clock: f.clock });
+    assert.equal(response.status, 503);
+    assert.deepEqual(await response.json(), { protocolVersion: 1, error: "GATEWAY_DISABLED" });
+    assert.equal(f.counts().externalCalls, 0);
   } finally { f.close(); }
 });

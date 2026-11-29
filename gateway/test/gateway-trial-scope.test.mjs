@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { activeGatewayConfiguration } from "../src/gateway-runtime.mjs";
 import { checkpointRecordName } from "../src/public-registry-checkpoint.mjs";
-import { gatewayCheckpointName, isolatedGatewayScope } from "../src/gateway-trial-scope.mjs";
+import { gatewayCheckpointName, gatewayAuthorityName, defaultGatewayAuthorityName, isolatedGatewayScope } from "../src/gateway-trial-scope.mjs";
 import { maintenanceRuntimeFixture } from "./support/maintenance-runtime-fixture.mjs";
 import { profileInput } from "./support/public-record-fixture.mjs";
 
@@ -13,11 +13,17 @@ test("trusted trial scope preserves the default and rejects malformed explicit v
     assert.equal(activeGatewayConfiguration(f.env, f.clock()).checkpointName, checkpointRecordName);
     assert.equal(gatewayCheckpointName({ GATEWAY_TRIAL_ID: "" }), checkpointRecordName);
     assert.equal(isolatedGatewayScope({}), false);
-    const id = randomUUID();
+    assert.equal(gatewayAuthorityName({}), defaultGatewayAuthorityName);
+    assert.equal(gatewayAuthorityName({ GATEWAY_TRIAL_ID: "" }), defaultGatewayAuthorityName);
+    const id = randomUUID(), otherID = randomUUID();
+    assert.equal(gatewayAuthorityName({ GATEWAY_TRIAL_ID: id }), "echoes-community-trial-v1-" + id);
+    assert.notEqual(gatewayAuthorityName({ GATEWAY_TRIAL_ID: id }), gatewayAuthorityName({ GATEWAY_TRIAL_ID: otherID }));
+    assert.equal(activeGatewayConfiguration({ ...f.env, GATEWAY_TRIAL_ID: id }, f.clock()).authorityName, gatewayAuthorityName({ GATEWAY_TRIAL_ID: id }));
     assert.equal(activeGatewayConfiguration({ ...f.env, GATEWAY_TRIAL_ID: id }, f.clock()).checkpointName, "community-registry-checkpoint-trial-v1-" + id);
     for (const value of [null, 1, {}, "../global", "*", id.toUpperCase(), id + "/other"]) {
       assert.equal(activeGatewayConfiguration({ ...f.env, GATEWAY_TRIAL_ID: value }, f.clock()), null);
       assert.equal(isolatedGatewayScope({ GATEWAY_TRIAL_ID: value }), false);
+      assert.throws(() => gatewayAuthorityName({ GATEWAY_TRIAL_ID: value }));
     }
   } finally { f.close(); }
 });

@@ -1,6 +1,6 @@
 # R-07 / R-06 — rzeczywisty profil, mapa, czat i retencja jednego konta
 
-Przygotowanie z 29 listopada 2026, baza `cb1ff48`. **Nie jest to zgoda ani aktywacja.** Wykonanie zaczyna się dopiero po zakończeniu obecnego R-04d i uzyskaniu konkretnej zgody na gotowy zakres. Aktualizacja29listopada: R-04d zakończony — rzeczywiste odnowienie, usunięcie/revoke, odłączenie dostępu i cleanup zaliczone ([dowód](evidence/lifecycle-real-24h-renewal-and-closure.json)). Ta następna próba nadal nie ma zgody ani aktywacji. Przed przygotowaniem jej zapisu trzeba uwzględnić zachowane metadane poprzedniego checkpointu w SQLite; usunięcie rekordu CloudKit nie resetuje tej historii.
+Przygotowanie z 29 listopada 2026, baza `cb1ff48`. **Nie jest to zgoda ani aktywacja.** Wykonanie zaczyna się dopiero po zakończeniu obecnego R-04d i uzyskaniu konkretnej zgody na gotowy zakres. Aktualizacja29listopada: R-04d zakończony — rzeczywiste odnowienie, usunięcie/revoke, odłączenie dostępu i cleanup zaliczone ([dowód](evidence/lifecycle-real-24h-renewal-and-closure.json)). Ta następna próba nadal nie ma zgody ani aktywacji. Nowa instancja ma nazwę wynikającą z UUID, a stara baza pozostaje zachowana. [Gotowy zakres kolejnej próby](ZAKRES_PROBY_SPOLECZNOSCIOWEJ_JEDNEGO_KONTA.md) zastępuje poniższe początkowe założenia o wspólnym obiekcie i pustym ledger po kasowaniu.
 
 ## Cel i kolejność
 
@@ -12,11 +12,11 @@ Sprawdzić istniejący pełny przepływ iPhone → gateway → CloudKit na włas
 4. Po zgodzie wdrożyć sprawdzony Runtime i skonfigurować wskazane niżej flagi/sekrety. Potwierdzić wersję, binding, Free i deadline. Utworzyć tylko własny nowy checkpoint po stwierdzeniu pustego registry; kolizja lub rozbieżność oznaczają przerwanie, bez zastępowania istniejącego rekordu.
 5. Podpisać i zainstalować Debug na tym samym iPhonie bez odinstalowania aplikacji. Właściciel potwierdza Apple i ewentualne zgody systemowe. Zapisać nowy accountID prywatnie i związać z nim inwentarz. Nie reaktywować poprzedniego usuniętego konta.
 6. Wykonać poniższy scenariusz istniejącymi ekranami. Zapisać wyniki i dokładne identyfikatory własnych rekordów, bez tokenów, dokładnego GPS lub treści muzycznej w Git.
-7. Dokończyć usuwanie własnego konta i sprawdzić treści oraz strefę prywatną. Wyłączyć flagi, trasę i pięć aktywnych sekretów. Dopiero na pustym registry usunąć warunkowo wyłącznie własny nowy checkpoint i potwierdzić NOT_FOUND. Nie usuwać namespace, historii wersji, nieznanych rekordów lub barier.
+7. Dokończyć usuwanie własnego konta i sprawdzić treści oraz strefę prywatną. Wyłączyć flagi, trasę i pięć aktywnych sekretów. Ledger zachowuje wiersze phase=erased; wykazać0aktywnych wierszy i brak pending, a checkpoint pozostawić jako barierę PITR, zgodnie z gotowym zakresem. Nie usuwać namespace, historii wersji, nieznanych rekordów lub barier.
 
 ## Przygotowane zasoby
 
-Usługa: istniejąca **echoes-lifecycle-development**, namespace `bd06dae982424319823d1a2cad3f56b2`, obiekt `echoes-auth-authority-development-v1`. Jej entrypoint wymaga poprawnego losowego scope przed inicjalizacją. Wykorzystanie następuje po pełnym zakończeniu poprzedniego zakresu, z nową zgodą i oknem; nie przedłuża obecnego R-04d.
+Usługa: istniejąca **echoes-lifecycle-development**, namespace `bd06dae982424319823d1a2cad3f56b2`, nowy obiekt `echoes-community-trial-v1-aa319e79-76fb-403c-81fc-668cc6e7b579`. Jej entrypoint wymaga poprawnego losowego scope przed inicjalizacją. Wykorzystanie następuje po pełnym zakończeniu poprzedniego zakresu, z nową zgodą i oknem; nie przedłuża obecnego R-04d.
 
 Nowy przygotowany trial UUID: `aa319e79-76fb-403c-81fc-668cc6e7b579`.
 
@@ -48,7 +48,7 @@ Odczyt panelu potwierdził również dostępną, nieaktywną usługę `echoes-co
 | S05 | Zatrzymanie procesu po potwierdzonych zapisach, bez wysyłania stopu | Własna obecność ma w registry termin +10 min, wiadomości +2 h; aplikacja nie działa i nie odnawia zapisów |
 | S06 | Odczyt po rzeczywistych terminach, alarm i wznowienie aplikacji | Własne wygasłe rekordy mają potwierdzone usunięcie pól przez retencję, nie tylko filtr widoku; wiadomości nie wracają. Sam licznik alarmów nie wystarcza |
 | S07 | Usunięcie konta ze świeżym potwierdzeniem Apple | Erasure niepustego profilu/registry, brak docelowej prywatnej strefy, ACK, rzeczywiste przetworzenie tokenów Apple, brak lokalnej sesji i kontrolne counts |
-| S08 | Zamknięcie usługi i własnego checkpointu | Trasa/flag off, 0 aktywnych sekretów, brak pending, warunkowy cleanup własnego checkpointu i NOT_FOUND |
+| S08 | Zamknięcie usługi i własnego checkpointu | Trasa/flag off, 0 aktywnych sekretów, brak pending,0aktywnych wierszy; zachowany checkpoint/metadane erased jako bariera PITR |
 
 Aktywną obsługę telefonu ograniczyć do scenariuszy i kontroli; podczas oczekiwania na 2 h retencji telefon nie musi pozostawać odblokowany. Podczas całej próby zachować rzeczywisty czas i deadline. Przy błędzie lub wyczerpaniu limitu zapisać pending i przerwać nowe operacje; nie resetować budżetów lub bazy. Obecne serwerowe pułapy Development wynoszą 2000 żądań/300 ciężkich na dobę oraz 12 ciężkich na minutę na budżet sieci. To ograniczenia kontrolnego testu, nie potwierdzenie pojemności publicznej aplikacji.
 
