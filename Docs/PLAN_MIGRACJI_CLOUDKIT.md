@@ -506,3 +506,9 @@ R-05-preconditions (29 listopada): doprecyzowano [odbiór A/B](INSTRUKCJA_KONTRO
 
 
 R-10-ci-141-review (29 listopada): dwie konkretne awarie UI3 rozliczono osobno — menu paska nie należy do zakresu scroll, a test wygaśnięcia ma używać zwykłych90 s zamiast krótkiego fixture12 s. Produkcyjny host bez zmian; lokalnie obie metody przeszły,0retry/pominięć,180 s limit metody zachowany. #141 pozostał uruchomiony do zakończenia, kolejny pełny CI nadal wymagany. [Dowód](evidence/ci-review-toolbar-and-real-expiry-correction.json).
+
+
+R-04d-renewal (29 listopada): prawdziwe odnowienie po25,74h zaliczone na tej samej wersji i koncie bez interaktywnego SIWA: gotowość właściciela + zgodny marker + revision1→2/proof0→1/verified_at. Następnie zainstalowano przygotowany wariant lifecycle i rozpoczęto jedno usuwanie nowego konta. Revoke/prywatny cleanup/odłączenie sekretów/checkpoint jeszcze nieodebrane; deadline nadal30listopada00:29UTC. [Dowód](evidence/lifecycle-real-24h-renewal-and-closure.json). #141 zakończony niepowodzeniem —7success/3failure/1cancelled; [pełny wynik](evidence/ci-141-terminal-result.json). Bez nowego okna/Production/Firebase/opłat; pozostałe bramki migracji otwarte.
+
+
+R-04d-closed (29 listopada): po rzeczywistym odnowieniu wykonano jedno usunięcie z Apple/FaceID: public_deleted/private_ack1/retained-tokens-processed1/local_removed oraz0kont/sesji/grantów/credentials/Apple state. Telefon zatrzymany. Przez panel13flag0/trasyoff/5sekretów odłączone, bez nowego tokenu. Własny checkpoint warunkowo usunięty3żądaniami iNOT_FOUND,0pending. R-04d zamknięty bez przedłużenia; [dowód](evidence/lifecycle-real-24h-renewal-and-closure.json). Następny rzeczywisty profil/mapa/czat/retencja wymaga przygotowania metadanych z zachowanego SQLite i osobnego konkretnego zakresu. A/B, pełne funkcje/CI/cutover/Release nadal otwarte.

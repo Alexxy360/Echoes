@@ -125,3 +125,10 @@ UI3 zakończył się błędami dwóch metod: przy zmianie konta helper próbowa�
 Menu ma teraz osobne wyszukanie rzeczywistego przycisku w navigationBar; zachowano kontrole istnienia, enabled i hittable. Zwykłe akcje nadal wymagają odsłonięcia w przewijanej treści. Fixture oceny zdjęć zwraca teraz zwykłe 90 s także dla scenariusza wygaśnięcia, a ten czeka do 95 s na rzeczywiste zniknięcie potwierdzenia. Niezmieniony host nadal egzekwuje 90 s, metoda ma ten sam limit 180 s, brak zmiany zegara, retry lub pominięcia scenariusza. To dopasowanie testu do normalnej ważności, a nie wydłużenie produkcyjnego prawa odczytu.
 
 Obie konkretne metody przeszły lokalnie: prawdziwe wygaśnięcie otwartego potwierdzenia oraz spóźniony materiał po zmianie konta z dwoma użyciami menu. Całe wywołanie 150,3 s; strict format obu plików poprawny. Nie powtarzano niezmienionego backendu/Release; zmiana dotyczy wyłącznie fixture Debug i UI testów. Pełny zdalny odbiór pozostaje otwarty. [Czasy, SHA i adnotacje](evidence/ci-review-toolbar-and-real-expiry-correction.json).
+
+
+## Końcowy wynik #141 — 29 listopada
+
+Przebieg `46267569210` / `0fd11d0` zakończył wszystkie11zadań:7success,3failure (UI3/UI6/aggregate),1cancelled (UI1 po35min). Backend, pakiet Swift, Release i UI0/UI2/UI4/UI5 przeszły. [Pełne zadania i adnotacje](evidence/ci-141-terminal-result.json). Nie restartowano ani nie anulowano przebiegu z powodu limitu samej obserwacji.
+
+UI3 ma lokalny odbiór korekty menu paska i rzeczywistego90s wygaśnięcia w `b587b91`; nie jest to jeszcze wynik zdalny. UI6: zniknięcie snapshotu powodu w potwierdzeniu AX XXXL. UI1: konkretne awarie zgody/statusu/podglądu oraz przekroczenie35min; same adnotacje nie wyjaśniają wspólnej przyczyny. Nie zwiększono timeoutów lub produkcyjnych lease i nie usunięto metod. Następne zmiany należy zweryfikować na dotkniętych scenariuszach i kolejnym pełnym CI.

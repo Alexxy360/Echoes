@@ -8,14 +8,14 @@ Zwykły `EchoApp` i Release nadal wybierają Firebase. Pełne składanie zależn
 
 Apple podaje, że aplikacje CloudKit dystrybuowane przez TestFlight korzystają ze środowiska Production. Dlatego zatwierdzona próba Development na iPhonie oraz lokalny unsigned Release nie zastępują konfiguracji wydania. Zmiany Production i upload są osobnymi operacjami wymagającymi przygotowanego zakresu. [Apple: Testing Your CloudKit App](https://developer.apple.com/library/archive/documentation/DataManagement/Conceptual/CloudKitQuickStart/TestingYourApp/TestingYourApp.html).
 
-Bieżące dowody i otwarte bramki: [ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md](ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md). Bieżąca próba: [jeden cykl konta Development](ZAKRES_CYKLU_KONTA_DEVELOPMENT.md) jest aktywna w zatwierdzonym oknie; [odnowienie po dobie i usuwanie](WYNIK_CYKLU_KONTA_DEVELOPMENT.md) pozostają do wykonania.
+Bieżące dowody i otwarte bramki: [ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md](ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md). [Jeden cykl konta Development zakończony](WYNIK_CYKLU_KONTA_DEVELOPMENT.md): rzeczywiste odnowienie po25,74h, usunięcie/revoke oraz wyłączenie dostępu i cleanup zaliczone. Nie obejmuje niepustego konta społecznościowego, dwóch zwykłych kont lub docelowego buildu.
 
 ## Warunki przekazania buildu
 
 | Warunek | Stan obecny / wymagany dowód |
 | --- | --- |
 | R-02/R-03 pełne funkcje serwera | Query i transport plików mają częściowe realne dowody. Dołączyć pełny odbiór stron/granic, publikacji zdjęcia i chronionego odczytu w Runtime. |
-| R-04 logowanie i sesje | Logowanie/code exchange, restart i krótka rotacja zaliczone. Uzupełnić rzeczywisty refresh po24h, revoke i brak reaktywacji odwołanej sesji. |
+| R-04 logowanie i sesje | Logowanie/code exchange, restart, krótka rotacja oraz [rzeczywisty refresh po25,74h i serwerowy revoke przy usunięciu](evidence/lifecycle-real-24h-renewal-and-closure.json) zaliczone. Odbiór ponownego użycia odwołanych praw i docelowego buildu nadal wymagany. |
 | R-05 dwa zwykłe konta | Brak. Potrzebne odrębne konta iCloud/SIWA A oraz B bez ról serwisowych. Właściciel-administrator nie zastępuje żadnego z nich. |
 | R-06/R-07 retencja i urządzenia | Uzupełnić hosted alarm, treści/assety, wznowienie awarii/odtwarzanie oraz sprzętowe GPS/Muzyka/pamięć/baterię. |
 | R-08 kontakt i moderacja | Kontakt pozostaje „później”. Przed dystrybucją podać rzeczywisty kontakt wsparcia i feedback, przypisać obsługę zgłoszeń oraz opisać realną retencję. |

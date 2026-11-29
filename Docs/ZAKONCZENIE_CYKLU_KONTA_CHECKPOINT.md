@@ -1,6 +1,6 @@
 # Końcowe sprzątanie checkpointu próby konta
 
-Przygotowanie 29 listopada 2026 w istniejącym zakresie [jednej próby konta](ZAKRES_CYKLU_KONTA_DEVELOPMENT.md). Test odnowienia pozostaje od 29 listopada 20:01; efektywny koniec okna 30 listopada 01:29 Europe/Warsaw. Nie wykonano tu operacji CloudKit ani zmiany aktywnego Workera.
+Przygotowanie 29 listopada 2026 w istniejącym zakresie [jednej próby konta](ZAKRES_CYKLU_KONTA_DEVELOPMENT.md). Test odnowienia pozostaje od 29 listopada 20:01; efektywny koniec okna 30 listopada 01:29 Europe/Warsaw. Pierwotne przygotowanie nie wykonywało operacji. **Aktualizacja29listopada: właściwe zamknięcie i cleanup wykonane**, opis końcowy poniżej.
 
 Po odnowieniu i zakończeniu usuwania konta należy zatrzymać aplikację, wyłączyć trasę/preview oraz flagi i odłączyć pięć aktywnych sekretów zgodnie z zaakceptowanym zakresem. Tymczasowy token wdrożenia jest już unieważniony — użyć panelu, bez tworzenia zamiennika. Zapis zamknięcia powstaje dopiero po obserwacji rzeczywistego stanu.
 
@@ -46,3 +46,10 @@ Sprawdzono m.in. poprawny warunkowy delete i NOT_FOUND, początkową nieobecnoś
 Uruchomienie jest ręczne, poza zwykłym CI, ponieważ kod operatora pozostaje prywatnie poza repozytorium. Polecenie przyjmuje `--operator` i `--expected-sha256`; użyć Node z `--experimental-vm-modules` oraz dokładnego SHA z dowodu przygotowania. Nie zmieniać operatora lub oczekiwanego SHA tylko po to, aby test przeszedł.
 
 Obie wersje Node dały zgodne strukturalnie wyniki. Po testach oryginalny SHA pozostał bez zmian; rzeczywiste pliki obserwacji/próby/receipt nadal nie istnieją. [Dowody 30 scenariuszy](evidence/lifecycle-checkpoint-cleanup-io-scenarios.json). To nie potwierdza rzeczywistego fsync, czasu dostawcy, klucza lub usunięcia CloudKit. Nie zmieniono usługi, okna ani zachowanej sesji iPhone’a. Właściwe sprzątanie wciąż wymaga zakończenia konta, świeżej obserwacji i braku niepewnych operacji.
+
+
+## Właściwy cleanup wykonany — 29 listopada
+
+Po rzeczywistym odnowieniu, usunięciu konta i serwerowym Apple revoke zatrzymano telefon oraz potwierdzono0kont/registry, brak pending, trasę/preview off,13flag0 i0aktywnych sekretów. SELECT powyżej wykonano na właściwej instancji. Prywatna obserwacja0600 została utworzona dopiero z tego stanu; nie zmieniano operatora lub jego SHA.
+
+Jedna próba `execute` zakończyła się poprawnie:3dokładne żądania, warunkowy delete po zgodności tagu i całej wartości, końcowe NOT_FOUND,0pending lokalnegoIO, brak innych rekordów. Zachowano jednorazowy attempt i receipt, bez resetu SQLite lub usuwania historii dostawcy. [Końcowy dowód całego cyklu](evidence/lifecycle-real-24h-renewal-and-closure.json). To zamyka cleanup jednego kontrolnego rekordu, nie odbiór retencji społecznościowej, plików lub backupów.

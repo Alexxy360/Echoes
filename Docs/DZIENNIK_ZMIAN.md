@@ -1766,3 +1766,21 @@ Instrukcja TestFlight wskazuje teraz rzeczywisty aktywny etap R-04d, zamiast daw
 Adnotacje UI3 w #141 wskazały menu paska poza zakresem przewijanej treści i ponowne wygaśnięcie 12-sekundowego fixture przed otwarciem potwierdzenia. Helper pyta teraz o właściwy przycisk navigationBar, a scenariusz wygaśnięcia używa zwykłego receipt 90 s i oczekiwania do95 s. Limit metody180 s, produkcyjny host/zasady, brak retry i wszystkie104 metody pozostają zachowane.
 
 Dwie dotknięte metody przeszły na lokalnym iOS26.1 (150,3 s całego wywołania), strict format obu plików poprawny. To korekta wyłącznie Debug fixture/testów; nie ponawiano niezmienionego backendu lub Release, nie dotykano telefonu/usług. #141 nadal jest obserwowany; wynik lokalny nie zastępuje następnego zdalnego odbioru. [Dowód](evidence/ci-review-toolbar-and-real-expiry-correction.json).
+
+
+## R-04d-renewal — 2026-11-29 — rzeczywiste odnowienie po dobie
+
+Odebrano zimny start tej samej zainstalowanej aplikacji na iPhonie15Pro bez nowego SIWA. Właściciel potwierdził gotowość; dokładny marker konta zgodny z początkowym. Apple verified_at wzrosło po rzeczywistych92 666 524ms, revision1→2, proof_sequence0→1, generation0 i brak reauth/lease. Nie zmieniono zegara/SQL/polityki/deadline. Dwa wcześniejsze błędy parsera devicectl wystąpiły przed startem; jedno skuteczne uruchomienie.
+
+Po odbiorze zatrzymano starą wersję i zainstalowano/uruchomiono wcześniej przygotowany podpisany wariant lifecycle, z ponowną kontrolą SHA i podpisu. Zachowano Keychain i dane aplikacji; bez nowego certyfikatu/profilu. Jedno usuwanie nowego konta rozpoczęte, dalsze etapy i końcowy cleanup pozostają do odbioru. Nie uznawać samego SELECT lub przyjęcia żądania za pełny cykl. [Wynik](WYNIK_CYKLU_KONTA_DEVELOPMENT.md), [dowód](evidence/lifecycle-real-24h-renewal-and-closure.json). Bez GPS/Muzyki/zdjęć, Production/Firebase lub opłat.
+
+## R-10-ci-141-terminal — 2026-11-29 — pełny wynik zdalny
+
+#141/0fd11d0 zakończony:7zadań success, UI3/UI6 i aggregate ios failure, UI1 cancelled po35min. UI1 ma konkretne awarie zgody/statusu/podglądu; nie znamy jeszcze jednej potwierdzonej przyczyny. UI6 zgubiło snapshot powodu na potwierdzeniu AX XXXL. Lokalna poprawka UI3 z b587b91 nie jest zdalnym odbiorem. [Zachowane adnotacje i wszystkie11zadań](evidence/ci-141-terminal-result.json). Nie anulowano przebiegu kolejnym push.
+
+
+## R-04d-closed — 2026-11-29 — rzeczywiste usunięcie i zamknięcie próby
+
+Po odebranym odnowieniu właściciel potwierdził arkusz Apple i wynik „usuniete”. Dokładny namespace: jedno żądanie, public_status=deleted/private_ack1/Apple retained-tokens-processed/tokens_processed1/local_removed. Konta, sesje, granty, credentials i Apple state osobno0; registry0. Zatrzymano proces i potwierdzono nieobecność. Przez panel bez nowego API tokenu odłączono trasę/preview,13flag0 i5aktywnych sekretów. Interfejs zapisu Cloudflare bywał wolniejszy niż5s obserwacji; sprawdzano wynik przed następną mutacją, bez powtórnego usuwania sekretu.
+
+Świeży SELECT i niezmieniony sprawdzony operator: jedna próba/3żądania/exact lookup/warunkowy delete/NOT_FOUND/0pending. Attempt i receipt zachowane. Bez resetu SQLite/namespace, historycznego kasowania dostawcy, GPS/Muzyki/zdjęć, Production/Firebase/opłat. Zakończony jeden R-04d, nie pełna migracja ani usuwanie niepustej społeczności. [Końcowe dowody](evidence/lifecycle-real-24h-renewal-and-closure.json), [raport](WYNIK_CYKLU_KONTA_DEVELOPMENT.md). Przyszły plan zaktualizowano o zachowane metadata checkpointu; nie aktywowano nowej próby.

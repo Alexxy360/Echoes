@@ -1,6 +1,6 @@
 # R-07 / R-06 — rzeczywisty profil, mapa, czat i retencja jednego konta
 
-Przygotowanie z 29 listopada 2026, baza `cb1ff48`. **Nie jest to zgoda ani aktywacja.** Wykonanie zaczyna się dopiero po zakończeniu obecnego R-04d i uzyskaniu konkretnej zgody na gotowy zakres. Nie uruchamiać teraz Echoes na fizycznym iPhonie: prawdziwe 24 h obecnej próby mija o 20:00:46,203 CET; wznowienie od 20:01.
+Przygotowanie z 29 listopada 2026, baza `cb1ff48`. **Nie jest to zgoda ani aktywacja.** Wykonanie zaczyna się dopiero po zakończeniu obecnego R-04d i uzyskaniu konkretnej zgody na gotowy zakres. Aktualizacja29listopada: R-04d zakończony — rzeczywiste odnowienie, usunięcie/revoke, odłączenie dostępu i cleanup zaliczone ([dowód](evidence/lifecycle-real-24h-renewal-and-closure.json)). Ta następna próba nadal nie ma zgody ani aktywacji. Przed przygotowaniem jej zapisu trzeba uwzględnić zachowane metadane poprzedniego checkpointu w SQLite; usunięcie rekordu CloudKit nie resetuje tej historii.
 
 ## Cel i kolejność
 
