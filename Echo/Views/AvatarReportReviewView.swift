@@ -138,15 +138,12 @@ struct AvatarReportReviewView: View {
                                 }
                                 Section("Decyzja") {
                                     Button("Odrzuć zgłoszenie") {
-                                        confirmation = .decision(
-                                            .init(presentation: presentation, verdict: .dismiss))
+                                        prepareConfirmation(.dismiss, presentation: presentation)
                                     }
                                     .disabled(!host.canDecide).accessibilityIdentifier(
                                         "avatar.report.review.dismiss")
                                     Button("Ukryj zdjęcie", role: .destructive) {
-                                        confirmation = .decision(
-                                            .init(
-                                                presentation: presentation, verdict: .hidePhoto))
+                                        prepareConfirmation(.hidePhoto, presentation: presentation)
                                     }
                                     .disabled(!host.canHidePhoto).accessibilityIdentifier(
                                         "avatar.report.review.hide")
@@ -324,6 +321,17 @@ struct AvatarReportReviewView: View {
                 self.error = "Nie udało się odczytać zgłoszeń. Spróbuj ponownie."
             } else {
                 self.error = error.localizedDescription
+            }
+        }
+    }
+    private func prepareConfirmation(
+        _ verdict: GatewayAvatarReportReviewVerdict, presentation: GatewayAvatarReportReviewPresentation
+    ) {
+        Task {
+            await run {
+                let fresh = try await host.prepareConfirmation(for: presentation)
+                guard scenePhase == .active, isCurrent(), host.presentation == fresh else { return }
+                confirmation = .decision(.init(presentation: fresh, verdict: verdict))
             }
         }
     }

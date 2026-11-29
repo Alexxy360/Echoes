@@ -118,24 +118,43 @@ public enum GatewayAvatarEditorAction: Sendable {
     fileprivate func canConfirm(_ handle: GatewayAvatarOwnerPreviewPresentation, id: UUID) -> Bool {
         presentation(id) == handle && ownerPreview?.canConfirm(handle) == true
     }
+    private func readPreview(_ session: GatewayAvatarEditorSession) async throws {
+        guard canLoadPreview(session.id), let selected = selectedApproved(session.id), let ownerPreview
+        else { throw GatewayAvatarOwnerPreviewHostFailure.displayRequired }
+        let token = try begin(session.id)
+        defer { finish(token) }
+        cancelWork = { ownerPreview.invalidate() }
+        let sessionID = session.id
+        try ownerPreview.open { [weak self] in
+            guard let self else { return false }
+            return self.current(sessionID) && self.selectedApproved(sessionID) == selected
+                && !self.controller.isBusy
+        }
+        try await ownerPreview.load(selected)
+        try check(session.id)
+    }
     fileprivate func loadPreview(_ session: GatewayAvatarEditorSession) async {
+        do { try await readPreview(session) } catch { session.fail(error) }
+    }
+    fileprivate func preparePublicationConfirmation(
+        _ handle: GatewayAvatarOwnerPreviewPresentation, session: GatewayAvatarEditorSession
+    ) async -> GatewayAvatarOwnerPreviewPresentation? {
         do {
-            guard canLoadPreview(session.id), let selected = selectedApproved(session.id), let ownerPreview
-            else {
-                throw GatewayAvatarOwnerPreviewHostFailure.displayRequired
-            }
-            let token = try begin(session.id)
-            defer { finish(token) }
-            cancelWork = { ownerPreview.invalidate() }
-            let sessionID = session.id
-            try ownerPreview.open { [weak self] in
-                guard let self else { return false }
-                return self.current(sessionID) && self.selectedApproved(sessionID) == selected
-                    && !self.controller.isBusy
-            }
-            try await ownerPreview.load(selected)
+            guard canConfirm(handle, id: session.id), let selected = selectedApproved(session.id),
+                let expected = ownerPreview?.manifest(for: handle)
+            else { throw GatewayAvatarOwnerPreviewHostFailure.displayRequired }
+            // The confirmation uses a new authorized read with the same ordinary 30-second
+            // limit. The old acknowledgement cannot authorize the new presentation.
+            try await readPreview(session)
             try check(session.id)
-        } catch { session.fail(error) }
+            guard selectedApproved(session.id) == selected, let fresh = presentation(session.id),
+                fresh != handle, ownerPreview?.manifest(for: fresh) == expected
+            else { throw GatewayAvatarMutationFailure.stale }
+            return fresh
+        } catch {
+            session.fail(error)
+            return nil
+        }
     }
     fileprivate func confirmPublication(
         _ handle: GatewayAvatarOwnerPreviewPresentation, session: GatewayAvatarEditorSession
@@ -327,6 +346,11 @@ private struct AvatarEditorDraft: Sendable {
     }
     public func setForeground(_ active: Bool) { host.setForeground(active, id: id) }
     public func loadPublicationPreview() async { await host.loadPreview(self) }
+    public func preparePublicationConfirmation(_ handle: GatewayAvatarOwnerPreviewPresentation) async
+        -> GatewayAvatarOwnerPreviewPresentation?
+    {
+        await host.preparePublicationConfirmation(handle, session: self)
+    }
     public func confirmPublication(_ handle: GatewayAvatarOwnerPreviewPresentation) async {
         await host.confirmPublication(handle, session: self)
     }

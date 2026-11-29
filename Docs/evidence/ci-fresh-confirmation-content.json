@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "baseCommit": "2aa9ff37dde8660578a34c00768c2a103df19f10",
+  "scope": "Local synthetic providers only. No Cloudflare or CloudKit changes, no phone launch/reinstall, no real account authentication.",
+  "ci140": {
+    "run": {
+      "id": 46244950411,
+      "run_number": 140,
+      "head_sha": "cb1ff4882d9b4078d72fd907351da999719419f8",
+      "status": "completed",
+      "conclusion": "failure",
+      "updated_at": "2026-11-29T09:42:13Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46244950411"
+    },
+    "jobs": [
+      {
+        "name": "ios-unit",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-29T08:56:23Z",
+        "completed_at": "2026-11-29T08:59:23Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46244950411/job/141289877271"
+      },
+      {
+        "name": "iOS UI (0)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-29T08:56:23Z",
+        "completed_at": "2026-11-29T09:19:49Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46244950411/job/141289877449"
+      },
+      {
+        "name": "iOS UI (1)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-11-29T08:56:23Z",
+        "completed_at": "2026-11-29T09:32:31Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46244950411/job/141289877469"
+      },
+      {
+        "name": "iOS UI (6)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-11-29T08:59:25Z",
+        "completed_at": "2026-11-29T09:21:51Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46244950411/job/141289877478"
+      },
+      {
+        "name": "iOS UI (5)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-11-29T08:56:23Z",
+        "completed_at": "2026-11-29T09:25:25Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46244950411/job/141289877512"
+      },
+      {
+        "name": "backend",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-29T08:56:22Z",
+        "completed_at": "2026-11-29T08:57:52Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46244950411/job/141289877515"
+      },
+      {
+        "name": "iOS UI (4)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-11-29T08:56:23Z",
+        "completed_at": "2026-11-29T09:30:38Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46244950411/job/141289877527"
+      },
+      {
+        "name": "iOS UI (3)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-11-29T09:21:53Z",
+        "completed_at": "2026-11-29T09:42:08Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46244950411/job/141289877538"
+      },
+      {
+        "name": "iOS UI (2)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-29T09:19:51Z",
+        "completed_at": "2026-11-29T09:34:28Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46244950411/job/141289877544"
+      },
+      {
+        "name": "ios-release",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-29T09:25:27Z",
+        "completed_at": "2026-11-29T09:27:29Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46244950411/job/141289877545"
+      },
+      {
+        "name": "ios",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-11-29T09:42:10Z",
+        "completed_at": "2026-11-29T09:42:13Z",
+        "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46244950411/job/141301679627"
+      }
+    ],
+    "environment": {
+      "local": "iPhone 17 Pro / iOS 26.1",
+      "remote": "iPhone 17 Pro / iOS 26.4"
+    },
+    "allElevenTerminal": true,
+    "allPassed": false
+  },
+  "consumerPhotoReport": {
+    "initialFullClass": {
+      "ui": {
+        "exitCode": 65,
+        "elapsedSeconds": 368.8,
+        "log": "/private/tmp/echoes-report-explicit-current-refresh-ui.log",
+        "logSHA256": "8e27cb0ab8daee661932d0129541dc2ff15a0d1559c8c2e2d4c7b9e48dec8429"
+      }
+    },
+    "result": "6 of 7 initially passed; failure after Back read a virtualized reason field without revealing it. Corrected three affected methods passed, not a single full-class 7/7 rerun.",
+    "correctedFocusedRun": {
+      "ui": {
+        "exitCode": 0,
+        "elapsedSeconds": 168.8,
+        "log": "/private/tmp/echoes-report-current-refresh-reason-visibility-ui.log",
+        "logSHA256": "db446948f29d10417b71fa05fe74ea5c54bafe24e4f97297dbfe236e8e7298e7"
+      },
+      "release": {
+        "exitCode": 0,
+        "elapsedSeconds": 12.2,
+        "log": "/private/tmp/echoes-report-current-refresh-reason-visibility-release.log",
+        "logSHA256": "53ccebcd06eb234f04f3fce5973d6ce000bc4c7af8b985f31c6c8718d1b85081"
+      }
+    },
+    "methods": [
+      {
+        "class": "GatewayAvatarReportUITests",
+        "method": "testActualProfilePhotoRequiresReasonAndConfirmationBeforeOneSubmissionAndAck",
+        "result": "passed",
+        "seconds": 48.328
+      },
+      {
+        "class": "GatewayAvatarReportUITests",
+        "method": "testExpiredPhotoPreservesReasonAndExplicitFreshReadRequiresNewDisplayBeforeConfirmation",
+        "result": "passed",
+        "seconds": 52.439
+      },
+      {
+        "class": "GatewayAvatarReportUITests",
+        "method": "testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting",
+        "result": "passed",
+        "seconds": 55.821
+      }
+    ]
+  },
+  "newUnitTests": {
+    "reportedFunctions": 8,
+    "argumentCases": 24,
+    "result": {
+      "exitCode": 0,
+      "elapsedSeconds": 9.1,
+      "log": "/private/tmp/echoes-confirmation-reread-unit.log",
+      "logSHA256": "8b4b6c810f68c9322969ca1ab913fc5cbca53b893cd5e048aac7401c69220028"
+    },
+    "coverage": [
+      "no reread before initial display ACK",
+      "new content handle cannot reuse old ACK",
+      "changed reason, message, server hash or photo target cannot open confirmation",
+      "late account, parent, background and cancellation cannot restore a confirmation",
+      "owner reread uses current immutable selection and manifest",
+      "no publication before fresh actual display ACK"
+    ]
+  },
+  "fullCloudKitPackage": {
+    "result": {
+      "exitCode": 0,
+      "elapsedSeconds": 42.5,
+      "logSHA256": "52b26ced2bbdee3f4b65e21b3a5d729d643cb82938055e670dd3748716af8a12"
+    },
+    "reportedTests": 851,
+    "reportedHardwareSkips": 2,
+    "failures": 0,
+    "skipped": [
+      "avatarUploadJournalPhysicalFileProtectionIsComplete",
+      "avatarDiskCachePhysicalFileProtectionIsComplete"
+    ]
+  },
+  "firstCombinedUI": {
+    "result": {
+      "exitCode": 65,
+      "elapsedSeconds": 289.4,
+      "log": "/private/tmp/echoes-confirmation-reread-ui.log",
+      "logSHA256": "1529441842a3b7de084d963a9d6521d85e250058c79d1ee59ddc7fbfcb92ba8d"
+    },
+    "methods": [
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testApprovedImageExpiresInConfirmationAndRequiresNewExplicitPreview",
+        "result": "failed",
+        "seconds": 10.202
+      },
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testExistingApprovedPublicationConfirmationSupportsLargestAccessibilityText",
+        "result": "failed",
+        "seconds": 8.97
+      },
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testExpiryClosesConfirmationAndRequiresFreshMaterial",
+        "result": "passed",
+        "seconds": 29.092
+      },
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testHideRequiresMaterialAndSeparateCancelableConfirmation",
+        "result": "passed",
+        "seconds": 27.313
+      },
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+        "result": "passed",
+        "seconds": 75.309
+      },
+      {
+        "class": "GatewayReportReviewUITests",
+        "method": "testExpiryClosesConfirmationAndRequiresFreshMaterial",
+        "result": "passed",
+        "seconds": 26.635
+      },
+      {
+        "class": "GatewayReportReviewUITests",
+        "method": "testHideRequiresMaterialAndSeparateCancelableConfirmation",
+        "result": "passed",
+        "seconds": 21.479
+      },
+      {
+        "class": "GatewayReportReviewUITests",
+        "method": "testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+        "result": "passed",
+        "seconds": 55.011
+      }
+    ],
+    "failures": "Two owner methods stopped in Settings because the new helper assumed the editor Form already existed. Six report-moderation methods passed. No production relaxation was made."
+  },
+  "viewportFollowupUI": {
+    "result": {
+      "exitCode": 65,
+      "elapsedSeconds": 325.4,
+      "log": "/private/tmp/echoes-confirmation-viewport-followup-ui.log",
+      "logSHA256": "7c69abb46be50300254b9d75aba60b5b72e5d8b6e18fd164e8dabea5f324ad82"
+    },
+    "methods": [
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testApprovedImageExpiresInConfirmationAndRequiresNewExplicitPreview",
+        "result": "passed",
+        "seconds": 71.032
+      },
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testExistingApprovedPublicationConfirmationSupportsLargestAccessibilityText",
+        "result": "passed",
+        "seconds": 100.024
+      },
+      {
+        "class": "GatewayAvatarReviewUITests",
+        "method": "testApprovalRequiresRenderedImageAndExplicitConfirmation",
+        "result": "passed",
+        "seconds": 20.139
+      },
+      {
+        "class": "GatewayAvatarReviewUITests",
+        "method": "testClosureConfirmationLargestTextAndBackgroundCannotDispatch",
+        "result": "failed",
+        "seconds": 78.741
+      },
+      {
+        "class": "GatewayAvatarReviewUITests",
+        "method": "testExpiryClosesPendingConfirmationAndRequiresNewImage",
+        "result": "passed",
+        "seconds": 25.169
+      }
+    ],
+    "remainingFailure": "Largest-text photo approval test alternated oversized scroll gestures over an offscreen button while the image was still valid. Four assertions belong to one failed method; bounded proportional gestures fix the helper."
+  },
+  "correctedReviewUI": {
+    "result": {
+      "exitCode": 0,
+      "elapsedSeconds": 111.8,
+      "log": "/private/tmp/echoes-confirmation-review-scroll-ui.log",
+      "logSHA256": "8b4bcfb70e273ca7f396c331c45c581405a903041dad9a7879e1a1ee6123015d"
+    },
+    "methods": [
+      {
+        "class": "GatewayAvatarReviewUITests",
+        "method": "testApprovalRequiresRenderedImageAndExplicitConfirmation",
+        "result": "passed",
+        "seconds": 20.42
+      },
+      {
+        "class": "GatewayAvatarReviewUITests",
+        "method": "testClosureConfirmationLargestTextAndBackgroundCannotDispatch",
+        "result": "passed",
+        "seconds": 53.299
+      },
+      {
+        "class": "GatewayAvatarReviewUITests",
+        "method": "testExpiryClosesPendingConfirmationAndRequiresNewImage",
+        "result": "passed",
+        "seconds": 25.453
+      }
+    ]
+  },
+  "release": {
+    "exitCode": 0,
+    "elapsedSeconds": 29.4,
+    "log": "/private/tmp/echoes-confirmation-review-scroll-release.log",
+    "logSHA256": "6436e5535dba010b7e47a1351114701f7230760da8155c75bfd358c0c89c1767"
+  },
+  "visualQA": {
+    "observed": "Both largest-text confirmation screenshots were opened and inspected: complete actionable Confirm/Cancel controls; count remains zero before decision. Images intentionally scroll above the end-of-material screenshot. XCTest separately required image visibility first.",
+    "screenshots": {
+      "Docs/evidence/report-confirmation-largest-text.png": "89f098df44292a056961592e0f6339abc91119f7bbd52b6395cb57c14b995b9e",
+      "Docs/evidence/photo-report-confirmation-largest-text.png": "5d6f6878a545f38870483a781234c9e3025d7536e173245bbea3df8a9780a407"
+    }
+  },
+  "unchangedSecurity": {
+    "ownerPreviewMaximumSeconds": 30,
+    "reportedPhotoPreviewMaximumSeconds": 30,
+    "moderationReceiptMaximumSeconds": 90,
+    "serverDecisionAndJournalRulesUnchanged": true,
+    "newDecisionsAutomaticallyDispatched": false,
+    "unseenFreshMaterialAuthorizedByOldACK": false
+  },
+  "fixtureExpiry": "Only synthetic report fixtures: first inspection 90s, second/confirmation inspection 12s. Real clocks and production receipt limits unchanged.",
+  "finalNewUnitTestsAfterFormatting": {
+    "exitCode": 0,
+    "elapsedSeconds": 9.3,
+    "logSHA256": "fd1a1cfd864a020a9038aa5b483d13b200f323b6f25acbfa80605fb958ed0357"
+  },
+  "sourceChecks": {
+    "uiClasses": 15,
+    "uiMethods": 104,
+    "ciContractTestsPassed": 10,
+    "strictSwiftFormatFilesPassed": 19
+  },
+  "sourceSHA256": {
+    "Echo/Services/AvatarReportReviewPreviewFixture.swift": "65593b86d7f184845212fe7f4b972b4b612a88a903fc306d23f9322ef936705a",
+    "Echo/Services/ReportReviewPreviewFixture.swift": "25183ecfef09f4dacadb06c16badaa0fd20f8b680e031434fb1ec77c43f1b633",
+    "Echo/Views/AvatarEditorActionsSection.swift": "dac7c0e9a24721e2dd9094313e5e8f8b589e04d3e3a67703f1c831802833318f",
+    "Echo/Views/AvatarReportReviewConfirmationView.swift": "50641daad19fbc9a0d4faf57490b9da056b2cbf981d634b9ba0111099b10eb5b",
+    "Echo/Views/AvatarReportReviewView.swift": "3c16b423b014a942ffb2db49af604570efdbd76c29239664288e041e4683477e",
+    "Echo/Views/AvatarReportView.swift": "d8de36a3d5cfebe33df1652c55df35679b9e54ad704e420f9994a1b69717fb56",
+    "Echo/Views/AvatarReviewView.swift": "f88d1f74ce18ed1c20ff843f4356f9bf1a54756eb52146f303dec4cdcdd519fc",
+    "Echo/Views/ReportReviewConfirmationView.swift": "f4f8f6d1c2945046da819f873a0549e067d59c3a94084cdd4950bda7ae47281c",
+    "Echo/Views/ReportReviewView.swift": "cb5b64e10de75faf54c9459941265b4c62dfc4a00160db25edf5372c0353c884",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarEditor.swift": "1f9b135d16312283fb293795e6e1eeaaa135c65d246cb640f08eb92f736f716c",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarOwnerPreviewHost.swift": "304035fdce7834d123610de1774b6922c45852cfbaa04b05a9513936202fd924",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarReportReviewHost.swift": "a66af76997188ad9b7e25a7e42ec7a9086561e7386cd1bf70310698e219f889c",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayReportReviewHost.swift": "a3787b400bbadb504ed66fc3454cdfb545b2493f81a248f3ad86ee40c2202a56",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayAvatarEditorTests.swift": "766576d394faa19938df62b3283864283960a208a8d4afedb590e1b329f4748b",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayAvatarReportReviewHostTests.swift": "58cbe425587152beaf2cab2978bbee0d1eb782051edf015a2bbb67bfa034e5be",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayReportReviewHostTests.swift": "47ca80dbef6c42ce07d9c0b75a2d12cee730eaeec79c8cffe806233e0872d6f9",
+    "EchoesUITests/GatewayAvatarEditorUITests.swift": "4359583fa7dc15d00ffe3627482c6fa33cc9c1a231bbf40507167dd10d20572f",
+    "EchoesUITests/GatewayAvatarReportUITests.swift": "b453415adefee6048fd4ebfd7ec077950f598d333d208a4c447c452ae8237fc3",
+    "EchoesUITests/GatewayAvatarReviewUITests.swift": "18840ebe51238d445ceebc491b447adf9eb32a9a7fe1fddf65c4633de6ac0f81"
+  },
+  "limitations": [
+    "Local iOS 26.1 is not remote iOS 26.4 acceptance.",
+    "All 15 UI classes / 104 existing methods remain; only selected methods rerun locally.",
+    "Two physical data-protection tests remain unaccepted.",
+    "Live OAuth 24-hour trial, hosted community flow, two ordinary accounts and TestFlight gates remain open."
+  ],
+  "serverRereadContractReview": {
+    "checkedSources": {
+      "gateway/src/avatar-report-review-state.mjs": "845a4598529e83bbb9d67e46d03c446a513b0b3ca7787986ed6bb2c8911ca4fe",
+      "gateway/src/community-report-review-state.mjs": "b511564b6df6d39848e101b55eb0b3303379d95600c48e286289ecc4f2a066f8",
+      "gateway/src/gateway-limits.mjs": "ed24a85e7c41fa8eadb99babd843db766876c4760d85550ba8ab30b4a553bc30"
+    },
+    "reportInspectionLimitPerReviewerPerMinute": 10,
+    "ownerFullImageReadLimitPerAccountPerMinute": 4,
+    "effect": "A second explicit inspection replaces the previous server receipt and consumes a separate existing budget slot. One normal owner publication uses two preview reads before its confirmation, plus any separately authorized published-image read. Limits are not raised; repeated cancellation may require waiting. Real hosted acceptance remains required.",
+    "existingReceiptReplacementAndBudgetTests": {
+      "exitCode": 0,
+      "elapsedSeconds": 0.4,
+      "logSHA256": "55972e58fc6c532d755887a61f995495a6733a25206ed4aace203848a97f5c26"
+    },
+    "focusedTestsPassed": 2
+  }
+}

@@ -80,3 +80,39 @@ Następny krok to ograniczony komunikat **wyłącznie przy błędzie**: czas od 
 Po odebraniu adnotacji grup UI1 i UI5 w #139 rozszerzono ten sam komunikat wyłącznie na konkretne błędy edytora (brak zatwierdzonego obrazu) i panelu zdjęć (brak materiału/nawigacji). Wspólny helper jest tylko w target UI testów; nie zmienia projektu ani produktu. Zniknięcie ekranu powoduje jawny XCTFail z kontekstem przed pobraniem nieistniejącej ramki; obecny obraz nadal musi spełnić oryginalne asercje widoczności. Nie uznajemy tej diagnostyki za naprawę błędów zdalnych.
 
 Weryfikacja: trzy pierwsze metody po pierwotnej zmianie komunikatów ponownie 3 z 3 poprawne (133,8 s). Po rozszerzeniu i wspólnym helperze cztery pozostałe metody z adnotacji 4 z 4 poprawne (271,2 s), unsigned Release BUILD SUCCEEDED (31,2 s), strict swift-format nowego pliku poprawny. Wszystkie 15 klas / 104 metody zachowane, bez retry, zmian TTL lub progów. Lokalny iOS 26.1 nadal nie zastępuje zdalnego 26.4. Ostatnia grupa #139 jeszcze trwa; commit/push następują zgodnie z kolejnością zachowania jego wyniku.
+
+## Potwierdzone wygasanie zdjęcia w #140 — 29 listopada
+
+Adnotacje UI6 mają teraz rzeczywisty stan: przy `avatar.report.next` po 67 s i `avatar.report.confirm` po 83 s widoczne jest `avatar.report.expired`, przycisk Dalej jest disabled, a odświeżenie enabled. Przy dużym tekście po 103 s potwierdzenie już nie istnieje i dostępne jest odświeżenie. Host chroni obraz rzeczywistym terminem 30 s; nie jest to nieznana przyczyna lub dowód, że aplikacja powinna przyjąć przeterminowane zgłoszenie.
+
+Następny spójny krok:
+
+1. Udostępnić istniejące jawne odświeżenie także podczas ważności zdjęcia w formularzu. Pozwala to po napisaniu powodu ponownie obejrzeć aktualny podgląd przed decyzją. Zachować dotychczasową akcję hosta, autoryzację, wyczyszczenie starego materiału i wymóg wyświetlenia nowego; żadnego automatycznego pobierania ani wysłania.
+2. W scenariuszach pisania powodu wykonać jeden jawny odczyt przed wejściem w potwierdzenie. Sprawdzić zachowanie wpisanego powodu i faktyczne potwierdzenie wyświetlenia zdjęcia; po anulowaniu powtórzyć jawny wybór przed drugim potwierdzeniem. Nie dodawać pętli ponowień wysyłki. Test wygaśnięcia nadal ma czekać na prawdziwy termin i wymagać disabled przed odświeżeniem.
+3. Sprawdzić całą siedmiometodową klasę zgłoszeń na istniejącym symulatorze, zbudować Release, zapisać wynik i dopiero potem po zakończeniu #140 wykonać spójny push. Inne błędy UI1/UI4/UI5 rozpatrywać według ich własnych adnotacji.
+
+Nie wydłużać produkcyjnych 30 s ani nie zamrażać zegarów, żeby scenariusz przeszedł. To poprawa jawnej ścieżki użytkownika po dłuższym pisaniu, wykorzystana także przez test.
+
+
+## Osobny odczyt przed potwierdzeniem — 29 listopada
+
+#140 (`cb1ff48`) zakończył wszystkie 11 zadań. Backend, unit, Release oraz UI0/UI2 przeszły; UI1 przekroczył limit zadania, UI3/UI4/UI5/UI6 i agregat nie przeszły. Wynik zachowano przed następnym push. Nie uznajemy wcześniejszych lokalnych przejść za zaliczenie zdalnego iOS 26.4.
+
+Dla formularza zgłaszania zdjęcia pierwszy pełny przebieg po dodaniu jawnego odświeżenia dał 6 z 7 metod poprawnych. Pozostała metoda przy największym tekście wróciła z potwierdzenia, a test próbował odczytać pole powodu poza widokiem. Odczyt poprzedzono przewinięciem. Trzy dotknięte metody ponownie przeszły (156,6 s samej klasy, 168,8 s wywołania), unsigned Release także (12,2 s). Nie opisujemy tego jako jednego pełnego przebiegu 7 z 7.
+
+W moderacji zgłoszeń ekran materiału i oddzielne potwierdzenie korzystały z jednego 90-sekundowego odczytu; zdalny długi materiał zakończył się po 101 s z jawnym stanem wygaśnięcia. W edytorze autora jeden 30-sekundowy podgląd obejmował oba ekrany. Nowy jawny wybór decyzji/publikacji ponownie odczytuje materiał z istniejącego API, porównuje jego niezmienność i tworzy nowy uchwyt potwierdzenia. Nie wydłuża starego receipt, nie ponawia wysyłki i nie podejmuje decyzji. Niezmienione pozostają produkcyjne 30/90 s oraz kontrole serwera.
+
+Porównanie zdjęcia obejmuje wersję, generację/cel i manifest; w zgłoszeniu także powód oraz hash serwera. Porównanie wiadomości obejmuje identyfikator, powód, autora, nazwę, tekst i daty, także gdy odpowiedź błędnie zachowuje stary hash serwera. Przez await przechodzą wyłącznie skróty i metadane, bez kopii pikseli lub tekstu w stanie widoku. Zmieniony materiał pozostaje do ponownego przeczytania w głównym ekranie, bez automatycznego otwarcia decyzji. Nowy uchwyt wymaga własnego wyświetlenia; poprzednie potwierdzenie widoczności nie wystarcza. Kontrola zmiany konta/ekranu/tła i anulowania nadal odrzuca spóźnione odpowiedzi.
+
+Scenariusz syntetycznego wygaśnięcia zgłoszenia otrzymuje krótki 12-sekundowy receipt przy drugim odczycie, przeznaczonym do potwierdzenia. Pierwszy odczyt ma zwykłe 90 s. Wcześniej 12 s zużywało się już podczas docierania do pierwszych przycisków, zamiast testować wygaśnięcie otwartego potwierdzenia. Nie zmieniamy zegara ani długości receipt w aplikacji produkcyjnej.
+
+
+W trakcie przeglądu oceny nowych zdjęć znaleziono też potwierdzenie wyświetlenia uruchamiane już przy utworzeniu widoku obrazu. Zastąpiono je warunkiem widoczności obrazu w przewijanym ekranie (ten sam próg 0,9 jak w podglądzie autora), aktywną sceną i aktualnym uchwytem. W testach obrazy jako elementy nieinteraktywne wymagają dodatniej, w pełni widocznej ramki, bez pytania o punkt do stuknięcia. Przyciski zachowują kontrolę hittable, sprawdzaną po odsłonięciu całej ramki. Helper edytora uwzględnia także ekran ustawień poprzedzający formularz.
+
+Pełny pakiet EchoesCloudKit po zmianach: 851 testów raportowanych, 2 jawne pominięcia ochrony plików wymagające fizycznego iOS, 0 błędów (42,5 s wywołania). Pierwsza regresja 94 testów ujawniła starszy test potwierdzający nowy tekst bez jego odczytu; dodano odczyt materiału przed nowym ACK, zachowując odrzucenie starego uchwytu i wygasanie. Osiem nowych testów obejmuje 24 warianty: własne ACK nowego materiału, brak wysyłki przed nim, zmianę treści także przy niezmienionym hashu serwera, zmianę konta/ekranu, tło, anulowanie i błędną odpowiedź podglądu autora. Początkowe błędy kompilacji nowych asercji i niespójnej tożsamości lokalnego fixture poprawiono przed tym odbiorem; nie zaliczamy odrzuconych uruchomień.
+
+
+Końcowy lokalny odbiór tego etapu: 6 wybranych metod moderacji zgłoszeń poprawnych (w tym oba rzeczywiste wygaśnięcia i oba długie materiały AX XXXL); po korekcie helpera 2 metody edytora poprawne; po poprawieniu zbyt dużego gestu wszystkie 3 metody oceny zdjęć ponownie poprawne, unsigned Release poprawny. Pierwszego wywołania 8 metod nie zaliczamy w całości: 2 błędy helpera odtworzono i poprawiono, zamiast wydłużać deadline lub ponawiać wysyłkę. Drugie wywołanie: 4 z 5 metod poprawne, ostatnia przechodziła naprzemiennie zbyt dużym gestem nad przyciskiem. Po ograniczeniu gestu powtórzono cały trzytestowy wybór panelu oceny, bez zmiany zegarów. Zachowano wszystkie 15 klas i 104 metody; kontrakty skryptu 10 z 10. [Dowód, rzeczywiste czasy i obrazy](evidence/ci-fresh-confirmation-content.json).
+
+
+Sprawdzono zgodność dodatkowego odczytu z istniejącym serwerem: `reserve` zastępuje poprzedni receipt tego operatora. Dwa istniejące testy zastępowania/wygaśnięcia i limitu inspekcji przeszły na Node 22 (0,4 s, 0 skipów). Limit nadal wynosi 10 inspekcji zgłoszeń/operatora/min. Pełne obrazy autora mają wspólny istniejący limit 4 odczytów/konto/min; normalna publikacja zużywa dwa podglądy przed potwierdzeniem. Anulowanie i ponowny wybór zużywają dalsze odczyty, więc mogą wymagać odczekania. Limitów nie podniesiono; ten koszt i faktyczny hosting nadal podlegają R-06/R-07.

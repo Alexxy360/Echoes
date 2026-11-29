@@ -48,11 +48,13 @@ import XCTest
         button.tap()
     }
     private func failureState(_ app: XCUIApplication) -> String {
-        UIFailureContext.describe(app, since: launchedAt, ids: [
-            "avatar.report.next", "avatar.report.expired", "avatar.report.refresh",
-            "avatar.report.displayStatus", "avatar.report.reason", "avatar.report.busy",
-            "avatar.report.error", "avatar.report.pending", "avatar.report.confirmation.reason",
-        ])
+        UIFailureContext.describe(
+            app, since: launchedAt,
+            ids: [
+                "avatar.report.next", "avatar.report.expired", "avatar.report.refresh",
+                "avatar.report.displayStatus", "avatar.report.reason", "avatar.report.busy",
+                "avatar.report.error", "avatar.report.pending", "avatar.report.confirmation.reason",
+            ])
     }
     private func open(_ app: XCUIApplication) throws {
         let profile = app.buttons["map.profile.22222222-2222-4222-8222-222222222222"]
@@ -62,6 +64,9 @@ import XCTest
         XCTAssertTrue(button.waitForExistence(timeout: 15))
         button.tap()
         XCTAssertTrue(item(app, "avatar.report.form").waitForExistence(timeout: 12))
+        try waitForDisplayedPhoto(app)
+    }
+    private func waitForDisplayedPhoto(_ app: XCUIApplication) throws {
         XCTAssertTrue(
             item(app, "avatar.report.photo").waitForExistence(timeout: 12),
             String(app.debugDescription.prefix(6500)))
@@ -84,6 +89,18 @@ import XCTest
         if app.buttons["avatar.report.keyboard.hide"].exists {
             app.buttons["avatar.report.keyboard.hide"].tap()
         }
+    }
+    private func refreshDisplayedPhoto(_ app: XCUIApplication) throws {
+        let expected = "Nieodpowiednie zdjęcie"
+        XCTAssertEqual(reveal(app, "avatar.report.reason").value as? String, expected)
+        let refresh = reveal(app, "avatar.report.refresh")
+        guard refresh.exists, refresh.isHittable, refresh.isEnabled else {
+            XCTFail("Jawne odświeżenie jest niedostępne; " + failureState(app))
+            throw FlowError.missing("avatar.report.refresh")
+        }
+        refresh.tap()
+        try waitForDisplayedPhoto(app)
+        XCTAssertEqual(reveal(app, "avatar.report.reason").value as? String, expected)
     }
     private func attach(_ app: XCUIApplication, _ name: String) {
         let value = XCTAttachment(screenshot: app.screenshot())
@@ -111,13 +128,16 @@ import XCTest
         let value = app()
         defer { cleanup(value) }
         try open(value)
+        XCTAssertTrue(value.buttons["avatar.report.refresh"].exists)
         XCTAssertFalse(value.buttons["avatar.report.next"].isEnabled)
         try enter(value)
+        try refreshDisplayedPhoto(value)
         try tap(value, "avatar.report.next")
         XCTAssertTrue(value.staticTexts["avatar.report.confirmation.reason"].waitForExistence(timeout: 5))
         attach(value, "photo-report-explicit-confirmation")
         try tap(value, "avatar.report.back")
-        XCTAssertEqual(item(value, "avatar.report.reason").value as? String, "Nieodpowiednie zdjęcie")
+        XCTAssertEqual(reveal(value, "avatar.report.reason").value as? String, "Nieodpowiednie zdjęcie")
+        try refreshDisplayedPhoto(value)
         try tap(value, "avatar.report.next")
         try tap(value, "avatar.report.confirm")
         XCTAssertTrue(
@@ -139,6 +159,7 @@ import XCTest
     }
     private func submit(_ value: XCUIApplication) throws {
         try enter(value)
+        try refreshDisplayedPhoto(value)
         try tap(value, "avatar.report.next")
         try tap(value, "avatar.report.confirm")
     }
@@ -219,14 +240,14 @@ import XCTest
         try enter(value)
         value.swipeDown()
         XCTAssertTrue(item(value, "avatar.report.expired").waitForExistence(timeout: 36))
-        XCTAssertEqual(item(value, "avatar.report.reason").value as? String, "Nieodpowiednie zdjęcie")
+        XCTAssertEqual(reveal(value, "avatar.report.reason").value as? String, "Nieodpowiednie zdjęcie")
         XCTAssertFalse(value.buttons["avatar.report.next"].isEnabled)
         try tap(value, "avatar.report.refresh")
         XCTAssertTrue(item(value, "avatar.report.photo").waitForExistence(timeout: 10))
         let ready = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "enabled == true"), object: value.buttons["avatar.report.next"])
         XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 8), .completed)
-        XCTAssertEqual(item(value, "avatar.report.reason").value as? String, "Nieodpowiednie zdjęcie")
+        XCTAssertEqual(reveal(value, "avatar.report.reason").value as? String, "Nieodpowiednie zdjęcie")
         attach(value, "photo-report-draft-after-fresh-protected-read")
         try tap(value, "avatar.report.next")
         XCTAssertTrue(item(value, "avatar.report.confirmation.reason").waitForExistence(timeout: 5))
@@ -236,17 +257,19 @@ import XCTest
         defer { cleanup(value) }
         try open(value)
         try enter(value)
+        try refreshDisplayedPhoto(value)
         try tap(value, "avatar.report.next")
         XCTAssertTrue(reveal(value, "avatar.report.confirmation.reason").exists)
         attach(value, "photo-report-largest-accessibility-text")
         try tap(value, "avatar.report.back")
-        XCTAssertEqual(item(value, "avatar.report.reason").value as? String, "Nieodpowiednie zdjęcie")
+        XCTAssertEqual(reveal(value, "avatar.report.reason").value as? String, "Nieodpowiednie zdjęcie")
     }
     func testBackgroundRemovesPhotoReasonAndConfirmationFromOldDomain() throws {
         let value = app()
         defer { cleanup(value) }
         try open(value)
         try enter(value)
+        try refreshDisplayedPhoto(value)
         try tap(value, "avatar.report.next")
         XCTAssertTrue(item(value, "avatar.report.confirmation.reason").waitForExistence(timeout: 5))
         XCUIDevice.shared.press(.home)

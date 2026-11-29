@@ -88,7 +88,12 @@ struct AvatarReportView: View {
                                         "Podgląd wygasł lub zdjęcie się zmieniło. Wyświetl aktualne zdjęcie przed wysłaniem."
                                     )
                                     .accessibilityIdentifier("avatar.report.expired")
-                                    Button("Wyświetl aktualne zdjęcie") {
+                                }
+                                if !host.isBusy {
+                                    Button(
+                                        host.presentation == nil
+                                            ? "Wyświetl aktualne zdjęcie" : "Odśwież podgląd zdjęcia"
+                                    ) {
                                         run { try await session.refreshPhoto() }
                                     }
                                     .disabled(running != nil).accessibilityIdentifier("avatar.report.refresh")

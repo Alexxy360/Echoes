@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import Observation
 
@@ -78,6 +79,7 @@ public struct GatewayReportReviewResolution: Equatable, Sendable, CustomStringCo
     @ObservationIgnored private var deadlineTask: Task<Void, Never>?
     @ObservationIgnored private var storedPage: Page?
     @ObservationIgnored private var storedInspection: Inspection?
+    @ObservationIgnored private var materialReadID: UUID?
     @ObservationIgnored private var displayID: UUID?
     @ObservationIgnored private var storedPending: GatewayReportReviewJournalEntry?
     @ObservationIgnored private var storedResolution: Resolution?
@@ -175,6 +177,7 @@ public struct GatewayReportReviewResolution: Equatable, Sendable, CustomStringCo
     }
     private func dropPresentation() {
         storedInspection = nil
+        materialReadID = nil
         retiredInspectionID = nil
         displayID = nil
         deadlineTask?.cancel()
@@ -212,6 +215,7 @@ public struct GatewayReportReviewResolution: Equatable, Sendable, CustomStringCo
     }
     public func material(for handle: GatewayReportReviewPresentation) -> GatewayReportReviewMaterial? {
         guard let value = liveInspection(), value.id == handle.id else { return nil }
+        materialReadID = value.id
         return .init(reason: value.value.reason, message: value.value.message)
     }
     public var canHideMessage: Bool {
@@ -219,7 +223,7 @@ public struct GatewayReportReviewResolution: Equatable, Sendable, CustomStringCo
         return canDecide && liveInspection()?.value.message != nil
     }
     public func acknowledgeDisplay(_ handle: GatewayReportReviewPresentation) throws {
-        guard let value = liveInspection(), value.id == handle.id else {
+        guard let value = liveInspection(), value.id == handle.id, materialReadID == value.id else {
             throw GatewayReportReviewHostFailure.displayRequired
         }
         displayID = value.id
@@ -457,6 +461,49 @@ public struct GatewayReportReviewResolution: Equatable, Sendable, CustomStringCo
             self.denied = false
             try self.scheduleExpiry(value)
         }
+    }
+    private struct ConfirmationContent: Equatable {
+        let item: GatewayReportReviewItem
+        let contentHash: String
+        let reasonHash: Data
+        let messageID: String
+        let messageHash: Data?
+    }
+    private func confirmationContent(_ value: GatewayReportReviewInspection) throws -> ConfirmationContent {
+        .init(
+            item: value.receipt.item, contentHash: value.receipt.contentHash,
+            reasonHash: Data(SHA256.hash(data: Data(value.reason.utf8))),
+            messageID: value.messageID,
+            messageHash: try value.message.map { message in
+                Data(
+                    SHA256.hash(
+                        data: try JSONEncoder().encode([
+                            message.authorID, message.name, message.text,
+                            String(message.createdAtMilliseconds), String(message.expiresAtMilliseconds),
+                        ])))
+            })
+    }
+    private func confirmationSource(_ handle: GatewayReportReviewPresentation) throws -> (
+        Context, ConfirmationContent
+    ) {
+        guard let shown = liveInspection(), shown.id == handle.id, displayID == shown.id,
+            storedPending == nil, !denied
+        else { throw GatewayReportReviewHostFailure.displayRequired }
+        return (try bound(), try confirmationContent(shown.value))
+    }
+    /// An explicit second read starts the confirmation's own bounded receipt. The initial
+    /// display acknowledgement never authorizes the newly read material, even if unchanged.
+    /// Only digests and immutable metadata survive the await; text and pixels stay in the host.
+    public func prepareConfirmation(for handle: GatewayReportReviewPresentation) async throws
+        -> GatewayReportReviewPresentation
+    {
+        let (context, expected) = try confirmationSource(handle)
+        try await inspect(expected.item)
+        try check(context)
+        guard let fresh = liveInspection(), try confirmationContent(fresh.value) == expected else {
+            throw GatewayReportReviewFailure.stale
+        }
+        return .init(id: fresh.id)
     }
     public func decide(_ verdict: GatewayReportReviewVerdict, presentation: GatewayReportReviewPresentation)
         async throws

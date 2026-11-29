@@ -17,8 +17,14 @@ struct AvatarEditorActionsSection: View {
                 }
             }
             if session.canPublish, let handle = session.publicationPresentation {
-                Button("Opublikuj zatwierdzone zdjęcie") { requestConfirmation(.publish(handle)) }
-                    .accessibilityIdentifier("avatar.editor.publish")
+                Button("Opublikuj zatwierdzone zdjęcie") {
+                    Task {
+                        if let fresh = await session.preparePublicationConfirmation(handle) {
+                            requestConfirmation(.publish(fresh))
+                        }
+                    }
+                }
+                .accessibilityIdentifier("avatar.editor.publish")
             }
             Button("Wycofaj zdjęcie", role: .destructive) { requestConfirmation(.clear) }
                 .disabled(!session.canClear).accessibilityIdentifier("avatar.editor.clear")

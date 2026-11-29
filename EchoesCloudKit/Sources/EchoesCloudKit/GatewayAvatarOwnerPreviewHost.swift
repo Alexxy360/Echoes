@@ -126,6 +126,11 @@ public struct GatewayAvatarOwnerPreviewPresentation: Hashable, Sendable, CustomS
         guard let value = live(), value.id == handle.id else { return nil }
         return value.value.avatar.image
     }
+    // Metadata stays inside the package; consumers receive only the opaque handle and pixels.
+    func manifest(for handle: GatewayAvatarOwnerPreviewPresentation) -> AvatarManifest? {
+        guard let value = live(), value.id == handle.id else { return nil }
+        return value.value.avatar.manifest
+    }
     public func canConfirm(_ handle: GatewayAvatarOwnerPreviewPresentation) -> Bool {
         guard let value = live(), value.id == handle.id else { return false }
         return displayID == value.id

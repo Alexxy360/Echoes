@@ -44,6 +44,7 @@
         private var createdAt = Int(Date().timeIntervalSince1970 * 1000) - 5000
         private var decisions = 0, applied: [String: [String: String]] = [:]
         private var retirements = 0, retired: [String: [String: String]] = [:]
+        private var inspections = 0
         private var loaded = false, released = false
         private var waiting: [CheckedContinuation<Void, Never>] = []
         init(root: URL, mode: String, stats: ReportReviewPreviewStats) {
@@ -158,6 +159,7 @@
                     }, "after": next,
                 ])
             case .inspect(let item):
+                inspections += 1
                 let long = mode == "long"
                 let reason =
                     long
@@ -184,7 +186,7 @@
                 let reply = try json([
                     "protocolVersion": 1, "schemaVersion": 1, "inspectionID": UUID().uuidString.lowercased(),
                     "inspectionExpiresAt": Int(Date().timeIntervalSince1970 * 1000)
-                        + (mode == "expiry" ? 12_000 : 90_000),
+                        + (mode == "expiry" && inspections > 1 ? 12_000 : 90_000),
                     "contentHash": digest("synthetic-material/" + item.reportID), "reportID": item.reportID,
                     "createdAt": item.createdAtMilliseconds, "expiresAt": item.expiresAtMilliseconds,
                     "reason": reason,

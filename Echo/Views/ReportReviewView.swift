@@ -135,15 +135,12 @@ struct ReportReviewView: View {
                                 }
                                 Section("Decyzja") {
                                     Button("Odrzuć zgłoszenie") {
-                                        confirmation = .decision(
-                                            .init(presentation: presentation, verdict: .dismiss))
+                                        prepareConfirmation(.dismiss, presentation: presentation)
                                     }
                                     .disabled(!host.canDecide).accessibilityIdentifier(
                                         "report.review.dismiss")
                                     Button("Ukryj wiadomość", role: .destructive) {
-                                        confirmation = .decision(
-                                            .init(
-                                                presentation: presentation, verdict: .hideMessage))
+                                        prepareConfirmation(.hideMessage, presentation: presentation)
                                     }
                                     .disabled(!host.canHideMessage).accessibilityIdentifier(
                                         "report.review.hide")
@@ -311,6 +308,17 @@ struct ReportReviewView: View {
                 error as? GatewayReportReviewHostFailure != .superseded
             else { return }
             self.error = error.localizedDescription
+        }
+    }
+    private func prepareConfirmation(
+        _ verdict: GatewayReportReviewVerdict, presentation: GatewayReportReviewPresentation
+    ) {
+        Task {
+            await run {
+                let fresh = try await host.prepareConfirmation(for: presentation)
+                guard scenePhase == .active, isCurrent(), host.presentation == fresh else { return }
+                confirmation = .decision(.init(presentation: fresh, verdict: verdict))
+            }
         }
     }
     private func confirm(_ choice: ReportReviewDecisionChoice) {

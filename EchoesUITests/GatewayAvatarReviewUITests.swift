@@ -21,30 +21,37 @@ import XCTest
         return app
     }
     private func tap(_ app: XCUIApplication, _ id: String) {
-        let button = app.buttons[id]
-        for _ in 0..<9 where !button.exists || !button.isHittable { app.swipeUp() }
+        let button = reveal(app, id, fully: true)
         XCTAssertTrue(button.isHittable, String(app.debugDescription.suffix(5000)))
         wait(button, "enabled == true")
         button.tap()
     }
-    private func reveal(_ app: XCUIApplication, _ id: String, fully: Bool = false) -> XCUIElement {
+    private func reveal(
+        _ app: XCUIApplication, _ id: String, fully: Bool = false, interactive: Bool = true
+    ) -> XCUIElement {
         let target = element(app, id)
         for _ in 0..<16 {
             let title = app.navigationBars["Potwierdzenie"].exists ? "Potwierdzenie" : "Ocena zdjęć"
             let top = app.navigationBars[title].frame.maxY + 8
             let bottom = element(app, "avatar.review.fixture.count").frame.minY - 8
-            if target.exists, target.isHittable,
-                !fully || target.frame.minY >= top && target.frame.maxY <= bottom
+            if target.exists, target.frame.width > 0, target.frame.height > 0,
+                !fully || target.frame.minY >= top && target.frame.maxY <= bottom,
+                !interactive || target.isHittable
             {
                 return target
             }
             let origin = app.coordinate(withNormalizedOffset: .zero)
-            let up = !target.exists || target.frame.maxY > bottom
-            origin.withOffset(.init(dx: app.frame.width / 2, dy: up ? bottom - 20 : top + 20)).press(
+            let center = (top + bottom) / 2
+            let frame = target.exists ? target.frame : nil
+            let delta = frame.map { abs($0.midY - center) }
+            let distance = min(240, (bottom - top) * 0.65, max(60, (delta ?? bottom - top) * 0.7))
+            let up = frame.map { $0.midY > center } ?? true
+            let high = center - distance / 2
+            let low = center + distance / 2
+            origin.withOffset(.init(dx: app.frame.width / 2, dy: up ? low : high)).press(
                 forDuration: 0.03,
-                thenDragTo: origin.withOffset(
-                    .init(dx: app.frame.width / 2, dy: up ? top + 20 : bottom - 20)),
-                withVelocity: XCUIGestureVelocity(rawValue: 1500), thenHoldForDuration: 0)
+                thenDragTo: origin.withOffset(.init(dx: app.frame.width / 2, dy: up ? high : low)),
+                withVelocity: XCUIGestureVelocity(rawValue: 1000), thenHoldForDuration: 0.2)
         }
         XCTFail("Element is not reachable: " + id)
         return target
@@ -55,10 +62,10 @@ import XCTest
     }
     private func image(_ app: XCUIApplication) {
         tap(app, "avatar.review.item.0")
-        let preview = element(app, "avatar.review.image")
-        for _ in 0..<6 where !preview.exists || !preview.isHittable { app.swipeDown() }
-        XCTAssertTrue(preview.waitForExistence(timeout: 10))
-        XCTAssertTrue(preview.isHittable)
+        XCTAssertTrue(element(app, "avatar.review.image").waitForExistence(timeout: 10))
+        let preview = reveal(app, "avatar.review.image", fully: true, interactive: false)
+        XCTAssertTrue(preview.exists)
+        XCTAssertTrue(preview.frame.width > 0 && preview.frame.height > 0)
     }
     private func decide(_ app: XCUIApplication, approve: Bool = true) {
         tap(app, approve ? "avatar.review.approve" : "avatar.review.reject")

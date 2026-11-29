@@ -21,7 +21,21 @@ import XCTest
     }
     private func visibleButton(_ app: XCUIApplication, _ id: String) -> XCUIElement {
         let button = app.buttons[id]
-        for _ in 0..<9 where !button.exists || !button.isHittable { scroll(app, up: true) }
+        for _ in 0..<9 {
+            let confirmation = element(app, "avatar.editor.confirmationContent")
+            let content = confirmation.exists ? confirmation : element(app, "avatar.editor.form")
+            let viewport = content.exists ? content.frame : app.frame
+            let navigation = app.navigationBars.firstMatch
+            let top = max(viewport.minY, navigation.exists ? navigation.frame.maxY : viewport.minY)
+            let bottom = viewport.maxY
+            // Query a tap activation point only after the whole control is in the viewport.
+            if button.exists, button.frame.width > 0, button.frame.height > 0,
+                button.frame.minY >= top, button.frame.maxY <= bottom, button.isHittable
+            {
+                return button
+            }
+            scroll(app, up: !button.exists || button.frame.maxY > bottom)
+        }
         XCTAssertTrue(button.isHittable, String(app.debugDescription.suffix(7000)))
         return button
     }
@@ -123,7 +137,9 @@ import XCTest
                 content.frame.minY,
                 app.navigationBars[confirmation ? "Potwierdzenie" : "Twoje zdjęcie"].frame.maxY)
             let bottom = confirmation ? app.buttons["avatar.editor.confirm"].frame.minY : content.frame.maxY
-            if image.exists && image.isHittable && image.frame.minY >= top && image.frame.maxY <= bottom {
+            if image.exists && image.frame.width > 0 && image.frame.height > 0
+                && image.frame.minY >= top && image.frame.maxY <= bottom
+            {
                 break
             }
             // safeAreaInset buttons overlap the ScrollView's accessibility frame. Keep the
@@ -141,7 +157,7 @@ import XCTest
                 forDuration: 0.05,
                 thenDragTo: origin.withOffset(.init(dx: x, dy: down ? low : high)))
         }
-        guard image.waitForExistence(timeout: 5), image.isHittable else {
+        guard image.waitForExistence(timeout: 5), image.frame.width > 0, image.frame.height > 0 else {
             XCTFail("Approved image is unavailable; " + failureState(app))
             return
         }
@@ -153,11 +169,14 @@ import XCTest
         XCTAssertLessThanOrEqual(image.frame.maxY, bottom)
     }
     private func failureState(_ app: XCUIApplication) -> String {
-        UIFailureContext.describe(app, since: launchedAt, ids: [
-            "avatar.editor.status", "avatar.editor.error", "avatar.editor.approvedPreviewUnavailable",
-            "avatar.editor.approvedImage", "avatar.editor.confirmationContent", "avatar.editor.confirm",
-            "avatar.editor.loadApprovedPreview", "avatar.editor.publish", "avatar.editor.pendingPublication",
-        ])
+        UIFailureContext.describe(
+            app, since: launchedAt,
+            ids: [
+                "avatar.editor.status", "avatar.editor.error", "avatar.editor.approvedPreviewUnavailable",
+                "avatar.editor.approvedImage", "avatar.editor.confirmationContent", "avatar.editor.confirm",
+                "avatar.editor.loadApprovedPreview", "avatar.editor.publish",
+                "avatar.editor.pendingPublication",
+            ])
     }
     private func attach(_ app: XCUIApplication, _ name: String) {
         let value = XCTAttachment(screenshot: app.screenshot())

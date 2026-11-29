@@ -26,10 +26,14 @@ import Testing
     #expect(session.canSubmit)
 }
 
-@MainActor private func editorHost(_ f: OwnerFlowFixture) throws -> GatewayAvatarEditorHost {
+@MainActor private func editorHost(
+    _ f: OwnerFlowFixture, previewAPI: OwnerPreviewHostAPI? = nil, previewClock: OwnerPreviewClock? = nil
+) throws -> GatewayAvatarEditorHost {
     let wire = try OwnerPreviewWireFixture()
-    let clock = OwnerPreviewClock(wire.now)
-    let api = OwnerPreviewHostAPI(fixture: wire, clock: clock, origin: f.configuration.origin.absoluteString)
+    let clock = previewClock ?? OwnerPreviewClock(wire.now)
+    let api =
+        previewAPI
+        ?? OwnerPreviewHostAPI(fixture: wire, clock: clock, origin: f.configuration.origin.absoluteString)
     return try .init(
         controller: f.controller, cloudKit: f.cloudKit, authorization: f.authorization,
         ownerPreview: GatewayAvatarOwnerPreviewHost(
@@ -283,4 +287,71 @@ import Testing
     #expect(fresh.preview == nil && !fresh.consentAccepted && !fresh.canPublish)
     await fresh.perform(.clear)
     #expect(fresh.pendingOperation == nil && fresh.canChoosePhoto)
+}
+
+@Test @MainActor func avatarEditorConfirmationRereadsApprovedPhotoAndRequiresFreshDisplayBeforePublication()
+    async throws
+{
+    let f = try OwnerFlowFixture()
+    defer { f.cleanup() }
+    let wire = try OwnerPreviewWireFixture()
+    let clock = OwnerPreviewClock(wire.now)
+    let api = OwnerPreviewHostAPI(fixture: wire, clock: clock, origin: f.configuration.origin.absoluteString)
+    await f.api.set(try .init(data: JSONSerialization.data(withJSONObject: mutationBody(.approved))))
+    let host = try editorHost(f, previewAPI: api, previewClock: clock)
+    let session = try host.open(isCurrent: { true })
+    session.setForeground(true)
+    await session.perform(.refresh)
+    await session.loadPublicationPreview()
+    let old = try #require(session.publicationPresentation)
+    #expect(await session.preparePublicationConfirmation(old) == nil)
+    #expect(await api.count() == 1)
+    try session.acknowledgePublicationDisplay(old)
+    clock.move(wall: 20_000, monotonic: 20)
+    let fresh = try #require(await session.preparePublicationConfirmation(old))
+    #expect(fresh != old && session.publicationPresentation == fresh)
+    #expect(!session.canConfirmPublication(old) && !session.canConfirmPublication(fresh))
+    #expect(session.publicationImage(for: old) == nil && session.publicationImage(for: fresh) != nil)
+    await session.confirmPublication(fresh)
+    #expect(await f.actions() == ["status"])
+    try session.acknowledgePublicationDisplay(fresh)
+    #expect(session.canConfirmPublication(fresh))
+    await session.confirmPublication(fresh)
+    let finalActions = await f.actions()
+    #expect(finalActions == ["status", "status", "publish"])
+    #expect(session.snapshot?.status == .published)
+    #expect(await api.count() == 2)
+}
+
+@Test(arguments: ["close", "account", "cancel", "provider"])
+@MainActor func avatarEditorConfirmationLateReadCannotPublishOrRestoreOldContext(_ action: String)
+    async throws
+{
+    let f = try OwnerFlowFixture()
+    defer { f.cleanup() }
+    let wire = try OwnerPreviewWireFixture()
+    let clock = OwnerPreviewClock(wire.now)
+    let api = OwnerPreviewHostAPI(fixture: wire, clock: clock, origin: f.configuration.origin.absoluteString)
+    await f.api.set(try .init(data: JSONSerialization.data(withJSONObject: mutationBody(.approved))))
+    let host = try editorHost(f, previewAPI: api, previewClock: clock)
+    let session = try host.open(isCurrent: { true })
+    session.setForeground(true)
+    await session.perform(.refresh)
+    await session.loadPublicationPreview()
+    let old = try #require(session.publicationPresentation)
+    try session.acknowledgePublicationDisplay(old)
+    if action == "provider" { await api.set(wrongSelection: true) }
+    await api.gate.arm()
+    let task = Task { await session.preparePublicationConfirmation(old) }
+    try await api.gate.wait()
+    switch action {
+    case "close": session.close()
+    case "account": try f.authorization.select(UUID().uuidString.lowercased())
+    case "cancel": task.cancel()
+    default: break
+    }
+    await api.gate.release()
+    #expect(await task.value == nil)
+    #expect(session.publicationPresentation == nil && !session.canPublish)
+    #expect(await f.actions() == ["status"])
 }

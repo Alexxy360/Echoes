@@ -33,7 +33,13 @@ struct AvatarReportReviewConfirmationView: View {
                         AvatarReportReviewMaterialView(
                             host: host, presentation: choice.presentation,
                             prefix: "avatar.report.review.confirmation",
-                            viewport: geometry.frame(in: .global), reachedEnd: { reachedEnd = true }
+                            viewport: geometry.frame(in: .global),
+                            reachedEnd: {
+                                do {
+                                    try host.acknowledgeDisplay(choice.presentation)
+                                    reachedEnd = true
+                                } catch { reachedEnd = false }
+                            }
                         ).id(choice.presentation)
                     } else {
                         Text("Zgłoszenie wygasło lub ekran został zamknięty.")

@@ -1,4 +1,5 @@
 import CoreGraphics
+import CryptoKit
 import Foundation
 import Observation
 
@@ -510,6 +511,43 @@ public struct GatewayAvatarReportReviewResolution: Equatable, Sendable, CustomSt
             self.denied = false
             try self.scheduleExpiry(value)
         }
+    }
+    private struct ConfirmationContent: Equatable {
+        let item: GatewayAvatarReportReviewItem
+        let contentHash: String
+        let reasonHash: Data
+        let target: GatewayAvatarReportReviewPhotoTarget?
+        let manifest: AvatarManifest?
+    }
+    private func confirmationContent(_ value: GatewayAvatarReportReviewInspection) throws
+        -> ConfirmationContent
+    {
+        .init(
+            item: value.receipt.item, contentHash: value.receipt.contentHash,
+            reasonHash: Data(SHA256.hash(data: Data(value.reason.utf8))),
+            target: value.receipt.photoTarget, manifest: value.avatar?.manifest)
+    }
+    private func confirmationSource(_ handle: GatewayAvatarReportReviewPresentation) throws -> (
+        Context, ConfirmationContent
+    ) {
+        guard let shown = liveInspection(), shown.id == handle.id, displayID == shown.id,
+            storedPending == nil, !denied
+        else { throw GatewayAvatarReportReviewHostFailure.displayRequired }
+        return (try bound(), try confirmationContent(shown.value))
+    }
+    /// An explicit second read starts the confirmation's own bounded receipt. The initial
+    /// display acknowledgement never authorizes the newly read material, even if unchanged.
+    /// Only digests and immutable metadata survive the await; text and pixels stay in the host.
+    public func prepareConfirmation(for handle: GatewayAvatarReportReviewPresentation) async throws
+        -> GatewayAvatarReportReviewPresentation
+    {
+        let (context, expected) = try confirmationSource(handle)
+        try await inspect(expected.item)
+        try check(context)
+        guard let fresh = liveInspection(), try confirmationContent(fresh.value) == expected else {
+            throw GatewayAvatarReportReviewFailure.stale
+        }
+        return .init(id: fresh.id)
     }
     public func decide(
         _ verdict: GatewayAvatarReportReviewVerdict, presentation: GatewayAvatarReportReviewPresentation

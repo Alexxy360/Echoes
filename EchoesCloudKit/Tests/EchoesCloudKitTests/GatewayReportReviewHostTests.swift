@@ -285,6 +285,7 @@ actor ReportHostAPI: GatewayReportReviewAPI {
     let fresh = try #require(f.host.presentation)
     #expect(old != fresh && f.host.material(for: old) == nil && !f.host.canDecide)
     #expect(throws: GatewayReportReviewHostFailure.displayRequired) { try f.host.acknowledgeDisplay(old) }
+    #expect(f.host.material(for: fresh) != nil)
     try f.host.acknowledgeDisplay(fresh)
     #expect(f.host.canDecide)
     f.clock.move(monotonic: 90)
@@ -617,4 +618,117 @@ func reportReviewHostExplicitCancellationDuringStoragePreservesUnknownIntentAndR
     #expect(f.host.pendingOperation?.phase == .prepared)
     try await f.host.recover()
     #expect(f.host.outcome == .notApplied)
+}
+
+@Test @MainActor func reportReviewConfirmationRereadsBeforeFreshDisplayAndNeverReusesOldAcknowledgement()
+    async throws
+{
+    let f = try ReportHostFixture()
+    let old = try await f.show(acknowledge: false)
+    let before = await f.api.calls
+    await #expect(throws: GatewayReportReviewHostFailure.displayRequired) {
+        _ = try await f.host.prepareConfirmation(for: old)
+    }
+    #expect(await f.api.calls == before)
+    try f.host.acknowledgeDisplay(old)
+    let token = try await f.authorization.communityAccessToken(
+        for: #require(f.authorization.communityAuthorization))
+    let original = try await reportClient(
+        ReportHTTPStub(f.wire.inspection), clock: f.clock, origin: URL(string: f.api.origin)!
+    ).inspect(f.wire.item, token: token)
+    // Reading the first screen consumed 80 seconds. A new, unchanged server inspection
+    // receives its own ordinary 90-second deadline, without extending the old receipt.
+    f.clock.move(wall: 80_000, monotonic: 80)
+    let receipt = GatewayReportReviewReceipt(
+        item: original.receipt.item, inspectionID: UUID().uuidString.lowercased(),
+        contentHash: original.receipt.contentHash,
+        expiresAtMilliseconds: f.wire.now + 170_000,
+        origin: original.receipt.origin, sessionFingerprint: original.receipt.sessionFingerprint,
+        observed: try .init(date: f.clock.date(), uptime: f.clock.up()),
+        messageAvailable: original.receipt.messageAvailable)
+    await f.api.setInspection(
+        .init(
+            receipt: receipt, reason: original.reason, messageID: original.messageID,
+            message: original.message))
+    let fresh = try await f.host.prepareConfirmation(for: old)
+    #expect(fresh != old && f.host.presentation == fresh)
+    #expect(!f.host.canDecide && f.host.pendingOperation == nil)
+    #expect(f.host.material(for: old) == nil)
+    #expect(throws: GatewayReportReviewHostFailure.displayRequired) { try f.host.acknowledgeDisplay(fresh) }
+    #expect(f.host.material(for: fresh) != nil)
+    try f.host.acknowledgeDisplay(fresh)
+    #expect(f.host.canDecide)
+    #expect(await f.api.decisions.isEmpty)
+    try await f.host.decide(.dismiss, presentation: fresh)
+    let decisions = await f.api.decisions
+    #expect(decisions.count == 1 && decisions.first?.receipt == receipt)
+}
+
+@Test(arguments: ["background", "parent", "account", "cancel"])
+@MainActor func reportReviewConfirmationLateReadCannotRestoreChangedScreenOrAccount(_ action: String)
+    async throws
+{
+    let f = try ReportHostFixture()
+    let old = try await f.show()
+    await f.api.pause("inspect")
+    let task = Task { try await f.host.prepareConfirmation(for: old) }
+    try await f.api.gate.wait()
+    switch action {
+    case "background":
+        f.host.setForeground(false)
+        f.host.setForeground(true)
+    case "parent": f.flags.parent = false
+    case "account":
+        try f.authorization.select(reviewModeratorB, apple: "other-apple", cloud: "other-cloud")
+    default: task.cancel()
+    }
+    await f.api.gate.release()
+    do {
+        _ = try await task.value
+        Issue.record("Late confirmation was accepted")
+    } catch {}
+    #expect(f.host.presentation == nil && !f.host.canDecide)
+    #expect(await f.api.decisions.isEmpty)
+}
+
+@Test(arguments: ["reason", "hash", "messageID", "message", "missing"])
+@MainActor func reportReviewConfirmationRejectsChangedContentAndRequiresReadingAgain(_ field: String)
+    async throws
+{
+    let f = try ReportHostFixture()
+    let old = try await f.show()
+    let token = try await f.authorization.communityAccessToken(
+        for: #require(f.authorization.communityAuthorization))
+    let original = try await reportClient(
+        ReportHTTPStub(f.wire.inspection), clock: f.clock, origin: URL(string: f.api.origin)!
+    ).inspect(f.wire.item, token: token)
+    let originalMessage = try #require(original.message)
+    let message = GatewayReportReviewMessage(
+        authorID: originalMessage.authorID, name: originalMessage.name,
+        text: "Changed message with unchanged server hash",
+        createdAtMilliseconds: originalMessage.createdAtMilliseconds,
+        expiresAtMilliseconds: originalMessage.expiresAtMilliseconds)
+    let receipt = GatewayReportReviewReceipt(
+        item: original.receipt.item, inspectionID: UUID().uuidString.lowercased(),
+        contentHash: field == "hash" ? String(repeating: "b", count: 64) : original.receipt.contentHash,
+        expiresAtMilliseconds: original.receipt.expiresAtMilliseconds,
+        origin: original.receipt.origin, sessionFingerprint: original.receipt.sessionFingerprint,
+        observed: original.receipt.observed, messageAvailable: field != "missing")
+    await f.api.setInspection(
+        .init(
+            receipt: receipt,
+            reason: field == "reason" ? "Changed reason" : original.reason,
+            messageID: field == "messageID"
+                ? "community-v1-message-" + String(repeating: "b", count: 64) : original.messageID,
+            message: field == "missing" ? nil : field == "message" ? message : original.message))
+    await #expect(throws: GatewayReportReviewFailure.stale) {
+        _ = try await f.host.prepareConfirmation(for: old)
+    }
+    let fresh = try #require(f.host.presentation)
+    #expect(fresh != old && f.host.material(for: old) == nil && !f.host.canDecide)
+    #expect(f.host.pendingOperation == nil)
+    #expect(await f.api.decisions.isEmpty)
+    #expect(f.host.material(for: fresh) != nil)
+    try f.host.acknowledgeDisplay(fresh)
+    #expect(f.host.canDecide)
 }

@@ -254,8 +254,14 @@ struct AvatarReviewView: View {
 }
 
 private struct AvatarReviewImageSection: View {
+    @Environment(\.scenePhase) private var scenePhase
     let host: GatewayAvatarReviewHost
     let presentation: GatewayAvatarReviewPresentation
+    @State private var visible = false
+    private struct Display: Equatable {
+        let presentation: GatewayAvatarReviewPresentation
+        let visible: Bool
+    }
     var body: some View {
         Section("Aktualny podgląd") {
             if let image = host.image(for: presentation) {
@@ -265,11 +271,15 @@ private struct AvatarReviewImageSection: View {
                     .accessibilityLabel("Aktualny podgląd zdjęcia do oceny")
                     .accessibilityIdentifier("avatar.review.image")
                     .accessibilityHidden(false)
-                    .task(id: presentation) {
+                    .onScrollVisibilityChange(threshold: 0.9) { visible = $0 }
+                    .task(id: Display(presentation: presentation, visible: visible)) {
                         await Task.yield()
-                        guard !Task.isCancelled, host.image(for: presentation) != nil else { return }
+                        guard visible, !Task.isCancelled, scenePhase == .active,
+                            host.image(for: presentation) != nil
+                        else { return }
                         try? host.acknowledgeDisplay(presentation)
                     }
+                    .onDisappear { visible = false }
                 Text("Podgląd ma ograniczony czas ważności. Jeśli wygaśnie, otwórz go ponownie.")
                     .font(.caption).foregroundStyle(.secondary)
             }
