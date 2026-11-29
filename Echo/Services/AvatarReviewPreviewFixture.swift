@@ -163,7 +163,9 @@
                     "items": mode == "empty" || appliedID != nil ? [] : [item],
                 ])
             case .inspect:
-                let expires = Int(Date().timeIntervalSince1970 * 1000) + (mode == "expiry" ? 12_000 : 90_000)
+                // Use the ordinary receipt lifetime even in the expiry scenario. A 12-second
+                // fixture could expire before slower UI automation opened its confirmation.
+                let expires = Int(Date().timeIntervalSince1970 * 1000) + 90_000
                 let manifest: [String: Any] = [
                     "schemaVersion": 1, "ownerID": account, "versionID": version, "variant": "image",
                     "byteCount": bytes.count, "width": 512, "height": 512,

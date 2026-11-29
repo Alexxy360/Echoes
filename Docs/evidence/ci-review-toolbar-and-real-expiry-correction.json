@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "runID": 46267569210,
+  "remoteHeadSHA": "0fd11d0599189ddbb5ac3642b27eeb27a754561a",
+  "failedJob": {
+    "name": "iOS UI (3)",
+    "conclusion": "failure",
+    "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46267569210/job/141360897749"
+  },
+  "remoteFailures": [
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/Alexxy360/Echoes/blob/0fd11d0599189ddbb5ac3642b27eeb27a754561a/.github",
+      "start_line": 10509,
+      "start_column": null,
+      "end_line": 10509,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "Process completed with exit code 1.",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/Alexxy360/Echoes/blob/0fd11d0599189ddbb5ac3642b27eeb27a754561a/.github",
+      "start_line": 9617,
+      "start_column": null,
+      "end_line": 9617,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "EchoesUITests.GatewayAvatarReviewUITests testLateInspectionCannotRestoreImageAfterSwitchingNativeAccount",
+      "raw_details": ""
+    },
+    {
+      "path": "EchoesUITests/GatewayAvatarReviewUITests.swift",
+      "blob_href": "https://github.com/Alexxy360/Echoes/blob/0fd11d0599189ddbb5ac3642b27eeb27a754561a/EchoesUITests/GatewayAvatarReviewUITests.swift",
+      "start_line": 56,
+      "start_column": null,
+      "end_line": 56,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "-[EchoesUITests.GatewayAvatarReviewUITests testLateInspectionCannotRestoreImageAfterSwitchingNativeAccount] : failed - Element is not reachable: avatar.review.fixture.menu",
+      "raw_details": ""
+    },
+    {
+      "path": "EchoesUITests/GatewayAvatarReviewUITests.swift",
+      "blob_href": "https://github.com/Alexxy360/Echoes/blob/0fd11d0599189ddbb5ac3642b27eeb27a754561a/EchoesUITests/GatewayAvatarReviewUITests.swift",
+      "start_line": 56,
+      "start_column": null,
+      "end_line": 56,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "-[EchoesUITests.GatewayAvatarReviewUITests testLateInspectionCannotRestoreImageAfterSwitchingNativeAccount] : failed - Element is not reachable: avatar.review.fixture.menu",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/Alexxy360/Echoes/blob/0fd11d0599189ddbb5ac3642b27eeb27a754561a/.github",
+      "start_line": 8617,
+      "start_column": null,
+      "end_line": 8617,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "EchoesUITests.GatewayAvatarReviewUITests testExpiryClosesPendingConfirmationAndRequiresNewImage",
+      "raw_details": ""
+    },
+    {
+      "path": "EchoesUITests/GatewayAvatarReviewUITests.swift",
+      "blob_href": "https://github.com/Alexxy360/Echoes/blob/0fd11d0599189ddbb5ac3642b27eeb27a754561a/EchoesUITests/GatewayAvatarReviewUITests.swift",
+      "start_line": 27,
+      "start_column": null,
+      "end_line": 27,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "-[EchoesUITests.GatewayAvatarReviewUITests testExpiryClosesPendingConfirmationAndRequiresNewImage] : Failed to tap \"avatar.review.approve\" Button: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '\"avatar.review.approve\" IN identifiers'`, given input App element pid: 25364",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/Alexxy360/Echoes/blob/0fd11d0599189ddbb5ac3642b27eeb27a754561a/.github",
+      "start_line": 6,
+      "start_column": null,
+      "end_line": 6,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "iOS UI environment",
+      "message": "{\"simulator\": \"iPhone 17 Pro\", \"runtime\": \"com.apple.CoreSimulator.SimRuntime.iOS-26-4\", \"shard\": 3}",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/Alexxy360/Echoes/blob/0fd11d0599189ddbb5ac3642b27eeb27a754561a/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "",
+      "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "raw_details": ""
+    }
+  ],
+  "causes": [
+    "The fixture menu is in topBarLeading, outside the scroll content viewport used by the generic reveal helper.",
+    "The synthetic 12-second receipt can expire before the slow remote UI opens its confirmation."
+  ],
+  "correction": [
+    "Use the actual navigation-bar button query for the fixture menu; retain existence, enabled and hittability assertions.",
+    "Use the ordinary 90-second receipt in the expiry fixture and wait up to 95 seconds for genuine expiry while its confirmation is open."
+  ],
+  "localTest": {
+    "exitCode": 0,
+    "elapsedSeconds": 150.3,
+    "logSHA256": "5f1f073754a42b222ffe23fe610a5d4046de909905c39fab07555162720d902c",
+    "sourceSHA256": {
+      "EchoesUITests/GatewayAvatarReviewUITests.swift": "6ad7fe7277d3205d6d02f486a8d7bc9a3245dc6f0cbffd9031d8353de90472d2",
+      "Echo/Services/AvatarReviewPreviewFixture.swift": "dedc9132bf4fe7fb26d90cc0feca3d86af7f430e0628f1c3862537121a7896c7"
+    }
+  },
+  "localMethods": [
+    {
+      "method": "testExpiryClosesPendingConfirmationAndRequiresNewImage",
+      "result": "passed",
+      "seconds": 108.374
+    },
+    {
+      "method": "testLateInspectionCannotRestoreImageAfterSwitchingNativeAccount",
+      "result": "passed",
+      "seconds": 25.687
+    }
+  ],
+  "methodExecutionAllowanceSeconds": 180,
+  "productionHostSHA256": "632b259c89dd9f3db2c0526f27d6b2d94b70b0b1017675437bd46882f66abae3",
+  "productionHostChanged": false,
+  "productionReceiptLimitSeconds": 90,
+  "realTimeWait": true,
+  "automaticRetriesAdded": false,
+  "uiClasses": 15,
+  "existingUIMethods": 104,
+  "fullRemoteAcceptancePassed": false,
+  "providerOrPhoneActions": false,
+  "strictSwiftFormatPassed": true,
+  "productionHostMatchesRepositoryBaseline": true
+}

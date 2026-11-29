@@ -21,7 +21,14 @@ import XCTest
         return app
     }
     private func tap(_ app: XCUIApplication, _ id: String) {
-        let button = reveal(app, id, fully: true)
+        let button: XCUIElement
+        if id == "avatar.review.fixture.menu" {
+            // This control belongs to the navigation bar, above the scroll content viewport.
+            button = app.navigationBars.buttons[id].firstMatch
+            XCTAssertTrue(button.waitForExistence(timeout: 5))
+        } else {
+            button = reveal(app, id, fully: true)
+        }
         XCTAssertTrue(button.isHittable, String(app.debugDescription.suffix(5000)))
         wait(button, "enabled == true")
         button.tap()
@@ -222,7 +229,8 @@ import XCTest
         image(app)
         tap(app, "avatar.review.approve")
         XCTAssertTrue(app.alerts.buttons["Potwierdź zatwierdzenie"].firstMatch.waitForExistence(timeout: 5))
-        wait(app.alerts.buttons["Potwierdź zatwierdzenie"].firstMatch, "exists == false", timeout: 22)
+        // Exercise the ordinary 90-second receipt, including actual expiry while the alert is open.
+        wait(app.alerts.buttons["Potwierdź zatwierdzenie"].firstMatch, "exists == false", timeout: 95)
         XCTAssertTrue(element(app, "avatar.review.expired").waitForExistence(timeout: 5))
         XCTAssertFalse(element(app, "avatar.review.image").exists)
         count(app, 0)

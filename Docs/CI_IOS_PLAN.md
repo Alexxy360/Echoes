@@ -116,3 +116,12 @@ Końcowy lokalny odbiór tego etapu: 6 wybranych metod moderacji zgłoszeń popr
 
 
 Sprawdzono zgodność dodatkowego odczytu z istniejącym serwerem: `reserve` zastępuje poprzedni receipt tego operatora. Dwa istniejące testy zastępowania/wygaśnięcia i limitu inspekcji przeszły na Node 22 (0,4 s, 0 skipów). Limit nadal wynosi 10 inspekcji zgłoszeń/operatora/min. Pełne obrazy autora mają wspólny istniejący limit 4 odczytów/konto/min; normalna publikacja zużywa dwa podglądy przed potwierdzeniem. Anulowanie i ponowny wybór zużywają dalsze odczyty, więc mogą wymagać odczekania. Limitów nie podniesiono; ten koszt i faktyczny hosting nadal podlegają R-06/R-07.
+
+
+## #141 — menu paska i rzeczywiste 90 s wygaśnięcia
+
+UI3 zakończył się błędami dwóch metod: przy zmianie konta helper próbował przewijać menu `topBarLeading` do zakresu treści, a scenariusz wygaśnięcia nadal tracił sztuczny 12-sekundowy receipt przed stuknięciem Zatwierdź na zdalnym iOS 26.4. To dwa konkretne powody, nie dowód ogólnej awarii logowania/CloudKit. Pozostały przebieg #141 jest zachowany do zakończenia.
+
+Menu ma teraz osobne wyszukanie rzeczywistego przycisku w navigationBar; zachowano kontrole istnienia, enabled i hittable. Zwykłe akcje nadal wymagają odsłonięcia w przewijanej treści. Fixture oceny zdjęć zwraca teraz zwykłe 90 s także dla scenariusza wygaśnięcia, a ten czeka do 95 s na rzeczywiste zniknięcie potwierdzenia. Niezmieniony host nadal egzekwuje 90 s, metoda ma ten sam limit 180 s, brak zmiany zegara, retry lub pominięcia scenariusza. To dopasowanie testu do normalnej ważności, a nie wydłużenie produkcyjnego prawa odczytu.
+
+Obie konkretne metody przeszły lokalnie: prawdziwe wygaśnięcie otwartego potwierdzenia oraz spóźniony materiał po zmianie konta z dwoma użyciami menu. Całe wywołanie 150,3 s; strict format obu plików poprawny. Nie powtarzano niezmienionego backendu/Release; zmiana dotyczy wyłącznie fixture Debug i UI testów. Pełny zdalny odbiór pozostaje otwarty. [Czasy, SHA i adnotacje](evidence/ci-review-toolbar-and-real-expiry-correction.json).

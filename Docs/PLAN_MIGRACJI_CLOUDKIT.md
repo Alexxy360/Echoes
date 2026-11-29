@@ -503,3 +503,6 @@ R-04-delete-signed-prep (29 listopada): bieżący ograniczony Debug lifecycle sk
 
 
 R-05-preconditions (29 listopada): doprecyzowano [odbiór A/B](INSTRUKCJA_KONTROLOWANYCH_TESTOW_TESTFLIGHT.md): pozytywne połączenie/tożsamość i własny prywatny profil przed próbami odmowy, potwierdzone istnienie dokładnego rekordu oraz rzeczywisty kod błędu. Niedostępne konto/kontener/sieć nie zaliczają ACL. Dokumenty Apple o logowaniu osobnych iCloud i dostępie Development nie są dowodem dostępu naszych przyszłych kont; nie nadawać testerom praw serwera i nie zmieniać członkostwa lub Production jako automatycznego obejścia. Przypomniano osobny odbiór TestFlight/Production. Bez wykonania próby lub zmiany uprawnień. [Źródła i granice](evidence/ordinary-account-preconditions-source-review.json).
+
+
+R-10-ci-141-review (29 listopada): dwie konkretne awarie UI3 rozliczono osobno — menu paska nie należy do zakresu scroll, a test wygaśnięcia ma używać zwykłych90 s zamiast krótkiego fixture12 s. Produkcyjny host bez zmian; lokalnie obie metody przeszły,0retry/pominięć,180 s limit metody zachowany. #141 pozostał uruchomiony do zakończenia, kolejny pełny CI nadal wymagany. [Dowód](evidence/ci-review-toolbar-and-real-expiry-correction.json).

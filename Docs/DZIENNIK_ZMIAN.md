@@ -1759,3 +1759,10 @@ Bez instalacji/uruchomienia telefonu lub zmiany usług. Wersja do usuwania czeka
 Po przeglądzie dokumentacji Apple uzupełniono instrukcję i mapę A/B o kontrolę działającego konta/kontenera oraz własnego profilu przed próbami odmowy. Serwer ma potwierdzić istnienie dokładnego własnego rekordu przed/po próbie; brak rekordu, konta, sieci lub całego Development nie stanowi dowodu ACL. Nie zakładamy dostępu nowych zwykłych kont na podstawie samego opisu konfiguracji iCloud; pozostaje do rzeczywistego sprawdzenia bez nadawania roli serwera lub automatycznej zmiany członkostwa/Production.
 
 Instrukcja TestFlight wskazuje teraz rzeczywisty aktywny etap R-04d, zamiast dawnego oczekiwania na zgodę. Bez nowych kont, testów dostawcy, uprawnień lub dodatkowych opłat. [Źródła](evidence/ordinary-account-preconditions-source-review.json). To doprecyzowanie odbioru, nie zaliczenie A/B.
+
+
+## R-10-ci-141-review — 2026-11-29 — korekta menu i testu normalnego wygaśnięcia
+
+Adnotacje UI3 w #141 wskazały menu paska poza zakresem przewijanej treści i ponowne wygaśnięcie 12-sekundowego fixture przed otwarciem potwierdzenia. Helper pyta teraz o właściwy przycisk navigationBar, a scenariusz wygaśnięcia używa zwykłego receipt 90 s i oczekiwania do95 s. Limit metody180 s, produkcyjny host/zasady, brak retry i wszystkie104 metody pozostają zachowane.
+
+Dwie dotknięte metody przeszły na lokalnym iOS26.1 (150,3 s całego wywołania), strict format obu plików poprawny. To korekta wyłącznie Debug fixture/testów; nie ponawiano niezmienionego backendu lub Release, nie dotykano telefonu/usług. #141 nadal jest obserwowany; wynik lokalny nie zastępuje następnego zdalnego odbioru. [Dowód](evidence/ci-review-toolbar-and-real-expiry-correction.json).
