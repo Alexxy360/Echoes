@@ -1,0 +1,45 @@
+# R-08 — techniczny inwentarz danych
+
+29 listopada 2026, baza `97c2f03`. Ten dokument opisuje odczytany kod i granice dowodów. Nie jest opublikowaną polityką prywatności, deklaracją App Store ani potwierdzeniem wykonania wszystkich operacji retencji.
+
+Zwykła ścieżka aplikacji nadal korzysta z Firebase. Poniższa mapa opisuje nowy przepływ Gateway/CloudKit w kontrolowanym Debug. Aktywna próba R-04d obejmuje logowanie/sesję i przyszłe usuwanie, bez GPS, Muzyki lub profilu społecznościowego. Funkcje i rzeczywiste odbiory należy rozróżniać według [mapy odbioru](ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md).
+
+## Dane i miejsca przetwarzania
+
+| Dane | Urządzenie i odbiorca sieciowy | Magazyn / dostęp wynikający z kodu | Usuwanie i granica dowodu |
+| --- | --- | --- | --- |
+| Logowanie Apple | Natywne Apple → aplikacja → Cloudflare; wymiana kodu/refresh/revoke między Cloudflare i Apple | Apple subject jest mapowany do accountID; SQLite zawiera hash subject, stan konta, generacje i czasy. Natywny request nie prosi o email lub imię. Weryfikator zwraca do logiki sesji tylko subject/iat/exp | Samo wylogowanie nie usuwa konta i nie oznacza revoke Apple. Rzeczywiste refresh po dobie i końcowe revoke są nadal w próbie |
+| Sesje i tokeny | Para access/renewal w Keychain urządzenia; sekrety backendu w Cloudflare | Hashe/stan sesji i grantów w SQLite. Refresh token Apple szyfrowany AES-256-GCM, z powiązaniem credential/subject/keyID; klucze są sekretami serwera | Purge sesji/credentials jest ograniczony i zależy od stanu usuwania. Usunięcie lokalnego tokenu nie dowodzi usunięcia jego kopii dostawcy lub historycznych wersji sekretów |
+| Prywatny pseudonim i guard | Aplikacja → prywatna baza CloudKit przez SDK, z autoryzacją bieżącej sesji | Strefa związana z kontenerem/środowiskiem, iCloud userRecordName i backend accountID. Profil ma pseudonim; guard i tagi chronią stare zapisy. Ten prywatny rekord obsługuje SDK. Pseudonim użyty do publikacji jest osobno wysyłany do Cloudflare i rekordów publicznych | Cleaner działa tylko w przypisanej przestrzeni. Legacy `private-profile.v1` wymaga osobnego rozstrzygnięcia; jego wykrycie nie uprawnia do automatycznego usunięcia. Zaliczone syntetyczne SDK jednej tożsamości nie dowodzi dwóch kont |
+| Profil publiczny, obecność, pozycja i utwór | Aplikacja → Cloudflare → publiczna baza CloudKit. Dokładna pozycja jest wejściem obliczeń; do rekordu trafia przybliżona siatka około 500 m. Utwór to tytuł i identyfikator, nie audio | Public profile: name. Presence: name, przybliżona pozycja, song/songID, generation i czasy. Odpowiedzi filtrowane przez gateway; SQLite przechowuje projekcje/hashe/statusy, nie nazwy lub współrzędne tych treści | Obecność ma termin 10 min, stop ukrywa ją wcześniej. Profil nie ma zwykłego TTL. Pełny hosted test retencji i przełączenie klienta nadal niezaliczone |
+| Wiadomości, blokady i zgłoszenia | Aplikacja → Cloudflare → publiczne typy CloudKit. Serwer sprawdza sesję, własność i politykę odczytu | Wiadomość: name/text/przybliżona pozycja. Blokada: targetID/blocked. Zgłoszenie: cel/powód; zgłoszenie zdjęcia także wersja/generation/hash obrazu. Metadane rekordów zawierają accountID/ownerKey, czasy i hashe | Wiadomości: 2 h, zgłoszenia obu rodzajów: 30 dni. Blokady nie mają zwykłego TTL. Zniknięcie z kanału nie dowodzi wykonania procesu usuwania pól |
+| Zdjęcia profilu | Wybrany obraz → aplikacja → Cloudflare → CKAsset. Odczyt przez bramkę, Apple/CDN uczestniczy w przesyłaniu plików | Osobne image/thumbnail i manifesty wersji/hash; normalizacja w gateway. Publikacja, moderacja i ogląd mają osobne reguły. Lokalny cache jest związany z kontem i wersją | Cache kwalifikuje wpisy do 24 h i ma limity; lazy cleanup nie jest zegarem fizycznego nadpisania plików. Test transportu ASSET nie dowodzi wszystkich uprawnień A/B, pełnego hostingu ani usunięcia z kopii Apple/CDN |
+| Antyspam i stan techniczny | Cloudflare otrzymuje platformowy adres IP i colo przy żądaniu | Budżet używa dziennego HMAC adresu/sieci; tabele zawierają klucz hash, okna i liczniki. Journale klienta przechowują minimalne metadane prób/recovery, nie kolejną kopię prywatnych kluczy serwera | Nie utożsamiać hashy z anonimowością. Wyłączenie aplikacyjnych logs/traces nie opisuje całej retencji infrastruktury dostawcy. Odtworzenie starego SQLite i pełna retencja są osobnymi bramkami |
+
+**„Publiczna baza CloudKit” nie oznacza publicznego HTTP dostępu bez kontroli.** Projekt zakłada zamknięte zwykłe role i dostęp przez bramkę, ale rzeczywisty odbiór zwykłych kont A/B pozostaje wymagany. Właściciel zaakceptował rolę administratora swojego konta: ma ono również dostęp SDK do danych społecznościowych poza ograniczeniem 3 km. Nie jest to szyfrowanie, które ukrywa te dane przed operatorem.
+
+Ograniczenie odległości dotyczy współrzędnych zadeklarowanych przez klienta. Nie jest dowodem fizycznego GPS. Dane już dostarczone odbiorcy mogą zostać zachowane przez niego mimo późniejszego cofnięcia widoczności.
+
+## Co faktycznie oznaczają terminy
+
+- `public-retention-policy.mjs` wyznacza terminy 600 000 / 7 200 000 / 2 592 000 000 ms dla obecności / wiadomości / zgłoszeń. Profile, blokady i avatary nie mają tej samej automatycznej reguły TTL.
+- Proces retencji zastępuje zawartość minimalną barierą `erased=1`, ownerKey i retentionKey. Usuwanie konta ma odrębny deletionKey. Nie należy obiecywać usunięcia wszystkich metadanych identyfikujących wcześniejszy zapis.
+- Sam licznik alarmów lub reguła ukrywająca przeterminowaną treść nie dowodzi usunięcia pól z CloudKit. Wyłączenie flagi retencji/kluczy, błąd dostawcy lub pending mogą opóźnić fizyczne wykonanie.
+- Lokalny FileProtection, nadpisanie pliku, brak w SDK, usunięcie strefy oraz usunięcie z backupu/CDN to różne twierdzenia. Potwierdzać tylko zakres rzeczywistego wyniku.
+
+## Manifest i teksty aplikacji
+
+[PrivacyInfo.xcprivacy](../Echo/PrivacyInfo.xcprivacy) deklaruje tracking=false, brak domen tracking i sześć kategorii: zdjęcia/wideo, precyzyjna/przybliżona lokalizacja, UserID, Name oraz OtherUserContent. Wszystkie są oznaczone jako linked oraz AppFunctionality. Wskazane required-reason API to UserDefaults, FileTimestamp i SystemBootTime. To opis pliku; nie jest potwierdzeniem prawidłowości formularza App Store lub wszystkich manifestów zależności w podpisanym archiwum.
+
+Przed dystrybucją porównać końcowy kod i SDK po R-09, zagregowany raport prywatności archiwum oraz faktyczne ustawienia dostawców. Klasyfikacja chwilowego GPS, IP/hashów, tokenów i diagnostyki wymaga weryfikacji według aktualnych definicji Apple; nie zmieniamy kategorii na podstawie domysłu. Nie opublikowano tu deklaracji w App Store Connect.
+
+Native ustawienia ostrożnie informują, że retencja jest jeszcze przygotowywana. Starszy tekst Firebase mówi, że fizyczne kasowanie „działa asynchronicznie”; w bieżącym odbiorze nie ma świeżego dowodu wdrożenia tej funkcji Firebase. Nie używać tego zdania jako dowodu działania retencji nowego backendu. Przy R-09 usunąć lub zastąpić treści starego providera, zamiast kopiować je do nowego wydania.
+
+Kontakt wsparcia pozostaje „później” zgodnie z decyzją właściciela. Nie tworzyć fikcyjnego adresu ani obiecywać obsługi bez operatora. Końcowy kontakt i opis procesu moderacji są potrzebne przed dystrybucją zgodnie z planem R-08/R-10.
+
+## Źródła w repozytorium
+
+- [Native request Apple](../EchoesCloudKit/Sources/EchoesCloudKit/AppleGatewayAuthorization.swift), [weryfikacja identity](../gateway/src/apple-identity.mjs), [vault refresh tokenów](../gateway/src/refresh-credential-vault.mjs), [stan/retencja auth](../gateway/src/authentication-state.mjs).
+- [Pola publicznych rekordów](../gateway/src/public-record-schema.mjs), [reguły terminów i bariery](../gateway/src/public-retention-policy.mjs), [budżety sieci](../gateway/src/gateway-limits.mjs), [alarm](../gateway/src/gateway-maintenance.mjs).
+- [Prywatne dane konta](PRYWATNE_DANE_KONTA.md), [cache zdjęć](../EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarCache.swift), [czyszczenie danych lokalnych](../EchoesCloudKit/Sources/EchoesCloudKit/GatewayLocalAccountData.swift), [teksty ustawień](../Echo/Views/SettingsView.swift).
+- [Aktualny wynik cyklu konta](WYNIK_CYKLU_KONTA_DEVELOPMENT.md), [następna planowana próba rzeczywistych danych](PLAN_PROBY_SPOLECZNOSCIOWEJ_JEDNEGO_KONTA.md), [pełna mapa pozostałych bramek](ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md).

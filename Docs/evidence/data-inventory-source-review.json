@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "baseCommit": "97c2f034317c49813d9c15f183636650d8bff0e5",
+  "scope": "technical source inventory, not published privacy policy or App Store declaration",
+  "sourceFilesSHA256": {
+    "Echo/PrivacyInfo.xcprivacy": "6ade1c8638c278305ecc87570eaaddd5e42668c7da9d63fcbc2661556aaffe06",
+    "Echo/Views/SettingsView.swift": "d31efdb6503aac474a20701bafc3b5a23f32865c8d9d7e43528995512bf8e5dc",
+    "gateway/src/public-record-schema.mjs": "431992451da9e326b41dc2ca97092deba73c48838ddd4b41c3acd3d9748c7528",
+    "gateway/src/public-retention-policy.mjs": "cb69cec2dc99adff350879e19f94df8d94f1fa6c6e7ad41ef40b987d400d7312",
+    "gateway/src/refresh-credential-vault.mjs": "2137802f16266ba3bd3ff669fec83931ffcc7bbbe35a2d97f53d157211b43393",
+    "gateway/src/apple-identity.mjs": "b76c03e245fd3c05075b21a214db96847f56dfb6200bee0843c7b47687ec0aee",
+    "gateway/src/authentication-state.mjs": "d2753e3a77899e827cb4ffb6d660cae0a5dbfb7c938117de19093edd37889368",
+    "gateway/src/gateway-limits.mjs": "ed24a85e7c41fa8eadb99babd843db766876c4760d85550ba8ab30b4a553bc30",
+    "EchoesCloudKit/Sources/EchoesCloudKit/AppleGatewayAuthorization.swift": "96ba7af1147f42577f11d95472d7b5b2efdc61e1e85c4c0e9a7014073b8c2c01",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarCache.swift": "8c0c48c1fde909ca6224fe821c2f2333da4334c3c90c2e9dc399177ba82f6c50"
+  },
+  "manifestCollectedCategories": 6,
+  "allRelativeLinksExist": true,
+  "productCodeOrManifestChanged": false,
+  "externalServiceReadsOrWrites": 0,
+  "limits": [
+    "No App Store data classification acceptance",
+    "No retention deployment acceptance from this source review",
+    "No backup or physical file deletion claim"
+  ]
+}
