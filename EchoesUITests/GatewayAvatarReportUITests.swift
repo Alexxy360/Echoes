@@ -2,6 +2,7 @@ import XCTest
 
 /// Actual profile/form/protected-image host/journal/HTTPClient; provider and identity synthetic.
 @MainActor final class GatewayAvatarReportUITests: XCTestCase {
+    private var launchedAt: TimeInterval = 0
     private func item(_ app: XCUIApplication, _ id: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
     }
@@ -16,6 +17,7 @@ import XCTest
                 "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL",
             ]
         }
+        launchedAt = ProcessInfo.processInfo.systemUptime
         value.launch()
         XCTAssertTrue(item(value, "community.preview.banner").waitForExistence(timeout: 15))
         return value
@@ -40,10 +42,17 @@ import XCTest
         let button = app.buttons[id]
         for _ in 0..<6 where !button.isHittable { scroll(app, up: true) }
         guard button.exists, button.isHittable, button.isEnabled else {
-            XCTFail("Przycisk niedostępny: " + id)
+            XCTFail("Przycisk niedostępny: " + id + "; " + failureState(app))
             throw FlowError.missing(id)
         }
         button.tap()
+    }
+    private func failureState(_ app: XCUIApplication) -> String {
+        UIFailureContext.describe(app, since: launchedAt, ids: [
+            "avatar.report.next", "avatar.report.expired", "avatar.report.refresh",
+            "avatar.report.displayStatus", "avatar.report.reason", "avatar.report.busy",
+            "avatar.report.error", "avatar.report.pending", "avatar.report.confirmation.reason",
+        ])
     }
     private func open(_ app: XCUIApplication) throws {
         let profile = app.buttons["map.profile.22222222-2222-4222-8222-222222222222"]

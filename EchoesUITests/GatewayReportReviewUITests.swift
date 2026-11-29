@@ -2,6 +2,7 @@ import XCTest
 
 /// Real view/host/journal/client, synthetic identity/provider, isolated disk state for restart tests.
 @MainActor final class GatewayReportReviewUITests: XCTestCase {
+    private var launchedAt: TimeInterval = 0
     private func element(_ app: XCUIApplication, _ id: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
     }
@@ -14,6 +15,7 @@ import XCTest
                 "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL",
             ]
         }
+        launchedAt = ProcessInfo.processInfo.systemUptime
         app.launch()
         XCTAssertTrue(element(app, "report.review.previewNotice").waitForExistence(timeout: 15))
         return app
@@ -133,6 +135,14 @@ import XCTest
         value.lifetime = .keepAlways
         add(value)
     }
+    private func failureState(_ app: XCUIApplication) -> String {
+        UIFailureContext.describe(app, since: launchedAt, ids: [
+            "report.review.unknown", "report.review.outcome", "report.review.expired",
+            "report.review.closed", "report.review.error", "report.review.busy",
+            "report.review.confirmationContent", "report.review.confirm", "report.review.retire",
+            "report.review.fixture.count",
+        ])
+    }
 
     func testHideRequiresMaterialAndSeparateCancelableConfirmation() {
         let app = application()
@@ -238,7 +248,8 @@ import XCTest
         openItem(app)
         choose(app)
         confirm(app)
-        XCTAssertTrue(element(app, "report.review.unknown").waitForExistence(timeout: 10))
+        XCTAssertTrue(
+            element(app, "report.review.unknown").waitForExistence(timeout: 10), failureState(app))
         tap(app, "report.review.retire")
         XCTAssertTrue(element(app, "report.review.retireConfirmation").waitForExistence(timeout: 5))
         let confirm = fullyVisibleButton(app, "report.review.retireConfirm")

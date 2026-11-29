@@ -2,6 +2,7 @@ import XCTest
 
 /// Real view/host/journal/client, synthetic identity/provider, isolated disk state for restart tests.
 @MainActor final class GatewayAvatarReportReviewUITests: XCTestCase {
+    private var launchedAt: TimeInterval = 0
     private func element(_ app: XCUIApplication, _ id: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
     }
@@ -14,6 +15,7 @@ import XCTest
                 "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL",
             ]
         }
+        launchedAt = ProcessInfo.processInfo.systemUptime
         app.launch()
         XCTAssertTrue(element(app, "avatar.report.review.previewNotice").waitForExistence(timeout: 15))
         XCTAssertTrue(element(app, "avatar.report.review.form").exists)
@@ -69,7 +71,7 @@ import XCTest
                 app, up: !target.exists || target.frame.midY > top, confirmation: confirmation,
                 toward: target)
         }
-        XCTAssertTrue(target.isHittable, String(app.debugDescription.suffix(6000)))
+        XCTAssertTrue(target.isHittable, failureState(app))
         return target
     }
     private func fullyVisibleButton(_ app: XCUIApplication, _ id: String) -> XCUIElement {
@@ -124,7 +126,12 @@ import XCTest
         let prefix = confirmation ? "avatar.report.review.confirmation" : "avatar.report.review"
         let end = element(app, prefix + ".end")
         for _ in 0..<20 {
-            let top = app.navigationBars[confirmation ? "Potwierdzenie" : "Zgłoszenia zdjęć"].frame.maxY + 8
+            let navigation = app.navigationBars[confirmation ? "Potwierdzenie" : "Zgłoszenia zdjęć"]
+            guard navigation.exists else {
+                XCTFail("Material screen disappeared before reaching its end; " + failureState(app))
+                return
+            }
+            let top = navigation.frame.maxY + 8
             let bottom = visibleBottom(app, confirmation: confirmation)
             if end.exists, end.frame.height > 0, end.frame.minY >= top, end.frame.maxY <= bottom {
                 // The acknowledgement changes the status row height at AX sizes. Re-query after it
@@ -183,6 +190,14 @@ import XCTest
         value.name = "avatar-" + name
         value.lifetime = .keepAlways
         add(value)
+    }
+    private func failureState(_ app: XCUIApplication) -> String {
+        UIFailureContext.describe(app, since: launchedAt, ids: [
+            "avatar.report.review.expired", "avatar.report.review.closed", "avatar.report.review.error",
+            "avatar.report.review.displayStatus", "avatar.report.review.confirmationContent",
+            "avatar.report.review.confirmation.end", "avatar.report.review.confirm",
+            "avatar.report.review.unknown", "avatar.report.review.outcome", "avatar.report.review.fixture.count",
+        ])
     }
 
     func testHideRequiresMaterialAndSeparateCancelableConfirmation() {

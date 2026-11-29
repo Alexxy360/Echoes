@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "baseCommit": "13cbc4903ebff074a4993679c58a9937b81fc22e",
+  "remoteRunID": 46241335094,
+  "remoteHeadSHA": "43b2f32ddd46d31bede13e797c7810f54d8c7d09",
+  "remoteRuntime": "iOS 26.4",
+  "localRuntime": "iOS 26.1",
+  "localBeforeDiagnosticChange": {
+    "tests": [
+      "GatewayReportReviewUITests/testRetirementConfirmationAccessibilitySizeAndBackgroundCannotSend",
+      "GatewayAvatarReportUITests/testActualProfilePhotoRequiresReasonAndConfirmationBeforeOneSubmissionAndAck",
+      "GatewayAvatarReportUITests/testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 130.9,
+    "log": "/private/tmp/echoes-ci-other-ui-failures-local.log",
+    "logSHA256": "3104317e99b0b0f7eb5280c494395f10ba645e261f44e594aab260041c377aee"
+  },
+  "localDiagnosticBuild": {
+    "ui": {
+      "exitCode": 0,
+      "elapsedSeconds": 271.2,
+      "log": "/private/tmp/echoes-ci-all-failure-context-ui.log",
+      "logSHA256": "177dd8506186c99fcf2526fe0a23038f95e07e3f8226ddfcf870c30a1192a8fe",
+      "tests": [
+        "GatewayAvatarEditorUITests/testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation",
+        "GatewayAvatarEditorUITests/testExistingApprovedPublicationConfirmationSupportsLargestAccessibilityText",
+        "GatewayAvatarReportReviewUITests/testExpiryClosesConfirmationAndRequiresFreshMaterial",
+        "GatewayAvatarReportReviewUITests/testLongestMaterialAndConfirmationRemainReachableAtLargestText"
+      ]
+    },
+    "methods": [
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation",
+        "result": "passed",
+        "seconds": 68.264
+      },
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testExistingApprovedPublicationConfirmationSupportsLargestAccessibilityText",
+        "result": "passed",
+        "seconds": 93.812
+      },
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testExpiryClosesConfirmationAndRequiresFreshMaterial",
+        "result": "passed",
+        "seconds": 23.09
+      },
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+        "result": "passed",
+        "seconds": 73.099
+      }
+    ],
+    "unsignedRelease": {
+      "exitCode": 0,
+      "elapsedSeconds": 31.2,
+      "log": "/private/tmp/echoes-ci-all-failure-context-release.log",
+      "logSHA256": "22405cf2aa8e9557681534bde020c06829da4883e7b0ea8c34996392a8241f8b"
+    },
+    "helperStrictFormatPassed": true,
+    "classCoverage": 15,
+    "methodCoverage": 104,
+    "retriesAdded": false,
+    "productCodeOrClockChanged": false
+  },
+  "change": "Failure-only elapsed time, existence, enabled state, frame and bounded label of the exact related synthetic-screen IDs. No test steps, timeouts or application code changed.",
+  "limits": [
+    "Three local passes do not resolve three remote failures",
+    "No inferred reason from runtime difference",
+    "No phone or active hosting changes"
+  ],
+  "initialTwoClassDiagnosticPass": {
+    "tests": [
+      "GatewayAvatarReportUITests/testActualProfilePhotoRequiresReasonAndConfirmationBeforeOneSubmissionAndAck",
+      "GatewayAvatarReportUITests/testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting",
+      "GatewayReportReviewUITests/testRetirementConfirmationAccessibilitySizeAndBackgroundCannotSend"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 133.8,
+    "log": "/private/tmp/echoes-ci-specific-failure-context.log",
+    "logSHA256": "3df52962958a23b6e8b1af1de1752e28a7ebb606958f2b31842b5809514f89f6"
+  },
+  "finalDiagnosticScope": [
+    "GatewayAvatarReportUITests: next unavailable",
+    "GatewayReportReviewUITests: unknown state missing",
+    "GatewayAvatarEditorUITests: approved preview/image missing",
+    "GatewayAvatarReportReviewUITests: material/navigation missing"
+  ],
+  "failureContextFields": [
+    "elapsedSinceLaunch",
+    "exists",
+    "enabled",
+    "frame",
+    "label: at most 160 characters, escaped CR/LF"
+  ],
+  "sharedCodeTarget": "UI test target only; automatically synchronized group, no project changes",
+  "missingScreenGuards": "Explicit XCTFail with context before querying a disappeared screen/image; original visibility assertions still required when present",
+  "sourceSHA256": {
+    "EchoesUITests/GatewayAvatarReportUITests.swift": "dad7360173bc19cfae2e3351ae67d9c926b5c0216c069bb2dfd7525035ec6988",
+    "EchoesUITests/GatewayReportReviewUITests.swift": "a7fe72378cd991c5de37b5e6d7afbc2c003b5872d4710420ad79da69778f15b0",
+    "EchoesUITests/GatewayAvatarEditorUITests.swift": "f991fc85bb007f7043aa05e3a7dd4720db4132e4eb58e4f2d8eb2d331dd164af",
+    "EchoesUITests/GatewayAvatarReportReviewUITests.swift": "7f66ae386fe769ef91ffc1a40de653e9382ec1f7bfad4a1757984280f5fe6861",
+    "EchoesUITests/UIFailureContext.swift": "a14e2ca646e8ea78077688824001507bd259047cd78086b140654f363a10bbd9"
+  }
+}

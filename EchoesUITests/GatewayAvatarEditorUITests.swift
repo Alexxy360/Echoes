@@ -2,6 +2,7 @@ import XCTest
 
 /// Real editor/file preparation/journal/controller; synthetic identity and backend only.
 @MainActor final class GatewayAvatarEditorUITests: XCTestCase {
+    private var launchedAt: TimeInterval = 0
     private func element(_ app: XCUIApplication, _ id: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
     }
@@ -13,6 +14,7 @@ import XCTest
                 "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL",
             ]
         }
+        launchedAt = ProcessInfo.processInfo.systemUptime
         app.launch()
         XCTAssertTrue(element(app, "community.preview.banner").waitForExistence(timeout: 15))
         return app
@@ -111,6 +113,12 @@ import XCTest
         let image = element(app, "avatar.editor.approvedImage")
         let content = element(app, confirmation ? "avatar.editor.confirmationContent" : "avatar.editor.form")
         for _ in 0..<9 {
+            guard content.exists,
+                app.navigationBars[confirmation ? "Potwierdzenie" : "Twoje zdjęcie"].exists
+            else {
+                XCTFail("Approved preview screen disappeared; " + failureState(app))
+                return
+            }
             let top = max(
                 content.frame.minY,
                 app.navigationBars[confirmation ? "Potwierdzenie" : "Twoje zdjęcie"].frame.maxY)
@@ -133,13 +141,23 @@ import XCTest
                 forDuration: 0.05,
                 thenDragTo: origin.withOffset(.init(dx: x, dy: down ? low : high)))
         }
-        XCTAssertTrue(image.waitForExistence(timeout: 5) && image.isHittable)
+        guard image.waitForExistence(timeout: 5), image.isHittable else {
+            XCTFail("Approved image is unavailable; " + failureState(app))
+            return
+        }
         let top = max(
             content.frame.minY,
             app.navigationBars[confirmation ? "Potwierdzenie" : "Twoje zdjęcie"].frame.maxY)
         let bottom = confirmation ? app.buttons["avatar.editor.confirm"].frame.minY : content.frame.maxY
         XCTAssertGreaterThanOrEqual(image.frame.minY, top)
         XCTAssertLessThanOrEqual(image.frame.maxY, bottom)
+    }
+    private func failureState(_ app: XCUIApplication) -> String {
+        UIFailureContext.describe(app, since: launchedAt, ids: [
+            "avatar.editor.status", "avatar.editor.error", "avatar.editor.approvedPreviewUnavailable",
+            "avatar.editor.approvedImage", "avatar.editor.confirmationContent", "avatar.editor.confirm",
+            "avatar.editor.loadApprovedPreview", "avatar.editor.publish", "avatar.editor.pendingPublication",
+        ])
     }
     private func attach(_ app: XCUIApplication, _ name: String) {
         let value = XCTAttachment(screenshot: app.screenshot())

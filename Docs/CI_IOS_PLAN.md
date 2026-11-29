@@ -68,3 +68,15 @@ Odtworzona geometria błędu zdjęcia: dolna krawędź przewijanej treści 649 p
 Równolegle trwa #139 / `43b2f32`. Adnotacja rzeczywiście potwierdziła iPhone 17 Pro / iOS 26.4 na GitHub, więc lokalne 26.1 nie zastępuje odbioru tego środowiska. Nowy błąd `GatewayReportReviewUITests:241` dotyczy oczekiwania stanu po decyzji, przed testowanym przejściem w tło; przyczyna nadal nieustalona. Nie przypisujemy go podpisywaniu ani samemu przejściu w tło. Nie zmieniono telefonu, aktywnego hostingu, terminów lub dostępu do danych.
 
 Wynik lokalnego odbioru: wszystkie cztery wybrane metody przeszły, bez błędów (73,327 / 22,954 / 27,069 / 73,694 s; 212,3 s całego wywołania). Pełnych klas po zmianie nie powtarzano. Kontrakty skryptu 10 z 10, nadal wszystkie 104 metody. [Dowód obu przyczyn i wyniku po zmianie](evidence/ci-ui-visible-content-correction.json). Bieżący #139 nie zawiera tych poprawek. UI6 zakończył się odrębnymi błędami `avatar.report.next`; nie wnioskujemy z samego braku adnotacji Keychain, że wszystkie jego testy przeszły.
+
+
+## Trzy błędy zdalne nieodtworzone lokalnie — 29 listopada
+
+Bieżące #139 zawiodło w dwóch metodach zgłaszania zdjęcia (`avatar.report.next`, linie 43–44) i oczekiwaniu stanu zgłoszenia wiadomości (linia 241). Dokładnie te trzy metody na tym samym świeżym lokalnym symulatorze przeszły bez zmiany kroków: 38,548 / 38,719 / 41,265 s; całe wywołanie 130,9 s. To dowód różnicy wyników, bez ustalonej przyczyny. Nie uznajemy błędów zdalnych za rozwiązane.
+
+Następny krok to ograniczony komunikat **wyłącznie przy błędzie**: czas od uruchomienia, istnienie, aktywność, ramka i do 160 znaków etykiety powiązanych elementów syntetycznego ekranu. Nowe linie są escapowane, żeby dane pozostały w jednej publicznej adnotacji. Nie zmieniać kroków, ważności materiału, progów, retry lub scenariuszy na podstawie hipotezy. Przed commit sprawdzić kompilację i te trzy metody; potem zachować końcowy wynik #139 i wykonać zwykły push przygotowanych commitów. [Dowód](evidence/ci-specific-ui-failure-context.json).
+
+
+Po odebraniu adnotacji grup UI1 i UI5 w #139 rozszerzono ten sam komunikat wyłącznie na konkretne błędy edytora (brak zatwierdzonego obrazu) i panelu zdjęć (brak materiału/nawigacji). Wspólny helper jest tylko w target UI testów; nie zmienia projektu ani produktu. Zniknięcie ekranu powoduje jawny XCTFail z kontekstem przed pobraniem nieistniejącej ramki; obecny obraz nadal musi spełnić oryginalne asercje widoczności. Nie uznajemy tej diagnostyki za naprawę błędów zdalnych.
+
+Weryfikacja: trzy pierwsze metody po pierwotnej zmianie komunikatów ponownie 3 z 3 poprawne (133,8 s). Po rozszerzeniu i wspólnym helperze cztery pozostałe metody z adnotacji 4 z 4 poprawne (271,2 s), unsigned Release BUILD SUCCEEDED (31,2 s), strict swift-format nowego pliku poprawny. Wszystkie 15 klas / 104 metody zachowane, bez retry, zmian TTL lub progów. Lokalny iOS 26.1 nadal nie zastępuje zdalnego 26.4. Ostatnia grupa #139 jeszcze trwa; commit/push następują zgodnie z kolejnością zachowania jego wyniku.
