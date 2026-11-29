@@ -46,7 +46,21 @@ import XCTest
     }
     private func status(_ app: XCUIApplication, contains: String) {
         let value = element(app, "avatar.editor.status")
-        for _ in 0..<8 where !value.exists || !value.isHittable { scroll(app, up: false) }
+        let form = element(app, "avatar.editor.form")
+        func fullyVisible() -> Bool {
+            guard value.exists, form.exists else { return false }
+            let viewport = form.frame
+            let top = max(viewport.minY, app.navigationBars["Twoje zdjęcie"].frame.maxY)
+            let frame = value.frame
+            return frame.width > 0 && frame.height > 0 && frame.minY >= top && frame.maxY <= viewport.maxY
+        }
+        // A read-only label has no tap activation point when offscreen. Verify its full visible
+        // frame instead of asking XCTest to find a tappable point, which can throw at AX XXXL.
+        for _ in 0..<8 {
+            if fullyVisible() { break }
+            scroll(app, up: false)
+        }
+        XCTAssertTrue(fullyVisible(), String(app.debugDescription.suffix(7000)))
         let ready = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "label CONTAINS %@", contains), object: value)
         XCTAssertEqual(

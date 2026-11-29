@@ -1,0 +1,344 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "baseCommit": "43b2f32ddd46d31bede13e797c7810f54d8c7d09",
+  "localEnvironment": {
+    "model": "iPhone 17 Pro",
+    "runtime": "iOS 26.1",
+    "signing": "ad-hoc",
+    "realAccounts": false,
+    "syntheticProviders": true
+  },
+  "before": {
+    "exitCode": 65,
+    "methods": [
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testApprovedImageExpiresInConfirmationAndRequiresNewExplicitPreview",
+        "result": "passed",
+        "seconds": 68.547
+      },
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation",
+        "result": "passed",
+        "seconds": 72.326
+      },
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testBackgroundDropsApprovedPreviewAndReopenRequiresNewFetchAndDisplay",
+        "result": "passed",
+        "seconds": 31.519
+      },
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testBackgroundDropsUnsentPreviewAndClosesItsDomain",
+        "result": "passed",
+        "seconds": 25.744
+      },
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testClosingDraftDropsItsPreviewAndConsentOnReopen",
+        "result": "passed",
+        "seconds": 31.842
+      },
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testConsentAndSubmitAreReachableWithLargestAccessibilityText",
+        "result": "failed",
+        "seconds": 47.517
+      },
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testExistingApprovedPhotoNeedsCurrentPreviewAndSeparateConfirmationWithoutUpload",
+        "result": "passed",
+        "seconds": 56.318
+      },
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testExistingApprovedPublicationConfirmationSupportsLargestAccessibilityText",
+        "result": "passed",
+        "seconds": 92.273
+      },
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testExistingPendingPhotoCannotPreviewOrPublishWithoutUploadJournal",
+        "result": "passed",
+        "seconds": 17.118
+      },
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testExpiredSelectionCanBeForgottenWithoutRetransmissionAndAllowsANewChoice",
+        "result": "passed",
+        "seconds": 63.49
+      },
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testExpiredSelectionRemainsRecoverableAtLargestAccessibilityTextSize",
+        "result": "passed",
+        "seconds": 106.377
+      },
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testLostPublicationReplyKeepsMetadataAndRecoversWithoutBlindPublishOrDiscard",
+        "result": "passed",
+        "seconds": 57.038
+      },
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testLostReplyIsRecoveredAfterReopeningEditorWithoutRechoosingPhoto",
+        "result": "passed",
+        "seconds": 37.564
+      },
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testPublishedOwnPhotoReloadsWithoutLocationOrAnUnsentDraft",
+        "result": "passed",
+        "seconds": 65.74
+      },
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+        "result": "passed",
+        "seconds": 28.315
+      },
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testSystemPhotoPickerCanBeCancelledWithoutUploadingOrClosingTheEditor",
+        "result": "passed",
+        "seconds": 17.465
+      },
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testBackgroundDropsMaterialAndRequiresExplicitReopen",
+        "result": "passed",
+        "seconds": 18.976
+      },
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testDamagedFrameNeverShowsReasonOrImageAndCannotCreateDecision",
+        "result": "passed",
+        "seconds": 8.614
+      },
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testDismissAndAcknowledgementCloseOnlyResolvedReport",
+        "result": "failed",
+        "seconds": 76.23
+      },
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testEmptyDeniedAndFailedReadNeverClaimMaterialOrSignOut",
+        "result": "passed",
+        "seconds": 21.328
+      },
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testExpiryClosesConfirmationAndRequiresFreshMaterial",
+        "result": "passed",
+        "seconds": 22.011
+      },
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testHideRequiresMaterialAndSeparateCancelableConfirmation",
+        "result": "passed",
+        "seconds": 25.636
+      },
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testLateResponseCannotShowMaterialAfterNativeAccountChange",
+        "result": "passed",
+        "seconds": 16.609
+      },
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+        "result": "passed",
+        "seconds": 73.112
+      },
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testLostACKSurvivesRealProcessRestartAndRecoveryDoesNotResend",
+        "result": "passed",
+        "seconds": 25.28
+      },
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testLostRetirementACKSurvivesProcessRestartAndReadOnlyRecovery",
+        "result": "passed",
+        "seconds": 35.173
+      },
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testMissingPhotoAllowsOnlyDismissal",
+        "result": "passed",
+        "seconds": 20.057
+      },
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testNotAppliedCannotBeAcknowledgedUntilExplicitCancelableServerClosure",
+        "result": "passed",
+        "seconds": 30.727
+      },
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testPaginationReplacesPageAndPassesEmptyPageWithProgress",
+        "result": "passed",
+        "seconds": 12.918
+      },
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testRetirementConfirmationAccessibilitySizeAndBackgroundCannotSend",
+        "result": "passed",
+        "seconds": 53.657
+      },
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testSupersededDoesNotClaimSuccessAndCannotRestoreOldMaterial",
+        "result": "passed",
+        "seconds": 18.788
+      }
+    ],
+    "methodsPassed": 29,
+    "methodsFailed": 2,
+    "assertionFailures": 7,
+    "logSHA256": "9f4fc379db1576bb4403fc1f24800792b2774525ab4aec2b42d1ef462b5cda21"
+  },
+  "causes": {
+    "editor": "XCTest cannot determine a tap activation point for an offscreen read-only status label at AX XXXL.",
+    "photoConfirmation": "Test treats the fixture footer as the content bottom; the fixed padded action panel covers the end marker. The app correctly keeps confirmation disabled."
+  },
+  "beforePhotoFramesPoints": {
+    "contentBottom": 649,
+    "endMinY": 658,
+    "endMaxY": 672.3,
+    "confirmMinY": 673,
+    "fixtureFooterMinY": 809.7
+  },
+  "changes": {
+    "statusMustBeEntirelyVisible": true,
+    "photoAndEndMustStillBeVisible": true,
+    "fixedPanelAccessibilityGroup": true,
+    "expiryAndDecisionRulesChanged": false,
+    "removedOrSkippedTests": 0,
+    "retriesAdded": false
+  },
+  "after": {
+    "status": "four focused methods passed; full classes not rerun after change",
+    "methods": [
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testConsentAndSubmitAreReachableWithLargestAccessibilityText",
+        "result": "passed",
+        "seconds": 73.327
+      },
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testDismissAndAcknowledgementCloseOnlyResolvedReport",
+        "result": "passed",
+        "seconds": 22.954
+      },
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testHideRequiresMaterialAndSeparateCancelableConfirmation",
+        "result": "passed",
+        "seconds": 27.069
+      },
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+        "result": "passed",
+        "seconds": 73.694
+      }
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 212.3,
+    "logSHA256": "9a196d3140b8215da409cf5c3606e2afd8f679cb3c1dd6d58c38459bd83f29f7",
+    "assertionFailures": 0
+  },
+  "limits": [
+    "Full remote CI not accepted",
+    "GitHub iOS 26.4 differs from local iOS 26.1",
+    "ReportReview line 241 failure remains unexplained",
+    "No phone, active hosting, secrets, or Production changes"
+  ],
+  "setupAttempt": {
+    "sandboxExitCode": 74,
+    "testMethodsExecuted": 0,
+    "reason": "Xcode cache/CoreSimulator denied in restricted sandbox; permitted local Simulator invocation used after this setup failure."
+  },
+  "ciSelectionContracts": {
+    "passed": 10,
+    "skipped": 0,
+    "methodsStillCovered": 104
+  },
+  "sourceSHA256": {
+    "EchoesUITests/GatewayAvatarEditorUITests.swift": "66389f523aff0e91c87083724048d2ee0b8e3fc0b884ccdf845293c56dc49b30",
+    "EchoesUITests/GatewayAvatarReportReviewUITests.swift": "5159abb5ffe0c225eb3a76308d77b9adfb010fee489e3680d490e0d1e0b2bed7",
+    "Echo/Views/AvatarReportReviewConfirmationView.swift": "45ae7db1024fffbbc2d600eadb771bd9655cba0eb8b62921465150af953a621f"
+  },
+  "remoteObservation": {
+    "runID": 46241335094,
+    "headSHA": "43b2f32ddd46d31bede13e797c7810f54d8c7d09",
+    "observedAtUTC": "2026-11-29T08:32:52Z",
+    "allCompleted": false,
+    "containsThisCorrection": false,
+    "jobs": [
+      {
+        "name": "backend",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "iOS UI (6)",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "name": "ios-release",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "iOS UI (0)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "ios-unit",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "iOS UI (4)",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "name": "iOS UI (1)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "iOS UI (5)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "iOS UI (3)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "iOS UI (2)",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "unresolvedFailures": [
+      "GatewayReportReviewUITests:241: expected unknown state after decision",
+      "GatewayAvatarReportUITests:43–44: avatar.report.next unavailable in two methods"
+    ],
+    "keychainPassNotInferredFromAbsenceOfFailureAnnotations": true
+  }
+}

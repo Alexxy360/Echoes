@@ -23,19 +23,21 @@ import XCTest
         let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: format), object: target)
         XCTAssertEqual(XCTWaiter.wait(for: [expectation], timeout: timeout), .completed)
     }
+    private func visibleBottom(_ app: XCUIApplication, confirmation: Bool) -> CGFloat {
+        var bottom = element(app, "avatar.report.review.fixture.count").frame.minY - 8
+        let fixedActions = element(app, "avatar.report.review.fixedActions")
+        if confirmation, fixedActions.exists, fixedActions.frame.height > 0 {
+            bottom = min(bottom, fixedActions.frame.minY - 8)
+        }
+        return bottom
+    }
     private func scroll(
         _ app: XCUIApplication, up: Bool, confirmation: Bool = false, toward target: XCUIElement? = nil,
         precise: Bool = false
     ) {
         let title = app.navigationBars["Potwierdzenie"].exists ? "Potwierdzenie" : "Zgłoszenia zdjęć"
         let top = app.navigationBars[title].frame.maxY + 8
-        var bottom = element(app, "avatar.report.review.fixture.count").frame.minY - 8
-        let action = app.buttons["avatar.report.review.confirm"]
-        if confirmation, action.exists, action.frame.height > 0,
-            action.frame.minY > top + 80, action.frame.minY < bottom
-        {
-            bottom = action.frame.minY - 8
-        }
+        let bottom = visibleBottom(app, confirmation: confirmation)
         guard bottom > top + 50 else {
             XCTFail("No visible scroll viewport")
             return
@@ -103,7 +105,7 @@ import XCTest
         for _ in 0..<20 {
             let title = app.navigationBars["Potwierdzenie"].exists ? "Potwierdzenie" : "Zgłoszenia zdjęć"
             let top = app.navigationBars[title].frame.maxY + 8
-            let bottom = element(app, "avatar.report.review.fixture.count").frame.minY - 8
+            let bottom = visibleBottom(app, confirmation: confirmation)
             if image.exists, image.frame.height > 0, image.frame.width > 0,
                 image.frame.minY >= top, image.frame.maxY <= bottom
             {
@@ -123,7 +125,7 @@ import XCTest
         let end = element(app, prefix + ".end")
         for _ in 0..<20 {
             let top = app.navigationBars[confirmation ? "Potwierdzenie" : "Zgłoszenia zdjęć"].frame.maxY + 8
-            let bottom = element(app, "avatar.report.review.fixture.count").frame.minY - 8
+            let bottom = visibleBottom(app, confirmation: confirmation)
             if end.exists, end.frame.height > 0, end.frame.minY >= top, end.frame.maxY <= bottom {
                 // The acknowledgement changes the status row height at AX sizes. Re-query after it
                 // settles, rather than using a frame captured before the layout change.
@@ -153,7 +155,7 @@ import XCTest
             scroll(app, up: up, confirmation: confirmation, toward: end, precise: true)
         }
         let top = app.navigationBars[confirmation ? "Potwierdzenie" : "Zgłoszenia zdjęć"].frame.maxY
-        let bottom = element(app, "avatar.report.review.fixture.count").frame.minY
+        let bottom = visibleBottom(app, confirmation: confirmation)
         XCTAssertTrue(
             end.exists && end.frame.height > 0 && end.frame.minY >= top && end.frame.maxY <= bottom,
             "The actual end marker must be fully visible: " + String(app.debugDescription.suffix(6000)))

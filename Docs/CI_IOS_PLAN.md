@@ -52,3 +52,19 @@ Te same3metody Keychain uruchomiono na nowym, czystym iPhone17Pro/iOS26.1Simulat
 Powtórzenie na tym samym symulatorze z `CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=-`:3/3pass,0błędów,45,9s. Podpis ad hoc i application-identifier w `Echoes.app-Simulated.xcent` potwierdzone. Zwykłe `codesign -d --entitlements` symulatora pokazuje pusty app.xcent; nie jest dowodem braku simulated entitlements. Żadnych certyfikatów/profili/kont Apple, `-allowProvisioningUpdates`, zmian API Keychain lub fizycznego telefonu. [Proces entitlements Apple](https://developer.apple.com/library/archive/technotes/tn2415/_index.html).
 
 Skrypt CI ma teraz unsigned Release i podpis ad hoc wyłącznie UI Simulator. Dodano publiczną adnotację rzeczywiście wybranego modelu/runtime z CLI, z poprawnym escape; importowane kontrakty nie publikują fikcyjnego środowiska.10/10 kontraktów. Nie zmieniono104metod/7grup/timeoutów/retry/lease lub produkcyjnych zegarów. Dwie pozostałe niezaliczone klasy są sprawdzane lokalnie, bez deklaracji ich naprawy. Po osobnym commicie optymalizacji SQL można wypchnąć ten spójny etap i sprawdzić rzeczywisty nowy CI. Nie przerywamy#138: wszystkie11zadań już się zakończyły. [Dowody](evidence/ci-keychain-signing-correction.json).
+
+## Widoczność treści — dwie odtworzone przyczyny, 29 listopada
+
+Na tym samym świeżym symulatorze, po podpisaniu ad hoc, pełne dwie klasy dały 29 z 31 metod poprawnych. Nie zaliczamy całej serii: edytor ma jeden błąd XCTest przy pytaniu o punkt aktywacji nieinteraktywnego tekstu, a odrzucenie zgłoszenia zdjęcia sześć następczych asercji w jednej metodzie. To nie siedem niezależnych usterek. Długie materiały przy największym tekście przeszły w 73,1 s; bez dowodu nie wydłużamy terminu ważności 90 s.
+
+Plan naprawy i odbioru:
+
+1. W `status` edytora zastąpić wymaganie punktu do stuknięcia kontrolą całej ramki tekstu wewnątrz widocznego formularza. Zachować sprawdzenie treści komunikatu i przewinięcie.
+2. W potwierdzeniu zdjęcia opisać istniejący stały panel przycisków jako grupę dostępności. Test ma wyznaczać granicę treści z górnej krawędzi całego panelu, wraz z paddingiem, zamiast ze stopki fixture lub samego przycisku. Przy dużym tekście przyciski nadal należą do przewijanej treści. Zachować wymaganie obejrzenia zdjęcia i końca opisu, oddzielne potwierdzenie oraz produkcyjną blokadę decyzji.
+3. Powtórzyć obie nieudane metody oraz kontrolne ukrycie i długi materiał AX XXXL. Dopiero rzeczywiste wyniki po zmianie pozwalają przyjąć poprawki. Zdalny odbiór pozostaje osobny.
+
+Odtworzona geometria błędu zdjęcia: dolna krawędź przewijanej treści 649 pt, koniec opisu 658–672,3 pt, pierwszy przycisk od 673 pt, stopka fixture od 809,7 pt. Stary test uznał zasłonięty koniec za widoczny. Aplikacja prawidłowo pozostawiła przycisk nieaktywny; nie zmieniamy tej reguły.
+
+Równolegle trwa #139 / `43b2f32`. Adnotacja rzeczywiście potwierdziła iPhone 17 Pro / iOS 26.4 na GitHub, więc lokalne 26.1 nie zastępuje odbioru tego środowiska. Nowy błąd `GatewayReportReviewUITests:241` dotyczy oczekiwania stanu po decyzji, przed testowanym przejściem w tło; przyczyna nadal nieustalona. Nie przypisujemy go podpisywaniu ani samemu przejściu w tło. Nie zmieniono telefonu, aktywnego hostingu, terminów lub dostępu do danych.
+
+Wynik lokalnego odbioru: wszystkie cztery wybrane metody przeszły, bez błędów (73,327 / 22,954 / 27,069 / 73,694 s; 212,3 s całego wywołania). Pełnych klas po zmianie nie powtarzano. Kontrakty skryptu 10 z 10, nadal wszystkie 104 metody. [Dowód obu przyczyn i wyniku po zmianie](evidence/ci-ui-visible-content-correction.json). Bieżący #139 nie zawiera tych poprawek. UI6 zakończył się odrębnymi błędami `avatar.report.next`; nie wnioskujemy z samego braku adnotacji Keychain, że wszystkie jego testy przeszły.

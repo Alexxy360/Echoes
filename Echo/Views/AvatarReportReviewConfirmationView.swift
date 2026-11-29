@@ -44,7 +44,11 @@ struct AvatarReportReviewConfirmationView: View {
             .accessibilityIdentifier("avatar.report.review.confirmationContent")
         }
         .safeAreaInset(edge: .bottom) {
-            if !dynamicTypeSize.isAccessibilitySize { actions.padding().background(.regularMaterial) }
+            if !dynamicTypeSize.isAccessibilitySize {
+                actions.padding().background(.regularMaterial)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("avatar.report.review.fixedActions")
+            }
         }
     }
     private var actions: some View {
