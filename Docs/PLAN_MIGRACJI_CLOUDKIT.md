@@ -500,3 +500,6 @@ R-04-cleanup-io (29 listopada): niezmieniony operator własnego checkpointu spra
 
 
 R-04-delete-signed-prep (29 listopada): bieżący ograniczony Debug lifecycle skompilowany i osobna kopia podpisana dotychczasowym profilem/certyfikatem; podpis i dokładne entitlements zweryfikowane. Pakiet poza Git, bez instalacji, z tym samym origin/deadline. Najpierw po20:01 odbiór odnowienia starej sesji; dopiero potem instalacja wariantu usuwania. [Dowód przygotowania](evidence/lifecycle-deletion-signed-preparation.json).
+
+
+R-05-preconditions (29 listopada): doprecyzowano [odbiór A/B](INSTRUKCJA_KONTROLOWANYCH_TESTOW_TESTFLIGHT.md): pozytywne połączenie/tożsamość i własny prywatny profil przed próbami odmowy, potwierdzone istnienie dokładnego rekordu oraz rzeczywisty kod błędu. Niedostępne konto/kontener/sieć nie zaliczają ACL. Dokumenty Apple o logowaniu osobnych iCloud i dostępie Development nie są dowodem dostępu naszych przyszłych kont; nie nadawać testerom praw serwera i nie zmieniać członkostwa lub Production jako automatycznego obejścia. Przypomniano osobny odbiór TestFlight/Production. Bez wykonania próby lub zmiany uprawnień. [Źródła i granice](evidence/ordinary-account-preconditions-source-review.json).

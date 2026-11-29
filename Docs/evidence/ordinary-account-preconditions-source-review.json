@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-11-29",
+  "scope": "Read-only official documentation and current app identity probe; no new account access or provider operation.",
+  "sources": [
+    {
+      "url": "https://developer.apple.com/documentation/cloudkit/enabling-cloudkit-in-your-app",
+      "supports": "iCloud and Developer accounts are distinct; sign in separately on test simulators/devices."
+    },
+    {
+      "url": "https://developer.apple.com/icloud/cloudkit/designing/",
+      "supports": "General environment overview describes sandbox access in relation to development team membership."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/cloudkit/ckcontainer",
+      "supports": "Entitlement selects environment; production testing is distinct and requires a device."
+    },
+    {
+      "url": "https://developer.apple.com/library/archive/documentation/DataManagement/Conceptual/CloudKitQuickStart/TestingYourApp/TestingYourApp.html",
+      "supports": "Multiple distinct iCloud users for testing; TestFlight uses Production."
+    }
+  ],
+  "inference": "These documents do not establish that the future specific ordinary test accounts can access this Development container. Verify baseline access first; a whole-container or connectivity refusal is not proof of type-level ACL.",
+  "positiveControlRequired": true,
+  "serverExistenceCheckRequired": true,
+  "ownerAdministratorAcceptedAsOrdinaryAccount": false,
+  "ordinaryAccountAccessActuallyTested": false,
+  "productionChanged": false,
+  "membershipsOrRolesChanged": false
+}

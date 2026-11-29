@@ -1752,3 +1752,10 @@ Nie zmieniono oryginalnego operatora, prywatnych plików zamknięcia, hostingu, 
 Zbudowano aktualny Debug urządzenia (17,2 s) i podpisano osobną lokalną kopię dla istniejącej próby lifecycle, tym samym certyfikatem i profilem jednego iPhone’a. Weryfikacja podpisu/całych entitlements przeszła, bez nowego profilu. Przygotowana kopia: auth-only=false, lifecycle=true, zachowane origin/deadline i ograniczone ekrany; usunięty lokalny wyjątek HTTP. Stara podpisana kopia pozostała niezmieniona.
 
 Bez instalacji/uruchomienia telefonu lub zmiany usług. Wersja do usuwania czeka poza Git i może być zainstalowana dopiero po odebraniu odnowienia w starej aplikacji po rzeczywistej dobie. To nie jest wynik odnowienia/usuwania ani test runtime na urządzeniu. [Dowód](evidence/lifecycle-deletion-signed-preparation.json).
+
+
+## R-05-preconditions — 2026-11-29 — odmowa SDK wymaga pozytywnej kontroli
+
+Po przeglądzie dokumentacji Apple uzupełniono instrukcję i mapę A/B o kontrolę działającego konta/kontenera oraz własnego profilu przed próbami odmowy. Serwer ma potwierdzić istnienie dokładnego własnego rekordu przed/po próbie; brak rekordu, konta, sieci lub całego Development nie stanowi dowodu ACL. Nie zakładamy dostępu nowych zwykłych kont na podstawie samego opisu konfiguracji iCloud; pozostaje do rzeczywistego sprawdzenia bez nadawania roli serwera lub automatycznej zmiany członkostwa/Production.
+
+Instrukcja TestFlight wskazuje teraz rzeczywisty aktywny etap R-04d, zamiast dawnego oczekiwania na zgodę. Bez nowych kont, testów dostawcy, uprawnień lub dodatkowych opłat. [Źródła](evidence/ordinary-account-preconditions-source-review.json). To doprecyzowanie odbioru, nie zaliczenie A/B.
