@@ -449,3 +449,97 @@ func avatarReportHostParentFenceDuringDurablePrepareWithholdsMutationAndKeepsOwn
     #expect(f.avatar.photo.source.tokenCalls == before && f.storage.writes == writes)
     #expect(await f.api.calls.isEmpty)
 }
+
+@Test @MainActor func avatarReportHostConfirmationRereadsSameImageAndRequiresNewDisplayACK() async throws {
+    let f = try await PhotoReportHostFixture()
+    defer { f.close() }
+    let (_, _, old) = try await f.show()
+    let before = await f.avatar.photo.api.captured().count
+    let fresh = try await f.host.prepareConfirmation(presentation: old)
+    #expect(fresh != old && f.host.presentation == fresh)
+    #expect(await f.avatar.photo.api.captured().count == before + 1)
+    #expect(f.host.image(for: old) == nil && !f.host.canSubmit)
+    await #expect(throws: GatewayAvatarReportHostFailure.displayRequired) {
+        try await f.host.submit(reason: "Powód", presentation: fresh)
+    }
+    _ = try #require(f.host.image(for: fresh))
+    #expect(!f.host.canSubmit && f.host.pendingOperation == nil)
+    try f.host.acknowledgeDisplay(fresh)
+    try await f.host.submit(reason: "Powód", presentation: fresh)
+    #expect(await f.api.submissions.count == 1)
+}
+
+@Test @MainActor func avatarReportHostConfirmationRejectsUnseenOrStalePresentationBeforeReading() async throws
+{
+    for unseen in [true, false] {
+        let f = try await PhotoReportHostFixture()
+        defer { f.close() }
+        let (_, photo, old) = try await f.show(acknowledge: !unseen)
+        if !unseen { try f.host.present(photo) }
+        let before = await f.avatar.photo.api.captured().count
+        await #expect(throws: GatewayAvatarReportHostFailure.displayRequired) {
+            try await f.host.prepareConfirmation(presentation: old)
+        }
+        #expect(await f.avatar.photo.api.captured().count == before)
+        #expect(await f.api.submissions.isEmpty && f.host.pendingOperation == nil)
+    }
+}
+
+@Test @MainActor func avatarReportHostConfirmationRejectsChangedManifestWithSameReference() async throws {
+    let f = try await PhotoReportHostFixture()
+    defer { f.close() }
+    let (lease, original, old) = try await f.show()
+    await f.avatar.photo.api.set(.large)
+    await #expect(throws: GatewayAvatarReportHostFailure.displayRequired) {
+        try await f.host.prepareConfirmation(presentation: old)
+    }
+    let changed = try f.avatar.binding.reportPhoto(for: lease)
+    #expect(changed.reference == original.reference && changed.manifest != original.manifest)
+    #expect(f.host.presentation == nil && !f.host.canSubmit && f.host.pendingOperation == nil)
+    #expect(await f.api.submissions.isEmpty)
+}
+
+@Test @MainActor func avatarReportHostConfirmationCannotReturnAfterParentAccountOrForegroundChanges()
+    async throws
+{
+    for change in ["parent", "native", "background", "cancel"] {
+        let f = try await PhotoReportHostFixture()
+        defer { f.close() }
+        let (_, _, old) = try await f.show()
+        await f.avatar.photo.api.gate.arm()
+        let work = Task { try await f.host.prepareConfirmation(presentation: old) }
+        try await f.avatar.photo.api.gate.wait()
+        switch change {
+        case "parent": f.state.parent = false
+        case "native": try f.avatar.photo.source.select("67000000-0000-4000-8000-000000000002")
+        case "background": f.host.setForeground(false)
+        default: work.cancel()
+        }
+        await f.avatar.photo.api.gate.release()
+        if case .success = await work.result { Issue.record("Late confirmation returned after \(change)") }
+        #expect(f.host.presentation == nil && f.host.image(for: old) == nil && !f.host.canSubmit)
+        #expect(await f.api.submissions.isEmpty && f.host.pendingOperation == nil)
+    }
+}
+
+@Test @MainActor func avatarReportCancelledRenderTaskCannotRetireFreshConfirmationOrAcknowledgeIt()
+    async throws
+{
+    let f = try await PhotoReportHostFixture()
+    defer { f.close() }
+    let (_, _, old) = try await f.show()
+    let fresh = try await f.host.prepareConfirmation(presentation: old)
+    let cancelledRender = Task { @MainActor in
+        withUnsafeCurrentTask { $0?.cancel() }
+        let stillPresent = f.host.presentation == fresh
+        let stillVisible = f.host.image(for: fresh) != nil
+        #expect(throws: GatewayFailure.cancelled) { try f.host.acknowledgeDisplay(fresh) }
+        return stillPresent && stillVisible
+    }
+    #expect(await cancelledRender.value)
+    #expect(f.host.presentation == fresh && !f.host.canSubmit)
+    #expect(f.host.image(for: fresh) != nil)
+    try f.host.acknowledgeDisplay(fresh)
+    #expect(f.host.canSubmit)
+    #expect(await f.api.calls.isEmpty)
+}

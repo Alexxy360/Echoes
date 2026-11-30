@@ -82,6 +82,14 @@ import Observation
         try await host.refreshPhoto(photo)
         try check()
     }
+    public func prepareConfirmation(presentation: GatewayAvatarReportPresentation) async throws
+        -> GatewayAvatarReportPresentation
+    {
+        try check()
+        let value = try await host.prepareConfirmation(presentation: presentation)
+        try check()
+        return value
+    }
     public func submit(reason: String, presentation: GatewayAvatarReportPresentation) async throws {
         try check()
         try await host.submit(reason: reason, presentation: presentation)

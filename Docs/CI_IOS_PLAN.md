@@ -132,3 +132,8 @@ Obie konkretne metody przeszły lokalnie: prawdziwe wygaśnięcie otwartego potw
 Przebieg `46267569210` / `0fd11d0` zakończył wszystkie11zadań:7success,3failure (UI3/UI6/aggregate),1cancelled (UI1 po35min). Backend, pakiet Swift, Release i UI0/UI2/UI4/UI5 przeszły. [Pełne zadania i adnotacje](evidence/ci-141-terminal-result.json). Nie restartowano ani nie anulowano przebiegu z powodu limitu samej obserwacji.
 
 UI3 ma lokalny odbiór korekty menu paska i rzeczywistego90s wygaśnięcia w `b587b91`; nie jest to jeszcze wynik zdalny. UI6: zniknięcie snapshotu powodu w potwierdzeniu AX XXXL. UI1: konkretne awarie zgody/statusu/podglądu oraz przekroczenie35min; same adnotacje nie wyjaśniają wspólnej przyczyny. Nie zwiększono timeoutów lub produkcyjnych lease i nie usunięto metod. Następne zmiany należy zweryfikować na dotkniętych scenariuszach i kolejnym pełnym CI.
+
+
+## 30 listopada — potwierdzenie zgłoszenia zdjęcia
+
+Lokalnie naprawiono utratę nowego podglądu przez anulowane zadanie SwiftUI. Nowy test odtworzył problem przed poprawką; po niej host 21/21, CloudKit 856 raportowanych z 2 sprzętowymi skipami, konsumenckie UI 7/7 i unsigned Release poprawne. Największy tekst sprawdzono wizualnie. [Dowody](evidence/consumer-photo-confirmation-and-cancelled-render.json). Testy UI nadal używają rzeczywistych komponentów i syntetycznego providera/tożsamości; lokalne iOS 26.1 nie zastępuje zdalnego 26.4. #142 jest zakończony i niepoprawny; UI1/UI4 wymagają osobnej diagnozy. Nie zwiększano czasu życia materiału ani nie usuwano metod.

@@ -52,18 +52,21 @@ public struct GatewayCommunityAvatarLease: Equatable, Sendable {
     let authorization: GatewayCommunityAuthorization
     let owner: PrivateAccountScope
     let reference: AvatarReference
+    let manifest: AvatarManifest
     private let reload: @MainActor () async throws -> GatewayAvatarReportPhoto
     private let resolve: @MainActor () -> (CGImage, Coordinate)?
     private var retired = false
     fileprivate init(
         origin: String, authorization: GatewayCommunityAuthorization, owner: PrivateAccountScope,
-        reference: AvatarReference, reload: @escaping @MainActor () async throws -> GatewayAvatarReportPhoto,
+        reference: AvatarReference, manifest: AvatarManifest,
+        reload: @escaping @MainActor () async throws -> GatewayAvatarReportPhoto,
         resolve: @escaping @MainActor () -> (CGImage, Coordinate)?
     ) {
         self.origin = origin
         self.authorization = authorization
         self.owner = owner
         self.reference = reference
+        self.manifest = manifest
         self.reload = reload
         self.resolve = resolve
     }
@@ -468,13 +471,14 @@ public struct GatewayCommunityAvatarLease: Equatable, Sendable {
             eligibility(consumer) != nil, let group = groups[consumer.key],
             group.consumers.contains(lease.id),
             let handle = group.handle, client.image(for: handle) != nil,
+            let manifest = client.manifest(for: handle), manifest.reference == consumer.reference,
             let authorization, let privateScope,
             consumer.reference.ownerID != authorization.identity.accountID,
             session?.usableCoordinate != nil
         else { throw GatewayAvatarReportHostFailure.displayRequired }
         return .init(
             origin: gatewayOrigin, authorization: authorization, owner: privateScope,
-            reference: consumer.reference,
+            reference: consumer.reference, manifest: manifest,
             reload: { [weak self] in
                 guard let self else { throw GatewayAvatarReportHostFailure.displayRequired }
                 return try await self.refreshReportPhoto(

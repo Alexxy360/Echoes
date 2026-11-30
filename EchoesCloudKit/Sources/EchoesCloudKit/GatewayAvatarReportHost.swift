@@ -176,7 +176,9 @@ public struct GatewayAvatarReportResolution: Equatable, Sendable, CustomStringCo
         if !value { invalidate() }
     }
     private func checkPhoto(_ value: Photo, context: Context) throws {
-        try check(context)
+        // Render getters may run in a cancelled SwiftUI task. Cancellation belongs to that
+        // operation; it must not retire an otherwise current presentation shared by the view.
+        guard current(context) else { throw GatewayAvatarReportHostFailure.superseded }
         let wall = date().timeIntervalSince1970
         let tick = uptime()
         guard value.started.duration(to: .now) < .seconds(30),
@@ -245,7 +247,26 @@ public struct GatewayAvatarReportResolution: Equatable, Sendable, CustomStringCo
             try self.installPhoto(fresh)
         }
     }
+    /// An explicit next step rechecks the same immutable photo. Fresh pixels require their own
+    /// display acknowledgement in the confirmation; neither the reason nor a submission is sent.
+    public func prepareConfirmation(presentation: GatewayAvatarReportPresentation) async throws
+        -> GatewayAvatarReportPresentation
+    {
+        guard let old = livePhoto(), old.id == presentation.id, displayedID == old.id else {
+            throw GatewayAvatarReportHostFailure.displayRequired
+        }
+        let reference = old.value.reference
+        let manifest = old.value.manifest
+        try await refreshPhoto(old.value)
+        guard let fresh = livePhoto(), fresh.value.reference == reference, fresh.value.manifest == manifest
+        else {
+            dropPhoto()
+            throw GatewayAvatarReportHostFailure.displayRequired
+        }
+        return .init(id: fresh.id)
+    }
     public func acknowledgeDisplay(_ handle: GatewayAvatarReportPresentation) throws {
+        guard !Task.isCancelled else { throw GatewayFailure.cancelled }
         guard let photo = livePhoto(), photo.id == handle.id, renderedID == photo.id else {
             throw GatewayAvatarReportHostFailure.displayRequired
         }

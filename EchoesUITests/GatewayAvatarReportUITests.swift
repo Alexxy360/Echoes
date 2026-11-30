@@ -22,25 +22,60 @@ import XCTest
         XCTAssertTrue(item(value, "community.preview.banner").waitForExistence(timeout: 15))
         return value
     }
-    private func scroll(_ app: XCUIApplication, up: Bool) {
-        let confirmation = item(app, "avatar.report.confirmationContent")
-        let form = item(app, "avatar.report.form")
-        let target = confirmation.exists ? confirmation : (form.exists ? form : app)
-        if up { target.swipeUp() } else { target.swipeDown() }
+    private func viewport(_ app: XCUIApplication) -> CGRect {
+        let bounds = app.frame
+        let navigation = app.navigationBars.firstMatch
+        let top = navigation.exists ? navigation.frame.maxY + 8 : bounds.minY + 150
+        return CGRect(
+            x: bounds.minX + 20, y: top, width: bounds.width - 40,
+            height: max(0, bounds.maxY - 24 - top))
+    }
+    private func scroll(_ app: XCUIApplication, up: Bool, toward frame: CGRect? = nil) {
+        let visible = viewport(app)
+        guard visible.height > 60 else {
+            XCTFail("Brak widocznego obszaru formularza")
+            return
+        }
+        let distance = min(
+            visible.height * 0.75,
+            max(60, abs((frame?.midY ?? (up ? visible.maxY : visible.minY)) - visible.midY) * 0.7))
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        let high = visible.midY - distance / 2
+        let low = visible.midY + distance / 2
+        origin.withOffset(CGVector(dx: visible.midX, dy: up ? low : high)).press(
+            forDuration: 0.03,
+            thenDragTo: origin.withOffset(CGVector(dx: visible.midX, dy: up ? high : low)),
+            withVelocity: .slow, thenHoldForDuration: 0)
     }
     @discardableResult private func reveal(_ app: XCUIApplication, _ id: String) -> XCUIElement {
         let element = item(app, id)
+        let confirmation =
+            id.hasPrefix("avatar.report.confirmation.") || id == "avatar.report.back"
+            || id == "avatar.report.confirm" || id == "avatar.report.confirmCancel"
         for _ in 0..<9 {
-            if element.exists, element.frame.minY >= 150, element.frame.maxY <= app.frame.maxY - 20 {
+            if confirmation, !item(app, "avatar.report.confirmationContent").exists { break }
+            let visible = viewport(app)
+            let frame: CGRect? = element.exists ? element.frame : nil
+            if let frame, frame.height > 0, frame.minY >= visible.minY,
+                frame.maxY <= visible.maxY, element.isHittable
+            {
                 return element
             }
-            scroll(app, up: !element.exists || element.frame.midY > app.frame.midY)
+            let following =
+                confirmation
+                ? ["avatar.report.confirmation.reason", "avatar.report.confirm", "avatar.report.back"]
+                : ["avatar.report.refresh", "avatar.report.reason", "avatar.report.next"]
+            let belowTarget = following.drop(while: { $0 != id }).dropFirst()
+            let overshot = belowTarget.contains { followingID in
+                let value = item(app, followingID)
+                return value.exists && value.frame.intersects(visible)
+            }
+            scroll(app, up: frame.map { $0.midY > visible.midY } ?? !overshot, toward: frame)
         }
         return element
     }
     private func tap(_ app: XCUIApplication, _ id: String) throws {
-        let button = app.buttons[id]
-        for _ in 0..<6 where !button.isHittable { scroll(app, up: true) }
+        let button = reveal(app, id)
         guard button.exists, button.isHittable, button.isEnabled else {
             XCTFail("Przycisk niedostępny: " + id + "; " + failureState(app))
             throw FlowError.missing(id)
@@ -137,7 +172,6 @@ import XCTest
         attach(value, "photo-report-explicit-confirmation")
         try tap(value, "avatar.report.back")
         XCTAssertEqual(reveal(value, "avatar.report.reason").value as? String, "Nieodpowiednie zdjęcie")
-        try refreshDisplayedPhoto(value)
         try tap(value, "avatar.report.next")
         try tap(value, "avatar.report.confirm")
         XCTAssertTrue(

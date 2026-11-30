@@ -518,3 +518,6 @@ R-07-trial-isolation (29 listopada): poprawiono wybór instancji po wykryciu wsp
 
 
 R-07-owner-closure (30 listopada): [zatwierdzona próba społecznościowa](WYNIK_PROBY_SPOLECZNOSCIOWEJ_JEDNEGO_KONTA.md) częściowo aktywowana i zamknięta, bez checkpointu, telefonu, konta lub publikacji danych. Token wycofany (401); ponowienie inicjalizacji odrzucone automatycznie i niewykonane. **Cleanup spóźniony**: po wznowieniu 13 flag ma wartość 0, brak aktywnych sekretów, trasa i preview wyłączone; termin nieprzesunięty. R-06/R-07 niezaliczone; przed nowym zakresem rozwiązać zależność od ciągłej pracy agenta. CI #142 zakończony: 7 sukcesów / 3 niepowodzenia / 1 anulowane, [pełne dowody](evidence/ci-142-terminal-result.json). R-05 A/B, R-09 cutover i pełny R-10 nadal otwarte.
+
+
+R-10-consumer-confirmation (30 listopada): naprawiono anulowany getter SwiftUI usuwający aktualne potwierdzenie oraz dodano osobny odczyt tego samego zdjęcia przed potwierdzeniem. Pięć nowych metod / dziewięć wariantów; host 21/21, CloudKit 856 raportowanych / 2 sprzętowe skipy / 0 błędów, lokalne UI 7/7 i unsigned Release poprawne. Bez zmiany 30 s, budżetów serwera, retry lub danych rzeczywistych. [Dowody i ograniczenia](evidence/consumer-photo-confirmation-and-cancelled-render.json). CI iOS 26.4, UI1/UI4, fizyczny przepływ i pozostałe bramki pozostają do odbioru.

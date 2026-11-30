@@ -351,6 +351,13 @@ public struct GatewayAvatarPresentation: Equatable, Sendable, CustomStringConver
     /// Resolve on each render. The host must observe presentationRevision and never retain pixels
     /// after invalidation. Pixels already copied by an authorized caller cannot be remotely revoked.
     public func image(for presentation: GatewayAvatarPresentation) -> CGImage? {
+        liveImage(for: presentation)?.avatar.image
+    }
+    /// Metadata only, under the same live presentation guards as the pixels.
+    func manifest(for presentation: GatewayAvatarPresentation) -> AvatarManifest? {
+        liveImage(for: presentation)?.avatar.manifest
+    }
+    private func liveImage(for presentation: GatewayAvatarPresentation) -> Image? {
         _ = presentationRevision
         guard let value = images[presentation.id], current(value.request.context),
             visibility == value.request.visibility,
@@ -359,7 +366,7 @@ public struct GatewayAvatarPresentation: Equatable, Sendable, CustomStringConver
         else { return nil }
         let now = uptime()
         guard now.isFinite, now >= value.request.startedAt, now < value.expiresAt else { return nil }
-        return value.avatar.image
+        return value
     }
     private func present(_ avatar: ValidatedAvatar, request: Request) throws -> GatewayAvatarPresentation {
         try check(request)

@@ -119,7 +119,12 @@ struct AvatarReportView: View {
                                         host.canSubmit
                                     else { return }
                                     reasonFocused = false
-                                    confirmation = .submit(handle, reason: reason)
+                                    run {
+                                        let fresh = try await session.prepareConfirmation(
+                                            presentation: handle)
+                                        guard scenePhase == .active, session.isCurrent else { return }
+                                        confirmation = .submit(fresh, reason: reason)
+                                    }
                                 }.disabled(!host.canSubmit || normalizedReason == nil || running != nil)
                                     .accessibilityIdentifier("avatar.report.next")
                             }

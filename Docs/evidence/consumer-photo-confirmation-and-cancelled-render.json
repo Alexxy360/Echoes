@@ -1,0 +1,109 @@
+{
+  "recordedAtUTC": "2026-11-30",
+  "baseCommit": "4d0459eeb940fb0118a26d4341328ffb775c834f",
+  "problem": "An already cancelled SwiftUI task queried presentation while the form was removed. The rendering getter interpreted task cancellation as an invalid photo and retired the fresh confirmation for other live consumers.",
+  "correlation": "Local unified-log trace showed prepared/open-confirmation followed 57ms later by livePhoto retiring the presentation from the removed Form task. A focused unit test reproduced five failures before the change.",
+  "behavior": [
+    "Next explicitly rereads the same reference and immutable manifest before confirmation.",
+    "Fresh pixels require a new actual display acknowledgement; opening confirmation never submits a report.",
+    "A cancelled rendering task cannot retire a current authorized presentation. A cancelled task still cannot acknowledge display.",
+    "Context, native-account, parent, foreground, clocks and source-presentation fences remain enforced.",
+    "Thirty-second presentation expiry and existing server read budgets remain unchanged."
+  ],
+  "newUnitMethods": 5,
+  "newUnitScenarios": 9,
+  "localCloudKit": {
+    "exitCode": 0,
+    "startedAtUTC": "2026-11-30T08:43:34.001900+00:00",
+    "elapsedSeconds": 36.29,
+    "logSHA256": "a1ae6dd0e85b9cf703d9e83f066bd8576564520bf2fdcbb3988c226e5dbd6142",
+    "reportedTests": 856,
+    "hardwareSkips": 2,
+    "failures": 0
+  },
+  "localConsumerUI": {
+    "exitCode": 0,
+    "startedAtUTC": "2026-11-30T08:43:33.915903+00:00",
+    "elapsedSeconds": 392.7,
+    "logSHA256": "116a4f9e3228ba5c30d519c4566d0f19af635af73a904230532429160aa31b87",
+    "passed": 7,
+    "failed": 0,
+    "methods": [
+      {
+        "name": "testActualProfilePhotoRequiresReasonAndConfirmationBeforeOneSubmissionAndAck",
+        "seconds": 47.876
+      },
+      {
+        "name": "testBackgroundRemovesPhotoReasonAndConfirmationFromOldDomain",
+        "seconds": 38.061
+      },
+      {
+        "name": "testExpiredPhotoPreservesReasonAndExplicitFreshReadRequiresNewDisplayBeforeConfirmation",
+        "seconds": 54.698
+      },
+      {
+        "name": "testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting",
+        "seconds": 70.435
+      },
+      {
+        "name": "testLostCancellationACKRestartsAsCancellingAndReadOnlyRecoveryConfirmsSameFence",
+        "seconds": 61.663
+      },
+      {
+        "name": "testLostSubmissionACKRestartsAndRecoversFromSettingsWithoutNewPhotoOrSecondSubmission",
+        "seconds": 57.259
+      },
+      {
+        "name": "testUnknownResultStaysPendingUntilUserExplicitlyConfirmsCancellation",
+        "seconds": 50.913
+      }
+    ],
+    "simulatorOS": "iOS 26.1",
+    "simulatorModel": "iPhone 17 Pro",
+    "syntheticIdentityAndProvider": true
+  },
+  "unsignedRelease": {
+    "exitCode": 0,
+    "startedAtUTC": "2026-11-30T08:50:23.810741+00:00",
+    "elapsedSeconds": 35.04,
+    "logSHA256": "46b0a63925757993fbcf990cd3dbbb335655100de1182290f98ddc156d1d821a"
+  },
+  "beforeFixRegression": {
+    "logSHA256": "21c22111c6ef6e4d3d70681538b00ad9c4d5bf76772aa9f4b0d55e0d8ed3451f",
+    "tests": 1,
+    "failed": true,
+    "issues": 5
+  },
+  "focusedHostRegression": {
+    "logSHA256": "5bd40cba3c47c0d6870e164a26700008182866347b38e1cac55f8f7dca950429",
+    "tests": 21,
+    "failures": 0
+  },
+  "initialUICorrections": {
+    "firstTwoMethodsFailed": true,
+    "staleOnChangeGuardDidNotFixAndWasRemoved": true,
+    "traceInstrumentationRemovedBeforeFinalTests": true
+  },
+  "sourceSHA256": {
+    "Echo/Views/AvatarReportView.swift": "e9b786801ae1a352e5647f5aafa0e3539283b47969c95343bcc686a77db90e17",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarClient.swift": "f8ea7ac907b04bb05277404e1ee5a7c87879f8c43b4f66aced552d71f9939ce5",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarReportHost.swift": "0babf625b2ad6b8e01216e540ed9f01df4880fb96d259f19460d263e73758894",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarReportSession.swift": "4e42cae69e4052a033ccc42f6e946e2194830c8b5578e5466feb22a6bee062ae",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayCommunityAvatarHost.swift": "a1fad9108af7899b168f8c78c0793bef122936e8d70f452cf5ae89b521558fd5",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayAvatarReportHostTests.swift": "38ff53c68e956b6e18cdc171d4be1009dc8ead30c19ba801a7d7ad2c1708b81e",
+    "EchoesUITests/GatewayAvatarReportUITests.swift": "21d16c2ab2b4dcd28c27d237401dac69c92e43eddfac475a9c95c77b91240fde"
+  },
+  "notEvidenceFor": [
+    "Remote iOS 26.4 acceptance",
+    "Physical-device flow",
+    "Hosting CloudKit or Cloudflare acceptance",
+    "Ordinary A/B",
+    "Full migration or TestFlight readiness"
+  ],
+  "remainingRemoteFailures": [
+    "CI 142 UI1 cancelled after editor failures",
+    "CI 142 UI4 retirement with largest text",
+    "CI 142 UI6 needs new run with this change"
+  ],
+  "externalChanges": false
+}
