@@ -1,0 +1,72 @@
+{
+  "recordedAtUTC": "2026-11-30T08:44:17.899485+00:00",
+  "scopeCommit": "885c05f56f9b04d7920ba596fec506ec82d2099e",
+  "service": "echoes-lifecycle-development",
+  "providerPlan": "Workers Free",
+  "cloudKitEnvironment": "Development",
+  "activatedAtUTC": "2026-11-29T21:31:58.733Z",
+  "immutableDeadlineUTC": "2026-11-30T00:30:00Z",
+  "moduleSHA256": "3e5992a337d35c58ef85abd882e5efa12b04abf69b4416ec8676099568c44511",
+  "configurationRequests": 8,
+  "tokenRevokedAtUTC": "2026-11-29T21:37:08.520464+00:00",
+  "tokenVerifyHTTPStatus": 401,
+  "localTokenRemoved": true,
+  "closure": {
+    "closedAtUTC": "2026-11-30T08:44:17.899485+00:00",
+    "deadlineUTC": "2026-11-30T00:30:00Z",
+    "cleanupCompletedBeforeDeadline": false,
+    "cleanupLateAfterResume": true,
+    "routeEnabled": false,
+    "previewEnabled": false,
+    "enabledFlags": 0,
+    "activeSecretBindings": 0,
+    "localSecretPayloadRemoved": true,
+    "bootstrapPerformed": false,
+    "phoneInstallationPerformed": false,
+    "newSignInPerformed": false,
+    "testAccountCreatedByOperator": false,
+    "checkpointCreatedByOperator": false,
+    "initialChallengeResponseWasNotPreserved": true,
+    "readOnlyHealthStatus": 403,
+    "readOnlyHealthCode": 1010,
+    "retryNotPerformed": true,
+    "trialFunctionalAcceptance": false,
+    "providerHistoricalCopiesErased": false,
+    "uiProofSHA256": {
+      "echoes-owner-closed-settings.json": "804d9598ecea47d499f26d6307ba4d41fc627819a38a5209bff455b58ffb778e",
+      "echoes-owner-closed-routes.txt": "18923d3c074f112c22894fcae5e437cca3835649d59d4ca15f23da2375440dbd",
+      "echoes-owner-closed-routes.jpg": "c018c6bcb2210ee736684db4aa63be2eb9cd6c97d16d92ead6948465f0bb0a2a"
+    }
+  },
+  "privateReceiptSHA256": {
+    "activation": "9724e3ee714082dca2dda2fa6501f602c8c1c5043e28f7fc2ee2c4df377ffabc",
+    "closure": "2e3b3c9658724d556a9b1d3cf75bf333f0befa3c25205b49baf91a7ced24d575",
+    "revocation": "9497a6de748fafe1391c1cb2b8ea0a11356038b572f0a45b7f8627e9caa9fd12"
+  },
+  "initialRequest": {
+    "responseWasNotJSON": true,
+    "statusAndRawBodyWereNotPreserved": true,
+    "noMutationOutcomeClaim": true,
+    "subsequentReadOnlyHealthHTTPStatus": 403,
+    "subsequentReadOnlyHealthCloudflareCode": 1010,
+    "retryAutoReviewRejected": true,
+    "retryNotExecuted": true,
+    "pendingRetryQuestionExpiredWithWindow": true
+  },
+  "gatesAccepted": [],
+  "gatesStillOpen": [
+    "R-06 actual nonempty 10min/2h retention",
+    "R-07 device community flow",
+    "R-05 ordinary A/B",
+    "R-09 Firebase cutover",
+    "R-10 full CI and release acceptance"
+  ],
+  "limitations": [
+    "Cleanup was completed after the approved deadline, on resumption.",
+    "The uploaded immutable deadline is not proof of timely secret removal.",
+    "No local bootstrap, phone installation, new SIWA, GPS, messages or music operations were performed by this operator.",
+    "Provider historical secret copies are not claimed erased.",
+    "No CloudKit Production, Firebase or paid services were changed."
+  ],
+  "referenceForClientFailure": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1010/"
+}

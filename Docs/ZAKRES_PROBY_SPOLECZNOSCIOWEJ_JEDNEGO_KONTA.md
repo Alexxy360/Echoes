@@ -1,5 +1,7 @@
 # Jedna rzeczywista próba społecznościowa — gotowy zakres do zgody
 
+**Aktualizacja 30 listopada:** zakres zatwierdzony w tej rozmowie, częściowo wykonany, zamknięty po terminie; funkcjonalnie niezaliczony. [Rzeczywisty wynik](WYNIK_PROBY_SPOLECZNOSCIOWEJ_JEDNEGO_KONTA.md). Poniżej zachowany opis przygotowania.
+
 Przygotowanie: 29 listopada 2026 r. po zamkniętym R-04d. **Nie zatwierdzono ani nie aktywowano.** [Dowód przygotowania](evidence/community-owner-isolated-trial-preparation.json). [Scenariusz S01–S08](PLAN_PROBY_SPOLECZNOSCIOWEJ_JEDNEGO_KONTA.md) pozostaje planem, z korektą instancji i końcowego ledger poniżej.
 
 ## Co sprawdzamy

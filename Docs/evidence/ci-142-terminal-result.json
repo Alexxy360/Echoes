@@ -1,0 +1,432 @@
+{
+  "runID": 46309579346,
+  "headSHA": "4cb640b8713906792a35e924d3fb8859e290e23a",
+  "observedAtUTC": "2026-11-29T21:55:35Z",
+  "allTerminal": true,
+  "allPassed": false,
+  "jobs": [
+    {
+      "name": "ios-unit",
+      "conclusion": "success",
+      "started_at": "2026-11-29T20:59:38Z",
+      "completed_at": "2026-11-29T21:04:09Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46309579346/job/141492705568"
+    },
+    {
+      "name": "iOS UI (3)",
+      "conclusion": "success",
+      "started_at": "2026-11-29T21:03:56Z",
+      "completed_at": "2026-11-29T21:28:34Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46309579346/job/141492705805"
+    },
+    {
+      "name": "iOS UI (2)",
+      "conclusion": "success",
+      "started_at": "2026-11-29T20:59:38Z",
+      "completed_at": "2026-11-29T21:16:43Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46309579346/job/141492705808"
+    },
+    {
+      "name": "iOS UI (5)",
+      "conclusion": "success",
+      "started_at": "2026-11-29T20:59:39Z",
+      "completed_at": "2026-11-29T21:26:16Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46309579346/job/141492705839"
+    },
+    {
+      "name": "iOS UI (1)",
+      "conclusion": "cancelled",
+      "started_at": "2026-11-29T21:04:11Z",
+      "completed_at": "2026-11-29T21:40:47Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46309579346/job/141492705843"
+    },
+    {
+      "name": "ios-release",
+      "conclusion": "success",
+      "started_at": "2026-11-29T20:59:38Z",
+      "completed_at": "2026-11-29T21:03:55Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46309579346/job/141492705852"
+    },
+    {
+      "name": "iOS UI (6)",
+      "conclusion": "failure",
+      "started_at": "2026-11-29T20:59:38Z",
+      "completed_at": "2026-11-29T21:27:41Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46309579346/job/141492705856"
+    },
+    {
+      "name": "iOS UI (4)",
+      "conclusion": "failure",
+      "started_at": "2026-11-29T21:16:45Z",
+      "completed_at": "2026-11-29T21:42:13Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46309579346/job/141492705879"
+    },
+    {
+      "name": "backend",
+      "conclusion": "success",
+      "started_at": "2026-11-29T20:59:38Z",
+      "completed_at": "2026-11-29T21:01:26Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46309579346/job/141492705886"
+    },
+    {
+      "name": "iOS UI (0)",
+      "conclusion": "success",
+      "started_at": "2026-11-29T21:26:19Z",
+      "completed_at": "2026-11-29T21:54:58Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46309579346/job/141492705895"
+    },
+    {
+      "name": "ios",
+      "conclusion": "failure",
+      "started_at": "2026-11-29T21:55:00Z",
+      "completed_at": "2026-11-29T21:55:04Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46309579346/job/141509106072"
+    }
+  ],
+  "failureAnnotations": {
+    "141492705856": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/.github",
+        "start_line": 9629,
+        "start_column": null,
+        "end_line": 9629,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "Process completed with exit code 1.",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/.github",
+        "start_line": 8750,
+        "start_column": null,
+        "end_line": 8750,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "EchoesUITests.GatewayAvatarReportUITests testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting",
+        "raw_details": ""
+      },
+      {
+        "path": "EchoesUITests/GatewayAvatarReportUITests.swift",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/EchoesUITests/GatewayAvatarReportUITests.swift",
+        "start_line": 46,
+        "start_column": null,
+        "end_line": 46,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "-[EchoesUITests.GatewayAvatarReportUITests testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting] : failed: caught error: \"missing(\"avatar.report.back\")\"",
+        "raw_details": ""
+      },
+      {
+        "path": "EchoesUITests/GatewayAvatarReportUITests.swift",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/EchoesUITests/GatewayAvatarReportUITests.swift",
+        "start_line": 45,
+        "start_column": null,
+        "end_line": 45,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "-[EchoesUITests.GatewayAvatarReportUITests testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting] : failed - Przycisk niedostępny: avatar.report.back; elapsedSinceLaunch=131s; avatar.report.next={enabled:false,frame:(16.0, 727.0000000000001, 370.0, 93.33333333333337),label:Dalej}; avatar.report.expired=absent; avatar.report.refresh={enabled:true,frame:(16.0, -140.0, 370.0, 217.33333333333334),label:Wyświetl aktualne zdjęcie}; avatar.report.displayStatus=absent; avatar.report.reason={enabled:true,frame:(32.0, 255.33333333333337, 338.0, 187.33333333333331),label:}; avatar.report.busy=absent; avatar.report.error=absent; avatar.report.pending=absent; avatar.report.confirmation.reason=absent",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/.github",
+        "start_line": 6,
+        "start_column": null,
+        "end_line": 6,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "iOS UI environment",
+        "message": "{\"simulator\": \"iPhone 17 Pro\", \"runtime\": \"com.apple.CoreSimulator.SimRuntime.iOS-26-4\", \"shard\": 6}",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "raw_details": ""
+      }
+    ],
+    "141492705843": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The job has exceeded the maximum execution time of 35m0s",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/.github",
+        "start_line": 10620,
+        "start_column": null,
+        "end_line": 10620,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The operation was canceled.",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/.github",
+        "start_line": 10163,
+        "start_column": null,
+        "end_line": 10163,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "EchoesUITests.GatewayAvatarEditorUITests testExistingApprovedPublicationConfirmationSupportsLargestAccessibilityText",
+        "raw_details": ""
+      },
+      {
+        "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/EchoesUITests/GatewayAvatarEditorUITests.swift",
+        "start_line": 42,
+        "start_column": null,
+        "end_line": 42,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "-[EchoesUITests.GatewayAvatarEditorUITests testExistingApprovedPublicationConfirmationSupportsLargestAccessibilityText] : Failed to tap \"avatar.editor.publish\" Button: No matches found for Elements matching predicate '\"avatar.editor.publish\" IN identifiers' from input {(",
+        "raw_details": ""
+      },
+      {
+        "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/EchoesUITests/GatewayAvatarEditorUITests.swift",
+        "start_line": 39,
+        "start_column": null,
+        "end_line": 39,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "-[EchoesUITests.GatewayAvatarEditorUITests testExistingApprovedPublicationConfirmationSupportsLargestAccessibilityText] : XCTAssertTrue failed - : 38%",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/.github",
+        "start_line": 8521,
+        "start_column": null,
+        "end_line": 8521,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "EchoesUITests.GatewayAvatarEditorUITests testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation",
+        "raw_details": ""
+      },
+      {
+        "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/EchoesUITests/GatewayAvatarEditorUITests.swift",
+        "start_line": 42,
+        "start_column": null,
+        "end_line": 42,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "-[EchoesUITests.GatewayAvatarEditorUITests testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation] : Failed to tap \"avatar.editor.loadApprovedPreview\" Button: No matches found for Elements matching predicate '\"avatar.editor.loadApprovedPreview\" IN identifiers' from input {(",
+        "raw_details": ""
+      },
+      {
+        "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/EchoesUITests/GatewayAvatarEditorUITests.swift",
+        "start_line": 39,
+        "start_column": null,
+        "end_line": 39,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "-[EchoesUITests.GatewayAvatarEditorUITests testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation] : XCTAssertTrue failed - 1e9540, {{32.0, 178.0}, {338.0, 1.0}}",
+        "raw_details": ""
+      },
+      {
+        "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/EchoesUITests/GatewayAvatarEditorUITests.swift",
+        "start_line": 82,
+        "start_column": null,
+        "end_line": 82,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "-[EchoesUITests.GatewayAvatarEditorUITests testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - er, 0x1166fd900, {{16.0, 379.0}, {370.0, 40.3}}",
+        "raw_details": ""
+      },
+      {
+        "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/EchoesUITests/GatewayAvatarEditorUITests.swift",
+        "start_line": 101,
+        "start_column": null,
+        "end_line": 101,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "-[EchoesUITests.GatewayAvatarEditorUITests testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\")",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/.github",
+        "start_line": 6,
+        "start_column": null,
+        "end_line": 6,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "iOS UI environment",
+        "message": "{\"simulator\": \"iPhone 17 Pro\", \"runtime\": \"com.apple.CoreSimulator.SimRuntime.iOS-26-4\", \"shard\": 1}",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "raw_details": ""
+      }
+    ],
+    "141492705879": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/.github",
+        "start_line": 11102,
+        "start_column": null,
+        "end_line": 11102,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "Process completed with exit code 1.",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/.github",
+        "start_line": 10942,
+        "start_column": null,
+        "end_line": 10942,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "EchoesUITests.GatewayReportReviewUITests testRetirementConfirmationAccessibilitySizeAndBackgroundCannotSend",
+        "raw_details": ""
+      },
+      {
+        "path": "EchoesUITests/GatewayReportReviewUITests.swift",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/EchoesUITests/GatewayReportReviewUITests.swift",
+        "start_line": 83,
+        "start_column": null,
+        "end_line": 83,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "-[EchoesUITests.GatewayReportReviewUITests testRetirementConfirmationAccessibilitySizeAndBackgroundCannotSend] : Failed to tap \"report.review.hide\" Any: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '\"report.review.hide\" IN identifiers'`, given input App element pid: 37223",
+        "raw_details": ""
+      },
+      {
+        "path": "EchoesUITests/GatewayReportReviewUITests.swift",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/EchoesUITests/GatewayReportReviewUITests.swift",
+        "start_line": 65,
+        "start_column": null,
+        "end_line": 65,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "-[EchoesUITests.GatewayReportReviewUITests testRetirementConfirmationAccessibilitySizeAndBackgroundCannotSend] : XCTAssertTrue failed - , 0x11546d7c0, {{148.3, 71.3}, {105.3, 25.3}}, label: 'Zgłoszenia'",
+        "raw_details": ""
+      },
+      {
+        "path": "EchoesUITests/GatewayReportReviewUITests.swift",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/EchoesUITests/GatewayReportReviewUITests.swift",
+        "start_line": 25,
+        "start_column": null,
+        "end_line": 25,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "-[EchoesUITests.GatewayReportReviewUITests testRetirementConfirmationAccessibilitySizeAndBackgroundCannotSend] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\")",
+        "raw_details": ""
+      },
+      {
+        "path": "EchoesUITests/GatewayReportReviewUITests.swift",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/EchoesUITests/GatewayReportReviewUITests.swift",
+        "start_line": 65,
+        "start_column": null,
+        "end_line": 65,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "-[EchoesUITests.GatewayReportReviewUITests testRetirementConfirmationAccessibilitySizeAndBackgroundCannotSend] : XCTAssertTrue failed - , 0x106519540, {{148.3, 71.3}, {105.3, 25.3}}, label: 'Zgłoszenia'",
+        "raw_details": ""
+      },
+      {
+        "path": "EchoesUITests/GatewayReportReviewUITests.swift",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/EchoesUITests/GatewayReportReviewUITests.swift",
+        "start_line": 112,
+        "start_column": null,
+        "end_line": 112,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "-[EchoesUITests.GatewayReportReviewUITests testRetirementConfirmationAccessibilitySizeAndBackgroundCannotSend] : XCTAssertTrue failed",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/.github",
+        "start_line": 6,
+        "start_column": null,
+        "end_line": 6,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "iOS UI environment",
+        "message": "{\"simulator\": \"iPhone 17 Pro\", \"runtime\": \"com.apple.CoreSimulator.SimRuntime.iOS-26-4\", \"shard\": 4}",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "raw_details": ""
+      }
+    ],
+    "141509106072": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/4cb640b8713906792a35e924d3fb8859e290e23a/.github",
+        "start_line": 9,
+        "start_column": null,
+        "end_line": 9,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "Process completed with exit code 1.",
+        "raw_details": ""
+      }
+    ]
+  }
+}
