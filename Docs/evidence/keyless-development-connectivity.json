@@ -1,0 +1,84 @@
+{
+  "stage": "R-07 keyless connectivity preflight",
+  "baseCommit": "1f0d8f9bcbd2f4d7ac43449b3213c78f9df53536",
+  "intentAtUTC": "2026-11-30T16:31:21.633516+00:00",
+  "HTTP": {
+    "observedAtUTC": "2026-11-30T16:32:21.282716+00:00",
+    "target": "echoes-lifecycle-development",
+    "requests": 2,
+    "maximumRequests": 2,
+    "credentialsSent": false,
+    "newAccounts": 0,
+    "CloudKitOperationsRequested": 0,
+    "rows": [
+      {
+        "atUTC": "2026-11-30T16:32:21.143318+00:00",
+        "case": "health",
+        "curlExitCode": 0,
+        "HTTPStatus": 200,
+        "contentType": "application/json",
+        "bodyBytes": 64,
+        "bodySHA256": "af9a37e272cf575d0866c5dbe2fc7bb9ec2356ac47e5a6d2a9e63f9a54342a9c",
+        "protocolVersion": 1,
+        "status": "ok",
+        "mode": "development-gateway",
+        "error": null,
+        "HTML1010Observed": false
+      },
+      {
+        "atUTC": "2026-11-30T16:32:21.281982+00:00",
+        "case": "disabled-challenge",
+        "curlExitCode": 0,
+        "HTTPStatus": 503,
+        "contentType": "application/json",
+        "bodyBytes": 48,
+        "bodySHA256": "c852880dce99f6c0e7e6709f49738edf58f986d59fc1db8a0e4aa9e717dbe7a4",
+        "protocolVersion": 1,
+        "status": null,
+        "mode": null,
+        "error": "GATEWAY_DISABLED",
+        "HTML1010Observed": false
+      }
+    ],
+    "accepted": true,
+    "routeClosure": "must verify in browser immediately after this subprocess"
+  },
+  "preflightObserved": {
+    "featureFlags": 13,
+    "allFlagValues": "0",
+    "runtimeVariables": 29,
+    "secretBindings": 0,
+    "workerURL": false,
+    "previewURLs": false,
+    "customRoutes": 0,
+    "gatewayExpiresAt": "2026-11-30T00:30:00Z"
+  },
+  "closure": {
+    "recordedAtUTC": "2026-11-30T16:35:50.162132+00:00",
+    "workerURL": false,
+    "previewURLs": false,
+    "customDomains": 0,
+    "customRoutes": 0,
+    "verifiedBy": "Fresh Cloudflare page reload and visible unchecked switches; screenshots inspected",
+    "featureFlagsChanged": false,
+    "secretBindingsChanged": false,
+    "screenshot": "keyless-development-connectivity-closed-route.jpg",
+    "screenshotSHA256": "9793864d798550b2b76a9ad529f51bf95880d75601d483575328809fd1fa5681"
+  },
+  "plan": "Workers Free; no plan change",
+  "retries": 0,
+  "redirects": 0,
+  "requestTimeoutSeconds": 15,
+  "responseMaximumBytes": 65536,
+  "curlVersion": "8.7.1",
+  "credentialsSent": false,
+  "newAccounts": 0,
+  "CloudKitOperationsRequested": 0,
+  "sourceOrConfigurationUploaded": false,
+  "limits": [
+    "Only unauthenticated health and refusal of disabled auth were accepted; actual login/community/retention/CloudKit capacity and ordinary A/B remain open",
+    "This did not reopen the expired keyed trial: its flags and deadline stayed closed and no secrets were transferred",
+    "The old HTTP1010 was not reproduced; this is not a controlled comparison proving its original cause",
+    "Raw curl metadata/headers remain private outside Git; public report contains only whitelisted fields and hashes"
+  ]
+}

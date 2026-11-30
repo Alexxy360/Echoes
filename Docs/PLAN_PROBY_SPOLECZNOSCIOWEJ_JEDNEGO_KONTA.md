@@ -53,3 +53,7 @@ Odczyt panelu potwierdził również dostępną, nieaktywną usługę `echoes-co
 Aktywną obsługę telefonu ograniczyć do scenariuszy i kontroli; podczas oczekiwania na 2 h retencji telefon nie musi pozostawać odblokowany. Podczas całej próby zachować rzeczywisty czas i deadline. Przy błędzie lub wyczerpaniu limitu zapisać pending i przerwać nowe operacje; nie resetować budżetów lub bazy. Obecne serwerowe pułapy Development wynoszą 2000 żądań/300 ciężkich na dobę oraz 12 ciężkich na minutę na budżet sieci. To ograniczenia kontrolnego testu, nie potwierdzenie pojemności publicznej aplikacji.
 
 Ten etap nie zalicza dwóch zwykłych kont A/B, pełnych granic 3 km, zgłoszeń/blokad między osobami, zdjęć, moderacji, PITR, kontaktu wsparcia, przełączenia Release/Firebase lub TestFlight. Są zachowane w [mapie odbioru](ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md). Obecnie przygotowujemy ten następny rzeczywisty krok, bez kolejnego modelu zastępującego usługę.
+
+## Kontrola łączności przed następną aktywacją — 30 listopada
+
+[Osobny test bez sekretów](evidence/keyless-development-connectivity.json) zaliczony: obecny endpoint lifecycle przy wyłączonych funkcjach zwrócił health200 i challenge503/GATEWAY_DISABLED. Worker URL ponownie off, preview/flag/sekretów nie zmieniono. Brak konta, bootstrapu lub CloudKit. Nie wznowiono wygasłego zakresu aa319… i nie zinterpretowano tej kontroli jako testu treści albo retencji. Przed przyszłym przekazaniem kluczy wykonywać kontrolę transportu bez dostępu do danych; ograniczona odpowiedź i status mają być zapisane przed JSON.
