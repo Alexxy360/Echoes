@@ -1,5 +1,7 @@
 # Formularz zgłoszenia oglądanego zdjęcia — CK-05d.1c.3
 
+Aktualizacja 30 listopada: „Dalej” rozpoczyna nowy chroniony odczyt dokładnego źródła wybranego w profilu, także gdy podgląd formularza wygasł podczas pisania. Stare piksele/ACK nie upoważniają do wysłania. Potwierdzenie wymaga wyświetlenia świeżego obrazu; po 30 s usuwa obraz i blokuje wysłanie, lecz zachowuje powód i „Wróć”. Przejście w tło, zmiana konta/rodzica i zamknięcie nadal wycofują sesję. Akcje są poza przewijanym opisem. Nie zmieniono TTL, limitów odczytów lub serwerowej autoryzacji. [Bieżące dowody](evidence/accessible-photo-confirmation-verification.json); poniżej zachowana historia wcześniejszych odbiorów.
+
 Stan 1c.3b: formularz SwiftUI, sesje prezentacji i kompozycja Runtime/erasure są zaimplementowane. Lokalny odbiór interfejsu zakończony:9/9 UI oraz720/722 pakietu (2 sprzętowe skipy) na obu platformach. Sterownik 1c.3a pozostaje podstawą, a usługi nadal nie są aktywowane. To nie jest zakończenie migracji. [Plan zdjęć](ZGLOSZENIA_ZDJEC_PLAN.md), [anulowanie](ANULOWANIE_ZGLOSZEN_ZDJEC.md).
 
 ## Dokładne źródło i świadome wysłanie

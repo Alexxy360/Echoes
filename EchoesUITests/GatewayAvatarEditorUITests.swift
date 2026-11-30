@@ -19,86 +19,127 @@ import XCTest
         XCTAssertTrue(element(app, "community.preview.banner").waitForExistence(timeout: 15))
         return app
     }
-    private func visibleButton(_ app: XCUIApplication, _ id: String) -> XCUIElement {
-        let button = app.buttons[id]
-        for _ in 0..<9 {
-            let confirmation = element(app, "avatar.editor.confirmationContent")
-            let content = confirmation.exists ? confirmation : element(app, "avatar.editor.form")
-            let viewport = content.exists ? content.frame : app.frame
-            let navigation = app.navigationBars.firstMatch
-            let top = max(viewport.minY, navigation.exists ? navigation.frame.maxY : viewport.minY)
-            let bottom = viewport.maxY
-            // Query a tap activation point only after the whole control is in the viewport.
-            if button.exists, button.frame.width > 0, button.frame.height > 0,
-                button.frame.minY >= top, button.frame.maxY <= bottom, button.isHittable
+    override func setUp() {
+        super.setUp()
+        continueAfterFailure = false
+    }
+    private func viewport(_ app: XCUIApplication, fixed: Bool = false) -> CGRect {
+        let bounds = app.frame
+        let navigation = app.navigationBars.firstMatch
+        let top = navigation.exists ? navigation.frame.maxY + 8 : bounds.minY + 150
+        var bottom = bounds.maxY - 20
+        let actions = element(app, "avatar.editor.fixedActions")
+        if !fixed, actions.exists { bottom = min(bottom, actions.frame.minY - 8) }
+        return CGRect(
+            x: bounds.minX + 20, y: top, width: bounds.width - 40,
+            height: max(0, bottom - top))
+    }
+    private func visibleElement(_ app: XCUIApplication, _ id: String) -> XCUIElement {
+        let target = element(app, id)
+        let fixed = id == "avatar.editor.confirm" || id == "avatar.editor.confirmCancel"
+        for _ in 0..<16 {
+            let area = viewport(app, fixed: fixed)
+            let frame: CGRect? = target.exists ? target.frame : nil
+            if let frame, frame.width > 0, frame.height > 0,
+                frame.minY >= area.minY, frame.maxY <= area.maxY,
+                id == "avatar.editor.status" || target.isHittable
             {
-                return button
+                return target
             }
-            scroll(app, up: !button.exists || button.frame.maxY > bottom)
+            let up: Bool
+            if let frame {
+                up = frame.midY > area.midY
+            } else if id == "avatar.editor.status" {
+                // Status is the first row, including when Form virtualizes it.
+                up = false
+            } else {
+                let order =
+                    id.hasPrefix("settings.")
+                    ? [
+                        "settings.name", "settings.saveName", "settings.currentName", "settings.avatar",
+                        "settings.avatarReport", "settings.native.privacy", "settings.native.account",
+                    ]
+                    : [
+                        "avatar.editor.status", "avatar.editor.sample", "avatar.editor.consent",
+                        "avatar.editor.submit", "avatar.editor.loadApprovedPreview",
+                        "avatar.editor.approvedImage", "avatar.editor.refresh", "avatar.editor.recover",
+                        "avatar.editor.retry", "avatar.editor.publish", "avatar.editor.clear",
+                        "avatar.editor.discard",
+                    ]
+                let later = Array(order.drop(while: { $0 != id }).dropFirst())
+                // Resolve the visible candidates in one query instead of synchronizing once
+                // for every absent control in a long accessibility form.
+                let overshot =
+                    !later.isEmpty
+                    && app.descendants(matching: .any).matching(
+                        NSPredicate(format: "identifier IN %@", later as NSArray)
+                    ).allElementsBoundByIndex.contains { $0.frame.intersects(area) }
+                up = !overshot
+            }
+            print(
+                "Editor viewport target=\(id), frame=\(String(describing: frame)), visible=\(area), up=\(up)")
+            scroll(app, in: area, up: up, toward: frame)
         }
-        XCTAssertTrue(button.isHittable, String(app.debugDescription.suffix(7000)))
-        return button
+        attach(app, "unreachable-" + id)
+        XCTFail(
+            "Element not visible: " + id + "; " + failureState(app) + "; " + app.debugDescription.prefix(8000)
+        )
+        return target
+    }
+    private func visibleButton(_ app: XCUIApplication, _ id: String) -> XCUIElement {
+        visibleElement(app, id)
     }
     private func tap(_ app: XCUIApplication, _ id: String) { visibleButton(app, id).tap() }
     private func open(_ app: XCUIApplication) {
         app.buttons["Ustawienia"].tap()
         tap(app, "settings.avatar")
         XCTAssertTrue(element(app, "avatar.editor.previewNotice").waitForExistence(timeout: 10))
-        let sample = app.buttons["avatar.editor.sample"]
-        for _ in 0..<9 where !sample.exists || !sample.isHittable { scroll(app, up: true) }
+        let sample = visibleElement(app, "avatar.editor.sample")
         let ready = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "enabled == true"), object: sample)
         XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 10), .completed)
     }
     private func choose(_ app: XCUIApplication) {
         tap(app, "avatar.editor.sample")
-        let consent = app.switches["avatar.editor.consent"]
-        for _ in 0..<9 where !consent.exists || !consent.isHittable { scroll(app, up: true) }
-        XCTAssertTrue(consent.waitForExistence(timeout: 10))
+        XCTAssertTrue(visibleElement(app, "avatar.editor.consent").exists)
     }
     private func acceptAndSend(_ app: XCUIApplication) {
         acceptConsent(app)
         tap(app, "avatar.editor.submit")
     }
     private func status(_ app: XCUIApplication, contains: String) {
-        let value = element(app, "avatar.editor.status")
-        let form = element(app, "avatar.editor.form")
-        func fullyVisible() -> Bool {
-            guard value.exists, form.exists else { return false }
-            let viewport = form.frame
-            let top = max(viewport.minY, app.navigationBars["Twoje zdjęcie"].frame.maxY)
-            let frame = value.frame
-            return frame.width > 0 && frame.height > 0 && frame.minY >= top && frame.maxY <= viewport.maxY
-        }
-        // A read-only label has no tap activation point when offscreen. Verify its full visible
-        // frame instead of asking XCTest to find a tappable point, which can throw at AX XXXL.
-        for _ in 0..<8 {
-            if fullyVisible() { break }
-            scroll(app, up: false)
-        }
-        XCTAssertTrue(fullyVisible(), String(app.debugDescription.suffix(7000)))
+        let value = visibleElement(app, "avatar.editor.status")
         let ready = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "label CONTAINS %@", contains), object: value)
-        XCTAssertEqual(
-            XCTWaiter.wait(for: [ready], timeout: 10), .completed, String(app.debugDescription.suffix(7000)))
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 10), .completed, failureState(app))
     }
-    private func scroll(_ app: XCUIApplication, up: Bool) {
-        let form = element(app, "avatar.editor.form")
-        let target = form.exists ? form : app
-        if up { target.swipeUp() } else { target.swipeDown() }
+    private func scroll(_ app: XCUIApplication, in area: CGRect, up: Bool, toward frame: CGRect? = nil) {
+        guard area.height > 60 else {
+            XCTFail("No visible editor viewport")
+            return
+        }
+        let distance: CGFloat
+        if let frame {
+            distance = min(420, area.height * 0.8, max(60, abs(frame.midY - area.midY) * 0.7))
+        } else {
+            // Overlap successive viewports so tall accessibility rows cannot be skipped.
+            // A shorter downward gesture also avoids dragging a sheet past its scroll edge.
+            distance = area.height * 0.4
+        }
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        let high = area.midY - distance / 2
+        let low = area.midY + distance / 2
+        origin.withOffset(.init(dx: area.midX, dy: up ? low : high)).press(
+            forDuration: 0.03, thenDragTo: origin.withOffset(.init(dx: area.midX, dy: up ? high : low)),
+            withVelocity: .slow, thenHoldForDuration: 0.2)
     }
     private func acceptConsent(_ app: XCUIApplication) {
-        let consent = app.switches["avatar.editor.consent"]
-        for _ in 0..<8 where !consent.exists { scroll(app, up: false) }
-        for _ in 0..<8 {
-            let center = consent.frame.midY
-            if consent.isHittable && center > 170 && center < app.frame.maxY - 90 { break }
-            scroll(app, up: center > app.frame.maxY - 90)
-        }
+        let consent = visibleElement(app, "avatar.editor.consent")
+        XCTAssertEqual(consent.value as? String, "0")
         consent.coordinate(withNormalizedOffset: .init(dx: 0.93, dy: 0.5)).tap()
         let accepted = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "value == %@", "1"), object: consent)
-        XCTAssertEqual(XCTWaiter.wait(for: [accepted], timeout: 5), .completed)
+        XCTAssertEqual(XCTWaiter.wait(for: [accepted], timeout: 5), .completed, failureState(app))
     }
     private func closeEditor(_ app: XCUIApplication) {
         app.navigationBars["Twoje zdjęcie"].buttons["Gotowe"].tap()
@@ -172,6 +213,7 @@ import XCTest
         UIFailureContext.describe(
             app, since: launchedAt,
             ids: [
+                "avatar.editor.form", "avatar.editor.consent", "avatar.editor.fixedActions",
                 "avatar.editor.status", "avatar.editor.error", "avatar.editor.approvedPreviewUnavailable",
                 "avatar.editor.approvedImage", "avatar.editor.confirmationContent", "avatar.editor.confirm",
                 "avatar.editor.loadApprovedPreview", "avatar.editor.publish",
@@ -198,13 +240,31 @@ import XCTest
         attach(app, "owner-photo-pending-review")
     }
     func testExpiredSelectionCanBeForgottenWithoutRetransmissionAndAllowsANewChoice() {
-        expiredSelectionFlow(large: false)
+        let app = application("avatar-owner-expired")
+        forgetExpiredSelection(app)
+        choose(app)
+        XCTAssertFalse(visibleButton(app, "avatar.editor.submit").isEnabled)
+        acceptAndSend(app)
+        status(app, contains: "czeka na sprawdzenie")
+        attach(app, "owner-photo-expired-new-selection")
     }
     func testExpiredSelectionRemainsRecoverableAtLargestAccessibilityTextSize() {
-        expiredSelectionFlow(large: true)
+        let app = application("avatar-owner-expired", large: true)
+        forgetExpiredSelection(app)
+        choose(app)
+        XCTAssertFalse(visibleButton(app, "avatar.editor.submit").isEnabled)
+        attach(app, "owner-photo-expired-new-selection-needs-consent")
     }
-    private func expiredSelectionFlow(large: Bool) {
-        let app = application("avatar-owner-expired", large: large)
+    func testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize() {
+        let app = application("avatar-owner-expired", large: true)
+        forgetExpiredSelection(app)
+        choose(app)
+        // acceptAndSend checks the new toggle is off before explicitly accepting it.
+        acceptAndSend(app)
+        status(app, contains: "czeka na sprawdzenie")
+        attach(app, "owner-photo-expired-new-selection-after-fresh-consent")
+    }
+    private func forgetExpiredSelection(_ app: XCUIApplication) {
         open(app)
         choose(app)
         acceptAndSend(app)
@@ -219,11 +279,6 @@ import XCTest
         XCTAssertTrue(app.staticTexts["Zapomnieć tę próbę na urządzeniu?"].waitForExistence(timeout: 5))
         tap(app, "avatar.editor.confirm")
         status(app, contains: "Możesz wybrać nowe")
-        choose(app)
-        XCTAssertFalse(visibleButton(app, "avatar.editor.submit").isEnabled)
-        acceptAndSend(app)
-        status(app, contains: "czeka na sprawdzenie")
-        attach(app, "owner-photo-expired-new-selection")
     }
     func testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation() {
         let app = application("avatar-owner-approved")

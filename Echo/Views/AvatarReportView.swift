@@ -36,7 +36,11 @@ struct AvatarReportView: View {
         }
         .task { await open(initial: true) }
         .onChange(of: host.presentation) { _, value in
-            if case .submit(let expected, _) = confirmation, expected != value { confirmation = nil }
+            // Expiry removes pixels and disables submission. Keep the user's reason and Back
+            // available; a replacement from another presentation must still leave confirmation.
+            if case .submit(let expected, _) = confirmation, let value, expected != value {
+                confirmation = nil
+            }
         }
         .onChange(of: host.isConnected) { _, value in if !value { confirmation = nil } }
         .onChange(of: scenePhase) { _, phase in
@@ -74,7 +78,7 @@ struct AvatarReportView: View {
                                     Text(
                                         host.canSubmit
                                             ? "Zdjęcie zostało wyświetlone."
-                                            : "Wyświetl całe aktualne zdjęcie, aby kontynuować."
+                                            : "Przed wysłaniem sprawdzisz aktualne zdjęcie w potwierdzeniu."
                                     )
                                     .font(.caption).foregroundStyle(.secondary)
                                     .id("avatar.report.materialTop").accessibilityIdentifier(
@@ -115,18 +119,19 @@ struct AvatarReportView: View {
                             }
                             Section {
                                 Button("Dalej") {
-                                    guard let handle = host.presentation, let reason = normalizedReason,
-                                        host.canSubmit
+                                    guard host.isConnected, !host.isBusy, let reason = normalizedReason
                                     else { return }
                                     reasonFocused = false
                                     run {
-                                        let fresh = try await session.prepareConfirmation(
-                                            presentation: handle)
+                                        let fresh = try await session.prepareConfirmation()
                                         guard scenePhase == .active, session.isCurrent else { return }
                                         confirmation = .submit(fresh, reason: reason)
                                     }
-                                }.disabled(!host.canSubmit || normalizedReason == nil || running != nil)
-                                    .accessibilityIdentifier("avatar.report.next")
+                                }.disabled(
+                                    !host.isConnected || host.isBusy || normalizedReason == nil
+                                        || running != nil
+                                )
+                                .accessibilityIdentifier("avatar.report.next")
                             }
                         } else {
                             Section {

@@ -1,6 +1,6 @@
 # Instrukcja kontrolowanych testów TestFlight
 
-Pierwszy przegląd: 28 listopada 2026, baza `6bbab1f`; aktualizacja warunków A/B i stanu R-04d: 29 listopada. Dokument przygotowuje odbiór i przekazanie wersji testerom. **Nie potwierdza gotowości buildu i nie upoważnia do publikacji, promocji schematu lub przekazywania kluczy.**
+Pierwszy przegląd: 28 listopada 2026, baza `6bbab1f`; aktualizacja bieżącego stanu: 30 listopada. Dokument przygotowuje odbiór i przekazanie wersji testerom. **Nie potwierdza gotowości buildu i nie upoważnia do publikacji, promocji schematu lub przekazywania kluczy.**
 
 ## Stan wejściowy
 
@@ -8,7 +8,7 @@ Zwykły `EchoApp` i Release nadal wybierają Firebase. Pełne składanie zależn
 
 Apple podaje, że aplikacje CloudKit dystrybuowane przez TestFlight korzystają ze środowiska Production. Dlatego zatwierdzona próba Development na iPhonie oraz lokalny unsigned Release nie zastępują konfiguracji wydania. Zmiany Production i upload są osobnymi operacjami wymagającymi przygotowanego zakresu. [Apple: Testing Your CloudKit App](https://developer.apple.com/library/archive/documentation/DataManagement/Conceptual/CloudKitQuickStart/TestingYourApp/TestingYourApp.html).
 
-Bieżące dowody i otwarte bramki: [ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md](ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md). [Jeden cykl konta Development zakończony](WYNIK_CYKLU_KONTA_DEVELOPMENT.md): rzeczywiste odnowienie po25,74h, usunięcie/revoke oraz wyłączenie dostępu i cleanup zaliczone. Nie obejmuje niepustego konta społecznościowego, dwóch zwykłych kont lub docelowego buildu.
+Bieżące dowody i otwarte bramki: [ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md](ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md). [Jeden cykl konta Development zakończony](WYNIK_CYKLU_KONTA_DEVELOPMENT.md): rzeczywiste odnowienie po25,74h, usunięcie/revoke oraz wyłączenie dostępu i cleanup zaliczone. Nie obejmuje niepustego konta społecznościowego, dwóch zwykłych kont lub docelowego buildu. [Późniejsza próba społecznościowa](WYNIK_PROBY_SPOLECZNOSCIOWEJ_JEDNEGO_KONTA.md) nie doszła do logowania i publikacji; została zamknięta ze spóźnionym odłączeniem konfiguracji. Nie stanowi odbioru R-06/R-07. Obecnie backend Development jest wyłączony i nie ma aktywnych sekretów.
 
 ## Warunki przekazania buildu
 
@@ -16,7 +16,7 @@ Bieżące dowody i otwarte bramki: [ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md](ODBIOR_
 | --- | --- |
 | R-02/R-03 pełne funkcje serwera | Query i transport plików mają częściowe realne dowody. Dołączyć pełny odbiór stron/granic, publikacji zdjęcia i chronionego odczytu w Runtime. |
 | R-04 logowanie i sesje | Logowanie/code exchange, restart, krótka rotacja oraz [rzeczywisty refresh po25,74h i serwerowy revoke przy usunięciu](evidence/lifecycle-real-24h-renewal-and-closure.json) zaliczone. Odbiór ponownego użycia odwołanych praw i docelowego buildu nadal wymagany. |
-| R-05 dwa zwykłe konta | Brak. Potrzebne odrębne konta iCloud/SIWA A oraz B bez ról serwisowych. Właściciel-administrator nie zastępuje żadnego z nich. |
+| R-05 dwa zwykłe konta | Właściciel przygotował zwykłe konto A; próba ręcznego logowania w symulatorze zakończyła się błędem weryfikacji Apple, bez uruchomienia SDK. Konto B oczekuje — Apple odmawia obecnie kolejnej weryfikacji SMS. Nie ustalono przyczyny ani liczbowego limitu kont na numer. Pierwsze próby A/O można przygotować oddzielnie; nie zastępują pełnego A/B. |
 | R-06/R-07 retencja i urządzenia | Uzupełnić hosted alarm, treści/assety, wznowienie awarii/odtwarzanie oraz sprzętowe GPS/Muzyka/pamięć/baterię. |
 | R-08 kontakt i moderacja | Kontakt pozostaje „później”. Przed dystrybucją podać rzeczywisty kontakt wsparcia i feedback, przypisać obsługę zgłoszeń oraz opisać realną retencję. |
 | R-09 klient wydania | Przełączyć zwykły AppServices na odebrany backend, udostępnić natywny przepływ w Release i usunąć SDK/importy/konfigurację Firebase z klienta. Stare dane Firebase zachować. |
@@ -41,7 +41,23 @@ A i B to dwa odrębne zwykłe konta. Operator O korzysta z zaakceptowanego [mode
 
 Przed próbą uzgodnić konkretne urządzenia, środowisko, okno i usuwanie wyłącznie własnych danych testowych. Używać pseudonimów TEST-A/TEST-B, neutralnych wiadomości i syntetycznych zdjęć bez osób. GPS i Muzyka wymagają świadomej obsługi systemowych zgód przez testera. Nie przenosić prywatnego Apple ID operatora ani kluczy backendu na urządzenia testerów.
 
+## Przygotowanie zwykłych kont
+
+Potrzebne są dwa odrębne zwykłe konta Apple/iCloud A i B. Mogą to być własne konta testowe albo istniejące konta dwóch uczestników, którzy logują się samodzielnie. Tworzenie kolejnych kont nie jest wymogiem Apple dla każdego projektu; w Echoes ważne jest sprawdzenie dwóch użytkowników bez praw administratora. Apple zaleca testowanie CloudKit z różnymi kontami iCloud: [Testing Your CloudKit App](https://developer.apple.com/library/archive/documentation/DataManagement/Conceptual/CloudKitQuickStart/TestingYourApp/TestingYourApp.html).
+
+Konta „Sandbox Tester” tworzone w App Store Connect są przeznaczone m.in. do testów zakupów i Apple Pay; nie zastępują pełnego konta iCloud w tej próbie. [Dokumentacja Sandbox](https://developer.apple.com/help/app-store-connect/test-in-app-purchases/create-a-sandbox-apple-account/) i [potwierdzenie Apple DTS dla testów CloudKit sharing](https://developer.apple.com/forums/thread/815455). Dla prywatnej bazy aplikacji obowiązują zwykłe [konta iCloud opisane przez CloudKit](https://developer.apple.com/documentation/cloudkit/enabling-cloudkit-in-your-app).
+
+Aby przygotować własne konta, na [stronie konta Apple](https://account.apple.com/) wybrać „Utwórz Konto Apple”, użyć odrębnych adresów e-mail i wykonać weryfikację wymaganą przez Apple. Są to bezpłatne konta użytkowników, bez dodatkowych członkostw Apple Developer. [Instrukcja Apple](https://support.apple.com/pl-pl/108647).
+
+Jeżeli Apple tymczasowo odmawia utworzenia konta lub SMS, nie ponawiać masowo próśb ani nie zakładać, że istnieje potwierdzony limit dwóch kont na numer. Przygotowane A wystarcza do pierwszej kontroli zwykłego użytkownika; B może później zapewnić odrębny uczestnik na własnym urządzeniu. Pełna izolacja dwóch zwykłych kont nadal pozostaje niezaliczona. [Apple: nie można utworzyć konta](https://support.apple.com/pl-pl/120636).
+
+W obecnym Xcode 27 ekran symulatora otwiera Device Hub: Xcode → Open Developer Tool → Device Hub. Na tym Macu sprawdzono `/Applications/Xcode.app/Contents/Applications/DeviceHub.app`; dawna ścieżka `Contents/Developer/Applications/Simulator.app` nie istnieje. Nie wymaga to instalacji lub pobierania innego Xcode. [Instrukcja Apple](https://developer.apple.com/documentation/xcode/managing-your-simulated-and-physical-devices-in-device-hub).
+
+Główne konta na Macu i iPhonie pozostają zalogowane. Własne konta testowe można przygotować w osobnych symulatorach. Osoby używające swoich istniejących kont mogą testować na własnych, uzgodnionych urządzeniach. Każdy uczestnik sam wprowadza hasło i kody w oknie Apple; nie przesyła ich w czacie. Kontom A/B nie nadawać roli EchoesCommunityService. Samo utworzenie kont nie upoważnia do zapisów testowych lub nowej aktywacji serwera. Najpierw przygotować zakres i sprawdzić warunki pozytywnej kontroli poniżej.
+
 ## Warunki wiarygodnego A/B
+
+Udane logowanie w przeglądarce nie dowodzi jeszcze działania natywnego iCloud/CloudKit. Apple rozróżnia dostęp web-only i pełną konfigurację iCloud na urządzeniu. Nie jest to ustalenie przyczyny obecnego błędu konta A; pozytywna kontrola SDK nadal jest konieczna. Nie przełączać głównego konta Maca/iPhone’a na potrzeby samej diagnozy. [Apple: dostęp web-only](https://support.apple.com/en-gb/102447).
 
 Przed próbami odmowy każde konto musi mieć potwierdzoną tożsamość i działające połączenie: dostępne konto iCloud, poprawny `userRecordID` właściwego kontenera/środowiska oraz dozwolony zapis i odczyt własnego prywatnego profilu w uzgodnionym zakresie. Można wykorzystać odbiór profilu z tego samego przebiegu; nie jest potrzebny nowy publiczny typ kontrolny lub rola serwisowa. Identyfikatory zachować prywatnie i porównać z kontem operatora.
 

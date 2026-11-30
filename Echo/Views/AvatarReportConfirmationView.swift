@@ -19,19 +19,15 @@ struct AvatarReportConfirmationView: View {
                         AvatarReportPhotoView(
                             host: session.host, presentation: handle, viewport: geometry.frame(in: .global)
                         ).id(handle)
+                        if session.host.presentation != handle {
+                            Text("Podgląd wygasł. Wróć i ponownie sprawdź aktualne zdjęcie.")
+                                .accessibilityIdentifier("avatar.report.confirmation.expired")
+                        }
                         Text("Zgłoszenie trafi do obsługi. Nie blokuje konta ani nie ukrywa zdjęcia.")
                     }
                     Section("Twój powód") {
                         Text(reason).privacySensitive().accessibilityIdentifier(
                             "avatar.report.confirmation.reason")
-                    }
-                    Section {
-                        Button("Potwierdź wysłanie zgłoszenia", action: confirm)
-                            .disabled(
-                                !session.isCurrent || !session.host.canSubmit
-                                    || session.host.presentation != handle
-                            )
-                            .accessibilityIdentifier("avatar.report.confirm")
                     }
                 case .cancel:
                     Section("Anulować zapisaną próbę?") {
@@ -39,14 +35,36 @@ struct AvatarReportConfirmationView: View {
                             "Zamkniemy tę próbę zgłoszenia. Nie cofnie to działań, które obsługa mogła już podjąć."
                         )
                     }
-                    Section {
-                        Button("Potwierdź anulowanie próby", role: .destructive, action: confirm)
-                            .disabled(!session.isCurrent || !session.host.canCancelPending)
-                            .accessibilityIdentifier("avatar.report.confirmCancel")
-                    }
                 }
-                Section { Button("Wróć", action: back).accessibilityIdentifier("avatar.report.back") }
             }.accessibilityIdentifier("avatar.report.confirmationContent")
+        }
+        .safeAreaInset(edge: .bottom) {
+            VStack(spacing: 12) {
+                switch choice {
+                case .submit(let handle, _):
+                    Button(action: confirm) {
+                        Text("Potwierdź wysłanie zgłoszenia").frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(
+                        !session.isCurrent || !session.host.canSubmit || session.host.presentation != handle
+                    )
+                    .accessibilityIdentifier("avatar.report.confirm")
+                case .cancel:
+                    Button(role: .destructive, action: confirm) {
+                        Text("Potwierdź anulowanie próby").frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(!session.isCurrent || !session.host.canCancelPending)
+                    .accessibilityIdentifier("avatar.report.confirmCancel")
+                }
+                Button(action: back) { Text("Wróć").frame(maxWidth: .infinity) }
+                    .buttonStyle(.bordered).accessibilityIdentifier("avatar.report.back")
+            }
+            .buttonBorderShape(.roundedRectangle).controlSize(.large)
+            .frame(maxWidth: .infinity).padding().background(.regularMaterial)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("avatar.report.fixedActions")
         }
     }
 }

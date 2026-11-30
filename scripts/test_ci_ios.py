@@ -67,6 +67,9 @@ class CIIOSTests(unittest.TestCase):
                 self.assertIn("CODE_SIGN_IDENTITY=-", command)
                 self.assertNotIn("-allowProvisioningUpdates", command)
                 self.assertNotIn("-retry-tests-on-failure", command)
+                self.assertEqual(command[command.index("-collect-test-diagnostics") + 1], "never")
+                self.assertEqual(command[command.index("-maximum-test-execution-time-allowance") + 1], "180")
+                self.assertEqual(command[command.index("-test-timeouts-enabled") + 1], "YES")
                 classes = [item.split("/", 1)[1] for item in command if item.startswith("-only-testing:")]
                 self.assertEqual(classes, list(ci.UI_SHARDS[shard]))
                 selected.extend(classes)

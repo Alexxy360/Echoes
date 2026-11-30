@@ -82,11 +82,10 @@ import Observation
         try await host.refreshPhoto(photo)
         try check()
     }
-    public func prepareConfirmation(presentation: GatewayAvatarReportPresentation) async throws
-        -> GatewayAvatarReportPresentation
-    {
+    public func prepareConfirmation() async throws -> GatewayAvatarReportPresentation {
         try check()
-        let value = try await host.prepareConfirmation(presentation: presentation)
+        guard let photo else { throw GatewayAvatarReportHostFailure.displayRequired }
+        let value = try await host.prepareConfirmation(photo: photo)
         try check()
         return value
     }

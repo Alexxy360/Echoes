@@ -137,3 +137,14 @@ UI3 ma lokalny odbiór korekty menu paska i rzeczywistego90s wygaśnięcia w `b5
 ## 30 listopada — potwierdzenie zgłoszenia zdjęcia
 
 Lokalnie naprawiono utratę nowego podglądu przez anulowane zadanie SwiftUI. Nowy test odtworzył problem przed poprawką; po niej host 21/21, CloudKit 856 raportowanych z 2 sprzętowymi skipami, konsumenckie UI 7/7 i unsigned Release poprawne. Największy tekst sprawdzono wizualnie. [Dowody](evidence/consumer-photo-confirmation-and-cancelled-render.json). Testy UI nadal używają rzeczywistych komponentów i syntetycznego providera/tożsamości; lokalne iOS 26.1 nie zastępuje zdalnego 26.4. #142 jest zakończony i niepoprawny; UI1/UI4 wymagają osobnej diagnozy. Nie zwiększano czasu życia materiału ani nie usuwano metod.
+
+
+### 30 listopada — potwierdzenie zdjęcia i przewijanie
+
+[CI #143](evidence/ci-143-terminal-result.json) zakończył wszystkie 11 zadań: osiem success, UI1 cancelled, UI6 i aggregate failure. Wynik zachowano; nie restartowano przebiegu. Po push poprawki wymagany osobny odbiór nowego run po dokładnym SHA, wszystkich siedmiu grup UI i wyniku zbiorczego.
+
+Lokalny końcowy zestaw **25/25** na niezmienionych źródłach: 17 edytora i 8 zgłoszeń zdjęcia, najdłuższa metoda 172,840 s. Dodatkowe wcześniejsze 14/14 moderacji wiadomości ma te same dwa pliki źródłowe. Poprawiono rzeczywiste wygaśnięcie zdjęcia podczas pisania, zachowanie szkicu/powrotu, nowy odczyt/ACK oraz stałe akcje. Testy przewijają widoczny obszar z nakładaniem 40%, uwzględniają wirtualizację i grupują odczyt kontrolek. Dwie odpowiedzialności najdłuższego scenariusza największego tekstu są osobnymi pełnymi przypadkami; zachowano wcześniejsze asercje i normalny pełny scenariusz.
+
+Łącznie 106 metod / 7 grup, **180 s/metodę, 35 min/grupę, brak retry**. Dziesięć kontraktów sterownika zaliczonych. `-collect-test-diagnostics never` wyłącza odrębny systemowy simctl diagnose, w którym lokalny proces utknął po zakończeniu metod; XCTest, xcresult i własne załączniki pozostają. Format 11 plików, pakiet CloudKit 856 raportowanych / 2 sprzętowe skipy / 0 błędów oraz unsigned Release (także z kopią zastanego projektu użytkownika) zaliczone.
+
+Zachowano wcześniejsze niezaliczone focus i przerwany zestaw 24: 7 pass, 3 fail, 1 rozpoczęta bez wyniku, 13 nierozpoczętych, exit 75. Końcowy lokalny wynik nie zastępuje zdalnego iOS 26.4, fizycznego urządzenia, dwóch zwykłych kont ani pełnego aktywnego backendu. [Dowody, źródła i zrzuty](evidence/accessible-photo-confirmation-verification.json).

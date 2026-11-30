@@ -72,7 +72,8 @@ Rzeczywiste dowody obejmują prywatny SDK na jednym koncie, schemat/metadane Clo
 
 - [Bieżący stan i otwarte bramki](Docs/ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md) — główne źródło stanu odbioru.
 - [Plan migracji](Docs/PLAN_MIGRACJI_CLOUDKIT.md) i [dziennik](Docs/DZIENNIK_ZMIAN.md) — implementacja oraz historyczne wyniki.
-- [Pełny cykl testowego konta Development](Docs/ZAKRES_CYKLU_KONTA_DEVELOPMENT.md) — przygotowana następna próba; wymaga osobnego zatwierdzenia.
+- [Zakończony cykl testowego konta Development](Docs/WYNIK_CYKLU_KONTA_DEVELOPMENT.md) — rzeczywiste odnowienie po 25,74 h, usunięcie i serwerowy Apple revoke.
+- [Niedokończona próba społecznościowa](Docs/WYNIK_PROBY_SPOLECZNOSCIOWEJ_JEDNEGO_KONTA.md) — zamknięta; spóźnione sprzątanie opisano jawnie. Backend ma wyłączone flagi/trasy i nie ma aktywnych sekretów. Profil, mapa, czat i retencja nadal wymagają odbioru.
 - [Instrukcja kontrolowanych testów TestFlight](Docs/INSTRUKCJA_KONTROLOWANYCH_TESTOW_TESTFLIGHT.md) — warunki wydania, scenariusze i raport; nie jest potwierdzeniem gotowości lub zgodą na publikację.
 - [Moduł natywny](EchoesCloudKit/README.md), [architektura](Docs/CLOUDKIT_ARCHITEKTURA.md), [model Individual](Docs/MODEL_UPRAWNIEN_INDIVIDUAL.md).
 

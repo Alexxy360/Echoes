@@ -453,9 +453,9 @@ func avatarReportHostParentFenceDuringDurablePrepareWithholdsMutationAndKeepsOwn
 @Test @MainActor func avatarReportHostConfirmationRereadsSameImageAndRequiresNewDisplayACK() async throws {
     let f = try await PhotoReportHostFixture()
     defer { f.close() }
-    let (_, _, old) = try await f.show()
+    let (_, source, old) = try await f.show()
     let before = await f.avatar.photo.api.captured().count
-    let fresh = try await f.host.prepareConfirmation(presentation: old)
+    let fresh = try await f.host.prepareConfirmation(photo: source)
     #expect(fresh != old && f.host.presentation == fresh)
     #expect(await f.avatar.photo.api.captured().count == before + 1)
     #expect(f.host.image(for: old) == nil && !f.host.canSubmit)
@@ -469,29 +469,41 @@ func avatarReportHostParentFenceDuringDurablePrepareWithholdsMutationAndKeepsOwn
     #expect(await f.api.submissions.count == 1)
 }
 
-@Test @MainActor func avatarReportHostConfirmationRejectsUnseenOrStalePresentationBeforeReading() async throws
+@Test @MainActor func avatarReportHostConfirmationCanRefreshExpiredOrUnseenFormButNeedsFreshDisplay()
+    async throws
 {
-    for unseen in [true, false] {
+    for expired in [true, false] {
         let f = try await PhotoReportHostFixture()
         defer { f.close() }
-        let (_, photo, old) = try await f.show(acknowledge: !unseen)
-        if !unseen { try f.host.present(photo) }
-        let before = await f.avatar.photo.api.captured().count
-        await #expect(throws: GatewayAvatarReportHostFailure.displayRequired) {
-            try await f.host.prepareConfirmation(presentation: old)
+        let (_, source, old) = try await f.show(acknowledge: expired)
+        if expired {
+            f.avatar.photo.state.time += 31
+            #expect(f.host.image(for: old) == nil)
         }
-        #expect(await f.avatar.photo.api.captured().count == before)
+        let before = await f.avatar.photo.api.captured().count
+        let fresh = try await f.host.prepareConfirmation(photo: source)
+        #expect(fresh != old && f.host.presentation == fresh && !f.host.canSubmit)
+        #expect(await f.avatar.photo.api.captured().count == before + 1)
+        #expect(throws: GatewayAvatarReportHostFailure.displayRequired) {
+            try f.host.acknowledgeDisplay(old)
+        }
+        await #expect(throws: GatewayAvatarReportHostFailure.displayRequired) {
+            try await f.host.submit(reason: "Powód", presentation: fresh)
+        }
         #expect(await f.api.submissions.isEmpty && f.host.pendingOperation == nil)
+        _ = try #require(f.host.image(for: fresh))
+        try f.host.acknowledgeDisplay(fresh)
+        #expect(f.host.canSubmit)
     }
 }
 
 @Test @MainActor func avatarReportHostConfirmationRejectsChangedManifestWithSameReference() async throws {
     let f = try await PhotoReportHostFixture()
     defer { f.close() }
-    let (lease, original, old) = try await f.show()
+    let (lease, original, _) = try await f.show()
     await f.avatar.photo.api.set(.large)
     await #expect(throws: GatewayAvatarReportHostFailure.displayRequired) {
-        try await f.host.prepareConfirmation(presentation: old)
+        try await f.host.prepareConfirmation(photo: original)
     }
     let changed = try f.avatar.binding.reportPhoto(for: lease)
     #expect(changed.reference == original.reference && changed.manifest != original.manifest)
@@ -505,9 +517,9 @@ func avatarReportHostParentFenceDuringDurablePrepareWithholdsMutationAndKeepsOwn
     for change in ["parent", "native", "background", "cancel"] {
         let f = try await PhotoReportHostFixture()
         defer { f.close() }
-        let (_, _, old) = try await f.show()
+        let (_, source, old) = try await f.show()
         await f.avatar.photo.api.gate.arm()
-        let work = Task { try await f.host.prepareConfirmation(presentation: old) }
+        let work = Task { try await f.host.prepareConfirmation(photo: source) }
         try await f.avatar.photo.api.gate.wait()
         switch change {
         case "parent": f.state.parent = false
@@ -527,8 +539,8 @@ func avatarReportHostParentFenceDuringDurablePrepareWithholdsMutationAndKeepsOwn
 {
     let f = try await PhotoReportHostFixture()
     defer { f.close() }
-    let (_, _, old) = try await f.show()
-    let fresh = try await f.host.prepareConfirmation(presentation: old)
+    let (_, source, _) = try await f.show()
+    let fresh = try await f.host.prepareConfirmation(photo: source)
     let cancelledRender = Task { @MainActor in
         withUnsafeCurrentTask { $0?.cancel() }
         let stillPresent = f.host.presentation == fresh

@@ -247,17 +247,15 @@ public struct GatewayAvatarReportResolution: Equatable, Sendable, CustomStringCo
             try self.installPhoto(fresh)
         }
     }
-    /// An explicit next step rechecks the same immutable photo. Fresh pixels require their own
-    /// display acknowledgement in the confirmation; neither the reason nor a submission is sent.
-    public func prepareConfirmation(presentation: GatewayAvatarReportPresentation) async throws
+    /// An explicit next step rechecks the immutable source selected from the protected profile.
+    /// The form's preview may have expired while writing. Only the fresh confirmation's pixels
+    /// can authorize submission; fetching them sends neither the reason nor a report.
+    public func prepareConfirmation(photo source: GatewayAvatarReportPhoto) async throws
         -> GatewayAvatarReportPresentation
     {
-        guard let old = livePhoto(), old.id == presentation.id, displayedID == old.id else {
-            throw GatewayAvatarReportHostFailure.displayRequired
-        }
-        let reference = old.value.reference
-        let manifest = old.value.manifest
-        try await refreshPhoto(old.value)
+        let reference = source.reference
+        let manifest = source.manifest
+        try await refreshPhoto(source)
         guard let fresh = livePhoto(), fresh.value.reference == reference, fresh.value.manifest == manifest
         else {
             dropPhoto()

@@ -69,6 +69,8 @@ struct AvatarEditorConfirmationView: View {
             }
             .buttonBorderShape(.roundedRectangle).controlSize(.large)
             .frame(maxWidth: .infinity).padding().background(.regularMaterial)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("avatar.editor.fixedActions")
         }
         .navigationTitle("Potwierdzenie").navigationBarTitleDisplayMode(.inline)
     }

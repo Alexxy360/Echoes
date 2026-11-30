@@ -1,0 +1,589 @@
+{
+  "stage": "R-10 accessible photo confirmation and viewport handling",
+  "baseCommit": "a152f803b6ac628becc677edc827adf0297f8080",
+  "status": "Local verification accepted; next exact-head remote CI and full migration acceptance remain open",
+  "functionalChanges": [
+    "Next refreshes opaque source selected from protected profile even when form preview expired",
+    "Same reference and immutable manifest required; fresh rendered image and ACK still gate submission",
+    "Expiry removes pixels and disables submission while preserving reason and Back",
+    "Confirmation actions are outside scrolling content with accessibility containment"
+  ],
+  "unchangedLimits": {
+    "photoSeconds": 30,
+    "fullPhotoReadsPerMinute": 4,
+    "methodTimeoutSeconds": 180,
+    "UIShards": 7,
+    "UIJobTimeoutMinutes": 35,
+    "testRetries": 0
+  },
+  "unitFocus": {
+    "reportedTests": 22,
+    "receipt": "echoes-expired-form-host-focus-authorized.json",
+    "exitCode": 0,
+    "startedAtUTC": "2026-11-30T09:49:24.877642+00:00",
+    "elapsedSeconds": 14.79,
+    "logSHA256": "fdbf83cde848a6fc5dd2a796d3d5d16d856af737a396661a770ad73b8f99933a"
+  },
+  "fullMacCloudKit": {
+    "reportedTests": 856,
+    "hardwareSkipped": 2,
+    "failed": 0,
+    "receipt": "echoes-expired-form-full-cloudkit.json",
+    "exitCode": 0,
+    "startedAtUTC": "2026-11-30T09:54:52.560222+00:00",
+    "elapsedSeconds": 38.05,
+    "logSHA256": "01cf782dfb650b9c30bcf776266fcf236841eb7dfa6af59700b7c7cf7224abaf"
+  },
+  "unsignedRelease": {
+    "receipt": "echoes-expired-photo-final-release.json",
+    "exitCode": 0,
+    "startedAtUTC": "2026-11-30T14:43:09.253510+00:00",
+    "elapsedSeconds": 33.82,
+    "logSHA256": "de91a21e6c8697f0b78a25461ce89b2e4cd335fcc388237769901532f19e745d"
+  },
+  "CICommandContracts": {
+    "tests": 10,
+    "exitCode": 0,
+    "logSHA256": "7c4d722381d5589afcd9cd9d9191e573b59d564c721b5e483c8c25b232c81eb9"
+  },
+  "intermediateResults": [
+    {
+      "run": "echoes-consumer-owner-and-message-viewport-full",
+      "passed": 29,
+      "selected": 30,
+      "failure": "Largest expired owner flow could not align status; original four-file hashes preserved",
+      "receipt": {
+        "exitCode": 65,
+        "startedAtUTC": "2026-11-30T09:03:56.447622+00:00",
+        "elapsedSeconds": 1401.03,
+        "logSHA256": "6332adc203db5fb058fdacfe88d13de44f6c954d4aefc86271a6ccbc69f5de39"
+      }
+    },
+    {
+      "run": "echoes-consumer-owner-status-precise-focus",
+      "passed": 1,
+      "selected": 3,
+      "failure": "Two missing status rows in virtualized Form",
+      "receipt": {
+        "exitCode": 65,
+        "startedAtUTC": "2026-11-30T09:28:22.331083+00:00",
+        "elapsedSeconds": 381.29,
+        "logSHA256": "799d7e1ff9fe17b6d646deb9ba2adb0a2af937b69c10cd3a67d23916ed0ba88e"
+      }
+    },
+    {
+      "run": "echoes-consumer-owner-status-missing-start-focus",
+      "passed": 2,
+      "selected": 3,
+      "failure": "Expired largest flow exceeded 180 seconds after fixing missing-status direction",
+      "receipt": {
+        "exitCode": 65,
+        "startedAtUTC": "2026-11-30T09:46:27.516737+00:00",
+        "elapsedSeconds": 409.57,
+        "logSHA256": "cffa51cf20b410f3052dafcb4853290b1b6369ce8db8b49320c74f60daac8195"
+      }
+    },
+    {
+      "run": "echoes-expired-photo-ui-focus",
+      "passed": 2,
+      "selected": 4,
+      "failure": "Owner 180-second timeout; new consumer expiry assertions passed but test incorrectly closed Settings instead of source Profile",
+      "receipt": {
+        "exitCode": 65,
+        "startedAtUTC": "2026-11-30T09:54:17.676301+00:00",
+        "elapsedSeconds": 420.72,
+        "logSHA256": "625a95dc67870f2030a1e9c5740fec6cc5276b1e19521c0d79f3842b31b08190"
+      }
+    },
+    {
+      "run": "echoes-expired-photo-two-regression-focus",
+      "passed": 1,
+      "selected": 2,
+      "failure": "Owner still 180-second timeout with many small blind gestures; consumer expiry and correct Profile close passed",
+      "receipt": {
+        "exitCode": 65,
+        "startedAtUTC": "2026-11-30T14:43:43.136880+00:00",
+        "elapsedSeconds": 290.5,
+        "logSHA256": "76cec2db15ba211c5ada7cb215251411223f49e91f1d92c129fb29c28086d6f8"
+      }
+    }
+  ],
+  "finalUITests": {
+    "status": "completed",
+    "expectedMethods": 25,
+    "passed": 25,
+    "failed": 0,
+    "classes": {
+      "GatewayAvatarEditorUITests": 17,
+      "GatewayAvatarReportUITests": 8
+    },
+    "receipt": {
+      "sourceUnchanged": true,
+      "sourceSHA256": {
+        "Echo/Views/AvatarEditorConfirmationView.swift": "ec508ceeca39718a6d6ddce3e5028c356525042bedf50d3a216be285b2327f31",
+        "Echo/Views/ReportReviewConfirmationView.swift": "c0d94cbb018b871722a02effbe1ac23676c05fe351e95de06adef28829012fc7",
+        "Echo/Views/AvatarReportConfirmationView.swift": "86833a2894de9c45793f89785c9a4426272d73704ecee8d4619bd679f3adb8b3",
+        "Echo/Views/AvatarReportView.swift": "8488ca1b67c78d98da9b706016bd68eba374336841f91b051c4a215089cdc6ed",
+        "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarReportHost.swift": "f58919e0b43db4bef163a28b777c55f7a1d3527bb7f32d56761f6d9c37410918",
+        "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarReportSession.swift": "69a7465843a3402f69aa6f30be88d2e4905b709491bd1ce58a68e09edf214df0",
+        "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayAvatarReportHostTests.swift": "7dac8827452b6a4abb3f8d6b24d389ad004c305dd1268c5abb70bce5f3840b32",
+        "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayAvatarReportSessionTests.swift": "bfbd2679d74a4b7c3759c93b2742d93ea440d86c45c604d28a917477fce9cb66",
+        "EchoesUITests/GatewayAvatarEditorUITests.swift": "b89547ef55c62a2749e0cd8562a94d06d330ee78bb8614f76bca84719c60c036",
+        "EchoesUITests/GatewayAvatarReportUITests.swift": "57b8f35703335b589b7881c397a5aca8abe87da5384fe32eced55697e5828e43",
+        "EchoesUITests/GatewayReportReviewUITests.swift": "3482afc81bb9ab3a704ea6b0179d61b7ad1c3520da70598b38c66d3620bf50a6",
+        "scripts/ci-ios.py": "18c8e78d9d73ac6d3e1cd7376724146379548ae92f142d166a20de7e02b23ccf",
+        "scripts/test_ci_ios.py": "a246fb8235b1b28069a36eea4e9688b9318373520cc7cfab329058586e1d9e2f"
+      },
+      "expectedMethods": 25,
+      "exitCode": 0,
+      "startedAtUTC": "2026-11-30T15:27:17.408829+00:00",
+      "elapsedSeconds": 1640.61,
+      "logSHA256": "45d42b9d2a349143e90f6dc29941d70ac16199515752c83d8e2aae8a9504b4a4"
+    },
+    "cases": [
+      [
+        "GatewayAvatarEditorUITests",
+        "testApprovedImageExpiresInConfirmationAndRequiresNewExplicitPreview",
+        "passed",
+        "78.406"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation",
+        "passed",
+        "68.479"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testBackgroundDropsApprovedPreviewAndReopenRequiresNewFetchAndDisplay",
+        "passed",
+        "28.248"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testBackgroundDropsUnsentPreviewAndClosesItsDomain",
+        "passed",
+        "27.069"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testClosingDraftDropsItsPreviewAndConsentOnReopen",
+        "passed",
+        "31.460"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testConsentAndSubmitAreReachableWithLargestAccessibilityText",
+        "passed",
+        "116.671"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testExistingApprovedPhotoNeedsCurrentPreviewAndSeparateConfirmationWithoutUpload",
+        "passed",
+        "74.372"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testExistingApprovedPublicationConfirmationSupportsLargestAccessibilityText",
+        "passed",
+        "134.573"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testExistingPendingPhotoCannotPreviewOrPublishWithoutUploadJournal",
+        "passed",
+        "13.535"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testExpiredSelectionCanBeForgottenWithoutRetransmissionAndAllowsANewChoice",
+        "passed",
+        "56.290"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testExpiredSelectionRemainsRecoverableAtLargestAccessibilityTextSize",
+        "passed",
+        "152.163"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testLostPublicationReplyKeepsMetadataAndRecoversWithoutBlindPublishOrDiscard",
+        "passed",
+        "57.231"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testLostReplyIsRecoveredAfterReopeningEditorWithoutRechoosingPhoto",
+        "passed",
+        "32.960"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize",
+        "passed",
+        "172.840"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testPublishedOwnPhotoReloadsWithoutLocationOrAnUnsentDraft",
+        "passed",
+        "59.733"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+        "passed",
+        "26.858"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testSystemPhotoPickerCanBeCancelledWithoutUploadingOrClosingTheEditor",
+        "passed",
+        "17.086"
+      ],
+      [
+        "GatewayAvatarReportUITests",
+        "testActualProfilePhotoRequiresReasonAndConfirmationBeforeOneSubmissionAndAck",
+        "passed",
+        "45.864"
+      ],
+      [
+        "GatewayAvatarReportUITests",
+        "testBackgroundRemovesPhotoReasonAndConfirmationFromOldDomain",
+        "passed",
+        "37.632"
+      ],
+      [
+        "GatewayAvatarReportUITests",
+        "testExpiredFormFetchesFreshConfirmationAndExpiredConfirmationKeepsReasonAndBack",
+        "passed",
+        "84.301"
+      ],
+      [
+        "GatewayAvatarReportUITests",
+        "testExpiredPhotoPreservesReasonAndExplicitFreshReadRequiresNewDisplayBeforeConfirmation",
+        "passed",
+        "55.016"
+      ],
+      [
+        "GatewayAvatarReportUITests",
+        "testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting",
+        "passed",
+        "81.342"
+      ],
+      [
+        "GatewayAvatarReportUITests",
+        "testLostCancellationACKRestartsAsCancellingAndReadOnlyRecoveryConfirmsSameFence",
+        "passed",
+        "63.488"
+      ],
+      [
+        "GatewayAvatarReportUITests",
+        "testLostSubmissionACKRestartsAndRecoversFromSettingsWithoutNewPhotoOrSecondSubmission",
+        "passed",
+        "59.211"
+      ],
+      [
+        "GatewayAvatarReportUITests",
+        "testUnknownResultStaysPendingUntilUserExplicitlyConfirmsCancellation",
+        "passed",
+        "51.055"
+      ]
+    ],
+    "maximumMethodSeconds": 172.84
+  },
+  "messageReview": {
+    "passed": 14,
+    "selected": 14,
+    "currentTwoFilesMatchFull30Inputs": true,
+    "logSHA256": "6332adc203db5fb058fdacfe88d13de44f6c954d4aefc86271a6ccbc69f5de39"
+  },
+  "screenshots": {
+    "consumer-photo-expired-confirmation.png": {
+      "inspected": true,
+      "fromFinal25PassedRun": true,
+      "SHA256": "daa476cfab0495d1499f775c6cca3a32a702d9370c63019ec0fa03ba7c84301d",
+      "note": "Synthetic local UI only; visually checked expiry reason/disabled submit/Back, or largest-text fixed actions and legible reason"
+    },
+    "consumer-photo-fixed-actions-largest-text.png": {
+      "inspected": true,
+      "fromFinal25PassedRun": true,
+      "SHA256": "2c7b18d96b651596fd8b53b3914038232e2b609dd8c4f441a354b70b8e0222f6",
+      "note": "Synthetic local UI only; visually checked expiry reason/disabled submit/Back, or largest-text fixed actions and legible reason"
+    }
+  },
+  "ordinaryAccounts": {
+    "A": "user reports creation; manual simulator login failed Apple identity verification; no SDK execution",
+    "B": "not prepared; SMS verification temporarily unavailable; numerical account/phone limit unverified",
+    "primaryAccountsChangedByAgent": false
+  },
+  "boundaries": [
+    "No new hosting or secret transfer",
+    "No Apple capability, role, schema or profile changes",
+    "No signed physical installation",
+    "No Production, Firebase changes, fees or TestFlight upload",
+    "Only synthetic app UI; ordinary account login is separate manual Apple flow"
+  ],
+  "interruptedFull24": {
+    "receipt": {
+      "exitCode": 75,
+      "startedAtUTC": "2026-11-30T14:48:59.897800+00:00",
+      "elapsedSeconds": 604.48,
+      "logSHA256": "2677f99347a4c9d26ff0a8bed29b67302529ea4fceddd931319dea7232ab8864"
+    },
+    "completedPassed": 7,
+    "completedFailed": 3,
+    "startedWithoutTerminal": [
+      "GatewayAvatarEditorUITests/testExpiredSelectionRemainsRecoverableAtLargestAccessibilityTextSize"
+    ],
+    "sourceHashesFile": "echoes-full24-attempt-source-hashes.json",
+    "reason": "Stopped only own verified xcodebuild via SIGINT after three recorded viewport failures; .8 viewport blind gestures replaced with overlapping .4; no test removed",
+    "completedCases": [
+      [
+        "GatewayAvatarEditorUITests",
+        "testApprovedImageExpiresInConfirmationAndRequiresNewExplicitPreview",
+        "passed",
+        "75.447"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation",
+        "passed",
+        "72.808"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testBackgroundDropsApprovedPreviewAndReopenRequiresNewFetchAndDisplay",
+        "passed",
+        "28.799"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testBackgroundDropsUnsentPreviewAndClosesItsDomain",
+        "passed",
+        "26.623"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testClosingDraftDropsItsPreviewAndConsentOnReopen",
+        "passed",
+        "32.273"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testConsentAndSubmitAreReachableWithLargestAccessibilityText",
+        "failed",
+        "60.672"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testExistingApprovedPhotoNeedsCurrentPreviewAndSeparateConfirmationWithoutUpload",
+        "failed",
+        "114.577"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testExistingApprovedPublicationConfirmationSupportsLargestAccessibilityText",
+        "failed",
+        "61.356"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testExistingPendingPhotoCannotPreviewOrPublishWithoutUploadJournal",
+        "passed",
+        "13.607"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testExpiredSelectionCanBeForgottenWithoutRetransmissionAndAllowsANewChoice",
+        "passed",
+        "56.984"
+      ]
+    ]
+  },
+  "earlierViewportResults": [
+    {
+      "run": "echoes-consumer-review-message-viewport-focus",
+      "passed": 2,
+      "selected": 3,
+      "failure": "Container identifier propagated to buttons without accessibility containment; fixed grouping",
+      "receipt": {
+        "exitCode": 65,
+        "startedAtUTC": "2026-11-30T08:54:21.841872+00:00",
+        "elapsedSeconds": 116.8,
+        "logSHA256": "0e6d55e696d4a06e621041626c1c12d8d7a45f0ef2e2f56013fc564d7c727bd8"
+      }
+    },
+    {
+      "run": "echoes-consumer-review-message-and-owner-viewport-focus",
+      "passed": 4,
+      "selected": 5,
+      "failure": "Ordinary toggle tap did not change value; restored original thumb coordinate with actual viewport checks",
+      "postTestDiagnostics": "Own simctl diagnose child stopped only after all five cases finished; test failure retained; terminal65",
+      "receipt": {
+        "exitCode": 65,
+        "startedAtUTC": "2026-11-30T08:56:53.723417+00:00",
+        "elapsedSeconds": 669.78,
+        "logSHA256": "b2546fcb0e07300ab7fe37b9e878a7e947b59cc5ed8848211bcc01df861537eb"
+      }
+    },
+    {
+      "run": "echoes-consumer-owner-viewport-normal-focus",
+      "passed": 1,
+      "selected": 1,
+      "after": "Restored consent thumb action",
+      "receipt": {
+        "exitCode": 0,
+        "startedAtUTC": "2026-11-30T09:01:43.323492+00:00",
+        "elapsedSeconds": 81.13,
+        "logSHA256": "19cf6b4eaa0be9cc2275f5f0b24c9148f25a77f037093172689f4d40223aaaeb"
+      }
+    }
+  ],
+  "operatorHTTPReview": {
+    "expiredDraftNotExecuted": true,
+    "draftAlreadySetsDescriptiveUserAgentAndSavesResponseBeforeDecode": true,
+    "stillRequiredBeforeNewScope": "Read body through bounded stream; existing text() size check is after whole body. No service or expired consent reused."
+  },
+  "ownerFocused4": {
+    "passed": 3,
+    "selected": 4,
+    "receipt": {
+      "exitCode": 65,
+      "startedAtUTC": "2026-11-30T14:59:47.125046+00:00",
+      "elapsedSeconds": 557.33,
+      "logSHA256": "d54ab5c93d74a69156da37d6276dfc80834795b06bd928878d4f3652042b6f3c"
+    },
+    "remainingFailure": "Largest expired flow reached the 180-second limit during unnecessary round-trip between new disabled submit and fresh consent; split into two full independent cases, preserving all assertions and real setup.",
+    "sourceHashesFile": "echoes-overlap-focused4-source-hashes.json"
+  },
+  "totalUIMethods": 106,
+  "separatedExpiryFocusBeforeBatching": {
+    "passed": 1,
+    "selected": 2,
+    "receipt": {
+      "exitCode": 65,
+      "startedAtUTC": "2026-11-30T15:11:15.863502+00:00",
+      "elapsedSeconds": 377.86,
+      "logSHA256": "9f7b63c173f0b8a924802f4bd9cf4d8c8fa5e265b8ae55e08cb52946cc58f87c"
+    },
+    "caseOneSeconds": 176.203,
+    "remainingFailure": "Resume-upload case reached 180 seconds while seeking its final status. Subsequent helper batches existing later controls in one query; same ordering and viewport conditions.",
+    "sourceHashesFile": "echoes-expiry-separated-before-batched-query-source-hashes.json"
+  },
+  "CICommandContractsAfterSplit": {
+    "tests": 10,
+    "exitCode": 0,
+    "logSHA256": "69002393d6d06e8ae802fb05fc3774b9c849d016a4bbca39289e236fd7090628"
+  },
+  "batchedExpiryFocus": {
+    "passed": 2,
+    "selected": 2,
+    "caseSeconds": [
+      155.105,
+      167.932
+    ],
+    "receipt": {
+      "exitCode": 0,
+      "startedAtUTC": "2026-11-30T15:18:45.332136+00:00",
+      "elapsedSeconds": 336.5,
+      "logSHA256": "32b4cb1bd52028bfc962dad68aaaf082f5da42bfafcd5fd9600cfd31b1780848"
+    }
+  },
+  "sourceSHA256": {
+    "Echo/Views/AvatarEditorConfirmationView.swift": "ec508ceeca39718a6d6ddce3e5028c356525042bedf50d3a216be285b2327f31",
+    "Echo/Views/ReportReviewConfirmationView.swift": "c0d94cbb018b871722a02effbe1ac23676c05fe351e95de06adef28829012fc7",
+    "Echo/Views/AvatarReportConfirmationView.swift": "86833a2894de9c45793f89785c9a4426272d73704ecee8d4619bd679f3adb8b3",
+    "Echo/Views/AvatarReportView.swift": "8488ca1b67c78d98da9b706016bd68eba374336841f91b051c4a215089cdc6ed",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarReportHost.swift": "f58919e0b43db4bef163a28b777c55f7a1d3527bb7f32d56761f6d9c37410918",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarReportSession.swift": "69a7465843a3402f69aa6f30be88d2e4905b709491bd1ce58a68e09edf214df0",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayAvatarReportHostTests.swift": "7dac8827452b6a4abb3f8d6b24d389ad004c305dd1268c5abb70bce5f3840b32",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayAvatarReportSessionTests.swift": "bfbd2679d74a4b7c3759c93b2742d93ea440d86c45c604d28a917477fce9cb66",
+    "EchoesUITests/GatewayAvatarEditorUITests.swift": "b89547ef55c62a2749e0cd8562a94d06d330ee78bb8614f76bca84719c60c036",
+    "EchoesUITests/GatewayAvatarReportUITests.swift": "57b8f35703335b589b7881c397a5aca8abe87da5384fe32eced55697e5828e43",
+    "EchoesUITests/GatewayReportReviewUITests.swift": "3482afc81bb9ab3a704ea6b0179d61b7ad1c3520da70598b38c66d3620bf50a6",
+    "scripts/ci-ios.py": "18c8e78d9d73ac6d3e1cd7376724146379548ae92f142d166a20de7e02b23ccf",
+    "scripts/test_ci_ios.py": "a246fb8235b1b28069a36eea4e9688b9318373520cc7cfab329058586e1d9e2f"
+  },
+  "providerReadOnlyObservation": {
+    "observedAtUTC": "2026-11-30T15:49:11.126431+00:00",
+    "method": "Read-only Cloudflare dashboard navigation; current Settings/Domains/Workers plans pages",
+    "service": "echoes-community-development",
+    "cloudflareSlotLabel": "Production",
+    "cloudKitEnvironment": "development",
+    "container": "iCloud.mpvEcho.Echo",
+    "secretBindingRows": 0,
+    "featureFlags": {
+      "ACCOUNT_DELETION_ENABLED": "0",
+      "AVATAR_OWNER_PREVIEW_ENABLED": "0",
+      "AVATAR_READ_ENABLED": "0",
+      "AVATAR_REPORT_CANCEL_ENABLED": "0",
+      "AVATAR_REPORT_ENABLED": "0",
+      "AVATAR_REPORT_REVIEW_ENABLED": "0",
+      "AVATAR_REVIEW_ENABLED": "0",
+      "AVATAR_UPLOAD_ENABLED": "0",
+      "COMMUNITY_ENABLED": "0",
+      "GATEWAY_ENABLED": "0",
+      "PUBLIC_RECORDS_ENABLED": "0",
+      "PUBLIC_RETENTION_ENABLED": "0",
+      "REPORT_REVIEW_ENABLED": "0"
+    },
+    "workerURL": false,
+    "previewURLs": false,
+    "customRoutes": 0,
+    "customDomains": 0,
+    "durableObjectBindings": 1,
+    "activeDeploymentVersionPrefix": "27393579",
+    "activeDeploymentAtUTC": "2026-11-26T19:26:04Z",
+    "workerLogs": false,
+    "workerTraces": false,
+    "workerIssues": false,
+    "plan": "Workers Free",
+    "priceDisplayed": "$0",
+    "requestsToday": {
+      "used": 0,
+      "limit": 100000
+    },
+    "limitsDisplayed": {
+      "workerRequestsPerDay": 100000,
+      "workerCpuMsPerRequest": 10,
+      "durableObjectRequestsPerDay": 100000,
+      "durableObjectGBSecondsPerDay": 13000,
+      "sqlRowsReadPerDay": 5000000,
+      "sqlRowsWrittenPerDay": 100000,
+      "sqlStorageGBTotal": 5
+    },
+    "scope": "Configuration only; no SQL/app records read, no secrets revealed, no change/upload/key transfer/activation. Cloudflare slot name is not CloudKit Production.",
+    "sourceSHACompared": false,
+    "limitations": [
+      "Observed configuration and zero invocation chart are not a hosted community/retention/capacity acceptance test.",
+      "A new activation or longer credential duration still needs a prepared concrete authorized scope."
+    ]
+  },
+  "verifiedAtUTC": "2026-11-30T16:06:22.287902+00:00",
+  "protectedUserProjectUnsignedRelease": {
+    "exitCode": 0,
+    "startedAtUTC": "2026-11-30T15:58:42.031735+00:00",
+    "elapsedSeconds": 9.03,
+    "logSHA256": "622239244d3340b055fb40d61f77a045a91c16c2af908b01443329b26426ea63",
+    "inputProjectSHA256": "740d486097d43f074f0e44b40d51eab2268224fabc95969536e9bed7c6248e66",
+    "restoredCanonicalProjectSHA256": "5154b268e9f19a6ddda17496df154c0d9637a2f3995434a81fb128c633539ef6",
+    "actualProjectUnchanged": true,
+    "sourceUnchanged": true,
+    "scope": "Unsigned Release with byte-identical copy of user project; actual project never written; canonical staging restored"
+  },
+  "strictSwiftFormat": {
+    "exitCode": 0,
+    "files": 11,
+    "elapsedSeconds": 0.27,
+    "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "remoteCI": {
+    "previousRun": 143,
+    "previousRunID": 46385503198,
+    "previousResult": "8 successful jobs; UI1 cancelled; UI6 and aggregate failed",
+    "nextExactHeadRun": "Required after this stage is committed and pushed; not yet accepted"
+  }
+}

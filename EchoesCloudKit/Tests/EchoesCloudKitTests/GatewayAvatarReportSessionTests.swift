@@ -122,6 +122,9 @@ import Testing
     await #expect(throws: GatewayAvatarReportHostFailure.displayRequired) {
         try await recovery.refreshPhoto()
     }
+    await #expect(throws: GatewayAvatarReportHostFailure.displayRequired) {
+        try await recovery.prepareConfirmation()
+    }
     await f.api.set(.accepted)
     try await recovery.recover()
     try await recovery.acknowledgeResult(#require(f.host.resolution))

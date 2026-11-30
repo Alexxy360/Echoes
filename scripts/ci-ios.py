@@ -93,6 +93,10 @@ def run(mode="all", shard=None, root=ROOT, summary_path=None):
                               "platform=iOS Simulator,id=" + device["udid"],
                               "-destination-timeout", "60", "-parallel-testing-enabled", "NO",
                               "-test-timeouts-enabled", "YES",
+                              # Keep XCTest failures, activities and screenshots in xcresult;
+                              # omit the separate system-wide sysdiagnose collection, which can
+                              # block for minutes after every selected test has already finished.
+                              "-collect-test-diagnostics", "never",
                               "-maximum-test-execution-time-allowance", "180"] + selected + ["test"], check=True)
 
 

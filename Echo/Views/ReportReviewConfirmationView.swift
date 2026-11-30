@@ -50,7 +50,11 @@ struct ReportReviewConfirmationView: View {
             .accessibilityIdentifier("report.review.confirmationContent")
         }
         .safeAreaInset(edge: .bottom) {
-            if !dynamicTypeSize.isAccessibilitySize { actions.padding().background(.regularMaterial) }
+            if !dynamicTypeSize.isAccessibilitySize {
+                actions.padding().background(.regularMaterial)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("report.review.fixedActions")
+            }
         }
     }
     private var actions: some View {

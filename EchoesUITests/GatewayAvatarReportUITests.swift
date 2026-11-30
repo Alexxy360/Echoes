@@ -22,13 +22,16 @@ import XCTest
         XCTAssertTrue(item(value, "community.preview.banner").waitForExistence(timeout: 15))
         return value
     }
-    private func viewport(_ app: XCUIApplication) -> CGRect {
+    private func viewport(_ app: XCUIApplication, fixed: Bool = false) -> CGRect {
         let bounds = app.frame
         let navigation = app.navigationBars.firstMatch
         let top = navigation.exists ? navigation.frame.maxY + 8 : bounds.minY + 150
+        let actions = item(app, "avatar.report.fixedActions")
+        let bottom =
+            !fixed && actions.exists ? min(bounds.maxY - 24, actions.frame.minY - 8) : bounds.maxY - 24
         return CGRect(
             x: bounds.minX + 20, y: top, width: bounds.width - 40,
-            height: max(0, bounds.maxY - 24 - top))
+            height: max(0, bottom - top))
     }
     private func scroll(_ app: XCUIApplication, up: Bool, toward frame: CGRect? = nil) {
         let visible = viewport(app)
@@ -54,7 +57,9 @@ import XCTest
             || id == "avatar.report.confirm" || id == "avatar.report.confirmCancel"
         for _ in 0..<9 {
             if confirmation, !item(app, "avatar.report.confirmationContent").exists { break }
-            let visible = viewport(app)
+            let fixed = ["avatar.report.back", "avatar.report.confirm", "avatar.report.confirmCancel"]
+                .contains(id)
+            let visible = viewport(app, fixed: fixed)
             let frame: CGRect? = element.exists ? element.frame : nil
             if let frame, frame.height > 0, frame.minY >= visible.minY,
                 frame.maxY <= visible.maxY, element.isHittable
@@ -275,7 +280,7 @@ import XCTest
         value.swipeDown()
         XCTAssertTrue(item(value, "avatar.report.expired").waitForExistence(timeout: 36))
         XCTAssertEqual(reveal(value, "avatar.report.reason").value as? String, "Nieodpowiednie zdjęcie")
-        XCTAssertFalse(value.buttons["avatar.report.next"].isEnabled)
+        XCTAssertTrue(reveal(value, "avatar.report.next").isEnabled)
         try tap(value, "avatar.report.refresh")
         XCTAssertTrue(item(value, "avatar.report.photo").waitForExistence(timeout: 10))
         let ready = XCTNSPredicateExpectation(
@@ -285,6 +290,30 @@ import XCTest
         attach(value, "photo-report-draft-after-fresh-protected-read")
         try tap(value, "avatar.report.next")
         XCTAssertTrue(item(value, "avatar.report.confirmation.reason").waitForExistence(timeout: 5))
+    }
+    func testExpiredFormFetchesFreshConfirmationAndExpiredConfirmationKeepsReasonAndBack() throws {
+        let value = app()
+        defer { cleanup(value) }
+        try open(value)
+        try enter(value)
+        _ = reveal(value, "avatar.report.refresh")
+        XCTAssertTrue(item(value, "avatar.report.expired").waitForExistence(timeout: 36))
+        XCTAssertEqual(reveal(value, "avatar.report.reason").value as? String, "Nieodpowiednie zdjęcie")
+        // Next performs a protected read even after the old preview expires; it sends no report.
+        try tap(value, "avatar.report.next")
+        XCTAssertTrue(item(value, "avatar.report.confirmation.reason").waitForExistence(timeout: 5))
+        XCTAssertTrue(item(value, "avatar.report.photo").waitForExistence(timeout: 5))
+        XCTAssertTrue(item(value, "avatar.report.confirmation.expired").waitForExistence(timeout: 36))
+        XCTAssertTrue(item(value, "avatar.report.confirmation.reason").exists)
+        XCTAssertFalse(item(value, "avatar.report.photo").exists)
+        XCTAssertFalse(value.buttons["avatar.report.confirm"].isEnabled)
+        attach(value, "photo-report-expired-confirmation-keeps-draft-and-back")
+        try tap(value, "avatar.report.back")
+        XCTAssertEqual(reveal(value, "avatar.report.reason").value as? String, "Nieodpowiednie zdjęcie")
+        value.navigationBars["Zgłoś zdjęcie"].buttons["Zamknij"].tap()
+        value.navigationBars["Profil"].buttons["Zamknij"].tap()
+        XCTAssertTrue(item(value, "community.preview.banner").waitForExistence(timeout: 5))
+        XCTAssertEqual(item(value, "avatar.report.preview.submits").label, "Wysyłki: 0")
     }
     func testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting() throws {
         let value = app(large: true)

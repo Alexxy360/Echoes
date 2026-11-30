@@ -24,16 +24,21 @@ import XCTest
         let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: format), object: target)
         XCTAssertEqual(XCTWaiter.wait(for: [expectation], timeout: timeout), .completed)
     }
+    private func visibleBottom(_ app: XCUIApplication, confirmation: Bool) -> CGFloat {
+        var bottom = element(app, "report.review.fixture.count").frame.minY - 8
+        let actions = element(app, "report.review.fixedActions")
+        if confirmation, actions.exists, actions.frame.height > 0 {
+            bottom = min(bottom, actions.frame.minY - 8)
+        }
+        return bottom
+    }
     private func scroll(
-        _ app: XCUIApplication, up: Bool, confirmation: Bool = false, toward target: XCUIElement? = nil
+        _ app: XCUIApplication, up: Bool, confirmation: Bool = false, toward target: XCUIElement? = nil,
+        precise: Bool = false
     ) {
         let title = app.navigationBars["Potwierdzenie"].exists ? "Potwierdzenie" : "Zgłoszenia"
         let top = app.navigationBars[title].frame.maxY + 8
-        let lower =
-            confirmation
-            ? app.buttons["report.review.confirm"].frame.minY
-            : element(app, "report.review.fixture.count").frame.minY
-        let bottom = min(lower - 8, element(app, "report.review.fixture.count").frame.minY - 8)
+        let bottom = visibleBottom(app, confirmation: confirmation)
         guard bottom > top + 50 else {
             XCTFail("No visible scroll viewport")
             return
@@ -42,15 +47,18 @@ import XCTest
         let x = app.frame.midX - app.frame.minX
         let center = (top + bottom) / 2
         let delta = target.flatMap { $0.exists ? abs($0.frame.midY - center) : nil }
-        let distance = min((bottom - top) * 0.9, max(60, (delta ?? bottom - top) * 0.7))
+        let distance = min(
+            precise ? 320 : .infinity, (bottom - top) * 0.9,
+            max(60, (delta ?? bottom - top) * 0.7))
         let high = center - distance / 2
         let low = center + distance / 2
         let velocity: XCUIGestureVelocity =
-            (delta ?? .infinity) < bottom - top
-            ? .slow : XCUIGestureVelocity(rawValue: 2000)
+            precise
+            ? XCUIGestureVelocity(rawValue: 1000)
+            : (delta ?? .infinity) < bottom - top ? .slow : XCUIGestureVelocity(rawValue: 2000)
         origin.withOffset(.init(dx: x, dy: up ? low : high)).press(
             forDuration: 0.03, thenDragTo: origin.withOffset(.init(dx: x, dy: up ? high : low)),
-            withVelocity: velocity, thenHoldForDuration: 0)
+            withVelocity: velocity, thenHoldForDuration: precise ? 0.2 : 0)
     }
     private func visible(_ app: XCUIApplication, _ id: String, confirmation: Bool = false) -> XCUIElement {
         let target = element(app, id)
@@ -95,24 +103,42 @@ import XCTest
         let prefix = confirmation ? "report.review.confirmation" : "report.review"
         let end = element(app, prefix + ".end")
         for _ in 0..<20 {
-            let top = app.navigationBars[confirmation ? "Potwierdzenie" : "Zgłoszenia"].frame.maxY + 8
-            let bottom =
-                min(
-                    confirmation ? app.buttons["report.review.confirm"].frame.minY : app.frame.maxY,
-                    element(app, "report.review.fixture.count").frame.minY) - 8
-            if end.exists && end.frame.height > 0 && end.frame.minY >= top && end.frame.maxY <= bottom {
-                break
+            let navigation = app.navigationBars[confirmation ? "Potwierdzenie" : "Zgłoszenia"]
+            guard navigation.exists else {
+                XCTFail("Material screen disappeared before reaching its end; " + failureState(app))
+                return
             }
-            scroll(
-                app, up: !end.exists || end.frame.midY > (top + bottom) / 2,
-                confirmation: confirmation, toward: end)
+            let top = navigation.frame.maxY + 8
+            let bottom = visibleBottom(app, confirmation: confirmation)
+            if end.exists, end.frame.height > 0, end.frame.minY >= top, end.frame.maxY <= bottom {
+                if !confirmation { wait(app.buttons["report.review.dismiss"], "enabled == true") }
+                if end.exists, end.frame.minY >= top, end.frame.maxY <= bottom { break }
+            }
+            let up: Bool
+            if end.exists, end.frame.height > 0 {
+                up = end.frame.midY > (top + bottom) / 2
+            } else {
+                let followingIDs =
+                    confirmation
+                    ? ["report.review.confirm", "report.review.confirmCancel"]
+                    : [
+                        "report.review.dismiss", "report.review.hide", "report.review.page",
+                        "report.review.refresh",
+                    ]
+                up = !followingIDs.contains { id in
+                    let following = element(app, id)
+                    return following.exists && following.frame.height > 0
+                        && following.frame.maxY > top && following.frame.minY < bottom
+                }
+            }
+            scroll(app, up: up, confirmation: confirmation, toward: end, precise: true)
         }
         let top = app.navigationBars[confirmation ? "Potwierdzenie" : "Zgłoszenia"].frame.maxY
-        let bottom = element(app, "report.review.fixture.count").frame.minY
-        XCTAssertTrue(end.exists && end.frame.height > 0 && end.frame.minY >= top && end.frame.maxY <= bottom)
-        if !confirmation {
-            wait(visible(app, "report.review.dismiss"), "enabled == true")
-        }
+        let bottom = visibleBottom(app, confirmation: confirmation)
+        XCTAssertTrue(
+            end.exists && end.frame.height > 0 && end.frame.minY >= top && end.frame.maxY <= bottom,
+            failureState(app))
+        if !confirmation { wait(visible(app, "report.review.dismiss"), "enabled == true") }
     }
     private func choose(_ app: XCUIApplication, hide: Bool = true) {
         reachEnd(app)
@@ -136,12 +162,14 @@ import XCTest
         add(value)
     }
     private func failureState(_ app: XCUIApplication) -> String {
-        UIFailureContext.describe(app, since: launchedAt, ids: [
-            "report.review.unknown", "report.review.outcome", "report.review.expired",
-            "report.review.closed", "report.review.error", "report.review.busy",
-            "report.review.confirmationContent", "report.review.confirm", "report.review.retire",
-            "report.review.fixture.count",
-        ])
+        UIFailureContext.describe(
+            app, since: launchedAt,
+            ids: [
+                "report.review.unknown", "report.review.outcome", "report.review.expired",
+                "report.review.closed", "report.review.error", "report.review.busy",
+                "report.review.confirmationContent", "report.review.confirm", "report.review.retire",
+                "report.review.fixture.count",
+            ])
     }
 
     func testHideRequiresMaterialAndSeparateCancelableConfirmation() {
