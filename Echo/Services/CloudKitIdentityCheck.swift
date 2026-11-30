@@ -28,7 +28,15 @@
             defer { running = false }
             var result = Report()
             do {
-                guard let expected = ProcessInfo.processInfo.environment["ECHOES_CLOUDKIT_SERVICE_ID_HASH"],
+                let environment = ProcessInfo.processInfo.environment["ECHOES_CLOUDKIT_SERVICE_ID_HASH"]
+                let bundledValue = Bundle.main.object(
+                    forInfoDictionaryKey: "EchoesCloudKitServiceIdentitySHA256")
+                let bundled = bundledValue as? String
+                // The signed diagnostic can carry its comparison hash across cold starts.
+                // Malformed or conflicting inputs fail before contacting CloudKit.
+                guard bundledValue == nil || bundled != nil,
+                    environment == nil || bundled == nil || environment == bundled,
+                    let expected = bundled ?? environment,
                     expected.range(of: "^[0-9a-f]{64}$", options: .regularExpression) != nil
                 else { throw CloudKitFailure.configuration }
                 let configuration = try CloudKitConfiguration(

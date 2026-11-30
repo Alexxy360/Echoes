@@ -101,3 +101,9 @@ Proces moderacji powinien pokrywać filtrowanie, zgłaszanie, blokowanie, reakcj
 Po odbiorze zapisać dowody, zamknąć uprawnienia prób i rozliczyć własny inwentarz. Awaria izolacji kont, nieuprawnione treści lub niepewne usuwanie zatrzymują dystrybucję kolejnego buildu. Wyłączyć właściwą trasę/funkcję zgodnie z przygotowaną procedurą i zachować możliwość dokończenia erasure. Poprawkę wydać jako nowy sprawdzony build. Cofnięcie kodu nie jest zgodą na odtworzenie dawnych danych/sesji z kopii lub reset checkpointu.
 
 Końcowy protokół musi zawierać wyniki wszystkich wymaganych bramek, jawne ograniczenia oraz wskazanie tego samego archiwum i backendu. Na dziś przygotowana jest instrukcja; wykonanie całego odbioru i gotowość TestFlight pozostają otwarte.
+
+### Przygotowana diagnostyka zwykłego konta w Debug
+
+Kontrolna kopia aplikacji ma używać podpisanej flagi `EchoesCloudKitIdentityCheck=true` i lokalnego wzorcowego `EchoesCloudKitServiceIdentitySHA256`. Nie dodawać ich do zwykłego pakietu lub Release. Tryb pozostaje tylko do odczytu po starcie z ikony; ma pierwszeństwo przed wcześniejszymi flagami prób, inicjalizuje nieaktywne usługi i nie uruchamia starego bootstrapu Firebase. Rzeczywisty hash pochodzi z lokalnego, uprzednio potwierdzonego konta operatora; nie jest kluczem ani podstawą autoryzacji. Sprzeczna konfiguracja ma zakończyć się błędem przed SDK.
+
+Lokalnie sprawdzono dwa zimne starty oraz odmowę sprzecznych syntetycznych hashy na osobnym symulatorze CI. [Dowód](evidence/persistent-identity-debug-verification.json). Nie uruchomiono tej próby na zwykłym A lub B. Najpierw użytkownik kończy ręczne logowanie iCloud; następnie odczyt tożsamości, pozytywna kontrola prywatnej bazy i dopiero właściwe odmowy chronionych danych. Sama plansza diagnostyczna, błąd Apple lub brak dostępu do całego kontenera nie zaliczają ACL. Nie zmieniać konta głównego Maca/iPhone’a.

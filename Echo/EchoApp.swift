@@ -9,6 +9,11 @@ struct EchoApp: App {
     @State private var services: AppServices
 
     #if DEBUG
+        private static var isCloudKitIdentityCheck: Bool {
+            Bundle.main.object(forInfoDictionaryKey: "EchoesCloudKitIdentityCheck") as? Bool == true
+                || ProcessInfo.processInfo.environment["ECHOES_CLOUDKIT_IDENTITY_CHECK"] == "1"
+        }
+
         private static var isDevelopmentGatewayTrial: Bool {
             Bundle.main.object(forInfoDictionaryKey: "EchoesGatewayAuthenticationTrial") as? Bool == true
                 || Bundle.main.object(forInfoDictionaryKey: "EchoesGatewayLifecycleTrial") as? Bool == true
@@ -18,6 +23,12 @@ struct EchoApp: App {
 
     init() {
         #if DEBUG
+            // A locally signed diagnostic must stay read-only after launching from its icon,
+            // even if another development flag or demo environment is still present.
+            if Self.isCloudKitIdentityCheck {
+                _services = State(initialValue: AppServices.inactive())
+                return
+            }
             if Self.isDevelopmentGatewayTrial
                 || ProcessInfo.processInfo.environment["ECHOES_PRIVATE_PROFILE_SDK_TEST"] == "1"
                 || ProcessInfo.processInfo.environment["ECHOES_AVATAR_REPORT_REVIEW_UI_PREVIEW"] != nil
@@ -27,7 +38,6 @@ struct EchoApp: App {
                 || ProcessInfo.processInfo.environment["ECHOES_GATEWAY_DELETION_UI_PREVIEW"] != nil
                 || ProcessInfo.processInfo.environment["ECHOES_DEMO_MODE"] == "1"
                 || ProcessInfo.processInfo.environment["ECHOES_CLOUDKIT_PROBE"] == "1"
-                || ProcessInfo.processInfo.environment["ECHOES_CLOUDKIT_IDENTITY_CHECK"] == "1"
                 || ProcessInfo.processInfo.environment["ECHOES_GATEWAY_STORAGE_CHECK"] == "1"
                 || ProcessInfo.processInfo.environment["ECHOES_GATEWAY_AUTH_CHECK"] == "1"
             {
@@ -44,7 +54,9 @@ struct EchoApp: App {
     var body: some Scene {
         WindowGroup {
             #if DEBUG
-                if Self.isDevelopmentGatewayTrial {
+                if Self.isCloudKitIdentityCheck {
+                    CloudKitIdentityCheckView()
+                } else if Self.isDevelopmentGatewayTrial {
                     GatewayAuthCheckView()
                 } else if ProcessInfo.processInfo.environment["ECHOES_PRIVATE_PROFILE_SDK_TEST"] == "1" {
                     PrivateProfileSDKProbeView()
@@ -67,8 +79,7 @@ struct EchoApp: App {
                     GatewayAuthCheckView()
                 } else if ProcessInfo.processInfo.environment["ECHOES_GATEWAY_STORAGE_CHECK"] == "1" {
                     GatewayStorageCheckView()
-                } else if ProcessInfo.processInfo.environment["ECHOES_CLOUDKIT_IDENTITY_CHECK"] == "1" {
-                    CloudKitIdentityCheckView()
+
                 } else if ProcessInfo.processInfo.environment["ECHOES_CLOUDKIT_PROBE"] == "1" {
                     CloudKitProbeView()
                 } else {

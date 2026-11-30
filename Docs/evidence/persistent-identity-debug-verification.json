@@ -1,0 +1,100 @@
+{
+  "exitCode": 0,
+  "observedAtUTC": "2026-11-30T16:11:01.984217+00:00",
+  "sourceSHA256": {
+    "Echo/EchoApp.swift": "eab36bc547d0fe7f1fe41a1e814149bd38c0c1d1fa0f9e394a411fdd66438f39",
+    "Echo/Services/CloudKitIdentityCheck.swift": "f19faea0f0391a5c691e41f919ee4de76608f6edc622456dbe9b92d8995fd454"
+  },
+  "sourceUnchanged": true,
+  "twoColdStartsWithoutLaunchSelectors": true,
+  "conflictingSelectorsRemainReadOnly": true,
+  "conflictingHashRejectedBeforeCloudKitConstruction": true,
+  "report": {
+    "accountAvailable": false,
+    "accountMatchesServiceIdentity": null,
+    "configurationError": true
+  },
+  "syntheticHashOnly": true,
+  "releaseIdentityMarkersAbsent": true,
+  "defaultInfoFilesInactive": true,
+  "ordinaryAccountSimulatorUntouched": true,
+  "processStopped": true,
+  "screenshots": [
+    {
+      "case": "cold-start-1",
+      "file": "echoes-identity-coldstart-1.png",
+      "SHA256": "a3be10cbea07e24cecdba8fd4ccb3073d9e7cbc7fc5a3eea69af042f1bae95ee",
+      "byteIdenticalToInspectedSecondColdStart": true
+    },
+    {
+      "case": "cold-start-2",
+      "file": "echoes-identity-coldstart-2.png",
+      "SHA256": "a3be10cbea07e24cecdba8fd4ccb3073d9e7cbc7fc5a3eea69af042f1bae95ee",
+      "visuallyInspected": true
+    },
+    {
+      "case": "identity-priority-and-conflicting-hash",
+      "file": "echoes-identity-conflicting-selectors.png",
+      "SHA256": "1595eaa3dd5bdacc335939672bf5e29cd2f25c1b8bc8085656cd123e030d320b",
+      "visuallyInspected": true
+    }
+  ],
+  "limits": "Local UI/configuration only. No CloudKit account/network or ACL acceptance, no login, no physical device, no profile or application record reads/writes. Default Root/Release still Firebase. Ordinary A/B and actual iCloud identity comparison remain unaccepted.",
+  "debugBuild": {
+    "exitCode": 0,
+    "startedAtUTC": "2026-11-30T16:09:09.525372+00:00",
+    "elapsedSeconds": 9.55,
+    "logSHA256": "9d8a61c51363dac43db94d9e6b76058d359b1e1a794a42c4c00aa5f66390c254",
+    "sourceSHA256": {
+      "Echo/EchoApp.swift": "eab36bc547d0fe7f1fe41a1e814149bd38c0c1d1fa0f9e394a411fdd66438f39",
+      "Echo/Services/CloudKitIdentityCheck.swift": "f19faea0f0391a5c691e41f919ee4de76608f6edc622456dbe9b92d8995fd454"
+    },
+    "sourceUnchanged": true
+  },
+  "releaseBuild": {
+    "exitCode": 0,
+    "startedAtUTC": "2026-11-30T16:09:19.073759+00:00",
+    "elapsedSeconds": 9.96,
+    "logSHA256": "70f89837de34ab23b804dd52449682087c817a575356ab8f55ac5c23f486e240",
+    "sourceSHA256": {
+      "Echo/EchoApp.swift": "eab36bc547d0fe7f1fe41a1e814149bd38c0c1d1fa0f9e394a411fdd66438f39",
+      "Echo/Services/CloudKitIdentityCheck.swift": "f19faea0f0391a5c691e41f919ee4de76608f6edc622456dbe9b92d8995fd454"
+    },
+    "sourceUnchanged": true
+  },
+  "stage": "R-05 preparation: persistent read-only Debug identity diagnostics",
+  "baseCommit": "a549402863d81eea6d3c7c13548a115f35db1427",
+  "strictSwiftFormatFiles": 2,
+  "unchangedDefaultEntrySmoke": {
+    "exitCode": 0,
+    "startedAtUTC": "2026-11-30T16:15:47.974240+00:00",
+    "elapsedSeconds": 30.61,
+    "logSHA256": "80ae0d2c43e9e06fb442339c5e1550fae51908a6cc9dcf441a3b32d8eed2e906",
+    "sourceSHA256": {
+      "Echo/EchoApp.swift": "eab36bc547d0fe7f1fe41a1e814149bd38c0c1d1fa0f9e394a411fdd66438f39",
+      "Echo/Services/CloudKitIdentityCheck.swift": "f19faea0f0391a5c691e41f919ee4de76608f6edc622456dbe9b92d8995fd454"
+    },
+    "sourceUnchanged": true,
+    "expectedMethods": 3,
+    "cases": [
+      [
+        "EchoesUITests",
+        "testOnboardingEntersPrivatelyAndSettingsOpen",
+        "passed",
+        "11.702"
+      ],
+      [
+        "GatewayDeletionUITests",
+        "testUnconfiguredNativeGatewayDoesNotOfferADeletionOrSignInFallback",
+        "passed",
+        "4.695"
+      ],
+      [
+        "PrivateSDKProbeUITests",
+        "testMissingSDKPermitStopsAutorunBeforeNativeSourcesAndOffersNoMutation",
+        "passed",
+        "4.647"
+      ]
+    ]
+  }
+}
