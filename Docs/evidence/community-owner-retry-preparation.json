@@ -33,7 +33,7 @@
       "executedInLiveMode": false
     },
     "freeze-activation.py": {
-      "sha256": "a9faa21bc41dac29f119004c68f5da60ba059f69f2ef76df3f9191abe4248183",
+      "sha256": "bdf633d9cc6a8e8503c97c307530469d7bd5a363ace82e6c0ef72c973e6d3598",
       "syntaxVerified": true,
       "executedInLiveMode": false
     },
@@ -92,7 +92,9 @@
     "specifiedWorkerEditorAvailable": true,
     "customExpirationStartEndMinutePrecisionAvailable": true,
     "maximumLifetimeHours": 4,
-    "formCancelledWithoutTokenCreation": true
+    "formCancelledWithoutTokenCreation": true,
+    "freezeRequiresVerifiedTokenScopeAndAtLeast30MinutesAfterDeadline": true,
+    "preparedTokenCreated": false
   },
   "ordinaryABAccepted": false,
   "ProductionChanged": false,
