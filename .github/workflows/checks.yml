@@ -32,22 +32,34 @@ jobs:
       - run: npm run test:backend
       - run: npm run test:integration
   ios-unit:
-    runs-on: macos-latest
+    # Separate standard runner pool; UI keeps native arm64 coverage.
+    runs-on: macos-26-intel
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - name: Surface Swift and XCTest errors
         run: echo "::add-matcher::scripts/xcode-problem-matcher.json"
+      - name: Record iOS toolchain
+        run: |
+          xcodebuild -version
+          uname -m
+          sw_vers -productVersion
       - run: swift test --package-path EchoesCore
       - run: swift test --package-path EchoesCloudKit
       - run: python3 scripts/test_cloudkit_preflight.py
   ios-release:
-    runs-on: macos-latest
+    # Separate standard runner pool; UI keeps native arm64 coverage.
+    runs-on: macos-26-intel
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v7
       - name: Surface Swift and XCTest errors
         run: echo "::add-matcher::scripts/xcode-problem-matcher.json"
+      - name: Record iOS toolchain
+        run: |
+          xcodebuild -version
+          uname -m
+          sw_vers -productVersion
       - run: python3 scripts/ci-ios.py --mode release
   ios-ui:
     name: iOS UI (${{ matrix.shard }})

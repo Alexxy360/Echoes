@@ -86,7 +86,8 @@
     "profileExpiration": "2027-11-21T17:08:46",
     "inactiveCandidateSigned": true,
     "activationEnabled": false,
-    "phoneInstalledOrLaunched": false
+    "phoneInstalledOrLaunched": false,
+    "unneededLocalHTTPExceptionRemoved": true
   },
   "tokenPreparation": {
     "specifiedWorkerEditorAvailable": true,
@@ -94,7 +95,8 @@
     "maximumLifetimeHours": 4,
     "formCancelledWithoutTokenCreation": true,
     "freezeRequiresVerifiedTokenScopeAndAtLeast30MinutesAfterDeadline": true,
-    "preparedTokenCreated": false
+    "preparedTokenCreated": false,
+    "currentDraftAwaitingConsent": true
   },
   "ordinaryABAccepted": false,
   "ProductionChanged": false,

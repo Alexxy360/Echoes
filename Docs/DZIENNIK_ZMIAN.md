@@ -1894,3 +1894,12 @@ Przygotowano poza Git nieaktywnego podpisanego Debug na istniejącym profilu (Cl
 
 
 Uzupełnienie przygotowania R-07: formularz Review potwierdził pojedynczą politykę Individual Workers Editor dla właściwego lifecycle i dokładne UTC not_before/expires_on, bez kliknięcia Create token. Lokalny freezer wymaga później receipt rzeczywiście utworzonego tokenu, tej samej usługi/roli/zasobu, czasu życia do4h oraz co najmniej30min ważności po końcu3h próby. Opóźniona gotowość nie może więc rozpocząć próby, której nie zdążymy zamknąć. Nie utworzono tokenu ani okna; aktualny SHA prywatnego operatora zapisano w dowodzie przygotowania.
+
+
+## R-10-standard-runner-pool-preparation — 2026-12-01
+
+CI #146 nadal trwa, ale unit/Release i część UI zostały anulowane przed pierwszym krokiem: GitHub wskazuje nieprzydzielenie hostowanego runnera oraz ograniczoną pojemność arm64. Przygotowano w `.github/workflows/checks.yml` standardowe `macos-26-intel` wyłącznie dla unit/Release i odczyt ich toolchainu. Pozostały workflow, UI/arm64, limity, selekcja106metod/7grup i max-parallel2 pozostają identyczne. Nie anulowano ani nie ponowiono #146. Zmiana ma zmniejszyć wspólne zapotrzebowanie na arm64; nie jest dowodem lepszej dostępności lub czasu wykonania.
+
+[GitHub dokumentuje ten label jako standardowy i bezpłatny dla publicznych repozytoriów](https://docs.github.com/en/actions/reference/runners/github-hosted-runners). Odczyt metadanych potwierdził publiczne Alexxy360/Echoes; nie wybieramy dużych płatnych maszyn. [Obraz Intel](https://github.com/actions/runner-images/blob/main/images/macos/macos-26-Readme.md) zawiera właściwą generację Xcode/iOS SDK. YAML/porównanie całego AST potwierdzają tylko opisane zmiany;10dotychczasowych kontraktów sterownika poprawnych. [Dowód](evidence/ci-runner-pool-preparation.json). Faktyczna praca tej puli wymaga następnego CI. Push pozostaje po terminalnym wyniku aktualnego przebiegu, by nie anulować regresji.
+
+W lokalnej nieaktywnej kopii Debug do R-07 usunięto zbędny NSAllowsLocalNetworking odziedziczony z konfiguracji testów lokalnych. Ponownie zweryfikowano istniejący podpis; kod produktu/projekt właściciela bez zmian, brak instalacji lub uruchomienia. Formularz tokenu jest tylko przygotowany do zgody, nie utworzony. iPhone w odczycie widoczny jako odłączony. Brak nowej aktywacji, sekretów na hostingu lub danych; wymagane zgoda i gotowość.

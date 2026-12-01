@@ -1,0 +1,77 @@
+{
+  "stage": "R-10-standard-runner-pool-preparation",
+  "observedAtUTC": "2026-12-01T16:59:03.595385+00:00",
+  "currentRunID": 46685512296,
+  "currentRunHead": "24c036db2111ef89638f81bfba05e75f288d2ff3",
+  "currentRunTerminal": false,
+  "knownRunnerFailures": [
+    {
+      "job": "iOS UI (3)",
+      "id": 142778272475,
+      "result": "cancelled",
+      "stepsExecuted": 0,
+      "reason": "No hosted runner acquired; provider arm64 capacity notice"
+    },
+    {
+      "job": "ios-release",
+      "id": 142778272781,
+      "result": "cancelled",
+      "stepsExecuted": 0,
+      "reason": "No hosted runner acquired; provider arm64 capacity notice"
+    },
+    {
+      "job": "ios-unit",
+      "id": 142778272784,
+      "result": "cancelled",
+      "stepsExecuted": 0,
+      "reason": "No hosted runner acquired; provider arm64 capacity notice"
+    },
+    {
+      "job": "iOS UI (1)",
+      "id": 142778273150,
+      "result": "cancelled",
+      "stepsExecuted": 0,
+      "reason": "No hosted runner acquired; provider arm64 capacity notice"
+    }
+  ],
+  "preparedChanges": {
+    "ios-unit": "macos-26-intel",
+    "ios-release": "macos-26-intel",
+    "toolchainLoggedInBoth": true,
+    "UIJobUnchanged": true,
+    "timeoutsUnchanged": true,
+    "testSelectionUnchanged": true,
+    "noRetryAdded": true
+  },
+  "reason": "Reduce simultaneous demand on the arm64 pool while retaining arm64 UI coverage; improved acquisition or speed is not yet demonstrated.",
+  "repositoryVisibility": {
+    "observedAtUTC": "2026-12-01T16:57:10.798181+00:00",
+    "fullName": "Alexxy360/Echoes",
+    "private": false,
+    "visibility": "public"
+  },
+  "costConstraint": {
+    "standardHostedRunnerOnly": true,
+    "publicRepositoryVerified": true,
+    "paidLargerRunnerLabel": false
+  },
+  "references": [
+    {
+      "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
+      "facts": "macos-26-intel is a standard public-repository runner, free under the documented public-repository policy; separate Intel architecture"
+    },
+    {
+      "url": "https://github.com/actions/runner-images/blob/main/images/macos/macos-26-Readme.md",
+      "facts": "Xcode26.6/default and iOS26.1+ SDKs listed in the Intel image; actual selected image/toolchain still requires remote confirmation"
+    }
+  ],
+  "localChecks": {
+    "YAMLParsed": true,
+    "exactASTDeltaVerified": true,
+    "existingCIDriverContractsPassed": 10,
+    "workflowSHA256": "2b3b7d1e6654e8749bb67ccadf336e2a291d9dd2351c4ce694c9766ab86664b5"
+  },
+  "hostedAcceptance": false,
+  "pushed": false,
+  "workflowRetriedOrCancelled": false
+}
