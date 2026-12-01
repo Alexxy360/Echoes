@@ -1,0 +1,66 @@
+{
+  "recordedAtUTC": "2026-12-01T16:10:42.093114+00:00",
+  "baseCommit": "24c036db2111ef89638f81bfba05e75f288d2ff3",
+  "trigger": {
+    "runID": 46685512296,
+    "runNumber": 146,
+    "failedStep": "npm audit --audit-level=moderate",
+    "remainingCIStatus": "Still observed; no restart/cancellation; this is not a terminal whole-run receipt"
+  },
+  "advisory": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+  "fixedRelease": "https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.2",
+  "scope": "Transitive development-only dependency of Firebase CLI and related local tools. Advisory describes Windows batch-file command injection; other platforms are not affected according to the advisory. No claim of an iOS production vulnerability or local Windows exploit test.",
+  "before": {
+    "version": "7.0.6",
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 1,
+      "total": 1
+    }
+  },
+  "after": {
+    "version": "7.1.2",
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "changedLockEntries": [
+    "node_modules/cross-spawn"
+  ],
+  "directPackageJSONUnchanged": true,
+  "overrideAdded": false,
+  "npmCiIgnoreScriptsPassed": true,
+  "lockUnchangedByCi": true,
+  "backendAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "CLISmoke": {
+    "firebaseToolsVersionPrinted": "15.36.0",
+    "exitCode": 0,
+    "nodeVersion": "v22.23.5",
+    "crossSpawnVersion": "7.1.2",
+    "firebaseProjectOperations": false,
+    "isolatedLocalConfig": true,
+    "scope": "Local CLI version smoke only, not emulator integration or Windows exploit validation"
+  },
+  "lockSHA256": "dc1e495801a66a4799227f165701c10e0e8d8b9271c7fd0c36a1d7c9904f76d9",
+  "validationLimits": [
+    "No new Windows execution or exploit test",
+    "No emulator integration rerun for this isolated lock update; next full backend CI still required",
+    "No Firebase/cloud project operation or deployment"
+  ],
+  "pushPolicy": "Wait for terminal CI146 before normal push to avoid automatic concurrency cancellation"
+}
