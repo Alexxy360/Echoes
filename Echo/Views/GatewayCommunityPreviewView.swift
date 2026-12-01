@@ -43,6 +43,11 @@
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         Menu("Test", systemImage: "testtube.2") {
+                            if fixture?.hasReports == true {
+                                // Keep exact fixture cleanup reachable at the largest text size.
+                                Button("Usuń test zgłoszeń") { fixture?.cleanupReports() }
+                                    .accessibilityIdentifier("avatar.report.preview.cleanup")
+                            }
                             Button("Zmień konto testowe") { Task { await fixture?.changeAccount() } }
                             Button("Zamknij sesję testową") { fixture?.invalidate() }
                             Button("Zakończ opóźniony odczyt") { fixture?.releaseProfileRead() }
@@ -52,8 +57,6 @@
                                     "avatar.report.preview.submits")
                                 Text("Anulowania: \(fixture?.reportCancels ?? 0)").accessibilityIdentifier(
                                     "avatar.report.preview.cancels")
-                                Button("Usuń test zgłoszeń") { fixture?.cleanupReports() }
-                                    .accessibilityIdentifier("avatar.report.preview.cleanup")
                                 if fixture?.reportCleaned == true {
                                     Text("Stan testu usunięty").accessibilityIdentifier(
                                         "avatar.report.preview.cleaned")

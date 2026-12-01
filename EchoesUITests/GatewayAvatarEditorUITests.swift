@@ -3,11 +3,13 @@ import XCTest
 /// Real editor/file preparation/journal/controller; synthetic identity and backend only.
 @MainActor final class GatewayAvatarEditorUITests: XCTestCase {
     private var launchedAt: TimeInterval = 0
+    private var currentApplication: XCUIApplication?
     private func element(_ app: XCUIApplication, _ id: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
     }
     private func application(_ mode: String = "avatar-owner", large: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
+        currentApplication = app
         app.launchEnvironment["ECHOES_GATEWAY_COMMUNITY_UI_PREVIEW"] = mode
         if large {
             app.launchArguments += [
@@ -23,36 +25,77 @@ import XCTest
         super.setUp()
         continueAfterFailure = false
     }
-    private func viewport(_ app: XCUIApplication, fixed: Bool = false) -> CGRect {
-        let bounds = app.frame
-        let navigation = app.navigationBars.firstMatch
-        let top = navigation.exists ? navigation.frame.maxY + 8 : bounds.minY + 150
-        var bottom = bounds.maxY - 20
-        let actions = element(app, "avatar.editor.fixedActions")
-        if !fixed, actions.exists { bottom = min(bottom, actions.frame.minY - 8) }
-        return CGRect(
-            x: bounds.minX + 20, y: top, width: bounds.width - 40,
-            height: max(0, bottom - top))
+    override func tearDown() {
+        if (testRun?.failureCount ?? 0) == 0, let app = currentApplication,
+            app.state != .notRunning
+        {
+            // End completed fixtures before the next case's launch. Backgrounding closes
+            // their view domains; explicit process-restart assertions stay in each test.
+            XCUIDevice.shared.press(.home)
+            app.terminate()
+            XCTAssertTrue(app.wait(for: .notRunning, timeout: 5))
+        }
+        currentApplication = nil
+        super.tearDown()
+    }
+    private struct Layout {
+        let bounds: CGRect
+        let navigationBottom: CGFloat
+        let frames: [String: CGRect]
+        func viewport(fixed: Bool) -> CGRect {
+            let bottom =
+                fixed
+                ? bounds.maxY - 20
+                : min(bounds.maxY - 20, (frames["avatar.editor.fixedActions"]?.minY ?? bounds.maxY) - 8)
+            return CGRect(
+                x: bounds.minX + 20, y: navigationBottom + 8, width: bounds.width - 40,
+                height: max(0, bottom - navigationBottom - 8))
+        }
+    }
+    private func layout(_ app: XCUIApplication) throws -> Layout {
+        let root = try app.snapshot()
+        var pending: [any XCUIElementSnapshot] = [root]
+        var frames: [String: CGRect] = [:]
+        var navigationBottom: CGFloat?
+        while let node = pending.popLast() {
+            if frames[node.identifier] == nil, !node.identifier.isEmpty, !node.frame.isEmpty {
+                frames[node.identifier] = node.frame
+            }
+            if navigationBottom == nil, node.elementType == .navigationBar,
+                node.frame.height > 0, node.frame.intersects(root.frame)
+            {
+                navigationBottom = node.frame.maxY
+            }
+            pending.append(contentsOf: node.children.reversed())
+        }
+        return Layout(
+            bounds: root.frame, navigationBottom: navigationBottom ?? root.frame.minY + 142,
+            frames: frames)
     }
     private func visibleElement(_ app: XCUIApplication, _ id: String) -> XCUIElement {
         let target = element(app, id)
         let fixed = id == "avatar.editor.confirm" || id == "avatar.editor.confirmCancel"
+        var detail = "No current hierarchy"
         for _ in 0..<16 {
-            let area = viewport(app, fixed: fixed)
-            let frame: CGRect? = target.exists ? target.frame : nil
+            guard let current = try? layout(app) else { break }
+            let area = current.viewport(fixed: fixed)
+            let frame = current.frames[id]
+            detail = "frame=\(String(describing: frame)); viewport=\(area)"
             if let frame, frame.width > 0, frame.height > 0,
                 frame.minY >= area.minY, frame.maxY <= area.maxY,
-                id == "avatar.editor.status" || target.isHittable
+                id == "avatar.editor.status" || id == "avatar.editor.approvedImage" || target.isHittable
             {
                 return target
             }
+            if fixed || area.height <= 60 { break }
             let up: Bool
             if let frame {
                 up = frame.midY > area.midY
             } else if id == "avatar.editor.status" {
-                // Status is the first row, including when Form virtualizes it.
                 up = false
             } else {
+                // Match actual section order. The existing image precedes its fetch button;
+                // fixed confirmation actions never describe scroll position.
                 let order =
                     id.hasPrefix("settings.")
                     ? [
@@ -61,29 +104,20 @@ import XCTest
                     ]
                     : [
                         "avatar.editor.status", "avatar.editor.sample", "avatar.editor.consent",
-                        "avatar.editor.submit", "avatar.editor.loadApprovedPreview",
-                        "avatar.editor.approvedImage", "avatar.editor.refresh", "avatar.editor.recover",
-                        "avatar.editor.retry", "avatar.editor.publish", "avatar.editor.clear",
-                        "avatar.editor.discard",
+                        "avatar.editor.submit", "avatar.editor.approvedImage",
+                        "avatar.editor.loadApprovedPreview",
+                        "avatar.editor.refresh", "avatar.editor.recover", "avatar.editor.retry",
+                        "avatar.editor.publish", "avatar.editor.clear", "avatar.editor.discard",
                     ]
-                let later = Array(order.drop(while: { $0 != id }).dropFirst())
-                // Resolve the visible candidates in one query instead of synchronizing once
-                // for every absent control in a long accessibility form.
-                let overshot =
-                    !later.isEmpty
-                    && app.descendants(matching: .any).matching(
-                        NSPredicate(format: "identifier IN %@", later as NSArray)
-                    ).allElementsBoundByIndex.contains { $0.frame.intersects(area) }
+                let overshot = order.drop(while: { $0 != id }).dropFirst().contains {
+                    current.frames[$0]?.intersects(area) == true
+                }
                 up = !overshot
             }
-            print(
-                "Editor viewport target=\(id), frame=\(String(describing: frame)), visible=\(area), up=\(up)")
             scroll(app, in: area, up: up, toward: frame)
         }
         attach(app, "unreachable-" + id)
-        XCTFail(
-            "Element not visible: " + id + "; " + failureState(app) + "; " + app.debugDescription.prefix(8000)
-        )
+        XCTFail("Element not visible: " + id + "; " + detail + "; " + failureState(app))
         return target
     }
     private func visibleButton(_ app: XCUIApplication, _ id: String) -> XCUIElement {
@@ -120,7 +154,7 @@ import XCTest
         }
         let distance: CGFloat
         if let frame {
-            distance = min(420, area.height * 0.8, max(60, abs(frame.midY - area.midY) * 0.7))
+            distance = min(area.height * 0.4, max(60, abs(frame.midY - area.midY) * 0.7))
         } else {
             // Overlap successive viewports so tall accessibility rows cannot be skipped.
             // A shorter downward gesture also avoids dragging a sheet past its scroll edge.
@@ -136,6 +170,8 @@ import XCTest
     private func acceptConsent(_ app: XCUIApplication) {
         let consent = visibleElement(app, "avatar.editor.consent")
         XCTAssertEqual(consent.value as? String, "0")
+        // The switch's accessibility frame includes its multiline label. Its center is
+        // not the toggle itself, so tap the visible trailing control exactly once.
         consent.coordinate(withNormalizedOffset: .init(dx: 0.93, dy: 0.5)).tap()
         let accepted = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "value == %@", "1"), object: consent)
@@ -165,49 +201,10 @@ import XCTest
         tap(app, "avatar.editor.confirm")
     }
     private func displayApprovedImage(_ app: XCUIApplication, confirmation: Bool = false) {
-        let image = element(app, "avatar.editor.approvedImage")
         let content = element(app, confirmation ? "avatar.editor.confirmationContent" : "avatar.editor.form")
-        for _ in 0..<9 {
-            guard content.exists,
-                app.navigationBars[confirmation ? "Potwierdzenie" : "Twoje zdjęcie"].exists
-            else {
-                XCTFail("Approved preview screen disappeared; " + failureState(app))
-                return
-            }
-            let top = max(
-                content.frame.minY,
-                app.navigationBars[confirmation ? "Potwierdzenie" : "Twoje zdjęcie"].frame.maxY)
-            let bottom = confirmation ? app.buttons["avatar.editor.confirm"].frame.minY : content.frame.maxY
-            if image.exists && image.frame.width > 0 && image.frame.height > 0
-                && image.frame.minY >= top && image.frame.maxY <= bottom
-            {
-                break
-            }
-            // safeAreaInset buttons overlap the ScrollView's accessibility frame. Keep the
-            // gesture inside visible content, above the fixed controls.
-            guard bottom > top else {
-                XCTFail("No visible preview viewport")
-                return
-            }
-            let down = !image.exists || image.frame.minY < top
-            let origin = app.coordinate(withNormalizedOffset: .zero)
-            let x = content.frame.midX - app.frame.minX
-            let low = top + (bottom - top) * 0.8 - app.frame.minY
-            let high = top + (bottom - top) * 0.2 - app.frame.minY
-            origin.withOffset(.init(dx: x, dy: down ? high : low)).press(
-                forDuration: 0.05,
-                thenDragTo: origin.withOffset(.init(dx: x, dy: down ? low : high)))
-        }
-        guard image.waitForExistence(timeout: 5), image.frame.width > 0, image.frame.height > 0 else {
-            XCTFail("Approved image is unavailable; " + failureState(app))
-            return
-        }
-        let top = max(
-            content.frame.minY,
-            app.navigationBars[confirmation ? "Potwierdzenie" : "Twoje zdjęcie"].frame.maxY)
-        let bottom = confirmation ? app.buttons["avatar.editor.confirm"].frame.minY : content.frame.maxY
-        XCTAssertGreaterThanOrEqual(image.frame.minY, top)
-        XCTAssertLessThanOrEqual(image.frame.maxY, bottom)
+        XCTAssertTrue(content.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars[confirmation ? "Potwierdzenie" : "Twoje zdjęcie"].exists)
+        _ = visibleElement(app, "avatar.editor.approvedImage")
     }
     private func failureState(_ app: XCUIApplication) -> String {
         UIFailureContext.describe(

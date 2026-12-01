@@ -3,11 +3,13 @@ import XCTest
 /// Real view/host/journal/client, synthetic identity/provider, isolated disk state for restart tests.
 @MainActor final class GatewayReportReviewUITests: XCTestCase {
     private var launchedAt: TimeInterval = 0
+    private var currentApplication: XCUIApplication?
     private func element(_ app: XCUIApplication, _ id: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
     }
     private func application(_ mode: String = "normal", large: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
+        currentApplication = app
         app.launchEnvironment["ECHOES_REPORT_REVIEW_UI_PREVIEW"] = mode
         app.launchEnvironment["ECHOES_REPORT_REVIEW_UI_RUN"] = UUID().uuidString.lowercased()
         if large {
@@ -19,6 +21,21 @@ import XCTest
         app.launch()
         XCTAssertTrue(element(app, "report.review.previewNotice").waitForExistence(timeout: 15))
         return app
+    }
+    override func setUp() {
+        super.setUp()
+        continueAfterFailure = false
+    }
+    override func tearDown() {
+        if (testRun?.failureCount ?? 0) == 0, let app = currentApplication,
+            app.state != .notRunning
+        {
+            XCUIDevice.shared.press(.home)
+            app.terminate()
+            XCTAssertTrue(app.wait(for: .notRunning, timeout: 5))
+        }
+        currentApplication = nil
+        super.tearDown()
     }
     private func wait(_ target: XCUIElement, _ format: String, timeout: TimeInterval = 10) {
         let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: format), object: target)

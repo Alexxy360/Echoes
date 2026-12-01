@@ -1,0 +1,226 @@
+{
+  "stage": "R-10 CI145 follow-up; user priority is ordinary migration flow",
+  "recordedAtUTC": "2026-12-01T15:57:30.342003+00:00",
+  "baseCommit": "7ccf2e203bdc32a4f34dd66005de637db182aef9",
+  "status": "Focused candidate accepted locally; full next-head remote CI remains open",
+  "CI145": "7 success / 2 cancelled / 2 failure, all11 terminal; all UI groups acquired runners; actual errors preserved separately",
+  "baseline": {
+    "exitCode": 0,
+    "timedOut": false,
+    "methodTimeouts": [],
+    "startedAtUTC": "2026-12-01T15:37:23.363178+00:00",
+    "elapsedSeconds": 398.47,
+    "sourceUnchanged": true,
+    "sourceFilesChecked": 217,
+    "sourceManifestSHA256": "9e4442ba8d49467ada9bf045c48926de181fb21d99beec9facbb4534f6978130",
+    "testSourceSHA256": {
+      "GatewayAvatarEditorUITests": "b89547ef55c62a2749e0cd8562a94d06d330ee78bb8614f76bca84719c60c036",
+      "GatewayReportReviewUITests": "3482afc81bb9ab3a704ea6b0179d61b7ad1c3520da70598b38c66d3620bf50a6",
+      "GatewayAvatarReportUITests": "42a6a07b5b83843e034f1e87a9096ac08745df9dd34b093fdffa525043586e7f"
+    },
+    "logSHA256": "36f5171d4b21e8a188d7284bea3a9fd26e3c61d7699c81c78bc3be7dd24ad95f",
+    "runtime": "26.4",
+    "runtimeBuild": "23E244",
+    "Xcode": "27.1/27A9275",
+    "classes": [
+      "GatewayAvatarEditorUITests",
+      "GatewayReportReviewUITests",
+      "GatewayAvatarReportUITests"
+    ],
+    "expectedMethods": 5,
+    "cases": [
+      [
+        "GatewayAvatarEditorUITests",
+        "testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation",
+        "passed",
+        "70.320"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testBackgroundDropsApprovedPreviewAndReopenRequiresNewFetchAndDisplay",
+        "passed",
+        "31.390"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testExistingApprovedPublicationConfirmationSupportsLargestAccessibilityText",
+        "passed",
+        "138.005"
+      ],
+      [
+        "GatewayAvatarReportUITests",
+        "testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting",
+        "passed",
+        "112.106"
+      ],
+      [
+        "GatewayReportReviewUITests",
+        "testLostACKSurvivesRealProcessRestartAndRecoveryDoesNotResend",
+        "passed",
+        "24.835"
+      ]
+    ],
+    "passed": 5,
+    "failed": 0,
+    "selectedCasesComplete": true,
+    "methodTimeoutSeconds": 180,
+    "jobTimeoutSeconds": 2100,
+    "testRetries": 0,
+    "actualCloudAcceptance": false
+  },
+  "baselineInterpretation": "All five old cases passed locally on iOS26.4. No causal reproduction of every remote failure is claimed. Source inspection found wrong image/fetch order and repeated mutable snapshot queries.",
+  "rejectedCandidate": {
+    "exitCode": 75,
+    "timedOut": false,
+    "methodTimeouts": [],
+    "startedAtUTC": "2026-12-01T15:44:48.469580+00:00",
+    "elapsedSeconds": 120.19,
+    "sourceUnchanged": true,
+    "sourceFilesChecked": 217,
+    "sourceManifestSHA256": "95867f214993c652ae610210b584444dece287edbadc7069e831054ee80ee75a",
+    "testSourceSHA256": {
+      "GatewayAvatarEditorUITests": "d2a72ed8e0607870420e08b25060371eac34be95dbaa00c617ddcef04b78826d",
+      "GatewayReportReviewUITests": "a46deed52275d2953f53e4d6ca3f9aa80c6d73b8a559a2c5fe0860886e48f652",
+      "GatewayAvatarReportUITests": "5b3f48a1d36040678082cecdfcfe460e5ad2fb8056bbe827a564d1624f0c00e3"
+    },
+    "logSHA256": "5594b34dc185104cff45bad4bc64021548247f0230ff326b383f9fb9b89cfbb7",
+    "runtime": "26.4",
+    "runtimeBuild": "23E244",
+    "Xcode": "27.1/27A9275",
+    "classes": [
+      "GatewayAvatarEditorUITests",
+      "GatewayReportReviewUITests",
+      "GatewayAvatarReportUITests"
+    ],
+    "expectedMethods": 7,
+    "cases": [
+      [
+        "GatewayAvatarEditorUITests",
+        "testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation",
+        "failed",
+        "25.709"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testBackgroundDropsApprovedPreviewAndReopenRequiresNewFetchAndDisplay",
+        "passed",
+        "26.726"
+      ]
+    ],
+    "passed": 1,
+    "failed": 1,
+    "selectedCasesComplete": false,
+    "methodTimeoutSeconds": 180,
+    "jobTimeoutSeconds": 2100,
+    "testRetries": 0,
+    "actualCloudAcceptance": false
+  },
+  "rejectedInterpretation": "Center tap left consent off. Stopped the local candidate via SIGINT after 1 passed/1 failed plus one started case without verdict. Remaining cases unexecuted; no acceptance. Restored a single trailing-control tap before the corrected run.",
+  "correctedFocus": {
+    "exitCode": 0,
+    "timedOut": false,
+    "methodTimeouts": [],
+    "startedAtUTC": "2026-12-01T15:47:12.264238+00:00",
+    "elapsedSeconds": 433.55,
+    "sourceUnchanged": true,
+    "sourceFilesChecked": 217,
+    "sourceManifestSHA256": "7b706f4d9ce97b0a2c052974b6594c2a5318d72b001939a0519a64d0981ac332",
+    "testSourceSHA256": {
+      "GatewayAvatarEditorUITests": "bd130703811e1b689490233db345e5af4ecdc595bcae84383151a139d1badd4f",
+      "GatewayReportReviewUITests": "a46deed52275d2953f53e4d6ca3f9aa80c6d73b8a559a2c5fe0860886e48f652",
+      "GatewayAvatarReportUITests": "5b3f48a1d36040678082cecdfcfe460e5ad2fb8056bbe827a564d1624f0c00e3"
+    },
+    "logSHA256": "b6d9b806b9a21bb200212f80e531729af73e7b0cf9fcff449280bf6b729a544c",
+    "runtime": "26.4",
+    "runtimeBuild": "23E244",
+    "Xcode": "27.1/27A9275",
+    "classes": [
+      "GatewayAvatarEditorUITests",
+      "GatewayReportReviewUITests",
+      "GatewayAvatarReportUITests"
+    ],
+    "expectedMethods": 5,
+    "cases": [
+      [
+        "GatewayAvatarEditorUITests",
+        "testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation",
+        "passed",
+        "56.612"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testConsentAndSubmitAreReachableWithLargestAccessibilityText",
+        "passed",
+        "106.221"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testExistingApprovedPublicationConfirmationSupportsLargestAccessibilityText",
+        "passed",
+        "115.732"
+      ],
+      [
+        "GatewayAvatarReportUITests",
+        "testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting",
+        "passed",
+        "111.842"
+      ],
+      [
+        "GatewayReportReviewUITests",
+        "testLostACKSurvivesRealProcessRestartAndRecoveryDoesNotResend",
+        "passed",
+        "28.777"
+      ]
+    ],
+    "passed": 5,
+    "failed": 0,
+    "selectedCasesComplete": true,
+    "methodTimeoutSeconds": 180,
+    "jobTimeoutSeconds": 2100,
+    "testRetries": 0,
+    "actualCloudAcceptance": false
+  },
+  "authoritativeSummary": {
+    "result": "Passed",
+    "totalTestCount": 5,
+    "passedTests": 5,
+    "failedTests": 0,
+    "skippedTests": 0
+  },
+  "currentSourceSHA256": {
+    "EchoesUITests/GatewayAvatarEditorUITests.swift": "bd130703811e1b689490233db345e5af4ecdc595bcae84383151a139d1badd4f",
+    "EchoesUITests/GatewayAvatarReportUITests.swift": "5b3f48a1d36040678082cecdfcfe460e5ad2fb8056bbe827a564d1624f0c00e3",
+    "EchoesUITests/GatewayReportReviewUITests.swift": "a46deed52275d2953f53e4d6ca3f9aa80c6d73b8a559a2c5fe0860886e48f652",
+    "Echo/Views/GatewayCommunityPreviewView.swift": "e603d80ce35c1d9c22e69270764b5da7ff30805fa4783b5879e04270f36867b2",
+    ".github/workflows/checks.yml": "f75b08e98ac56eb24b434680e90f2027c4ddd711181828a0b0ff9bc9c7a84caa"
+  },
+  "sourceRevalidated": {
+    "count": 217,
+    "unchanged": true
+  },
+  "formatStrictFilesPassed": 4,
+  "workflow": {
+    "workflowSHA256": "f75b08e98ac56eb24b434680e90f2027c4ddd711181828a0b0ff9bc9c7a84caa",
+    "toolchainNoticeSyntax": true,
+    "executedReadOnlyNotice": "::notice title=iOS toolchain::{\"xcode\": \"Xcode 27.1\\nBuild version 27A9275\", \"macOS\": \"27.0.1\", \"architecture\": \"arm64\"}",
+    "unchangedBounds": {
+      "groups": 7,
+      "methods": 106,
+      "methodSeconds": 180,
+      "jobMinutes": 35,
+      "matrixConcurrency": 2,
+      "retries": 0
+    },
+    "yamlParsed": true,
+    "existingDriverContractsPassed": 10
+  },
+  "changes": [
+    "Atomic editor layout snapshot; actual image-before-fetch order; 40percent overlap for every scroll",
+    "Success teardown backgrounds and terminates fixture before next case; explicit restart tests remain foreground termination tests",
+    "Photo report exact cleanup dismisses sheets and uses existing fixture action without a fresh launch; cleanup menu action placed first in DEBUG",
+    "iOS toolchain notice records Xcode version,macOS,architecture; seven groups106methods and time bounds preserved"
+  ],
+  "userSteering": "After user questioned excessive largest-font screenshots, no new manual large-text work is planned; finish the already running finite focus, then prioritize ordinary login/profile/map/chat/erasure. Existing CI coverage and negative results retained.",
+  "actualBackendOrOrdinaryAccountAcceptance": false,
+  "remaining": "Native account A login/positive control and B, real one-owner community+content retention, full CI, Release cutover remain open"
+}

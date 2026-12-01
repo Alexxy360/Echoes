@@ -230,20 +230,30 @@ import XCTest
         // A failed case is already negative. Preserve its synthetic evidence instead of
         // obscuring it with a second UI flow against a timed-out or unresponsive process.
         guard (testRun?.failureCount ?? 0) == 0 else { return }
-        // launch() owns the cold restart, including terminating any existing instance.
-        app.launchArguments = []
-        app.launch()
-        XCTAssertTrue(item(app, "community.preview.banner").waitForExistence(timeout: 15))
+        XCTAssertEqual(app.state, .runningForeground)
+        // Cleanup is not a restart scenario. Dismiss only the fixture's current sheets,
+        // then erase its exact synthetic journal through the existing fixture action.
+        for title in ["Potwierdzenie", "Zgłoś zdjęcie", "Profil", "Ustawienia"] {
+            let navigation = app.navigationBars[title]
+            if navigation.exists {
+                let button = navigation.buttons[title == "Ustawienia" ? "Gotowe" : "Zamknij"]
+                if button.exists {
+                    button.tap()
+                    XCTAssertTrue(navigation.waitForNonExistence(timeout: 5))
+                }
+            }
+        }
         app.buttons["community.preview.actions"].tap()
         let button = app.buttons["avatar.report.preview.cleanup"]
         guard button.waitForExistence(timeout: 5), button.isHittable else {
             XCTFail("Nie można otworzyć sprzątania danych testowych")
-            app.terminate()
             return
         }
         button.tap()
         XCTAssertTrue(item(app, "avatar.report.preview.cleaned").waitForExistence(timeout: 5))
+        XCUIDevice.shared.press(.home)
         app.terminate()
+        XCTAssertTrue(app.wait(for: .notRunning, timeout: 5))
     }
     func testActualProfilePhotoRequiresReasonAndConfirmationBeforeOneSubmissionAndAck() throws {
         let value = app()

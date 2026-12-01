@@ -63,6 +63,18 @@ jobs:
       - uses: actions/checkout@v7
       - name: Surface Swift and XCTest errors
         run: echo "::add-matcher::scripts/xcode-problem-matcher.json"
+      - name: Record iOS toolchain
+        run: |
+          python3 - <<'PYCODE'
+          import json, platform, subprocess
+          data = {
+              "xcode": subprocess.check_output(["xcodebuild", "-version"], text=True).strip(),
+              "macOS": platform.mac_ver()[0],
+              "architecture": platform.machine(),
+          }
+          message = json.dumps(data).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+          print("::notice title=iOS toolchain::" + message)
+          PYCODE
       - run: python3 scripts/ci-ios.py --mode ui --shard ${{ matrix.shard }}
   ios:
     if: always()
