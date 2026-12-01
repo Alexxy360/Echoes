@@ -1,0 +1,102 @@
+{
+  "stage": "R-07-owner-community-retry-preparation",
+  "preparedAtUTC": "2026-12-01T16:48:53.120855+00:00",
+  "status": "Prepared locally; not authorized or activated",
+  "service": "echoes-lifecycle-development",
+  "namespaceID": "bd06dae982424319823d1a2cad3f56b2",
+  "trialID": "e6acfe84-559e-4c15-b58e-1e1d4ab5b5b0",
+  "objectName": "echoes-community-trial-v1-e6acfe84-559e-4c15-b58e-1e1d4ab5b5b0",
+  "checkpointName": "community-registry-checkpoint-trial-v1-e6acfe84-559e-4c15-b58e-1e1d4ab5b5b0",
+  "maximumWindowSeconds": 10800,
+  "activationWindowFrozen": false,
+  "newAppleKeys": 0,
+  "privateLocalTechnicalKeysGenerated": 3,
+  "CloudflareSecretsTransferred": false,
+  "CloudflareDeploymentTokenCreated": false,
+  "newServiceOrNamespace": false,
+  "bundleSHA256": {
+    "index.mjs": "3e5992a337d35c58ef85abd882e5efa12b04abf69b4416ec8676099568c44511",
+    "jpeg_decoder.wasm": "a7c4b12169817e779ff4af137981393ae924944e167ad1bd95747c9199162d3e",
+    "jpeg_encoder.wasm": "414534c47e59f8b0bd0d8b1a2cd325400611521b98315e02cb00a2a93d7bd448",
+    "THIRD_PARTY_NOTICES.txt": "7aa36e3027a47263e05a0a6b974be1c6a92c17675f6e68078bc049bcfb7b212f"
+  },
+  "metadataTemplateExpiresInPast": true,
+  "operators": {
+    "activation-operator.mjs": {
+      "sha256": "b5743a554fb458df7af5b678a2586682de0c5f6ac670ea0e8beaf03fc2f3c384",
+      "syntaxVerified": true,
+      "executedInLiveMode": false
+    },
+    "bootstrap-operator.mjs": {
+      "sha256": "cf32cedc47bf59bbd141bc8f4aa25ddcc63de51e22b6948e64671e6a62380b40",
+      "syntaxVerified": true,
+      "executedInLiveMode": false
+    },
+    "freeze-activation.py": {
+      "sha256": "a9faa21bc41dac29f119004c68f5da60ba059f69f2ef76df3f9191abe4248183",
+      "syntaxVerified": true,
+      "executedInLiveMode": false
+    },
+    "arm-independent-closure.py": {
+      "sha256": "33c2e01dab54094c378da0c03d141f3b6e395a738044d1076c289935e41649f0",
+      "syntaxVerified": true,
+      "executedInLiveMode": false
+    }
+  },
+  "requestLimits": {
+    "CloudflareActivationControl": 11,
+    "keylessApplicationTransport": 2,
+    "CloudKitCreateOnlyBootstrap": 3,
+    "CloudflareClosureControl": 11,
+    "activationRetries": 0
+  },
+  "closure": {
+    "source": "gateway/scripts/close-community-development-trial.mjs",
+    "localTests": {
+      "exitCode": 0,
+      "durationSeconds": 0.153,
+      "logSHA256": "8c3f09e2af1c483f8ce99f5921324e9b236a443fecb29e9c5fcda4e6788182d6",
+      "nodeVersion": "v22.23.5",
+      "files": {
+        "gateway/scripts/close-community-development-trial.mjs": "7f727e33312272666de88ad489dc3bf600ad7852dc72447e254b25984bc197dc",
+        "gateway/test/development-trial-closure.test.mjs": "5ca64709f754e5a98cca3baae9bf9aa60ac628be24327b298ba05f92e6fb80ac"
+      },
+      "passed": 9,
+      "networkCalls": 0,
+      "CloudflareAcceptance": false
+    },
+    "startsMinutesBeforeDeadline": 3,
+    "independentOfAgentConversation": true,
+    "requiresMacNetworkAndValidScopedToken": true,
+    "forcedSleepAndProviderFailureCanPreventCleanup": true,
+    "historicalProviderCopiesRemoved": false,
+    "hostedAcceptance": false,
+    "armed": false
+  },
+  "signing": {
+    "localDeviceBuildPassed": true,
+    "sourceFilesChecked": 217,
+    "sourceUnchanged": true,
+    "newProvisioningAllowed": false,
+    "signatureVerified": true,
+    "CloudKitEnvironment": "Development",
+    "SignInWithApple": [
+      "Default"
+    ],
+    "profileExpiration": "2027-11-21T17:08:46",
+    "inactiveCandidateSigned": true,
+    "activationEnabled": false,
+    "phoneInstalledOrLaunched": false
+  },
+  "tokenPreparation": {
+    "specifiedWorkerEditorAvailable": true,
+    "customExpirationStartEndMinutePrecisionAvailable": true,
+    "maximumLifetimeHours": 4,
+    "formCancelledWithoutTokenCreation": true
+  },
+  "ordinaryABAccepted": false,
+  "ProductionChanged": false,
+  "FirebaseChanged": false,
+  "paidServicesEnabled": false,
+  "pending": "Fresh concrete scope and availability, device connection and account Free usage before activation; full current CI still pending."
+}

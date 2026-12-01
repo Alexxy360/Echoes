@@ -1,0 +1,65 @@
+{
+  "stage": "R-05-native-account-A-diagnostic",
+  "observedAtUTC": "2026-12-01T16:48:53.120855+00:00",
+  "nativeLoginAccepted": false,
+  "ordinarySDKIdentityExecuted": false,
+  "ACLAccepted": false,
+  "accountBReady": false,
+  "observations": {
+    "accountAppleWebsite": "User confirmed successful login",
+    "iCloudWebsite": "User confirmed panel opens",
+    "freshSimulator": "iPhone 17 Pro, iOS26.4/23E244; same verification failure as prior26.1",
+    "userVisibleError": "Błąd weryfikacji. Nie można zweryfikować Twojej tożsamości. Sprawdź połączenie sieciowe i spróbuj ponownie.",
+    "simulatorSafari": "Built-in Apple favorite rendered apple.com; this does not verify the AuthKit endpoint",
+    "VPNOrConnectionFilter": "User reports none; no setting changed"
+  },
+  "authLog": {
+    "targetedReadCompleted": true,
+    "targetedRows": 94,
+    "targetedReadTruncated": false,
+    "failureTimestamp": "2026-12-01 17:03:31 +0100",
+    "codes": [
+      {
+        "domain": "AKAuthenticationError",
+        "code": -7005
+      },
+      {
+        "domain": "com.apple.AppleIDAuthSupport",
+        "code": 6
+      },
+      {
+        "domain": "NSCocoaErrorDomain",
+        "code": 3840
+      }
+    ],
+    "fixedPhrases": [
+      "Failed to parse",
+      "SRP authentication with server failed"
+    ],
+    "endpointHTTPStatusCaptured": false,
+    "causeEstablished": false,
+    "rawLogsPublished": false,
+    "earlierStartupTransportErrorsAreNotProofOfTheLaterFailureCause": true,
+    "firstBroadLogRead": "Incomplete/truncated; not used as a complete log"
+  },
+  "clock": {
+    "skewMeasured": false,
+    "simulatorDateCommandExitCode": 2
+  },
+  "localReadOnlySDKDiagnostic": {
+    "prepared": true,
+    "installedOrLaunched": false,
+    "SDKExecuted": false,
+    "simulatorCloudKitEntitlementsVerifiedInMachOSection": true,
+    "simulatorCodeSignatureEntitlementsAloneAreNotSufficientToAssessThis": true
+  },
+  "changes": {
+    "additionalNativeLoginRetries": 0,
+    "AppleAccountsReset": false,
+    "networkSettingsChanged": false,
+    "physicalIPhoneAppleIDChanged": false,
+    "newSchemaRolesOrKeys": false,
+    "CloudKitRecordRequests": 0
+  },
+  "next": "Continue owner-iPhone community trial preparation independently. Two ordinary-account positive controls and access tests remain required."
+}
