@@ -22,25 +22,54 @@ import XCTest
         XCTAssertTrue(item(value, "community.preview.banner").waitForExistence(timeout: 15))
         return value
     }
-    private func viewport(_ app: XCUIApplication, fixed: Bool = false) -> CGRect {
-        let bounds = app.frame
-        let navigation = app.navigationBars.firstMatch
-        let top = navigation.exists ? navigation.frame.maxY + 8 : bounds.minY + 150
-        let actions = item(app, "avatar.report.fixedActions")
-        let bottom =
-            !fixed && actions.exists ? min(bounds.maxY - 24, actions.frame.minY - 8) : bounds.maxY - 24
-        return CGRect(
-            x: bounds.minX + 20, y: top, width: bounds.width - 40,
-            height: max(0, bottom - top))
+    override func setUp() {
+        super.setUp()
+        continueAfterFailure = false
     }
-    private func scroll(_ app: XCUIApplication, up: Bool, toward frame: CGRect? = nil) {
-        let visible = viewport(app)
-        guard visible.height > 60 else {
-            XCTFail("Brak widocznego obszaru formularza")
-            return
+    private struct Layout {
+        let bounds: CGRect
+        let navigationBottom: CGFloat
+        let frames: [String: CGRect]
+
+        func viewport(fixed: Bool) -> CGRect {
+            var bottom = bounds.maxY - 24
+            if !fixed, let actions = frames["avatar.report.fixedActions"] {
+                bottom = min(bottom, actions.minY - 8)
+            }
+            return CGRect(
+                x: bounds.minX + 20, y: navigationBottom + 8, width: bounds.width - 40,
+                height: max(0, bottom - navigationBottom - 8))
         }
+    }
+    private func layout(_ app: XCUIApplication) throws -> Layout {
+        // Attribute reads must come from one hierarchy. Form may virtualize a row between
+        // separate exists/frame queries, especially when an expiring image changes its height.
+        let root = try app.snapshot()
+        var pending: [any XCUIElementSnapshot] = [root]
+        var frames: [String: CGRect] = [:]
+        var navigationBottom: CGFloat?
+        while let node = pending.popLast() {
+            if frames[node.identifier] == nil, !node.identifier.isEmpty, !node.frame.isEmpty {
+                frames[node.identifier] = node.frame
+            }
+            if navigationBottom == nil, node.elementType == .navigationBar,
+                node.frame.height > 0, node.frame.intersects(root.frame)
+            {
+                navigationBottom = node.frame.maxY
+            }
+            pending.append(contentsOf: node.children.reversed())
+        }
+        return Layout(
+            bounds: root.frame, navigationBottom: navigationBottom ?? root.frame.minY + 142,
+            frames: frames)
+    }
+    private func scroll(
+        _ app: XCUIApplication, in visible: CGRect, up: Bool, toward frame: CGRect? = nil
+    ) {
+        guard visible.height > 60 else { return }
+        // Overlap successive viewports so a materialized row cannot be skipped completely.
         let distance = min(
-            visible.height * 0.75,
+            visible.height * 0.4,
             max(60, abs((frame?.midY ?? (up ? visible.maxY : visible.minY)) - visible.midY) * 0.7))
         let origin = app.coordinate(withNormalizedOffset: .zero)
         let high = visible.midY - distance / 2
@@ -50,34 +79,83 @@ import XCTest
             thenDragTo: origin.withOffset(CGVector(dx: visible.midX, dy: up ? high : low)),
             withVelocity: .slow, thenHoldForDuration: 0)
     }
+    private func revealFailure(_ id: String, _ detail: String) {
+        let capture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        capture.name = "photo-report-unreachable-" + id
+        capture.lifetime = .keepAlways
+        add(capture)
+        XCTFail("Element nie został pokazany w widocznym obszarze: " + id + "; " + detail)
+    }
     @discardableResult private func reveal(_ app: XCUIApplication, _ id: String) -> XCUIElement {
         let element = item(app, id)
-        let confirmation =
-            id.hasPrefix("avatar.report.confirmation.") || id == "avatar.report.back"
-            || id == "avatar.report.confirm" || id == "avatar.report.confirmCancel"
+        let fixed = ["avatar.report.back", "avatar.report.confirm", "avatar.report.confirmCancel"]
+            .contains(id)
+        let confirmation = id.hasPrefix("avatar.report.confirmation.") || fixed
+        if confirmation,
+            !item(app, "avatar.report.confirmationContent").waitForExistence(timeout: 10)
+        {
+            revealFailure(id, "Brak otwartego potwierdzenia")
+            return element
+        }
+        var lastDetail = "Brak zrzutu hierarchii"
         for _ in 0..<9 {
-            if confirmation, !item(app, "avatar.report.confirmationContent").exists { break }
-            let fixed = ["avatar.report.back", "avatar.report.confirm", "avatar.report.confirmCancel"]
-                .contains(id)
-            let visible = viewport(app, fixed: fixed)
-            let frame: CGRect? = element.exists ? element.frame : nil
+            guard let current = try? layout(app) else {
+                lastDetail = "Nie udało się odczytać bieżącej hierarchii"
+                break
+            }
+            let visible = current.viewport(fixed: fixed)
+            let frame = current.frames[id]
+            lastDetail = "ramka=\(String(describing: frame)); obszar=\(visible)"
             if let frame, frame.height > 0, frame.minY >= visible.minY,
                 frame.maxY <= visible.maxY, element.isHittable
             {
                 return element
             }
-            let following =
+            // Fixed actions never indicate that a scrollable reason was passed. They remain
+            // visible even while that reason is virtualized below the current viewport.
+            if fixed || visible.height <= 60 { break }
+            if confirmation, current.frames["avatar.report.confirmationContent"] == nil { break }
+            let order =
                 confirmation
-                ? ["avatar.report.confirmation.reason", "avatar.report.confirm", "avatar.report.back"]
+                ? ["avatar.report.confirmation.expired", "avatar.report.confirmation.reason"]
                 : ["avatar.report.refresh", "avatar.report.reason", "avatar.report.next"]
-            let belowTarget = following.drop(while: { $0 != id }).dropFirst()
-            let overshot = belowTarget.contains { followingID in
-                let value = item(app, followingID)
-                return value.exists && value.frame.intersects(visible)
+            let overshot = order.drop(while: { $0 != id }).dropFirst().contains { followingID in
+                current.frames[followingID]?.intersects(visible) == true
             }
-            scroll(app, up: frame.map { $0.midY > visible.midY } ?? !overshot, toward: frame)
+            scroll(
+                app, in: visible, up: frame.map { $0.midY > visible.midY } ?? !overshot,
+                toward: frame)
         }
+        revealFailure(id, lastDetail)
         return element
+    }
+    @discardableResult private func revealConfirmationMaterial(_ app: XCUIApplication) -> String? {
+        // At the largest text size the expiry paragraph may exceed one viewport. Bring its
+        // beginning into view; the reason is checked separately in its own visible viewport.
+        for _ in 0..<9 {
+            guard let current = try? layout(app),
+                current.frames["avatar.report.confirmationContent"] != nil
+            else { break }
+            let visible = current.viewport(fixed: false)
+            let id =
+                current.frames["avatar.report.confirmation.expired"] != nil
+                ? "avatar.report.confirmation.expired" : "avatar.report.photo"
+            let frame = current.frames[id]
+            if let frame, frame.minY >= visible.minY, frame.minY < visible.maxY - 40,
+                id == "avatar.report.confirmation.expired" || frame.maxY <= visible.maxY
+            {
+                return id
+            }
+            guard visible.height > 60 else { break }
+            let up =
+                frame.map {
+                    id == "avatar.report.confirmation.expired"
+                        ? $0.minY > visible.minY : $0.midY > visible.midY
+                } ?? false
+            scroll(app, in: visible, up: up, toward: frame)
+        }
+        revealFailure("avatar.report.confirmation.material", "Nie widać zdjęcia lub komunikatu wygaśnięcia")
+        return nil
     }
     private func tap(_ app: XCUIApplication, _ id: String) throws {
         let button = reveal(app, id)
@@ -149,7 +227,10 @@ import XCTest
         add(value)
     }
     private func cleanup(_ app: XCUIApplication) {
-        app.terminate()
+        // A failed case is already negative. Preserve its synthetic evidence instead of
+        // obscuring it with a second UI flow against a timed-out or unresponsive process.
+        guard (testRun?.failureCount ?? 0) == 0 else { return }
+        // launch() owns the cold restart, including terminating any existing instance.
         app.launchArguments = []
         app.launch()
         XCTAssertTrue(item(app, "community.preview.banner").waitForExistence(timeout: 15))
@@ -322,8 +403,20 @@ import XCTest
         try enter(value)
         try refreshDisplayedPhoto(value)
         try tap(value, "avatar.report.next")
-        XCTAssertTrue(reveal(value, "avatar.report.confirmation.reason").exists)
+        XCTAssertEqual(
+            reveal(value, "avatar.report.confirmation.reason").label, "Nieodpowiednie zdjęcie")
         attach(value, "photo-report-largest-accessibility-text")
+        let material = revealConfirmationMaterial(value)
+        if material == "avatar.report.photo" {
+            XCTAssertTrue(item(value, "avatar.report.photo").waitForNonExistence(timeout: 36))
+        }
+        _ = revealConfirmationMaterial(value)
+        XCTAssertTrue(item(value, "avatar.report.confirmation.expired").exists)
+        XCTAssertFalse(item(value, "avatar.report.photo").exists)
+        XCTAssertFalse(value.buttons["avatar.report.confirm"].isEnabled)
+        XCTAssertEqual(
+            reveal(value, "avatar.report.confirmation.reason").label, "Nieodpowiednie zdjęcie")
+        attach(value, "photo-report-largest-expired-confirmation-keeps-reason")
         try tap(value, "avatar.report.back")
         XCTAssertEqual(reveal(value, "avatar.report.reason").value as? String, "Nieodpowiednie zdjęcie")
     }

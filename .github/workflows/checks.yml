@@ -55,6 +55,8 @@ jobs:
     timeout-minutes: 35
     strategy:
       fail-fast: false
+      # Avoid requesting all seven scarce macOS runners at the same time.
+      max-parallel: 2
       matrix:
         shard: [0, 1, 2, 3, 4, 5, 6]
     steps:

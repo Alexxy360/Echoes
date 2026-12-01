@@ -1,0 +1,446 @@
+{
+  "stage": "R-10 photo report snapshot geometry and runner capacity",
+  "baseCommit": "d7c7b80cbc99690392721f27115ca30a14e240a2",
+  "status": "Corrected local full14 accepted; full remote CI and migration remain open",
+  "CISource": "a549402863d81eea6d3c7c13548a115f35db1427",
+  "CI144": "7success3cancelled1failure; UI1/UI4 no runner; UI6 snapshot/terminate and35minute limit; actual cause not proven",
+  "baseline": {
+    "exitCode": 0,
+    "timedOut": false,
+    "startedAtUTC": "2026-11-30T19:56:48.309064+00:00",
+    "elapsedSeconds": 257.92,
+    "baselineCommit": "a549402863d81eea6d3c7c13548a115f35db1427",
+    "baselineFilesSHA256": {
+      "Echo/EchoApp.swift": "6fd78c14955adee0e599bde59b29d09b4e48b77f1fabcf767736d35b1b35b400",
+      "Echo/Services/CloudKitIdentityCheck.swift": "bfa31b9d6bd0f15035d6e0be12e1a3242fe4fd09d51d8e6aff4d3f59d722ca03",
+      "EchoesUITests/GatewayAvatarReportUITests.swift": "57b8f35703335b589b7881c397a5aca8abe87da5384fe32eced55697e5828e43"
+    },
+    "currentFilesRestored": true,
+    "currentFilesSHA256": {
+      "Echo/EchoApp.swift": "eab36bc547d0fe7f1fe41a1e814149bd38c0c1d1fa0f9e394a411fdd66438f39",
+      "Echo/Services/CloudKitIdentityCheck.swift": "f19faea0f0391a5c691e41f919ee4de76608f6edc622456dbe9b92d8995fd454",
+      "EchoesUITests/GatewayAvatarReportUITests.swift": "54a14e3ffc75c9142363a5f67cff7b1eb6906df95c1f03829602674c87d816e0"
+    },
+    "logSHA256": "530bfc51d54cc34e492c67e0f6814b562b50fee73eb01ccb1435aff1b8f52fef",
+    "runtime": "26.4",
+    "runtimeBuild": "23E244",
+    "Xcode": "27.1/27A9275",
+    "cases": [
+      [
+        "GatewayAvatarReportUITests",
+        "testActualProfilePhotoRequiresReasonAndConfirmationBeforeOneSubmissionAndAck",
+        "passed",
+        "51.421"
+      ],
+      [
+        "GatewayAvatarReportUITests",
+        "testExpiredFormFetchesFreshConfirmationAndExpiredConfirmationKeepsReasonAndBack",
+        "passed",
+        "85.741"
+      ],
+      [
+        "GatewayAvatarReportUITests",
+        "testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting",
+        "passed",
+        "82.929"
+      ]
+    ],
+    "expectedMethods": 3,
+    "testRetries": 0,
+    "physicalOrCloudOperations": false
+  },
+  "baselineInterpretation": "All3 old cases passed locally on26.4; CI failure was not reproduced. Source review independently found fixed actions used as false scroll anchors and non-atomic exists/frame queries. Do not claim a proven causal reproduction.",
+  "compileOnly": {
+    "exitCode": 0,
+    "elapsedSeconds": 20.84,
+    "sourceSHA256": "54a14e3ffc75c9142363a5f67cff7b1eb6906df95c1f03829602674c87d816e0",
+    "sourceUnchanged": true,
+    "logSHA256": "35621c69845a8d0c3e59321a1416945aa646f8cb6ee8a6dcb64650d6fa32feb2",
+    "scope": "Compilation only; not UI acceptance",
+    "historicalScope": "Initial snapshot helper before material correction; final current source is compiled and verified by focused1 and full14 receipts"
+  },
+  "runtimeInstallation": {
+    "exitCode": 0,
+    "elapsedSeconds": 359.44,
+    "logSHA256": "7a8ba04356d8f75963ea955113b6ce4faf9950c8f01d93ef4a15232bd6bfd90b",
+    "files": [],
+    "installedRuntime": {
+      "version": "26.4",
+      "build": "23E244",
+      "available": true,
+      "importedAutomaticallyByXcodebuild": true
+    },
+    "exportOnly": false,
+    "exportFiles": [
+      {
+        "name": "iphonesimulator_26.4_23E244.exportedBundle/Restore/043-15459-333.dmg",
+        "bytes": 8485747282
+      }
+    ]
+  },
+  "changes": [
+    "Single app snapshot supplies viewport,target,andanchor frames for each scroll step",
+    "Only scrollable content contributes to direction; fixed actions never act as overshoot anchors",
+    "40percent viewport overlap; missing visibility is an assertion failure instead of silent fallback",
+    "Eight photo cases retained; largest text also waits for real confirmation expiry and asserts reason,pixels removed,submission disabled,Back preserved",
+    "continueAfterFailurefalse; successful cases still coldlaunch and cleanup; failed case retains synthetic evidence rather than cascading cleanup UI",
+    "Only matrix concurrency2;all106methods7groups macos-latest method180s job35min retries0 unchanged",
+    "Largest expiry assertion explicitly reveals material first; waits for actual image removal; reveals the start of the potentially oversized expiry paragraph, then independently verifies whole reason and Back"
+  ],
+  "fullShard6": {
+    "status": "completed",
+    "acceptedLocally": true,
+    "receipt": {
+      "exitCode": 0,
+      "timedOut": false,
+      "methodTimeouts": [],
+      "startedAtUTC": "2026-11-30T20:18:57.493021+00:00",
+      "elapsedSeconds": 557.92,
+      "sourceUnchanged": true,
+      "sourceFilesChecked": 217,
+      "sourceManifestSHA256": "9e4442ba8d49467ada9bf045c48926de181fb21d99beec9facbb4534f6978130",
+      "photoUITestSHA256": "42a6a07b5b83843e034f1e87a9096ac08745df9dd34b093fdffa525043586e7f",
+      "logSHA256": "325607beb1a974d0856964fb8b9a24897c8782906f62c4bfd8cb309677cc082f",
+      "runtime": "26.4",
+      "runtimeBuild": "23E244",
+      "Xcode": "27.1/27A9275",
+      "classes": [
+        "GatewayAvatarReportUITests",
+        "GatewayReportJournalStorageUITests",
+        "GatewayAvatarReportJournalStorageUITests",
+        "GatewayAvatarReportReviewJournalStorageUITests"
+      ],
+      "expectedMethods": 14,
+      "cases": [
+        [
+          "GatewayAvatarReportJournalStorageUITests",
+          "testAppKeychainPhotoReportCancellationSurvivesProcessTerminationThenRecoversFence",
+          "passed",
+          "14.316"
+        ],
+        [
+          "GatewayAvatarReportJournalStorageUITests",
+          "testAppKeychainPhotoReportRecoveryCapacityAndExactOwnerCleanup",
+          "passed",
+          "3.723"
+        ],
+        [
+          "GatewayAvatarReportJournalStorageUITests",
+          "testAppKeychainPhotoReportSurvivesProcessTerminationThenRecoversOriginalAttempt",
+          "passed",
+          "14.443"
+        ],
+        [
+          "GatewayAvatarReportReviewJournalStorageUITests",
+          "testAggregatePropagatesReportedPhotoStorageFailureAfterSyntheticCleanup",
+          "passed",
+          "3.614"
+        ],
+        [
+          "GatewayAvatarReportReviewJournalStorageUITests",
+          "testReportedPhotoModeratorAppKeychainTargetRecoveryRetirementAndExactOwnerCleanup",
+          "passed",
+          "4.764"
+        ],
+        [
+          "GatewayAvatarReportUITests",
+          "testActualProfilePhotoRequiresReasonAndConfirmationBeforeOneSubmissionAndAck",
+          "passed",
+          "46.598"
+        ],
+        [
+          "GatewayAvatarReportUITests",
+          "testBackgroundRemovesPhotoReasonAndConfirmationFromOldDomain",
+          "passed",
+          "37.401"
+        ],
+        [
+          "GatewayAvatarReportUITests",
+          "testExpiredFormFetchesFreshConfirmationAndExpiredConfirmationKeepsReasonAndBack",
+          "passed",
+          "86.112"
+        ],
+        [
+          "GatewayAvatarReportUITests",
+          "testExpiredPhotoPreservesReasonAndExplicitFreshReadRequiresNewDisplayBeforeConfirmation",
+          "passed",
+          "53.575"
+        ],
+        [
+          "GatewayAvatarReportUITests",
+          "testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting",
+          "passed",
+          "107.577"
+        ],
+        [
+          "GatewayAvatarReportUITests",
+          "testLostCancellationACKRestartsAsCancellingAndReadOnlyRecoveryConfirmsSameFence",
+          "passed",
+          "62.880"
+        ],
+        [
+          "GatewayAvatarReportUITests",
+          "testLostSubmissionACKRestartsAndRecoversFromSettingsWithoutNewPhotoOrSecondSubmission",
+          "passed",
+          "57.318"
+        ],
+        [
+          "GatewayAvatarReportUITests",
+          "testUnknownResultStaysPendingUntilUserExplicitlyConfirmsCancellation",
+          "passed",
+          "49.599"
+        ],
+        [
+          "GatewayReportJournalStorageUITests",
+          "testAppKeychainReportDecisionRoundTripRecoveryAndExactOwnerCleanup",
+          "passed",
+          "3.748"
+        ]
+      ],
+      "passed": 14,
+      "failed": 0,
+      "selectedCasesComplete": true,
+      "methodTimeoutSeconds": 180,
+      "jobTimeoutSeconds": 2100,
+      "testRetries": 0,
+      "actualCloudAcceptance": false
+    },
+    "xcresultSummary": {
+      "passedTests": 14,
+      "failedTests": 0,
+      "totalTestCount": 14,
+      "skippedTests": 0,
+      "result": "Passed"
+    }
+  },
+  "workflowValidation": {
+    "parser": "Ruby Psych",
+    "passed": true,
+    "exactWorkflowDiff": "One comment and strategy.max-parallel2 only",
+    "driverContracts": 10,
+    "driverContractsExitCode": 0,
+    "documentation": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations",
+    "capacityEffect": "Intended reduction of concurrent runner requests; not a provider availability guarantee",
+    "allUIMethods": 106,
+    "allClassesAssignedExactlyOnce": true
+  },
+  "platformLimits": [
+    "Local runtime26.4/23E244 and Xcode27.1/27A9275; identical full image to remote CI not established",
+    "Synthetic identity/provider only; real UI and app-owned journal/Keychain, no actual CloudKit or ordinary A/B acceptance",
+    "No change to ordinary-account simulator, primary accounts, physical device, cloud activation,keys,fees,Firebase or Production"
+  ],
+  "AppleReferences": [
+    "https://developer.apple.com/documentation/xcuiautomation/xcuielementsnapshotproviding/snapshot()",
+    "https://developer.apple.com/documentation/xcuiautomation/xcuiapplication/launch()"
+  ],
+  "firstFull14": {
+    "receipt": {
+      "exitCode": 65,
+      "timedOut": false,
+      "startedAtUTC": "2026-11-30T20:01:21.340046+00:00",
+      "elapsedSeconds": 654.88,
+      "sourceUnchanged": true,
+      "sourceFilesChecked": 217,
+      "sourceManifestSHA256": "7c10d456757690e78d91f88cc16326d8c5af5203cde00fe586434cfce65f387e",
+      "photoUITestSHA256": "54a14e3ffc75c9142363a5f67cff7b1eb6906df95c1f03829602674c87d816e0",
+      "logSHA256": "4d2c4b216544cbb272c0ddc2fd4ac3eb33f76dc1c2b9ddede6723e4baa883402",
+      "runtime": "26.4",
+      "runtimeBuild": "23E244",
+      "Xcode": "27.1/27A9275",
+      "classes": [
+        "GatewayAvatarReportUITests",
+        "GatewayReportJournalStorageUITests",
+        "GatewayAvatarReportJournalStorageUITests",
+        "GatewayAvatarReportReviewJournalStorageUITests"
+      ],
+      "expectedMethods": 14,
+      "cases": [
+        [
+          "GatewayAvatarReportJournalStorageUITests",
+          "testAppKeychainPhotoReportCancellationSurvivesProcessTerminationThenRecoversFence",
+          "passed",
+          "14.559"
+        ],
+        [
+          "GatewayAvatarReportJournalStorageUITests",
+          "testAppKeychainPhotoReportRecoveryCapacityAndExactOwnerCleanup",
+          "passed",
+          "4.086"
+        ],
+        [
+          "GatewayAvatarReportJournalStorageUITests",
+          "testAppKeychainPhotoReportSurvivesProcessTerminationThenRecoversOriginalAttempt",
+          "passed",
+          "15.866"
+        ],
+        [
+          "GatewayAvatarReportReviewJournalStorageUITests",
+          "testAggregatePropagatesReportedPhotoStorageFailureAfterSyntheticCleanup",
+          "passed",
+          "4.163"
+        ],
+        [
+          "GatewayAvatarReportReviewJournalStorageUITests",
+          "testReportedPhotoModeratorAppKeychainTargetRecoveryRetirementAndExactOwnerCleanup",
+          "passed",
+          "5.388"
+        ],
+        [
+          "GatewayAvatarReportUITests",
+          "testActualProfilePhotoRequiresReasonAndConfirmationBeforeOneSubmissionAndAck",
+          "passed",
+          "53.744"
+        ],
+        [
+          "GatewayAvatarReportUITests",
+          "testBackgroundRemovesPhotoReasonAndConfirmationFromOldDomain",
+          "passed",
+          "38.183"
+        ],
+        [
+          "GatewayAvatarReportUITests",
+          "testExpiredFormFetchesFreshConfirmationAndExpiredConfirmationKeepsReasonAndBack",
+          "passed",
+          "85.122"
+        ],
+        [
+          "GatewayAvatarReportUITests",
+          "testExpiredPhotoPreservesReasonAndExplicitFreshReadRequiresNewDisplayBeforeConfirmation",
+          "passed",
+          "54.725"
+        ],
+        [
+          "GatewayAvatarReportUITests",
+          "testLostCancellationACKRestartsAsCancellingAndReadOnlyRecoveryConfirmsSameFence",
+          "passed",
+          "63.158"
+        ],
+        [
+          "GatewayAvatarReportUITests",
+          "testLostSubmissionACKRestartsAndRecoversFromSettingsWithoutNewPhotoOrSecondSubmission",
+          "passed",
+          "57.714"
+        ],
+        [
+          "GatewayAvatarReportUITests",
+          "testUnknownResultStaysPendingUntilUserExplicitlyConfirmsCancellation",
+          "passed",
+          "50.752"
+        ],
+        [
+          "GatewayReportJournalStorageUITests",
+          "testAppKeychainReportDecisionRoundTripRecoveryAndExactOwnerCleanup",
+          "passed",
+          "3.759"
+        ]
+      ],
+      "passed": 13,
+      "failed": 0,
+      "selectedCasesComplete": false,
+      "methodTimeoutSeconds": 180,
+      "jobTimeoutSeconds": 2100,
+      "testRetries": 0,
+      "actualCloudAcceptance": false
+    },
+    "xcresultSummary": {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "D59288F1-12CF-425F-9C55-8589CC815C95",
+            "deviceName": "Echoes CI iOS26.4 reproduction",
+            "modelName": "iPhone 17 Pro",
+            "osBuildNumber": "23E244",
+            "osVersion": "26.4",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 1,
+          "passedTests": 13,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "Echoes \u00b7 Built with macOS 27.0.1",
+      "expectedFailures": 0,
+      "failedTests": 1,
+      "finishTime": 1796069535.285,
+      "passedTests": 13,
+      "result": "Failed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1796068886.903,
+      "statistics": [],
+      "testFailures": [
+        {
+          "failureText": "Test exceeded execution time allowance of 3 minutes",
+          "targetName": "EchoesUITests",
+          "testIdentifier": 10,
+          "testIdentifierString": "GatewayAvatarReportUITests/testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting()",
+          "testIdentifierURL": "test://com.apple.xcode/Echoes/EchoesUITests/GatewayAvatarReportUITests/testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting",
+          "testName": "testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting()"
+        }
+      ],
+      "title": "Test - Echoes",
+      "topInsights": [],
+      "totalTestCount": 14
+    },
+    "passed": 13,
+    "failed": 1,
+    "accepted": false,
+    "cause": "Added largest-text assertion waited for virtualized expiry text above the visible reason. Corrected the test to show material, wait for real pixel removal, reveal expiry, then recheck reason and Back.",
+    "screenshotBeforeWaitInspected": true,
+    "screenshotSHA256": "8b399b62b906bb715cfccab81f6f2fb77f34b426aacc00b6bfc7ada55b79ce72",
+    "receiptCounterCaveat": "Old harness regex counted13 normal terminal cases and0 ordinary failures; xcresult authoritatively reports14 cases/13passed/1timeout. Run is negative."
+  },
+  "finalizedAtUTC": "2026-12-01T04:16:59.789024+00:00",
+  "materialFocus": {
+    "exitCode": 0,
+    "startedAtUTC": "2026-11-30T20:16:40.578941+00:00",
+    "elapsedSeconds": 122.14,
+    "cases": [
+      [
+        "GatewayAvatarReportUITests",
+        "testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting",
+        "passed",
+        "107.906"
+      ]
+    ],
+    "timedOutMethods": [],
+    "expectedMethods": 1,
+    "photoUITestSHA256": "42a6a07b5b83843e034f1e87a9096ac08745df9dd34b093fdffa525043586e7f",
+    "sourceUnchanged": true,
+    "sourceFilesChecked": 217,
+    "logSHA256": "558d153d5c081e53522ef2bc071bdecf39d3050842cf1096843fec17ad4db10c",
+    "runtime": "26.4/23E244",
+    "methodTimeoutSeconds": 180,
+    "testRetries": 0
+  },
+  "sourceRevalidatedAfterToolInterruption": {
+    "files": 217,
+    "allMatch": true,
+    "screenshotVisuallyInspected": true
+  },
+  "screenshot": {
+    "file": "photo-report-largest-expired-confirmation-ios264.png",
+    "SHA256": "24195806181ac721f9b3a1982a86d74e9b0ad52ae7609b0cd722684d08abab3a",
+    "visuallyInspected": true,
+    "source": "Passed final full14; largest text after real expiry, preserved reason and disabled submit with Back"
+  },
+  "finalStrictSwiftFormat": {
+    "files": 1,
+    "exitCode": 0,
+    "outputSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "cloudSourceInspection": {
+    "status": "Unconfirmed",
+    "readOnly": true,
+    "deploymentPerformed": false,
+    "secretsTransferred": false,
+    "candidateLocalModuleSHA256": "3e5992a337d35c58ef85abd882e5efa12b04abf69b4416ec8676099568c44511",
+    "reason": "Editor clipboard produced partial page text, not module. Download action returned unknown/expired tool continuation after long interruption. No claim of source equality or avoided deployment token."
+  }
+}
