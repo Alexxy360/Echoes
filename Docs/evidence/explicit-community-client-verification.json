@@ -1,0 +1,118 @@
+{
+  "startedAtUTC": "2026-12-02T22:59:01.674726+00:00",
+  "baseCommit": "03f6c18382165f1ba90f324bc28b73f6633e0bfa",
+  "changedSwiftFiles": [
+    "Echo/EchoApp.swift",
+    "Echo/Services/AppServices.swift"
+  ],
+  "sourceFilesChecked": 217,
+  "sourceMapSHA256": "69b0c2ae962dfaf4038a6a86e558d2e2c92e03df6bcfbe01b9ca0610cfd0ee6b",
+  "changedSourceSHA256": {
+    "Echo/EchoApp.swift": "22cec227897eb1bceb34650834c660ce0e0c66af6f86a39761cdeff6fbfd63bf",
+    "Echo/Services/AppServices.swift": "6857c62db5dd89d148c19d2c0976e7504cfbb8efd04018a70bb93d048a00ae50"
+  },
+  "selectedMethods": {
+    "EchoesUITests": [
+      "testOnboardingEntersPrivatelyAndSettingsOpen"
+    ],
+    "GatewayCommunityUITests": [
+      "testNativeChatSendsAndSettingsRouteToAppleDeletionFlow"
+    ]
+  },
+  "testRetries": 0,
+  "textSize": "Two existing normal-size methods; no manual font-setting changes.",
+  "externalServicesActivated": false,
+  "CloudKitAcceptance": false,
+  "physicalDeviceChanged": false,
+  "accountSimulatorsChanged": false,
+  "phases": [
+    {
+      "name": "release",
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 16.219,
+      "limitSeconds": 600,
+      "logSHA256": "c6f09564b4a6c106f74b5a94dc2a35cd3479a89b69c9f6dbe82bbe66d970d465"
+    },
+    {
+      "name": "debug-ui",
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 60.354,
+      "limitSeconds": 900,
+      "logSHA256": "ca9704ba96f3dc295a048a34363995941fbe143971ba67fb5918dd1bceb26a23"
+    }
+  ],
+  "sourceUnchangedDuringVerification": true,
+  "protectedProjectUnchanged": true,
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-4",
+  "architecture": "arm64",
+  "cases": [
+    [
+      "EchoesUITests",
+      "testOnboardingEntersPrivatelyAndSettingsOpen",
+      "passed",
+      "13.026"
+    ],
+    [
+      "GatewayCommunityUITests",
+      "testNativeChatSendsAndSettingsRouteToAppleDeletionFlow",
+      "passed",
+      "25.670"
+    ]
+  ],
+  "xcresultSummary": {
+    "devicesAndConfigurations": [
+      {
+        "device": {
+          "architecture": "arm64",
+          "deviceId": "D59288F1-12CF-425F-9C55-8589CC815C95",
+          "deviceName": "Echoes CI iOS26.4 reproduction",
+          "modelName": "iPhone 17 Pro",
+          "osBuildNumber": "23E244",
+          "osVersion": "26.4",
+          "platform": "iOS Simulator"
+        },
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "passedTests": 2,
+        "skippedTests": 0,
+        "testPlanConfiguration": {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      }
+    ],
+    "environmentDescription": "Echoes · Built with macOS 27.0.1",
+    "expectedFailures": 0,
+    "failedTests": 0,
+    "finishTime": 1796252427.562,
+    "passedTests": 2,
+    "result": "Passed",
+    "runtimeWarnings": [],
+    "skippedTests": 0,
+    "startTime": 1796252372.009,
+    "statistics": [],
+    "testFailures": [],
+    "title": "Test - Echoes",
+    "topInsights": [],
+    "totalTestCount": 2
+  },
+  "xcresultSummarySHA256": "3b35730945b1deb06955128da77401c63939a8ba18fde9e26d767ec86e0ee2fb",
+  "ownedSimulatorShutdown": true,
+  "stage": "R-09-explicit-community-client-construction",
+  "verifiedAtUTC": "2026-12-02T23:01:26.427526+00:00",
+  "swiftFormatStrictExitCode": 0,
+  "behavior": {
+    "AppServicesRequiresExplicitClient": true,
+    "implicitFirebaseFallbackRemoved": true,
+    "ordinaryAppStillExplicitlyChoosesFirebase": true,
+    "nativeInitializerChanged": false,
+    "testSourcesChanged": false,
+    "SDKRemoved": false,
+    "ReleaseCloudKitEnabled": false,
+    "migrationAccepted": false
+  },
+  "protectedProjectSHA256": "740d486097d43f074f0e44b40d51eab2268224fabc95969536e9bed7c6248e66",
+  "remoteAcceptance": "CI150 concerns the preceding source revision. These two source edits require their own next CI run after that run terminates."
+}

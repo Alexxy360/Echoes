@@ -174,6 +174,8 @@ Powiązany postęp CK-02h: przygotowano lokalny sterownik usunięcia konta, bez 
 
 [Audyt konkretnych miejsc przełączenia z2grudnia](PRZELACZENIE_KLIENTA_I_ODLACZENIE_FIREBASE.md):2pliki importujące Firebase,3produkty SDK,13pinów, osobne ograniczenia Development/Release i podpisy. Nie wdrożono jeszcze R-09; zachowane kryteria odbioru poniżej.
 
+[Mały etap przygotowawczy, 3 grudnia](PRZELACZENIE_KLIENTA_I_ODLACZENIE_FIREBASE.md): `AppServices` wymaga jawnego klienta i nie ma domyślnej fabryki Firebase; zwykły `EchoApp` nadal wskazuje Firebase. Release i 2/2 istniejące demonstracyjne UI poprawne, pełny następny CI wymagany. Nie zalicza to przełączenia lub odłączenia SDK.
+
 - Po odbiorze kluczowych funkcji usunąć SDK Firebase, adapter, inicjalizację, App Check/App Attest używany wyłącznie przez Firebase i jego niepotrzebne ustawienia.
 - Zaktualizować manifest prywatności, opisy uprawnień i README zgodnie z faktycznym przetwarzaniem przez iCloud i ewentualną dodatkową usługę.
 - Usunąć nieużywany backend Node, reguły i indeksy z aktywnego projektu dopiero po zachowaniu punktu powrotu; dostosować CI do nowej architektury.
@@ -568,3 +570,8 @@ Uzupełnienie2grudnia — R-10-CI147-native-test-and-location-scope: lokalny foc
 ### R-10-CI148-standard-intel-ui — 2 grudnia
 
 CI148 zakończony5success/5cancelled/1failure: wszystkie wykonywane zadania merytoryczne poprawne, pięć UI bez hosta/bez kroków. Zdalny backend przyjął aktualizacje zależności i nowy test pakowania. Zmiana jednego pola AST workflow przenosi pełne7grup/106metod do standardowego publicznego macos-26-intel. Zachowane35min/180s, max-parallel2, wszystkie klasy, ścisły końcowy check, brak retry. To inna architektura symulatora; nie uznajemy Intel za odebranie ARM. Lokalny Apple Silicon i fizyczny iPhone pozostają osobnymi wymaganiami, nowy rzeczywisty CI jest wymagany. A/B, retencja treści, przełączenie klienta i wydanie nadal otwarte. [Dowód](evidence/ci-ui-standard-intel-preparation.json).
+
+
+### R-10-CI149 — wynik końcowy i lokalna kontrola startu
+
+[Wynik końcowy #149](evidence/ci-149-terminal-result.json): 2 sukcesy, 8 anulowanych, 1 niepowodzenie; niezaliczony. UI0 zatrzymała kompilacja, lecz UI2/UI3 zgłosiły również konkretne błędy startu i snapshotów. Ich cztery oryginalne metody przy standardowym tekście lokalnie przeszły bez zmian kodu i bez retry; [log i xcresult](evidence/ci-149-avatar-startup-verification.json). Przyczyny zdalnej nie odtworzono, pełnego UI nie zastępuje ten focus. CI #150 dla SHA `03f6c18` pozostaje odrębnym wymaganym odbiorem, bez przerywania go zmianą samych dokumentów. Pozostałe bramki i wygasłe zgody pozostają bez zmian.

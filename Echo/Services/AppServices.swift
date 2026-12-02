@@ -28,7 +28,7 @@ final class AppServices {
     private(set) var savedName: String
 
     init(
-        client: (any CommunityClient)? = nil, preferences: UserDefaults = .standard, demo: Bool = false
+        client: any CommunityClient, preferences: UserDefaults = .standard, demo: Bool = false
     ) {
         privateProfile = nil
         avatars = nil
@@ -40,7 +40,7 @@ final class AppServices {
         isGatewayDevelopment = false
         isCurrent = { true }
         simulatedCoordinate = demo ? PreviewCommunityClient.center : nil
-        session = CommunitySession(client: client ?? FirebaseCommunityAPI())
+        session = CommunitySession(client: client)
         savedName = preferences.string(forKey: "userName") ?? ""
         hasAcceptedPrivacy = preferences.bool(forKey: "privacyAcceptedV2")
     }

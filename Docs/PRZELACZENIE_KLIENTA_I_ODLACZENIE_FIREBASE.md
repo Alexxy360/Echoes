@@ -2,7 +2,14 @@
 
 Audyt źródeł z 2 grudnia 2026, baza `d8793ea`. [Inwentarz i SHA źródeł](evidence/client-cutover-source-inventory.json). Wykonano odczyt kodu, ustawień projektu i plików uprawnień. Nie przełączono aplikacji, nie usunięto SDK, nie zmieniono usług ani danych. Ten dokument konkretyzuje pozostały R-09/CK-06 i wymagania Release; nie zalicza ich odbioru.
 
-## Potwierdzony stan
+## Przygotowana jawna kompozycja — 3 grudnia
+
+Po audycie usunięto domyślnego klienta i wewnętrzną fabrykę Firebase z `AppServices`. Zwykły `EchoApp` przekazuje teraz `FirebaseCommunityAPI()` jawnie. Brak argumentu nie wybierze starego backendu automatycznie — będzie błędem kompilacji. Konstruktor natywnej sesji i demo zachowały swoich klientów. Poniższa tabela opisuje bazę pierwotnego audytu; ten mały etap nie odłącza jeszcze SDK ani nie przełącza zwykłego klienta.
+
+[Weryfikacja](evidence/explicit-community-client-verification.json): poprawne unsigned Release, kompilacja Debug i dwie oryginalne metody UI na iOS 26.4 przy standardowym tekście (2/2, bez skip/retry), ścisły format dwóch zmienionych plików, zachowany projekt właściciela. Nie wykonywano rzeczywistych żądań Firebase/CloudKit. Pełny CI tej zmiany jest oddzielnym następnym odbiorem.
+
+## Stan w bazie audytu
+
 
 | Miejsce | Aktualne zachowanie | Zakres końcowej zmiany |
 | --- | --- | --- |

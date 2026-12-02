@@ -1,0 +1,108 @@
+{
+  "startedAtUTC": "2026-12-02T22:50:23.900431+00:00",
+  "elapsedSeconds": 109.982,
+  "exitCode": 0,
+  "timedOut": false,
+  "overallLimitSeconds": 900,
+  "testMethodLimitSeconds": 180,
+  "selectedMethods": {
+    "GatewayAvatarUITests": [
+      "testAvatarCorruptFileNeverRendersAndExplicitRetryRecovers",
+      "testAvatarDelayedReplyCannotRestoreWithdrawnPhoto"
+    ],
+    "GatewayAvatarReviewUITests": [
+      "testApprovalRequiresRenderedImageAndExplicitConfirmation",
+      "testBackgroundDropsImageAndRestoresPendingIntentOnlyAfterExplicitReopen"
+    ]
+  },
+  "expectedMethods": 4,
+  "sourceUnchanged": true,
+  "sourceFilesChecked": 217,
+  "sourceMapSHA256": "d03b40346f285fbdb848632e2504e3272cf2d0259a360e24ac3abbe611585e1f",
+  "testSourceSHA256": {
+    "GatewayAvatarUITests": "8b52854c03fd35ddfd59a5603f90dede1b3008cf4ff518e78e831e63af2736d8",
+    "GatewayAvatarReviewUITests": "6ad7fe7277d3205d6d02f486a8d7bc9a3245dc6f0cbffd9031d8353de90472d2"
+  },
+  "logSHA256": "7b41fa6da12890a47c494c18424fe5a9d2a9ad4b0b1f6d3f0da7c74bfc778f18",
+  "testRetries": 0,
+  "textSize": "Only four existing normal-size methods selected. No largest-text method or manual font setting change.",
+  "ownedSimulator": "D59288F1-12CF-425F-9C55-8589CC815C95",
+  "otherSimulatorChanged": false,
+  "physicalDeviceChanged": false,
+  "CloudKitAcceptance": false,
+  "architecture": "arm64",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-4",
+  "CI149IntelCauseEstablished": false,
+  "xcresultSummary": {
+    "devicesAndConfigurations": [
+      {
+        "device": {
+          "architecture": "arm64",
+          "deviceId": "D59288F1-12CF-425F-9C55-8589CC815C95",
+          "deviceName": "Echoes CI iOS26.4 reproduction",
+          "modelName": "iPhone 17 Pro",
+          "osBuildNumber": "23E244",
+          "osVersion": "26.4",
+          "platform": "iOS Simulator"
+        },
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "passedTests": 4,
+        "skippedTests": 0,
+        "testPlanConfiguration": {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      }
+    ],
+    "environmentDescription": "Echoes · Built with macOS 27.0.1",
+    "expectedFailures": 0,
+    "failedTests": 0,
+    "finishTime": 1796251933.61,
+    "passedTests": 4,
+    "result": "Passed",
+    "runtimeWarnings": [],
+    "skippedTests": 0,
+    "startTime": 1796251833.566,
+    "statistics": [],
+    "testFailures": [],
+    "title": "Test - Echoes",
+    "topInsights": [],
+    "totalTestCount": 4
+  },
+  "testFailures": [],
+  "ownedSimulatorShutdown": true,
+  "stage": "R-10-CI149-normal-size-avatar-launch-reproduction",
+  "baseCommit": "03f6c18382165f1ba90f324bc28b73f6633e0bfa",
+  "cases": [
+    [
+      "GatewayAvatarReviewUITests",
+      "testApprovalRequiresRenderedImageAndExplicitConfirmation",
+      "passed",
+      "21.626"
+    ],
+    [
+      "GatewayAvatarReviewUITests",
+      "testBackgroundDropsImageAndRestoresPendingIntentOnlyAfterExplicitReopen",
+      "passed",
+      "24.924"
+    ],
+    [
+      "GatewayAvatarUITests",
+      "testAvatarCorruptFileNeverRendersAndExplicitRetryRecovers",
+      "passed",
+      "12.697"
+    ],
+    [
+      "GatewayAvatarUITests",
+      "testAvatarDelayedReplyCannotRestoreWithdrawnPhoto",
+      "passed",
+      "22.430"
+    ]
+  ],
+  "xcresultSummarySHA256": "09f624dbdbf0fb76fdc9de0342e3a3cdbbff0647f6851a1bbe385e945e1bfdf3",
+  "result": "The four original methods passed without source edits or retries on local ARM/iOS 26.4. This does not reproduce or establish the cause of the remote Intel failures.",
+  "fullUISuiteExecuted": false,
+  "manualLargestTextCheckExecuted": false,
+  "fixtureCleanupChanged": false
+}

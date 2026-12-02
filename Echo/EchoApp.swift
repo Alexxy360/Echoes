@@ -48,7 +48,7 @@ struct EchoApp: App {
             }
         #endif
         Self.configureFirebase()
-        _services = State(initialValue: AppServices())
+        _services = State(initialValue: AppServices(client: FirebaseCommunityAPI()))
     }
 
     var body: some Scene {
