@@ -1,0 +1,92 @@
+{
+  "stage": "R-10-CI148-standard-intel-ui",
+  "preparedAtUTC": "2026-12-02T21:18:43.594342+00:00",
+  "baseCommit": "96968b53108f7203a99d4e545891d9bf28996adb",
+  "previousTerminalRunID": 46948098101,
+  "change": {
+    "field": "jobs.ios-ui.runs-on",
+    "before": "macos-latest",
+    "after": "macos-26-intel"
+  },
+  "workflowASTOnlyRunnerLabelChanged": true,
+  "workflowSHA256": "d9330cac4714ef65cd391c412d8679fc847940561857d7207543c30a478dca3f",
+  "unchangedSourceSHA256": {
+    "scripts/ci-ios.py": "18c8e78d9d73ac6d3e1cd7376724146379548ae92f142d166a20de7e02b23ccf",
+    "scripts/test_ci_ios.py": "a246fb8235b1b28069a36eea4e9688b9318373520cc7cfab329058586e1d9e2f",
+    "EchoesUITests/EchoesUITests.swift": "999316f2438958a869162a2805e91cb864e78992df62849d8b9f219781c5c532",
+    "EchoesUITests/GatewayAvatarReportReviewJournalStorageUITests.swift": "8ac1b92863f31b03e9b05aadb213723b762e9354599f9bc2e6cbfc667d5a1f1e",
+    "EchoesUITests/GatewayReportJournalStorageUITests.swift": "14b05a99fccbe5a0521867679daea2d9abee0f8ff677787813801bb491657e34",
+    "EchoesUITests/UIFailureContext.swift": "a14e2ca646e8ea78077688824001507bd259047cd78086b140654f363a10bbd9",
+    "EchoesUITests/GatewayAvatarReportUITests.swift": "5b3f48a1d36040678082cecdfcfe460e5ad2fb8056bbe827a564d1624f0c00e3",
+    "EchoesUITests/GatewayAvatarUITests.swift": "8b52854c03fd35ddfd59a5603f90dede1b3008cf4ff518e78e831e63af2736d8",
+    "EchoesUITests/GatewayCommunityUITests.swift": "66633af2d1c22b10f2b81b7f09e3926b66f7e1f3f56ad9336ae072d012314589",
+    "EchoesUITests/GatewayAvatarReportReviewUITests.swift": "a72d821d06265108f7c0777a94531711475a9074ac174eb739f3d99be4d5589e",
+    "EchoesUITests/GatewaySettingsUITests.swift": "ee6ff0f7c3d97507c960f526c6bb366508acde05446f0c496974717c6dc3955b",
+    "EchoesUITests/GatewayReportReviewUITests.swift": "7530d0eff8f04985bfafd2d263dcca483d583887952c7cb5e233a33d9e24eed7",
+    "EchoesUITests/GatewayProfileUITests.swift": "16b3ec71f9cefef1b4266955693ab917546940809c108cf4045ffda089e142d6",
+    "EchoesUITests/GatewayDeletionUITests.swift": "293845f522cf394ab0d8a26d8f7fcbd051c57500e6791c791dc3474faf342663",
+    "EchoesUITests/GatewayAvatarReportJournalStorageUITests.swift": "4578ca526e1375b67213b18d3ed950a58accd37662eb73262c621c8a76aeb5c8",
+    "EchoesUITests/GatewayAvatarEditorUITests.swift": "547a52e5d5ef478696e5ae7b98df4993ad8dfb7d6656abc17359bcf15533eeec",
+    "EchoesUITests/PrivateSDKProbeUITests.swift": "b0f9205c59c11e92cc05ed842a48e3156452c63e226798c3d669e06a50ab2da4",
+    "EchoesUITests/GatewayAvatarReviewUITests.swift": "6ad7fe7277d3205d6d02f486a8d7bc9a3245dc6f0cbffd9031d8353de90472d2"
+  },
+  "coverage": {
+    "XCTestCaseClasses": 15,
+    "methods": 106,
+    "shardMethodCounts": [
+      26,
+      17,
+      8,
+      12,
+      14,
+      15,
+      14
+    ],
+    "shards": 7,
+    "maxParallel": 2,
+    "jobTimeoutMinutes": 35,
+    "methodTimeoutSeconds": 180,
+    "retriesAdded": 0,
+    "skipsAdded": 0,
+    "aggregateStillRequiresEveryIOSCheck": true
+  },
+  "cost": {
+    "repository": {
+      "full_name": "Alexxy360/Echoes",
+      "private": false,
+      "visibility": "public",
+      "observedAtUTC": "2026-12-02T21:18:08.958974+00:00"
+    },
+    "standardPublicRunner": true,
+    "largerRunner": false,
+    "paidPlanActivated": false
+  },
+  "references": [
+    "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
+    "https://github.com/actions/runner-images/blob/main/images/macos/macos-26-Readme.md"
+  ],
+  "referenceFindings": [
+    "macos-26-intel is a standard public-repository Intel runner; public standard usage is free under the documented policy.",
+    "The Intel image lists Xcode26.6/default and installed iOS26.2/26.4/26.5 iPhone Simulators, meeting the existing26.1+ selector. Actual acquired image/runtime must be observed."
+  ],
+  "verification": {
+    "yamlAST": true,
+    "yamlParser": "system Ruby/Psych safe_load; no new dependency",
+    "coverageSourceUnchanged": true,
+    "ciDriverContractTests": {
+      "exitCode": 0,
+      "durationSeconds": 0.166,
+      "logSHA256": "b1adb4ffc60620ceabfb821b4c1007be60683b6da5e600c829a880dfd14ec34c",
+      "tests": 10,
+      "actualSimulatorExecuted": false
+    },
+    "prettierWorkflowPassed": true,
+    "verifiedAtUTC": "2026-12-02T21:19:40.281455+00:00"
+  },
+  "limitations": [
+    "Functional CI now targets x86_64 Simulator; it is not remote arm64 execution.",
+    "Apple Silicon local proofs remain separate and unchanged. Physical ARM iPhone, ordinary A/B and actual hosted community acceptance remain mandatory.",
+    "This preparation does not establish Intel UI acquisition, execution time, success or better availability. Full next exact-head run is required.",
+    "No paid fallback, retry or test reduction. No application, CloudKit, Firebase, keys or provider deployment changed."
+  ]
+}

@@ -1,5 +1,7 @@
 # Usunięcie potwierdzonego timeoutu CI iOS
 
+**Bieżąca konfiguracja,2grudnia2026:**15klas/106metod w7grupach UI, max-parallel2,35min zadanie/180s metoda, bez retry. Po CI148 przygotowano standardowy `macos-26-intel` również dla pełnego UI: pięć grup ARM nie dostało hosta i nie wykonało żadnego kroku. To zmienia architekturę CI na x86_64; lokalne Apple Silicon i fizyczny iPhone wymagają osobnych dowodów. [Zakres i niezmienione kontrakty](evidence/ci-ui-standard-intel-preparation.json). Następny zdalny wynik nadal wymagany. Poniższe wpisy zachowują historię konfiguracji i wyników, nie zastępują tej aktualizacji.
+
 28 listopada 2026, baza `7eeb18c`. To praca niezależna od trwającej próby sesji. Nie zmienia usług, danych ani aplikacji zainstalowanej na iPhonie.
 
 ## Problem i plan

@@ -1,0 +1,764 @@
+{
+  "runID": 46948098101,
+  "runNumber": 148,
+  "runAttempt": 1,
+  "headSHA": "96968b53108f7203a99d4e545891d9bf28996adb",
+  "url": "https://github.com/Alexxy360/Echoes/actions/runs/46948098101",
+  "allJobsTerminal": true,
+  "totals": {
+    "success": 5,
+    "cancelled": 5,
+    "failure": 1
+  },
+  "observedAtUTC": "2026-12-02T21:14:05.234841+00:00",
+  "jobs": [
+    {
+      "id": 143701791900,
+      "name": "ios-unit",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-02T19:09:34Z",
+      "completed_at": "2026-12-02T19:16:31Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46948098101/job/143701791900",
+      "labels": [
+        "macos-26-intel"
+      ],
+      "runner_name": "GitHub Actions 1000000702",
+      "runner_group_name": "GitHub Actions",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T19:09:35Z",
+          "completed_at": "2026-12-02T19:09:38Z"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T19:09:38Z",
+          "completed_at": "2026-12-02T19:09:51Z"
+        },
+        {
+          "name": "Surface Swift and XCTest errors",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T19:09:51Z",
+          "completed_at": "2026-12-02T19:09:51Z"
+        },
+        {
+          "name": "Record iOS toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T19:09:51Z",
+          "completed_at": "2026-12-02T19:09:54Z"
+        },
+        {
+          "name": "Run swift test --package-path EchoesCore",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T19:09:54Z",
+          "completed_at": "2026-12-02T19:11:40Z"
+        },
+        {
+          "name": "Run swift test --package-path EchoesCloudKit",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T19:11:40Z",
+          "completed_at": "2026-12-02T19:16:25Z"
+        },
+        {
+          "name": "Run python3 scripts/test_cloudkit_preflight.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T19:16:25Z",
+          "completed_at": "2026-12-02T19:16:26Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-02T19:16:26Z",
+          "completed_at": "2026-12-02T19:16:27Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-02T19:16:27Z",
+          "completed_at": "2026-12-02T19:16:27Z"
+        }
+      ]
+    },
+    {
+      "id": 143701792691,
+      "name": "ios-release",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-02T19:09:33Z",
+      "completed_at": "2026-12-02T19:18:03Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46948098101/job/143701792691",
+      "labels": [
+        "macos-26-intel"
+      ],
+      "runner_name": "GitHub Actions 1000000703",
+      "runner_group_name": "GitHub Actions",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T19:09:35Z",
+          "completed_at": "2026-12-02T19:09:36Z"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T19:09:36Z",
+          "completed_at": "2026-12-02T19:09:46Z"
+        },
+        {
+          "name": "Surface Swift and XCTest errors",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T19:09:46Z",
+          "completed_at": "2026-12-02T19:09:46Z"
+        },
+        {
+          "name": "Record iOS toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T19:09:46Z",
+          "completed_at": "2026-12-02T19:09:47Z"
+        },
+        {
+          "name": "Run python3 scripts/ci-ios.py --mode release",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T19:09:47Z",
+          "completed_at": "2026-12-02T19:17:55Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-02T19:17:55Z",
+          "completed_at": "2026-12-02T19:17:58Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-02T19:17:58Z",
+          "completed_at": "2026-12-02T19:17:59Z"
+        }
+      ]
+    },
+    {
+      "id": 143701792723,
+      "name": "iOS UI (5)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-02T19:52:15Z",
+      "completed_at": "2026-12-02T20:09:57Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46948098101/job/143701792723",
+      "labels": [
+        "macos-latest"
+      ],
+      "runner_name": "GitHub Actions 1000000720",
+      "runner_group_name": "GitHub Actions",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T19:52:16Z",
+          "completed_at": "2026-12-02T19:52:16Z"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T19:52:16Z",
+          "completed_at": "2026-12-02T19:52:21Z"
+        },
+        {
+          "name": "Surface Swift and XCTest errors",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T19:52:21Z",
+          "completed_at": "2026-12-02T19:52:21Z"
+        },
+        {
+          "name": "Record iOS toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T19:52:21Z",
+          "completed_at": "2026-12-02T19:52:22Z"
+        },
+        {
+          "name": "Run python3 scripts/ci-ios.py --mode ui --shard 5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T19:52:22Z",
+          "completed_at": "2026-12-02T20:09:34Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-02T20:09:34Z",
+          "completed_at": "2026-12-02T20:09:36Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-02T20:09:36Z",
+          "completed_at": "2026-12-02T20:09:56Z"
+        }
+      ]
+    },
+    {
+      "id": 143701792763,
+      "name": "iOS UI (4)",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "started_at": "2026-12-02T19:09:28Z",
+      "completed_at": "2026-12-02T19:54:31Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46948098101/job/143701792763",
+      "labels": [
+        "macos-latest"
+      ],
+      "runner_name": "",
+      "runner_group_name": "",
+      "steps": []
+    },
+    {
+      "id": 143701792791,
+      "name": "iOS UI (1)",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "started_at": "2026-12-02T19:09:28Z",
+      "completed_at": "2026-12-02T19:24:29Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46948098101/job/143701792791",
+      "labels": [
+        "macos-latest"
+      ],
+      "runner_name": "",
+      "runner_group_name": "",
+      "steps": []
+    },
+    {
+      "id": 143701792923,
+      "name": "iOS UI (2)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-02T19:34:33Z",
+      "completed_at": "2026-12-02T19:52:12Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46948098101/job/143701792923",
+      "labels": [
+        "macos-latest"
+      ],
+      "runner_name": "GitHub Actions 1000000715",
+      "runner_group_name": "GitHub Actions",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T19:34:34Z",
+          "completed_at": "2026-12-02T19:34:34Z"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T19:34:34Z",
+          "completed_at": "2026-12-02T19:34:40Z"
+        },
+        {
+          "name": "Surface Swift and XCTest errors",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T19:34:40Z",
+          "completed_at": "2026-12-02T19:34:40Z"
+        },
+        {
+          "name": "Record iOS toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T19:34:40Z",
+          "completed_at": "2026-12-02T19:34:40Z"
+        },
+        {
+          "name": "Run python3 scripts/ci-ios.py --mode ui --shard 2",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T19:34:40Z",
+          "completed_at": "2026-12-02T19:51:45Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-02T19:51:45Z",
+          "completed_at": "2026-12-02T19:51:48Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-02T19:51:48Z",
+          "completed_at": "2026-12-02T19:52:10Z"
+        }
+      ]
+    },
+    {
+      "id": 143701792934,
+      "name": "backend",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-02T19:09:31Z",
+      "completed_at": "2026-12-02T19:11:28Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46948098101/job/143701792934",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_name": "GitHub Actions 1000000706",
+      "runner_group_name": "GitHub Actions",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T19:09:32Z",
+          "completed_at": "2026-12-02T19:09:35Z"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T19:09:35Z",
+          "completed_at": "2026-12-02T19:09:38Z"
+        },
+        {
+          "name": "Run actions/setup-node@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T19:09:38Z",
+          "completed_at": "2026-12-02T19:09:41Z"
+        },
+        {
+          "name": "Run actions/setup-java@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T19:09:41Z",
+          "completed_at": "2026-12-02T19:09:41Z"
+        },
+        {
+          "name": "Run python3 scripts/test_ci_ios.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T19:09:41Z",
+          "completed_at": "2026-12-02T19:09:42Z"
+        },
+        {
+          "name": "Run npm --prefix gateway ci --ignore-scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T19:09:42Z",
+          "completed_at": "2026-12-02T19:09:45Z"
+        },
+        {
+          "name": "Run npm --prefix gateway audit --audit-level=moderate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T19:09:45Z",
+          "completed_at": "2026-12-02T19:09:45Z"
+        },
+        {
+          "name": "Run node --test gateway/test/*.test.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-02T19:09:45Z",
+          "completed_at": "2026-12-02T19:10:46Z"
+        },
+        {
+          "name": "Run npm ci --ignore-scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-02T19:10:46Z",
+          "completed_at": "2026-12-02T19:10:52Z"
+        },
+        {
+          "name": "Run npm --prefix backend ci --ignore-scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-02T19:10:52Z",
+          "completed_at": "2026-12-02T19:10:55Z"
+        },
+        {
+          "name": "Run npm audit --audit-level=moderate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-02T19:10:55Z",
+          "completed_at": "2026-12-02T19:10:55Z"
+        },
+        {
+          "name": "Run npm --prefix backend audit --audit-level=moderate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-02T19:10:55Z",
+          "completed_at": "2026-12-02T19:10:56Z"
+        },
+        {
+          "name": "Run npm run test:tooling",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-02T19:10:56Z",
+          "completed_at": "2026-12-02T19:10:56Z"
+        },
+        {
+          "name": "Run npm run test:backend",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-02T19:10:56Z",
+          "completed_at": "2026-12-02T19:10:59Z"
+        },
+        {
+          "name": "Run npm run test:integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-02T19:10:59Z",
+          "completed_at": "2026-12-02T19:11:25Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-02T19:11:25Z",
+          "completed_at": "2026-12-02T19:11:25Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-02T19:11:25Z",
+          "completed_at": "2026-12-02T19:11:25Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30,
+          "started_at": "2026-12-02T19:11:25Z",
+          "completed_at": "2026-12-02T19:11:26Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-02T19:11:26Z",
+          "completed_at": "2026-12-02T19:11:26Z"
+        }
+      ]
+    },
+    {
+      "id": 143701793063,
+      "name": "iOS UI (3)",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "started_at": "2026-12-02T19:09:28Z",
+      "completed_at": "2026-12-02T19:39:30Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46948098101/job/143701793063",
+      "labels": [
+        "macos-latest"
+      ],
+      "runner_name": "",
+      "runner_group_name": "",
+      "steps": []
+    },
+    {
+      "id": 143701793157,
+      "name": "iOS UI (6)",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "started_at": "2026-12-02T19:09:28Z",
+      "completed_at": "2026-12-02T20:09:31Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46948098101/job/143701793157",
+      "labels": [
+        "macos-latest"
+      ],
+      "runner_name": "",
+      "runner_group_name": "",
+      "steps": []
+    },
+    {
+      "id": 143701793532,
+      "name": "iOS UI (0)",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "started_at": "2026-12-02T19:09:28Z",
+      "completed_at": "2026-12-02T19:24:29Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46948098101/job/143701793532",
+      "labels": [
+        "macos-latest"
+      ],
+      "runner_name": "",
+      "runner_group_name": "",
+      "steps": []
+    },
+    {
+      "id": 143745846254,
+      "name": "ios",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-02T20:10:00Z",
+      "completed_at": "2026-12-02T20:10:04Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/46948098101/job/143745846254",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_name": "GitHub Actions 1000000724",
+      "runner_group_name": "GitHub Actions",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T20:10:01Z",
+          "completed_at": "2026-12-02T20:10:01Z"
+        },
+        {
+          "name": "Require every iOS check",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 2,
+          "started_at": "2026-12-02T20:10:01Z",
+          "completed_at": "2026-12-02T20:10:02Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T20:10:02Z",
+          "completed_at": "2026-12-02T20:10:02Z"
+        }
+      ]
+    }
+  ],
+  "failureAnnotations": {
+    "143701792763": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/96968b53108f7203a99d4e545891d9bf28996adb/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/96968b53108f7203a99d4e545891d9bf28996adb/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "raw_details": ""
+      }
+    ],
+    "143701792791": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/96968b53108f7203a99d4e545891d9bf28996adb/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/96968b53108f7203a99d4e545891d9bf28996adb/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "raw_details": ""
+      }
+    ],
+    "143701793063": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/96968b53108f7203a99d4e545891d9bf28996adb/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/96968b53108f7203a99d4e545891d9bf28996adb/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "raw_details": ""
+      }
+    ],
+    "143701793157": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/96968b53108f7203a99d4e545891d9bf28996adb/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/96968b53108f7203a99d4e545891d9bf28996adb/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "raw_details": ""
+      }
+    ],
+    "143701793532": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/96968b53108f7203a99d4e545891d9bf28996adb/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/96968b53108f7203a99d4e545891d9bf28996adb/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "raw_details": ""
+      }
+    ],
+    "143745846254": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/96968b53108f7203a99d4e545891d9bf28996adb/.github",
+        "start_line": 9,
+        "start_column": null,
+        "end_line": 9,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "Process completed with exit code 1.",
+        "raw_details": ""
+      }
+    ]
+  },
+  "unacquiredJobs": [
+    "iOS UI (4)",
+    "iOS UI (1)",
+    "iOS UI (3)",
+    "iOS UI (6)",
+    "iOS UI (0)"
+  ],
+  "unacquiredExecutedSteps": 0,
+  "backendAllStepsPassed": true,
+  "limitations": [
+    "Five cancelled UI groups did not run; they are neither passing nor application test failures.",
+    "The new native consent driver still has only the documented local final4 proof; its UI1 group did not acquire a runner.",
+    "Ancillary check-suite endpoint still returned queued while the exact run/jobs were terminal. Earlier no-run observations were incomplete provider views, not proof no scheduling had occurred. Cause of that discrepancy was not established.",
+    "No workflow retry or cancellation was performed."
+  ]
+}
