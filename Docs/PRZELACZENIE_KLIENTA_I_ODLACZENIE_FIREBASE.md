@@ -1,0 +1,45 @@
+# Końcowe przełączenie klienta i odłączenie Firebase
+
+Audyt źródeł z 2 grudnia 2026, baza `d8793ea`. [Inwentarz i SHA źródeł](evidence/client-cutover-source-inventory.json). Wykonano odczyt kodu, ustawień projektu i plików uprawnień. Nie przełączono aplikacji, nie usunięto SDK, nie zmieniono usług ani danych. Ten dokument konkretyzuje pozostały R-09/CK-06 i wymagania Release; nie zalicza ich odbioru.
+
+## Potwierdzony stan
+
+| Miejsce | Aktualne zachowanie | Zakres końcowej zmiany |
+| --- | --- | --- |
+| `Echo/EchoApp.swift` | Zwykły start wywołuje `configureFirebase()` i tworzy `AppServices()`. Release pokazuje `ContentView`. Cztery importy Firebase, konfiguracja emulatora i fabryka App Check są w tym pliku. | Zwykły start nowej sesji Apple/Gateway; brak inicjalizacji Firebase, jego factory i domyślnej ścieżki awaryjnej do starego providera. Diagnostyka i demonstracja pozostają oddzielone od wydania. |
+| `Echo/Services/AppServices.swift` | Konstruktor domyślny wybiera `FirebaseCommunityAPI`. Natywna prezentacja dostaje gotową sesję i osobny profil; nie używa starych preferencji. | Wymagana jawna kompozycja nowego klienta. Zachować odcinanie starej prezentacji, GPS, muzyki, cache i journalów po zmianie konta. Nie przypisywać dawnych danych anonimowego UID do konta Apple automatycznie. |
+| `Echo/Services/CommunityAPI.swift` | Jedyny drugi plik z importami Firebase; loguje anonimowo i wywołuje Functions. | Po odbiorze nowej ścieżki wycofać ten adapter z aplikacji. Współdzielone błędy lub modele zachować w neutralnym miejscu, jeżeli nadal mają użytkowników. |
+| `GatewayDevelopmentRuntime.swift` i `GatewayAuthCheckView.swift` | Całe pliki są pod `#if DEBUG`; ekran logowania i kompozycja służą kontrolowanej próbie. | Przygotować zwykły runtime i ekran logowania dostępne w Release. Nie publikować ekranów diagnostycznych ani przenosić ich flag uruchomienia do zwykłego wejścia. |
+| `GatewayDevelopmentActivation.swift` | Konfiguracja z podpisanej paczki wymusza Development oraz termin do 7 dni; brak lub wygaśnięcie zamyka dostęp. | Oddzielna konfiguracja wydania musi wiązać właściwy origin, kontener i środowisko. Zachować obecne ograniczenia prób; nie usuwać ich globalnie. Tygodniowy termin próby nie stanowi docelowego cyklu życia opublikowanej aplikacji. |
+| `gateway-runtime.mjs`, `cloudkit-request.mjs`, `cloudkit-public-client.mjs`, `cloudkit-avatar-assets.mjs` | Serwer odrzuca inne środowisko niż Development. Signer buduje ścieżkę `/development/public/`; runtime także wymaga wygasającej aktywacji do 7 dni. | Przygotować i lokalnie zweryfikować odrębny tryb wydania, granice środowisk i dostęp. Zmiana samego Info.plist telefonu nie przygotuje serwera Production. Żadna wartość z żądania klienta nie może wybierać serwerowego środowiska lub klucza. |
+| `Echo/Echo.entitlements` / `Echo/Echo-Debug.entitlements` | Release ma Sign in with Apple i uprawnienie używane przez Firebase App Attest; nie ma CloudKit. Debug ma CloudKit Development i Sign in with Apple. | Docelowe podpisy, profil i rzeczywiste uprawnienia paczki muszą odpowiadać środowisku. Sam plik w repozytorium lub unsigned build nie dowodzi poprawnego profilu dystrybucyjnego. |
+| `Echoes.xcodeproj/project.pbxproj` | Trzy produkty Firebase: Auth, Functions i AppCheck oraz zdalny pakiet. Projekt ma zachowane zmiany właściciela poza commitem. | Usunąć wyłącznie powiązania SDK i niepotrzebne ustawienia, zachowując pozostałe zmiany użytkownika oraz lokalne moduły aplikacji. Przygotować różnicę względem faktycznego projektu, nie nadpisywać go kopią roboczą. |
+| `Package.resolved` | 13 wpisów rozwiązanych pakietów, m.in. Firebase i zależności Google. | Ponownie rozwiązać graf po odłączeniu pakietu. Sama obecność pinu nie dowodzi, że moduł Analytics lub pomiar reklam jest linkowany albo zbiera dane. Oceniać wynik linkowania i archiwum. |
+| `Echo/GoogleService-Info.plist` | Lokalny plik istnieje i jest zignorowany przez Git. Audyt nie odczytał ani nie opublikował jego zawartości. | Wykluczyć niepotrzebny zasób z nowej paczki i sprawdzić archiwum. Lokalnego pliku i dawnych danych nie kasować automatycznie. |
+
+## Środowiska i TestFlight
+
+Apple wskazuje, że aplikacje dystrybuowane przez TestFlight korzystają z CloudKit Production. Rozdziela również schemat i dane Development/Production; wdrożenie schematu nie kopiuje rekordów. [Testowanie aplikacji CloudKit](https://developer.apple.com/library/archive/documentation/DataManagement/Conceptual/CloudKitQuickStart/TestingYourApp/TestingYourApp.html), [środowiska CloudKit](https://developer.apple.com/library/archive/documentation/General/Conceptual/iCloudDesignGuide/DesigningforCloudKit/DesigningforCloudKit.html).
+
+Natywna prywatna baza, backend publiczny i zakresy Keychain/journalów muszą więc używać zgodnej konfiguracji. Development nie może stać się zapasowym backendem Release. Przed przyszłą aktywacją potrzebne są właściwe uprawnienia, schemat, role, klucze i infrastruktura oraz ich rzeczywisty odbiór. Nie zakładać, że dowód lub uprawnienie z Development automatycznie obowiązuje w Production. SIWA nie ma takiego samego rozdziału środowisk jak CloudKit.
+
+Nie przeprowadzono żadnej promocji, rejestracji, transferu sekretów lub publikacji. Wymagany zakres Production przygotowuje się po odbiorze niezbędnych funkcji i przedstawia właścicielowi przed wykonaniem. Ten audyt nie zmienia wcześniejszych zgód lub wygasłych okien.
+
+## Granice danych i zabezpieczeń przy przełączeniu
+
+Stare UID Firebase, lokalne preferencje i `private-profile.v1` nie są dowodem własności nowego konta Apple. Pozostają zachowane; automatyczny import lub usuwanie wymagają oddzielnego rozstrzygnięcia. Wylogowanie i zmiana konta mają odcinać stare odpowiedzi i widoki; istniejące zakresy konta/środowiska w tokenach, profilach, zdjęciach i journalach muszą przetrwać refaktor.
+
+Usunięcie SDK usuwa również Firebase App Check i jego implementację App Attest. Obecna bramka stosuje własne uwierzytelnienie Apple, sesje, limity i kontrole dostępu; nie należy nazywać ich automatycznie atestacją urządzenia. Pozostaje ujawnione ograniczenie: dystans opiera się na współrzędnych zadeklarowanych przez klienta. Pozycja trafia do bramki także przy odczycie okolicy z ukrytym profilem, a własna niepewna wiadomość zawiera współrzędne w chronionym Keychain. Teksty prywatności muszą odpowiadać tej rzeczywistości.
+
+Backend Node, reguły, indeksy, konfiguracja TTL i stare Firebase pozostają osobnym zakresem. Po zachowaniu punktu powrotu można przygotować ich wycofanie z aktywnego projektu/CI zgodnie z CK-06. Usunięcie zależności iOS nie upoważnia do wdrożenia nowych reguł, zamknięcia usług lub usunięcia kont i danych na serwerze.
+
+## Dowody wymagane przy odbiorze R-09
+
+1. Zaliczone niezbędne funkcje rzeczywistego Development, izolacja zwykłych A/B i pozostałe warunki z [mapy odbioru](ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md). Otwartych bramek nie zastępuje nowy zielony CI.
+2. Jawny wybór konfiguracji klienta i serwera, testy mieszanych środowisk i odmowy nieprawidłowego origin/klucza/sesji; osobne bezpieczne tryby Development i wydania. Tryb demonstracyjny nie wymaga Firebase, Apple, GPS ani sieci.
+3. Rzeczywista ścieżka start → SIWA → prywatny profil → mapa/czat → wylogowanie/usunięcie, również po restarcie i bez sieci, w docelowej kompozycji. Weryfikacja Debug i Release, bez powrotu do anonimowego Firebase po błędzie.
+4. Czyste rozwiązanie zależności i obie kompilacje; brak Firebase w linkowaniu aplikacji i zbędnych zasobów w paczce. Ocena manifestów i raportu prywatności rzeczywistego archiwum. Sam `otool -L` nie wyklucza statycznie linkowanych bibliotek.
+5. Zgodne podpisy, profil i uprawnienia finalnego archiwum; odbiór właściwego środowiska po konkretnych zgodach. Rzeczywiste TestFlight pozostaje po przygotowaniu i zatwierdzeniu odpowiedniego zakresu, nie wynika z pusha Git.
+6. Udokumentowany punkt powrotu klienta i zachowanie dawnych danych. Cofnięcie klienta nie cofa schematu CloudKit ani skutków operacji serwerowych. Końcowy kontakt, moderacja i opisy prywatności nadal wymagają R-08.
+
+Inwentarz nie wymagał nowej kompilacji lub testów, ponieważ nie zmieniono implementacji. Obecny CI149 dotyczy osobno zmienionej puli maszyn; nie jest testem tego przyszłego przełączenia.

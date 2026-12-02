@@ -1,0 +1,125 @@
+{
+  "stage": "R-09-source-cutover-inventory",
+  "reviewedAtUTC": "2026-12-02T21:35:23.987857+00:00",
+  "baseCommit": "d8793ea66ed061958e8c24653d21733e65f9f968",
+  "method": "Read-only static source/project/entitlement inventory. No build, app install, provider or account request.",
+  "sourceSHA256": {
+    "Echo/EchoApp.swift": "eab36bc547d0fe7f1fe41a1e814149bd38c0c1d1fa0f9e394a411fdd66438f39",
+    "Echo/Services/AppServices.swift": "3c0452ab3c8b44d1a985011cbd8b8bfb7424e1f0963dd97734fbbbafc2d288df",
+    "Echo/Services/CommunityAPI.swift": "c6bbcd63bb1b5831d3467370c2e5e6559453633ee84da3c07042bb0fd1656b91",
+    "Echo/Services/GatewayDevelopmentRuntime.swift": "033cdb50333cb53e5ccedadf7a8a4f8fafdcf0455e963e3df24b284988d15c50",
+    "Echo/Views/GatewayAuthCheckView.swift": "8667e89b25086b542c9f0832a004d6d4f90df2bfd39c3faf14eff8f1fb974b25",
+    "Echo/Echo.entitlements": "b784587f3b7673d065442fe7910fc38c006ee69b8fb8f502733ee452a372e746",
+    "Echo/Echo-Debug.entitlements": "227cb8bda590a6919e07317d70f2183436a6ca74981c04dd83b723b3492ce43c",
+    "Echo/Echoes-Info.plist": "45af97dd4a29bdb9fefb656ace515cba3b7e1b2866aa4ae1aee37b0104d806e7",
+    "Echo/Echoes-Debug-Info.plist": "0a98f33b371538f7635368219d762be8426921c6595fec2fca0eb4695df96d48",
+    "Echo/PrivacyInfo.xcprivacy": "6ade1c8638c278305ecc87570eaaddd5e42668c7da9d63fcbc2661556aaffe06",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayDevelopmentActivation.swift": "2fac28905d932f5af6313bb1486cf951ceb48c8fea46388d7788bbeb61df19be",
+    "EchoesCloudKit/Sources/EchoesCloudKit/CloudKitConfiguration.swift": "c6bc890adaf16a334cd5621abd62c8c5b7e24d340893ed3291944fc2741bca3a",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewaySessionStorage.swift": "946f5ebc32f59d2fadb1fcb37f30f6f7d63e2b70a099de68ddc7ef521301ccae",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayCommunityJournal.swift": "aed442c2f551ca7c8cc5611d797803b8a1a802d919bbaeeeba8907431c0e98c3",
+    "gateway/src/gateway-runtime.mjs": "4323a537022ffe5425278c4caed2c4ed739732ea25eab64e0f38c1d02ace4d03",
+    "gateway/src/cloudkit-request.mjs": "8c2bc156f88657afc9effed53eb6bf4f4d52eed6f429f78addd09b7431382ba7",
+    "gateway/src/cloudkit-public-client.mjs": "6aa16254b0fc9168d0a6eb4aff82398cb7639943983eef3cf33320dce3114951",
+    "gateway/src/cloudkit-avatar-assets.mjs": "7089e52a9ef5abf78555c1c73204f1525c7a486f0701c6397648e2cdef9ac06a",
+    "Echoes.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "726cb71b685ea42ba3bb58ba2e26142fd69557189d0d2fc82c26740aeedc7022"
+  },
+  "firebaseImports": {
+    "Echo/EchoApp.swift": [
+      {
+        "line": 1,
+        "module": "FirebaseAppCheck"
+      },
+      {
+        "line": 2,
+        "module": "FirebaseAuth"
+      },
+      {
+        "line": 3,
+        "module": "FirebaseCore"
+      },
+      {
+        "line": 4,
+        "module": "FirebaseFunctions"
+      }
+    ],
+    "Echo/Services/CommunityAPI.swift": [
+      {
+        "line": 2,
+        "module": "FirebaseAuth"
+      },
+      {
+        "line": 3,
+        "module": "FirebaseCore"
+      },
+      {
+        "line": 4,
+        "module": "FirebaseFunctions"
+      }
+    ]
+  },
+  "ordinaryAppStillFirebase": true,
+  "defaultClientStillFirebase": true,
+  "gatewayRuntimeAndEntryDebugOnly": true,
+  "firebaseLinkedProducts": [
+    "FirebaseAppCheck",
+    "FirebaseAuth",
+    "FirebaseFunctions"
+  ],
+  "swiftPackageLockIdentities": [
+    "abseil-cpp-binary",
+    "app-check",
+    "firebase-ios-sdk",
+    "google-ads-on-device-conversion-ios-sdk",
+    "googleappmeasurement",
+    "googledatatransport",
+    "googleutilities",
+    "grpc-binary",
+    "gtm-session-fetcher",
+    "interop-ios-for-google-sdks",
+    "leveldb",
+    "nanopb",
+    "promises"
+  ],
+  "pinIsNotProofOfRuntimeLinkingOrCollection": true,
+  "localFirebaseConfiguration": {
+    "resourcePath": "Echo/GoogleService-Info.plist",
+    "existsLocally": true,
+    "ignoredByGit": true,
+    "contentsReadOrPublished": false,
+    "includedInFinalArchiveVerified": false
+  },
+  "releaseEntitlementKeys": [
+    "com.apple.developer.applesignin",
+    "com.apple.developer.devicecheck.appattest-environment"
+  ],
+  "debugEntitlementKeys": [
+    "com.apple.developer.applesignin",
+    "com.apple.developer.icloud-container-environment",
+    "com.apple.developer.icloud-container-identifiers",
+    "com.apple.developer.icloud-services"
+  ],
+  "releaseCloudKitConfigured": false,
+  "releaseSignInWithApplePresent": true,
+  "nativeActivationForcesDevelopment": true,
+  "developmentActivationMaximumDays": 7,
+  "backendConfigurationAndSignerForceDevelopment": true,
+  "backendActivationMaximumDays": 7,
+  "project": {
+    "workingTreeSHA256": "740d486097d43f074f0e44b40d51eab2268224fabc95969536e9bed7c6248e66",
+    "committedSHA256": "5154b268e9f19a6ddda17496df154c0d9637a2f3995434a81fb128c633539ef6",
+    "hasPreservedUncommittedUserChanges": true,
+    "modifiedByAudit": false
+  },
+  "references": [
+    "https://developer.apple.com/library/archive/documentation/DataManagement/Conceptual/CloudKitQuickStart/TestingYourApp/TestingYourApp.html",
+    "https://developer.apple.com/library/archive/documentation/General/Conceptual/iCloudDesignGuide/DesigningforCloudKit/DesigningforCloudKit.html"
+  ],
+  "implementationChanged": false,
+  "firebaseSDKRemoved": false,
+  "ReleaseGatewayAccepted": false,
+  "CloudKitProductionChanged": false,
+  "secretsTransferred": false,
+  "newProviderPermissionRequested": false,
+  "completionClaim": false
+}

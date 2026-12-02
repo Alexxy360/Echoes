@@ -172,6 +172,8 @@ Powiązany postęp CK-02h: przygotowano lokalny sterownik usunięcia konta, bez 
 
 ### CK-06 — odłączenie Firebase
 
+[Audyt konkretnych miejsc przełączenia z2grudnia](PRZELACZENIE_KLIENTA_I_ODLACZENIE_FIREBASE.md):2pliki importujące Firebase,3produkty SDK,13pinów, osobne ograniczenia Development/Release i podpisy. Nie wdrożono jeszcze R-09; zachowane kryteria odbioru poniżej.
+
 - Po odbiorze kluczowych funkcji usunąć SDK Firebase, adapter, inicjalizację, App Check/App Attest używany wyłącznie przez Firebase i jego niepotrzebne ustawienia.
 - Zaktualizować manifest prywatności, opisy uprawnień i README zgodnie z faktycznym przetwarzaniem przez iCloud i ewentualną dodatkową usługę.
 - Usunąć nieużywany backend Node, reguły i indeksy z aktywnego projektu dopiero po zachowaniu punktu powrotu; dostosować CI do nowej architektury.
