@@ -23,7 +23,7 @@
   "metadataTemplateExpiresInPast": true,
   "operators": {
     "activation-operator.mjs": {
-      "sha256": "b5743a554fb458df7af5b678a2586682de0c5f6ac670ea0e8beaf03fc2f3c384",
+      "sha256": "891426a59c93b0f28913324e373d37a1f09375e638dd318d4cc452df9c0e006b",
       "syntaxVerified": true,
       "executedInLiveMode": false
     },
@@ -102,5 +102,14 @@
   "ProductionChanged": false,
   "FirebaseChanged": false,
   "paidServicesEnabled": false,
-  "pending": "Fresh concrete scope and availability, device connection and account Free usage before activation; full current CI still pending."
+  "pending": "Fresh scheduling/availability and concrete scope required; December1 request is no longer actionable. No token, consent receipt, frozen window, arm receipt or activation intent exists.",
+  "keylessTransport": "Same bounded /usr/bin/curl and EchoesDevelopmentAcceptance/1.0 as the prior accepted two-request keyless check; no new endpoint call yet.",
+  "scopeRequestExpiredWithoutActivation": {
+    "date": "2026-12-01",
+    "latestStartCET": "18:20",
+    "preparedTokenExpiryCET": "21:50",
+    "tokenCreated": false,
+    "approvalReceived": false,
+    "activationStarted": false
+  }
 }

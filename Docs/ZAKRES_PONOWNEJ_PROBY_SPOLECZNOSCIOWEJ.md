@@ -1,5 +1,7 @@
 # Ponowna próba profilu, mapy i czatu — zakres do zatwierdzenia
 
+**Aktualizacja2grudnia:** pytanie z1grudnia obejmowało najpóźniejszy start18:20CET i wygaśnięcie tokenu21:50CET. Wygasło bez zgody lub uruchomienia. Nie utworzono tokenu, okna, timera, instancji, checkpointu ani konta; nie przesłano sekretów i nie zainstalowano aplikacji. Poniższe pliki pozostają przygotowaniem, nie pozwoleniem na późniejszą aktywację. Nowy termin wymaga gotowości właściciela i konkretnego zakresu przed operacjami.
+
 Przygotowanie 1 grudnia 2026. **Nie zatwierdzono ani nie aktywowano.** Poprzedni zakres wygasł; [jego wynik](WYNIK_PROBY_SPOLECZNOSCIOWEJ_JEDNEGO_KONTA.md) pozostaje negatywny. [Dokładny dowód przygotowania](evidence/community-owner-retry-preparation.json).
 
 ## Cel i czas

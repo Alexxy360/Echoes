@@ -1,8 +1,8 @@
 # Plan migracji Echoes do CloudKit
 
-Aktualizacja: 1 grudnia 2026. **Migracja w toku; zwykła aplikacja i Release nadal korzystają z Firebase.** Docelowa architektura to prywatny profil CloudKit oraz chronione funkcje społecznościowe przez Cloudflare Workers Free. Model Individual zaakceptowany przez właściciela: jego konto ma prawa administratora, zwykłe konta mają korzystać z bramki. Nowy przepływ jest dostępny w kontrolowanym Debug; nie wykonano przełączenia zwykłego klienta ani promocji CloudKit Production.
+Aktualizacja: 2 grudnia 2026. **Migracja w toku; zwykła aplikacja i Release nadal korzystają z Firebase.** Docelowa architektura to prywatny profil CloudKit oraz chronione funkcje społecznościowe przez Cloudflare Workers Free. Model Individual zaakceptowany przez właściciela: jego konto ma prawa administratora, zwykłe konta mają korzystać z bramki. Nowy przepływ jest dostępny w kontrolowanym Debug; nie wykonano przełączenia zwykłego klienta ani promocji CloudKit Production.
 
-Bieżące dowody, brakujące warunki i kolejność prac: [mapa odbioru](ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md). Logowanie i dobowy cykl własnego pustego konta przyjęto; pełna społeczność, retencja treści, zwykłe konta A/B i wydanie pozostają otwarte. [CI #145](evidence/ci-145-terminal-result.json) dla `7ccf2e2` zakończone niepowodzeniem: backend, moduły, Release i cztery grupy UI poprawne; trzy grupy UI wymagają poprawy i ponownego odbioru. Poniższe wpisy zachowują historię etapów i ich ograniczenia; sam historyczny wynik lokalny nie zamyka aktualnego warunku odbioru.
+Bieżące dowody, brakujące warunki i kolejność prac: [mapa odbioru](ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md). Logowanie i dobowy cykl własnego pustego konta przyjęto; pełna społeczność, retencja treści, zwykłe konta A/B i wydanie pozostają otwarte. [Najnowszy zakończony CI #146](evidence/ci-146-terminal-result.json) dla `24c036d`: cztery grupy UI poprawne, pięć zadań bez runnera, błąd audytu zależności narzędziowej i negatywny wynik zbiorczy. Poprawkę zależności i osobną standardową pulę unit/Release przygotowano do następnego CI; pełnego odbioru nadal brak. Poniższe wpisy zachowują historię etapów i ich ograniczenia; sam historyczny wynik lokalny nie zamyka aktualnego warunku odbioru.
 
 ## Cel i zakres
 
@@ -546,3 +546,10 @@ Konto A działa według właściciela na stronach Apple/iCloud, lecz także czys
 
 
 Przygotowanie CI 1 grudnia: #146 nadal trwa; unit/Release i część UI nie dostały runnera. W kolejnym przebiegu unit/Release użyją standardowego macos-26-intel, UI pozostaje arm64 i bez zmiany zakresu/limitów. Publiczność repozytorium i standardowy bezpłatny label potwierdzone. YAML/AST i10kontraktów poprawne; skuteczność puli nadal nieodebrana. [Dowód](evidence/ci-runner-pool-preparation.json). Najpierw terminalny #146, potem zwykły push aktualnych spójnych commitów i kontrola nowego SHA.
+
+
+### R-10-CI146-terminal — 2 grudnia
+
+[Pełny wynik #146](evidence/ci-146-terminal-result.json) potwierdzony ponownie przez API:4success/5cancelled/2failure. UI0/2/4/5 poprawne; UI1/3/6 oraz unit/Release nie uruchomiły żadnego kroku z powodu braku runnera. Backend przeszedł gateway, po czym root npm audit zatrzymał dalszy backend/integration; cross-spawn poprawiony lokalnie w a1afeda. Nie restartowano ani nie anulowano tego przebiegu. Przygotowane commity obejmują nowy lokalny operator zamknięcia i standardowy Intel wyłącznie dla unit/Release, bez zmiany UI. Następnie push i odbiór nowego dokładnego SHA.
+
+Próba właściciela1grudnia nie ruszyła: brak odpowiedzi/połączenia telefonu i nowego konkretnego okna. Wygasłe pytanie nie upoważnia do późniejszego transferu. Nie utworzono tokenu lub danych i nie aktywowano usług. Pozostają R-05/R-06/R-07, nowy termin po gotowości właściciela oraz cały dalszy odbiór; nie deklarujemy migracji lub TestFlight jako gotowych.
