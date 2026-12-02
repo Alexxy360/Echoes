@@ -1,0 +1,368 @@
+{
+  "runID": 46973248350,
+  "headSHA": "d8793ea66ed061958e8c24653d21733e65f9f968",
+  "observedAtUTC": "2026-12-02T22:34:33.352447+00:00",
+  "runComplete": false,
+  "acceptedAsPassed": false,
+  "jobs": [
+    {
+      "id": 143793548093,
+      "name": "ios-unit",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "started_at": "2026-12-02T21:20:27Z",
+      "completed_at": "2026-12-02T21:45:27Z",
+      "labels": [
+        "macos-26-intel"
+      ],
+      "runner_name": "GitHub Actions 1000000725"
+    },
+    {
+      "id": 143793548606,
+      "name": "iOS UI (6)",
+      "status": "queued",
+      "conclusion": null,
+      "started_at": "2026-12-02T21:20:24Z",
+      "completed_at": null,
+      "labels": [
+        "macos-26-intel"
+      ],
+      "runner_name": null
+    },
+    {
+      "id": 143793548647,
+      "name": "ios-release",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-02T21:20:28Z",
+      "completed_at": "2026-12-02T21:29:11Z",
+      "labels": [
+        "macos-26-intel"
+      ],
+      "runner_name": "GitHub Actions 1000000726"
+    },
+    {
+      "id": 143793548862,
+      "name": "iOS UI (4)",
+      "status": "in_progress",
+      "conclusion": null,
+      "started_at": "2026-12-02T22:33:37Z",
+      "completed_at": null,
+      "labels": [
+        "macos-26-intel"
+      ],
+      "runner_name": "GitHub Actions 1000000732"
+    },
+    {
+      "id": 143793548869,
+      "name": "iOS UI (1)",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "started_at": "2026-12-02T21:20:27Z",
+      "completed_at": "2026-12-02T21:58:01Z",
+      "labels": [
+        "macos-26-intel"
+      ],
+      "runner_name": "GitHub Actions 1000000728"
+    },
+    {
+      "id": 143793548894,
+      "name": "backend",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-02T21:20:26Z",
+      "completed_at": "2026-12-02T21:22:16Z",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_name": "GitHub Actions 1000000727"
+    },
+    {
+      "id": 143793548953,
+      "name": "iOS UI (3)",
+      "status": "in_progress",
+      "conclusion": null,
+      "started_at": "2026-12-02T21:58:04Z",
+      "completed_at": null,
+      "labels": [
+        "macos-26-intel"
+      ],
+      "runner_name": "GitHub Actions 1000000731"
+    },
+    {
+      "id": 143793548972,
+      "name": "iOS UI (5)",
+      "status": "queued",
+      "conclusion": null,
+      "started_at": "2026-12-02T21:20:24Z",
+      "completed_at": null,
+      "labels": [
+        "macos-26-intel"
+      ],
+      "runner_name": null
+    },
+    {
+      "id": 143793549039,
+      "name": "iOS UI (0)",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "started_at": "2026-12-02T21:20:28Z",
+      "completed_at": "2026-12-02T21:57:52Z",
+      "labels": [
+        "macos-26-intel"
+      ],
+      "runner_name": "GitHub Actions 1000000729"
+    },
+    {
+      "id": 143793549081,
+      "name": "iOS UI (2)",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "started_at": "2026-12-02T21:57:59Z",
+      "completed_at": "2026-12-02T22:33:33Z",
+      "labels": [
+        "macos-26-intel"
+      ],
+      "runner_name": "GitHub Actions 1000000730"
+    }
+  ],
+  "failureAnnotations": {
+    "143793548093": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d8793ea66ed061958e8c24653d21733e65f9f968/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The job has exceeded the maximum execution time of 20m0s",
+        "raw_details": ""
+      }
+    ],
+    "143793548869": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d8793ea66ed061958e8c24653d21733e65f9f968/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The job has exceeded the maximum execution time of 35m0s",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d8793ea66ed061958e8c24653d21733e65f9f968/.github",
+        "start_line": 5372,
+        "start_column": null,
+        "end_line": 5372,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The operation was canceled.",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d8793ea66ed061958e8c24653d21733e65f9f968/.github",
+        "start_line": 6,
+        "start_column": null,
+        "end_line": 6,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "iOS UI environment",
+        "message": "{\"simulator\": \"iPhone 17 Pro\", \"runtime\": \"com.apple.CoreSimulator.SimRuntime.iOS-26-4\", \"shard\": 1}",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d8793ea66ed061958e8c24653d21733e65f9f968/.github",
+        "start_line": 14,
+        "start_column": null,
+        "end_line": 14,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "iOS toolchain",
+        "message": "{\"xcode\": \"Xcode 26.6\\nBuild version 17F113\", \"macOS\": \"26.6.1\", \"architecture\": \"x86_64\"}",
+        "raw_details": ""
+      }
+    ],
+    "143793549039": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d8793ea66ed061958e8c24653d21733e65f9f968/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The job has exceeded the maximum execution time of 35m0s",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d8793ea66ed061958e8c24653d21733e65f9f968/.github",
+        "start_line": 7487,
+        "start_column": null,
+        "end_line": 7487,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The operation was canceled.",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d8793ea66ed061958e8c24653d21733e65f9f968/.github",
+        "start_line": 6,
+        "start_column": null,
+        "end_line": 6,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "iOS UI environment",
+        "message": "{\"simulator\": \"iPhone 17 Pro\", \"runtime\": \"com.apple.CoreSimulator.SimRuntime.iOS-26-4\", \"shard\": 0}",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d8793ea66ed061958e8c24653d21733e65f9f968/.github",
+        "start_line": 14,
+        "start_column": null,
+        "end_line": 14,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "iOS toolchain",
+        "message": "{\"xcode\": \"Xcode 26.6\\nBuild version 17F113\", \"macOS\": \"26.6.1\", \"architecture\": \"x86_64\"}",
+        "raw_details": ""
+      }
+    ],
+    "143793549081": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d8793ea66ed061958e8c24653d21733e65f9f968/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The job has exceeded the maximum execution time of 35m0s",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d8793ea66ed061958e8c24653d21733e65f9f968/.github",
+        "start_line": 8928,
+        "start_column": null,
+        "end_line": 8928,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The operation was canceled.",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d8793ea66ed061958e8c24653d21733e65f9f968/.github",
+        "start_line": 8919,
+        "start_column": null,
+        "end_line": 8919,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "EchoesUITests.GatewayAvatarUITests testAvatarDelayedReplyCannotRestoreWithdrawnPhoto",
+        "raw_details": ""
+      },
+      {
+        "path": "EchoesUITests/GatewayAvatarUITests.swift",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d8793ea66ed061958e8c24653d21733e65f9f968/EchoesUITests/GatewayAvatarUITests.swift",
+        "start_line": 18,
+        "start_column": null,
+        "end_line": 18,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "-[EchoesUITests.GatewayAvatarUITests testAvatarDelayedReplyCannotRestoreWithdrawnPhoto] : Failed to get launch progress for <XCUIApplicationImpl: 0x600001750ac0 mpvEcho.Echo at /Users/runner/work/Echoes/Echoes/.ci-deriveddata/Build/Products/Debug-iphonesimulator/Echoes.app>: No failure details provided",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d8793ea66ed061958e8c24653d21733e65f9f968/.github",
+        "start_line": 8907,
+        "start_column": null,
+        "end_line": 8907,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "EchoesUITests.GatewayAvatarUITests testAvatarCorruptFileNeverRendersAndExplicitRetryRecovers",
+        "raw_details": ""
+      },
+      {
+        "path": "EchoesUITests/GatewayAvatarUITests.swift",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d8793ea66ed061958e8c24653d21733e65f9f968/EchoesUITests/GatewayAvatarUITests.swift",
+        "start_line": 19,
+        "start_column": null,
+        "end_line": 19,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "-[EchoesUITests.GatewayAvatarUITests testAvatarCorruptFileNeverRendersAndExplicitRetryRecovers] : Failed to get matching snapshots: Timed out while evaluating UI query.",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d8793ea66ed061958e8c24653d21733e65f9f968/.github",
+        "start_line": 6,
+        "start_column": null,
+        "end_line": 6,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "iOS UI environment",
+        "message": "{\"simulator\": \"iPhone 17 Pro\", \"runtime\": \"com.apple.CoreSimulator.SimRuntime.iOS-26-4\", \"shard\": 2}",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/d8793ea66ed061958e8c24653d21733e65f9f968/.github",
+        "start_line": 14,
+        "start_column": null,
+        "end_line": 14,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "iOS toolchain",
+        "message": "{\"xcode\": \"Xcode 26.6\\nBuild version 17F113\", \"macOS\": \"26.6.1\", \"architecture\": \"x86_64\"}",
+        "raw_details": ""
+      }
+    ]
+  },
+  "authenticatedUI": {
+    "sessionConfirmed": true,
+    "unitJobID": 143793548093,
+    "unitRawLogError": "BlobNotFound",
+    "unitStepContentsAvailableInThisRead": false,
+    "unitTimeoutCauseEstablished": false,
+    "UI0JobID": 143793549039,
+    "UI0ObservedLines": [
+      7450,
+      7486
+    ],
+    "UI0LastStage": "SwiftCompile/SwiftDriverJobDiscovery x86_64 in FirebaseAuth and EchoesCloudKit; operation canceled at35m03s before accepted UI execution.",
+    "UI0ObservedTargets": [
+      "FirebaseAuth",
+      "EchoesCloudKit"
+    ],
+    "UI0ObservedFileExamples": [
+      "AuthInternalErrors.swift",
+      "AuthWebViewController.swift",
+      "GatewayAvatarReviewHTTPClient.swift"
+    ],
+    "temporaryStorageURLSaved": false,
+    "keysOrPersonalDataPublished": false
+  },
+  "nextAction": "Publish the validated one-build ARM configuration; normal concurrency supersedes remaining old cold builds. This is a new revision, not a rerun or acceptance of unexecuted tests."
+}

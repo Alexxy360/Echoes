@@ -75,14 +75,27 @@ class CIIOSTests(unittest.TestCase):
                 selected.extend(classes)
         self.assertEqual(len(selected), len(set(selected)))
 
-    def test_default_preserves_release_and_unfiltered_full_ui(self):
-        with patch.object(ci.subprocess, "run") as run, patch.object(
+    def test_default_and_ui_only_modes_preserve_unfiltered_full_ui(self):
+        for mode in ("all", "ui"):
+            with self.subTest(mode=mode), patch.object(ci.subprocess, "run") as run, patch.object(
+                    ci.subprocess, "check_output", return_value=json.dumps(DEVICES)):
+                ci.run(mode)
+                commands = [call.args[0] for call in run.call_args_list]
+                builds = [command for command in commands if command[0] == "xcodebuild" and command[-1] == "build"]
+                self.assertEqual(len(builds), 1 if mode == "all" else 0)
+                self.assertEqual(sum(command[-1] == "test" for command in commands), 1)
+                self.assertEqual(commands[-1][-1], "test")
+                self.assertFalse(any(item.startswith("-only-testing:") for item in commands[-1]))
+
+    def test_simulator_boot_timeout_stops_before_build_or_tests(self):
+        failure = ci.subprocess.TimeoutExpired("simctl bootstatus", 300)
+        with patch.object(ci.subprocess, "run", side_effect=failure) as run, patch.object(
                 ci.subprocess, "check_output", return_value=json.dumps(DEVICES)):
-            ci.run()
-            commands = [call.args[0] for call in run.call_args_list]
-            self.assertEqual(commands[0][-1], "build")
-            self.assertEqual(commands[-1][-1], "test")
-            self.assertFalse(any(item.startswith("-only-testing:") for item in commands[-1]))
+            with self.assertRaises(ci.subprocess.TimeoutExpired):
+                ci.run("ui")
+            self.assertEqual(run.call_count, 1)
+            self.assertEqual(run.call_args.args[0][:3], ["xcrun", "simctl", "bootstatus"])
+            self.assertEqual(run.call_args.kwargs["timeout"], 300)
 
     def test_invalid_shard_cannot_run_a_build_or_device_command(self):
         for mode, shard in [("release", 0), ("all", 0), ("ui", -1),

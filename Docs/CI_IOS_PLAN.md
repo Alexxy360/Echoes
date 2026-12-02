@@ -1,6 +1,6 @@
 # Usunięcie potwierdzonego timeoutu CI iOS
 
-**Bieżąca konfiguracja,2grudnia2026:**15klas/106metod w7grupach UI, max-parallel2,35min zadanie/180s metoda, bez retry. Po CI148 przygotowano standardowy `macos-26-intel` również dla pełnego UI: pięć grup ARM nie dostało hosta i nie wykonało żadnego kroku. To zmienia architekturę CI na x86_64; lokalne Apple Silicon i fizyczny iPhone wymagają osobnych dowodów. [Zakres i niezmienione kontrakty](evidence/ci-ui-standard-intel-preparation.json). Następny zdalny wynik nadal wymagany. Poniższe wpisy zachowują historię konfiguracji i wyników, nie zastępują tej aktualizacji.
+**Bieżące przygotowanie, 2 grudnia 2026:** pełne 15 klas / 106 metod w jednym zadaniu ARM, jedna kompilacja aplikacji i testów, bez filtra `--shard`. Limit całego UI wynosi 120 minut, pojedynczej metody 180 sekund; start symulatora ma własną granicę 5 minut. Unit również wraca na standardowy ARM, z osobnymi fazami build/run EchoesCore; Release pozostaje na Intel. [Zaobserwowany timeout CI149](evidence/ci-149-observed-timeout-diagnostic.json) nastąpił w UI0 podczas kompilacji, nie odebrano testów. [Zakres i lokalne sprawdzenie](evidence/ci-ui-single-build-arm-preparation.json). Nowy rzeczywisty wynik wymagany; poniżej zachowano historyczne konfiguracje i niepowodzenia.
 
 28 listopada 2026, baza `7eeb18c`. To praca niezależna od trwającej próby sesji. Nie zmienia usług, danych ani aplikacji zainstalowanej na iPhonie.
 

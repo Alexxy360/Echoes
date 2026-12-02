@@ -1,4 +1,4 @@
-"""Run Release and/or demo UI checks; CI runs each UI shard in its own job."""
+"""Run Release and/or demo UI checks; CI runs the full UI suite after one build."""
 from pathlib import Path
 import argparse
 import json
@@ -82,8 +82,8 @@ def run(mode="all", shard=None, root=ROOT, summary_path=None):
             except OSError:
                 print("UI environment summary could not be written; continuing checks.", flush=True)
         if device["state"] != "Booted":
-            subprocess.run(["xcrun", "simctl", "boot", device["udid"]], check=True)
-        subprocess.run(["xcrun", "simctl", "bootstatus", device["udid"], "-b"], check=True)
+            subprocess.run(["xcrun", "simctl", "boot", device["udid"]], check=True, timeout=60)
+        subprocess.run(["xcrun", "simctl", "bootstatus", device["udid"], "-b"], check=True, timeout=300)
         selected = [] if shard is None else [
             "-only-testing:EchoesUITests/" + name for name in UI_SHARDS[shard]]
         print("UI selection: " + (", ".join(UI_SHARDS[shard]) if shard is not None else "all"), flush=True)

@@ -1,0 +1,164 @@
+{
+  "stage": "R-10-single-build-arm-and-core-phases",
+  "preparedAtUTC": "2026-12-02T22:34:33.971458+00:00",
+  "baseCommit": "a27d61e25ce8e51ba9bee3f579a1380c321e3a55",
+  "previousPushedHead": "d8793ea66ed061958e8c24653d21733e65f9f968",
+  "previousRunID": 46973248350,
+  "workflowASTVerified": true,
+  "driverOnlyDocumentationAndBootLimitsChanged": true,
+  "coverage": {
+    "classes": {
+      "EchoesUITests": 4,
+      "GatewayAvatarReportReviewJournalStorageUITests": 2,
+      "GatewayReportJournalStorageUITests": 1,
+      "GatewayAvatarReportUITests": 8,
+      "GatewayAvatarUITests": 7,
+      "GatewayCommunityUITests": 7,
+      "GatewayAvatarReportReviewUITests": 15,
+      "GatewaySettingsUITests": 2,
+      "GatewayReportReviewUITests": 14,
+      "GatewayProfileUITests": 7,
+      "GatewayDeletionUITests": 6,
+      "GatewayAvatarReportJournalStorageUITests": 3,
+      "GatewayAvatarEditorUITests": 17,
+      "PrivateSDKProbeUITests": 1,
+      "GatewayAvatarReviewUITests": 12
+    },
+    "methodCount": 106,
+    "fullUIInvocation": "python3 scripts/ci-ios.py --mode ui",
+    "UIFilters": false,
+    "newSkippedTests": 0,
+    "retriesAdded": 0,
+    "UIBuildAndTestInvocations": 1,
+    "parallelTesting": false,
+    "testMethodLimitSeconds": 180,
+    "UIJobLimitMinutes": 120,
+    "bootCommandLimitSeconds": 60,
+    "bootReadinessLimitSeconds": 300,
+    "packageJobLimitMinutes": 20,
+    "expectedJobInstances": 5
+  },
+  "resources": {
+    "unitRunner": "macos-26",
+    "UIRunner": "macos-26",
+    "releaseRunner": "macos-26-intel",
+    "standardPublicRunnersOnly": true,
+    "newCacheOrArtifactStorage": false,
+    "paidPlanOrNewToken": false,
+    "ARMHostsRequiredPerRun": 2,
+    "repositoryPreflight": {
+      "observedAtUTC": "2026-12-02T22:35:36.094106+00:00",
+      "repo": {
+        "full_name": "Alexxy360/Echoes",
+        "private": false,
+        "visibility": "public"
+      },
+      "branch": {
+        "headSHA": "d8793ea66ed061958e8c24653d21733e65f9f968",
+        "protected": false
+      }
+    }
+  },
+  "localVerification": {
+    "driverContractTests": {
+      "passed": 11,
+      "failed": 0,
+      "source": "Observed local test_ci_ios.py exit0/11 tests OK; no Simulator commands executed."
+    },
+    "originalCore": {
+      "elapsedSeconds": 9.95,
+      "exitCode": 0,
+      "timedOut": false,
+      "overallLimitSeconds": 180,
+      "machine": "arm64",
+      "macOS": "27.0.1",
+      "swiftVersion": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+      "sourceSHA256": {
+        "EchoesCore/Package.swift": "2e5ebd7956d3132f5f3d7f142a517c48967d049db59168eaa21341b9a41f3b5f",
+        "EchoesCore/Sources/EchoesCore/Community.swift": "54281090e5ee43d688248c04b6c27f3c19f6b4cc83b22b9c10f7c5729c24a735",
+        "EchoesCore/Sources/EchoesCore/CommunitySession.swift": "8ec7939f609aa0995ad73defe23e4ad24403f681755fd3f3f6fa00fdc3cb1bdc",
+        "EchoesCore/Tests/EchoesCoreTests/CommunityAvatarTests.swift": "3d32706e289d40cf0164b3090987297eebc9b7cc2bedfc4e14b900cbf8cd2cf9",
+        "EchoesCore/Tests/EchoesCoreTests/CommunityTests.swift": "4b50fb7f6b23995fe9382dc28fc590f735c1100a18fdcaccfea6cef35abc942c",
+        "EchoesCore/Tests/EchoesCoreTests/SessionTests.swift": "13aba3e289f886a6249cd21bde5942500478a28dea38ce3644f0bee43d080273"
+      },
+      "sourceUnchanged": true,
+      "sourceFilesChecked": 6,
+      "logSHA256": "d229d2c74becb23045e15e29b11f01145599db9e60ca0aeffe3608db224526e6",
+      "buildCompleted": true,
+      "swiftTestingPassedCount": 28,
+      "failedTestLines": [],
+      "testRetries": 0,
+      "skippedTestSelection": false,
+      "CI149FailureReproduced": false,
+      "CI149IntelAcceptance": false,
+      "limitations": "Local arm64 environment differs from the remote Intel runner. A passing local run cannot establish the timeout cause.",
+      "recordedAtUTC": "2026-12-02T21:51:11.189036+00:00",
+      "timestampFieldNote": "Recorded after process exit; corrected the private runner timestamp label without rerunning tests or changing results."
+    },
+    "splitCore": {
+      "startedAtUTC": "2026-12-02T21:55:18.712199+00:00",
+      "recordedAtUTC": "2026-12-02T21:55:26.501985+00:00",
+      "elapsedSeconds": 7.79,
+      "machine": "arm64",
+      "macOS": "27.0.1",
+      "swiftVersion": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+      "sourceSHA256": {
+        "EchoesCore/Package.swift": "2e5ebd7956d3132f5f3d7f142a517c48967d049db59168eaa21341b9a41f3b5f",
+        "EchoesCore/Sources/EchoesCore/Community.swift": "54281090e5ee43d688248c04b6c27f3c19f6b4cc83b22b9c10f7c5729c24a735",
+        "EchoesCore/Sources/EchoesCore/CommunitySession.swift": "8ec7939f609aa0995ad73defe23e4ad24403f681755fd3f3f6fa00fdc3cb1bdc",
+        "EchoesCore/Tests/EchoesCoreTests/CommunityAvatarTests.swift": "3d32706e289d40cf0164b3090987297eebc9b7cc2bedfc4e14b900cbf8cd2cf9",
+        "EchoesCore/Tests/EchoesCoreTests/CommunityTests.swift": "4b50fb7f6b23995fe9382dc28fc590f735c1100a18fdcaccfea6cef35abc942c",
+        "EchoesCore/Tests/EchoesCoreTests/SessionTests.swift": "13aba3e289f886a6249cd21bde5942500478a28dea38ce3644f0bee43d080273"
+      },
+      "sourceUnchanged": true,
+      "sourceFilesChecked": 6,
+      "overallLocalLimitSeconds": 180,
+      "existingCIJobLimitMinutes": 20,
+      "CorePackageTestsPassed": true,
+      "testRetries": 0,
+      "skippedTestSelection": false,
+      "CI149IntelTimeoutCauseEstablished": false,
+      "limitation": "Local arm64 proof of the split invocation, not remote Intel acceptance or proof of a timeout fix."
+    },
+    "splitCorePhases": [
+      {
+        "phase": "build",
+        "elapsedSeconds": 6.939,
+        "exitCode": 0,
+        "timedOut": false,
+        "logSHA256": "dd0ec10ef5af30c63c10e00bc26ed9f3d141694d4943022def0788a319ab01b2",
+        "swiftTestingPassedCount": null,
+        "buildCompleted": true
+      },
+      {
+        "phase": "test",
+        "elapsedSeconds": 0.85,
+        "exitCode": 0,
+        "timedOut": false,
+        "logSHA256": "3bb5159bf0150403f0caeecbcfc443ea1b6ab4973e2f4ad95a85276ba67c4fac",
+        "swiftTestingPassedCount": 28,
+        "buildCompleted": false
+      }
+    ],
+    "splitCommandsMatchWorkflow": true,
+    "pairedProofWorkflowWasBeforeTopologyChange": "302e880b7e95803e7f9d9f0e19f379bc4b6ac95e1ad0c12109909e63e27e3ac1",
+    "prettierWorkflow": "passed"
+  },
+  "sourceSHA256": {
+    ".github/workflows/checks.yml": "d9577701e43669234ffee8b4f4afe995a42813fd03a705dff38de67799eabf4f",
+    "scripts/ci-ios.py": "39e3c4e3dfcacc47a9a6392c653fa4089794ac47ef76bb20ebe3dfb5bbb327f3",
+    "scripts/test_ci_ios.py": "ff3d39bb08a6ad04e898dc863554fda4e8e7d0c9caaaeca41f7a512dca1c49eb"
+  },
+  "allTrackedSwiftSourcesUnchanged": true,
+  "trackedSwiftFilesChecked": 217,
+  "swiftSourceMapSHA256": "d03b40346f285fbdb848632e2504e3272cf2d0259a360e24ac3abbe611585e1f",
+  "references": [
+    "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+  ],
+  "limitations": [
+    "This changes the complete UI job budget from seven35min jobs to one120min job; the individual180s limit remains. It is not a claim that the old limits were met.",
+    "ARM host acquisition and full unfiltered runtime acceptance still require the next actual exact-head run.",
+    "Only UI0 compilation was inspected directly. Unit cause remains unestablished; local arm64 passes do not prove an Intel timeout fix.",
+    "Existing hardware skips, actual CloudKit/A-B, real retention, client cutover and Production/TestFlight remain separate unaccepted gates."
+  ]
+}
