@@ -3,11 +3,13 @@ import XCTest
 /// Real view/host/journal/client, synthetic identity/provider, isolated disk state for restart tests.
 @MainActor final class GatewayAvatarReportReviewUITests: XCTestCase {
     private var launchedAt: TimeInterval = 0
+    private var currentApplication: XCUIApplication?
     private func element(_ app: XCUIApplication, _ id: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
     }
     private func application(_ mode: String = "normal", large: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
+        currentApplication = app
         app.launchEnvironment["ECHOES_AVATAR_REPORT_REVIEW_UI_PREVIEW"] = mode
         app.launchEnvironment["ECHOES_AVATAR_REPORT_REVIEW_UI_RUN"] = UUID().uuidString.lowercased()
         if large {
@@ -20,6 +22,21 @@ import XCTest
         XCTAssertTrue(element(app, "avatar.report.review.previewNotice").waitForExistence(timeout: 15))
         XCTAssertTrue(element(app, "avatar.report.review.form").exists)
         return app
+    }
+    override func setUp() {
+        super.setUp()
+        continueAfterFailure = false
+    }
+    override func tearDown() {
+        // Each case keeps its own restart assertions. Even a failed case must release
+        // its process before the next fixture launches; the failure remains recorded.
+        if let app = currentApplication, app.state != .notRunning {
+            XCUIDevice.shared.press(.home)
+            app.terminate()
+            XCTAssertTrue(app.wait(for: .notRunning, timeout: 5))
+        }
+        currentApplication = nil
+        super.tearDown()
     }
     private func wait(_ target: XCUIElement, _ format: String, timeout: TimeInterval = 10) {
         let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: format), object: target)
@@ -192,12 +209,15 @@ import XCTest
         add(value)
     }
     private func failureState(_ app: XCUIApplication) -> String {
-        UIFailureContext.describe(app, since: launchedAt, ids: [
-            "avatar.report.review.expired", "avatar.report.review.closed", "avatar.report.review.error",
-            "avatar.report.review.displayStatus", "avatar.report.review.confirmationContent",
-            "avatar.report.review.confirmation.end", "avatar.report.review.confirm",
-            "avatar.report.review.unknown", "avatar.report.review.outcome", "avatar.report.review.fixture.count",
-        ])
+        UIFailureContext.describe(
+            app, since: launchedAt,
+            ids: [
+                "avatar.report.review.expired", "avatar.report.review.closed", "avatar.report.review.error",
+                "avatar.report.review.displayStatus", "avatar.report.review.confirmationContent",
+                "avatar.report.review.confirmation.end", "avatar.report.review.confirm",
+                "avatar.report.review.unknown", "avatar.report.review.outcome",
+                "avatar.report.review.fixture.count",
+            ])
     }
 
     func testHideRequiresMaterialAndSeparateCancelableConfirmation() {

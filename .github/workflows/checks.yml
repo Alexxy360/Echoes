@@ -29,6 +29,7 @@ jobs:
       - run: npm --prefix backend ci --ignore-scripts
       - run: npm audit --audit-level=moderate
       - run: npm --prefix backend audit --audit-level=moderate
+      - run: npm run test:tooling
       - run: npm run test:backend
       - run: npm run test:integration
   ios-unit:

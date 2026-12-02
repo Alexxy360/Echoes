@@ -1,0 +1,319 @@
+{
+  "stage": "R-10-dependency-hardening-20261202",
+  "verifiedAtUTC": "2026-12-02T18:42:48.350084+00:00",
+  "currentRemoteCI": {
+    "runID": 46808637879,
+    "headSHA": "78be8b6710e144d97fd48a7a20217b9116fd2fe5",
+    "backendFailedBeforeTheseChanges": true
+  },
+  "before": {
+    "root": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 2,
+        "critical": 0,
+        "total": 2
+      },
+      "packages": {
+        "tar": {
+          "severity": "high",
+          "range": "<=8.0.1",
+          "advisories": [
+            "https://github.com/advisories/GHSA-25mm-r35j-6hgm",
+            "https://github.com/advisories/GHSA-mhqm-9wj8-w7r4",
+            "https://github.com/advisories/GHSA-jmj2-9c5q-vw73",
+            "https://github.com/advisories/GHSA-hqgx-p3r3-2cfg",
+            "https://github.com/advisories/GHSA-gvrf-jx37-rjv5",
+            "https://github.com/advisories/GHSA-6wwr-g865-f46r",
+            "https://github.com/advisories/GHSA-4pf9-5fpx-xmr6",
+            "https://github.com/advisories/GHSA-3wwj-8j6r-q339",
+            "https://github.com/advisories/GHSA-98v3-7xjr-fg83",
+            "https://github.com/advisories/GHSA-wpwg-r92p-fjjh",
+            "https://github.com/advisories/GHSA-rgjp-p5j7-w36x",
+            "https://github.com/advisories/GHSA-qv2w-fc3h-pm27",
+            "https://github.com/advisories/GHSA-p96f-8xj2-g85p",
+            "https://github.com/advisories/GHSA-mpg7-vg3p-wc3m",
+            "https://github.com/advisories/GHSA-ffhw-4r4q-5cwv",
+            "https://github.com/advisories/GHSA-7c32-79xj-j3jp",
+            "https://github.com/advisories/GHSA-72fp-85cc-g945",
+            "https://github.com/advisories/GHSA-ph3c-p786-j4rp"
+          ]
+        },
+        "ws": {
+          "severity": "high",
+          "range": "8.0.0 - 8.22.2",
+          "advisories": [
+            "https://github.com/advisories/GHSA-37g9-w4hg-h9qr"
+          ]
+        }
+      }
+    },
+    "backend": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "high": 0,
+        "critical": 1,
+        "total": 2
+      },
+      "packages": {
+        "fast-xml-parser": {
+          "severity": "moderate",
+          "range": "<=5.12.0",
+          "advisories": [
+            "https://github.com/advisories/GHSA-7cfw-w2rf-f3jc"
+          ]
+        },
+        "websocket-driver": {
+          "severity": "critical",
+          "range": "<=0.8.0",
+          "advisories": [
+            "https://github.com/advisories/GHSA-c4gv-fww2-jp3r",
+            "https://github.com/advisories/GHSA-v36f-rjg3-3v46",
+            "https://github.com/advisories/GHSA-9g4r-f5gq-qjrr",
+            "https://github.com/advisories/GHSA-7487-9gcw-9w8w",
+            "https://github.com/advisories/GHSA-v674-7268-hvqh"
+          ]
+        }
+      }
+    }
+  },
+  "after": {
+    "root": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "packages": {}
+    },
+    "backend": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "packages": {}
+    },
+    "root-all-optional": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 1,
+        "critical": 0,
+        "total": 1
+      },
+      "packages": {
+        "tar": {
+          "severity": "high",
+          "range": "<=8.0.1",
+          "advisories": [
+            "https://github.com/advisories/GHSA-25mm-r35j-6hgm",
+            "https://github.com/advisories/GHSA-mhqm-9wj8-w7r4",
+            "https://github.com/advisories/GHSA-jmj2-9c5q-vw73",
+            "https://github.com/advisories/GHSA-hqgx-p3r3-2cfg",
+            "https://github.com/advisories/GHSA-gvrf-jx37-rjv5",
+            "https://github.com/advisories/GHSA-6wwr-g865-f46r",
+            "https://github.com/advisories/GHSA-4pf9-5fpx-xmr6",
+            "https://github.com/advisories/GHSA-3wwj-8j6r-q339",
+            "https://github.com/advisories/GHSA-98v3-7xjr-fg83",
+            "https://github.com/advisories/GHSA-wpwg-r92p-fjjh",
+            "https://github.com/advisories/GHSA-rgjp-p5j7-w36x",
+            "https://github.com/advisories/GHSA-qv2w-fc3h-pm27",
+            "https://github.com/advisories/GHSA-p96f-8xj2-g85p",
+            "https://github.com/advisories/GHSA-mpg7-vg3p-wc3m",
+            "https://github.com/advisories/GHSA-ffhw-4r4q-5cwv",
+            "https://github.com/advisories/GHSA-7c32-79xj-j3jp",
+            "https://github.com/advisories/GHSA-72fp-85cc-g945",
+            "https://github.com/advisories/GHSA-ph3c-p786-j4rp"
+          ]
+        }
+      }
+    }
+  },
+  "rootLockChanges": [
+    {
+      "entry": "",
+      "before": null,
+      "after": null,
+      "optionalAfter": false
+    },
+    {
+      "entry": "node_modules/@isaacs/fs-minipass",
+      "before": "4.0.1",
+      "after": "4.0.1",
+      "optionalAfter": true
+    },
+    {
+      "entry": "node_modules/chownr",
+      "before": "3.0.0",
+      "after": "3.0.0",
+      "optionalAfter": true
+    },
+    {
+      "entry": "node_modules/firebase-tools/node_modules/tar",
+      "before": null,
+      "after": "8.0.2",
+      "optionalAfter": false
+    },
+    {
+      "entry": "node_modules/minizlib",
+      "before": "3.1.0",
+      "after": "3.1.0",
+      "optionalAfter": true
+    },
+    {
+      "entry": "node_modules/tar",
+      "before": "7.5.23",
+      "after": "7.5.23",
+      "optionalAfter": true
+    },
+    {
+      "entry": "node_modules/ws",
+      "before": "8.22.2",
+      "after": "8.23.1",
+      "optionalAfter": false
+    },
+    {
+      "entry": "node_modules/yallist",
+      "before": "5.0.0",
+      "after": "5.0.0",
+      "optionalAfter": true
+    }
+  ],
+  "backendLockChanges": [
+    {
+      "entry": "node_modules/fast-xml-builder",
+      "before": "1.3.1",
+      "after": "1.3.2",
+      "optionalAfter": true
+    },
+    {
+      "entry": "node_modules/fast-xml-parser",
+      "before": "5.12.0",
+      "after": "5.12.1",
+      "optionalAfter": true
+    },
+    {
+      "entry": "node_modules/websocket-driver",
+      "before": "0.7.5",
+      "after": "0.8.3",
+      "optionalAfter": false
+    },
+    {
+      "entry": "node_modules/websocket-extensions",
+      "before": "0.1.4",
+      "after": "0.3.0",
+      "optionalAfter": false
+    },
+    {
+      "entry": "node_modules/xml-naming",
+      "before": "0.3.0",
+      "after": "0.3.1",
+      "optionalAfter": true
+    }
+  ],
+  "directDependencyVersionsChanged": false,
+  "rootPolicy": {
+    "nodeMinimum": 22,
+    "CLIOnlyTAROverride": "firebase-tools@15.36.0 → tar8.0.2",
+    "noGlobalTAROverride": true,
+    "omitOptionalFromRootInstall": true,
+    "nativeOptionalRe2NodeGypAndTar7AbsentOnDisk": true,
+    "backendAndGatewayDirectNpmPrefixesHaveNoOmitSetting": true,
+    "fullResolvedOptionalGraphStillContainsVulnerableTar7": true,
+    "reenablingOptionalRequiresCallerMigrationAndNewVerification": true
+  },
+  "verification": {
+    "cleanInstalls": [
+      {
+        "target": "root",
+        "exitCode": 0,
+        "durationSeconds": 4.68,
+        "lockUnchanged": true,
+        "logSHA256": "0d26c88846bd70bc796930c8febaa95aefd6aef6790204e5029845c3dc82b492"
+      },
+      {
+        "target": "backend",
+        "exitCode": 0,
+        "durationSeconds": 0.92,
+        "lockUnchanged": true,
+        "logSHA256": "a9fabea604c6ff15ff17f55ea9e1598ef48fed0c067282e4b413003a32fe234b"
+      }
+    ],
+    "realCLIArchiveReadByIndependentSystemTar": {
+      "exitCode": 0,
+      "durationSeconds": 0.69,
+      "logSHA256": "edbe173e43cf3c0ad02812c15afef39793faf97da72a3d399f85904219f824e1"
+    },
+    "backendUnit": {
+      "exitCode": 0,
+      "durationSeconds": 1.4,
+      "logSHA256": "d6b8998995fbd4d020b9175444710fd6fd4e842e66701195d51b29d3fb32e83b",
+      "previousSetupFailuresPreserved": 2,
+      "npmLauncherPreflightPassed": true
+    },
+    "localDemoEmulatorIntegration": {
+      "exitCode": 0,
+      "durationSeconds": 16.47,
+      "logSHA256": "f4a65747897ba89090d227066159b88496bd2b152d14e07c7a37a996119b08aa",
+      "project": "demo-echoes",
+      "CloudKitOperations": 0,
+      "actualFirebaseProjectOperations": 0,
+      "sourcePackageLockHashes": {
+        "package-lock.json": "cb9a4dec12176f90f80ccf167a0f2df2b2f591847748aaef666501b73bff604f",
+        "backend/package-lock.json": "efa49ddffc871cda8a6c44feb433de4b6b3df72df7129eb5c586c7d4658eaddc"
+      }
+    },
+    "counts": {
+      "tooling": 1,
+      "backendUnit": 5,
+      "integration": 7
+    },
+    "localLauncherSetupFailures": {
+      "count": 2,
+      "exitCode": 127,
+      "testsStarted": false,
+      "preserved": true,
+      "correctedNpmLauncherPreflight": true
+    },
+    "metadataDiscoveryWarningObserved": true,
+    "projectIOGuard": "The integration test refuses a non-loopback Firestore host and uses demo-echoes; all emulator ports were free before and closed after. No total network capture was performed; SDK emitted an unsuccessful metadata-discovery warning.",
+    "runtimeCloudKitAccepted": false,
+    "actualFirebaseProjectRequestedByHarness": false
+  },
+  "sourceSHA256": {
+    ".npmrc": "b24fcac4c7fd003dace7b1a0d057c11a01e784aa8196018a6f9da3aab61a7ad9",
+    "package.json": "90f2523a0b88adc2167ac34d7ada4737c728896233dcb91f96433a324405c96a",
+    "package-lock.json": "cb9a4dec12176f90f80ccf167a0f2df2b2f591847748aaef666501b73bff604f",
+    "backend/package-lock.json": "efa49ddffc871cda8a6c44feb433de4b6b3df72df7129eb5c586c7d4658eaddc",
+    "scripts/test-firebase-tooling.mjs": "2788205d461aa401c2520dce093bba901335f83a7304155a42e0cb83a2e2abad",
+    ".github/workflows/checks.yml": "35322b3801d65501ea45cfd238bc5ebe2096580bbbb40a219b13a138ac56cb24"
+  },
+  "references": [
+    "https://github.com/advisories/GHSA-7c32-79xj-j3jp",
+    "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+    "https://github.com/advisories/GHSA-7cfw-w2rf-f3jc",
+    "https://github.com/advisories/GHSA-v36f-rjg3-3v46",
+    "https://github.com/advisories/GHSA-7487-9gcw-9w8w",
+    "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+    "https://github.com/isaacs/node-tar/releases/tag/v8.0.2",
+    "https://github.com/websockets/ws/releases/tag/8.23.1",
+    "https://github.com/faye/websocket-driver-node/releases/tag/0.8.3"
+  ],
+  "providerDeployments": 0,
+  "keysTransferred": false,
+  "CloudKitProductionChanged": false,
+  "paidServicesEnabled": false,
+  "hostedAcceptance": false
+}

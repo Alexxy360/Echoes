@@ -27,9 +27,9 @@ import XCTest
         continueAfterFailure = false
     }
     override func tearDown() {
-        if (testRun?.failureCount ?? 0) == 0, let app = currentApplication,
-            app.state != .notRunning
-        {
+        // XCTest has already recorded a failed assertion and its attachments. Close the
+        // process for the next case without suppressing that failure or restarting it.
+        if let app = currentApplication, app.state != .notRunning {
             XCUIDevice.shared.press(.home)
             app.terminate()
             XCTAssertTrue(app.wait(for: .notRunning, timeout: 5))

@@ -18,7 +18,7 @@ Najwyżej jeden token Cloudflare: **Editor ograniczony tylko do wskazanego istni
 
 Do tej jednej usługi trafia pięć sekretów: APPLE_SIGNIN_PRIVATE_KEY (istniejący SIWA QPBMSAY553), CLOUDKIT_PRIVATE_KEY (istniejący Development e6017216…), REFRESH_KEYS_JSON, RENEWAL_KEYS_JSON i REQUEST_BUDGET_KEY. Trzy techniczne wartości przygotowano na nowo lokalnie. **Cloudflare otrzyma administracyjny dostęp do całej publicznej bazy CloudKit Development, również poza3km. Prywatna baza iCloud nie jest przekazywana serwerowi.** SIWA nie ma podziału Development/Production, a historyczne kopie dostawcy mogą pozostać po odłączeniu sekretów.
 
-Dokładny GPS trafia chwilowo do Cloudflare dopiero po jawnym włączeniu obecności; do CloudKit zapisujemy siatkę około500m. Muzyka jest opcjonalna i wymaga zgody właściciela; udostępniany jest bieżący tytuł/identyfikator. Nie włączamy zdjęć lub moderacji. Bez cudzych danych, płatnego planu, CloudKit Production i zmian Firebase.
+Dokładna pozycja trafia do Cloudflare także przy pobieraniu mapy i czatu, gdy aplikacja jest aktywna i ma aktualną lokalizację — również z ukrytym profilem. Po przyjęciu ekranu wejścia wcześniej udzielone uprawnienie iOS może wznowić lokalizację bez ponownego pytania systemu. Jawna widoczność decyduje o publikacji obecności; do publicznych rekordów CloudKit trafia siatka około500m. Przyszła konkretna zgoda obejmie ten rzeczywisty przepływ; sama stara zgoda na widoczność go nie zastępuje. Muzyka jest opcjonalna i wymaga zgody właściciela; udostępniany jest bieżący tytuł/identyfikator. Nie włączamy zdjęć lub moderacji. Bez cudzych danych, płatnego planu, CloudKit Production i zmian Firebase.
 
 ## Kolejność wykonania i ograniczenia
 

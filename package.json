@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "test:backend": "npm --prefix backend test",
-    "test:integration": "firebase emulators:exec --project demo-echoes --only auth,firestore,functions 'npm --prefix backend run test:integration'"
+    "test:integration": "firebase emulators:exec --project demo-echoes --only auth,firestore,functions 'npm --prefix backend run test:integration'",
+    "test:tooling": "node --test scripts/test-firebase-tooling.mjs"
   },
   "devDependencies": {
     "firebase-tools": "15.36.0",
@@ -13,6 +14,12 @@
     "glob": "14.0.6",
     "minimatch@>=7 <11.0.1": "11.0.8",
     "uuid@<11.1.1": "11.1.1",
-    "@opentelemetry/core@<2.8.0": "2.8.0"
+    "@opentelemetry/core@<2.8.0": "2.8.0",
+    "firebase-tools@15.36.0": {
+      "tar": "8.0.2"
+    }
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

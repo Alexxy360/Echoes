@@ -1,3 +1,4 @@
+import UIKit
 import XCTest
 
 /// Real editor/file preparation/journal/controller; synthetic identity and backend only.
@@ -26,9 +27,9 @@ import XCTest
         continueAfterFailure = false
     }
     override func tearDown() {
-        if (testRun?.failureCount ?? 0) == 0, let app = currentApplication,
-            app.state != .notRunning
-        {
+        // XCTest has already recorded a failed assertion and its attachments. Close the
+        // process for the next case without suppressing that failure or restarting it.
+        if let app = currentApplication, app.state != .notRunning {
             // End completed fixtures before the next case's launch. Backgrounding closes
             // their view domains; explicit process-restart assertions stay in each test.
             XCUIDevice.shared.press(.home)
@@ -168,11 +169,20 @@ import XCTest
             withVelocity: .slow, thenHoldForDuration: 0.2)
     }
     private func acceptConsent(_ app: XCUIApplication) {
-        let consent = visibleElement(app, "avatar.editor.consent")
+        _ = visibleElement(app, "avatar.editor.consent")
+        let consent = app.switches.matching(identifier: "avatar.editor.consent").firstMatch
+        XCTAssertTrue(consent.exists)
+        XCTAssertFalse(consent.label.isEmpty)
         XCTAssertEqual(consent.value as? String, "0")
-        // The switch's accessibility frame includes its multiline label. Its center is
-        // not the toggle itself, so tap the visible trailing control exactly once.
-        consent.coordinate(withNormalizedOffset: .init(dx: 0.93, dy: 0.5)).tap()
+        // Form exposes the complete label row as the switch's AX frame. Slide the
+        // off thumb across the native control, rather than tapping the label/track.
+        let controlWidth = min(consent.frame.width, UISwitch().intrinsicContentSize.width)
+        XCTAssertGreaterThan(controlWidth, 0)
+        let inset: CGFloat = consent.frame.width > controlWidth + 32 ? 16 : 0
+        let trailing = consent.coordinate(withNormalizedOffset: .init(dx: 1, dy: 0.5))
+        let start = trailing.withOffset(.init(dx: -(inset + controlWidth * 0.75), dy: 0))
+        let end = trailing.withOffset(.init(dx: -(inset + controlWidth * 0.25), dy: 0))
+        start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.1)
         let accepted = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "value == %@", "1"), object: consent)
         XCTAssertEqual(XCTWaiter.wait(for: [accepted], timeout: 5), .completed, failureState(app))

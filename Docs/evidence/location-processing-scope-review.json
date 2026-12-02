@@ -1,0 +1,25 @@
+{
+  "reviewedAtUTC": "2026-12-02T18:55:58.325853+00:00",
+  "baseCommit": "78be8b6710e144d97fd48a7a20217b9116fd2fe5",
+  "method": "Static source review; no GPS, provider API, account access or test activation.",
+  "sourceSHA256": {
+    "Echo/Services/AppServices.swift": "3c0452ab3c8b44d1a985011cbd8b8bfb7424e1f0963dd97734fbbbafc2d288df",
+    "EchoesCore/Sources/EchoesCore/CommunitySession.swift": "8ec7939f609aa0995ad73defe23e4ad24403f681755fd3f3f6fa00fdc3cb1bdc",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayCommunityAPI.swift": "199827bf74f53078dc6de21f1617e220d28ac35981d5767dd362469a8082bfe7",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayCommunityClient.swift": "7b8efe305e5a35c55140fa794897f3e8c2f80a1322c6938be7e46e17c0e36cb1",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayCommunityJournal.swift": "aed442c2f551ca7c8cc5611d797803b8a1a802d919bbaeeeba8907431c0e98c3",
+    "Echo/Views/WelcomeView.swift": "c4491c1616487c93dd36237e4f48b8e2c0d70b58e5097158de739fc8132a1a94"
+  },
+  "findings": [
+    "Local nearby/message reads send precise client coordinates even while presence visibility is off.",
+    "Existing iOS permission can resume after onboarding acceptance without a fresh system prompt.",
+    "Presence publication requires visibility and stores an approximately 500m public position.",
+    "Pending message recovery stores its original coordinate/content in non-synchronizing device-only Keychain.",
+    "The 3km boundary uses client-claimed coordinates; architecture documents already disclose it is not proof of physical GPS."
+  ],
+  "codeModified": false,
+  "historicalScopeExtended": false,
+  "newLiveTrialApproved": false,
+  "ordinaryABAccepted": false,
+  "hostedCommunityAccepted": false
+}

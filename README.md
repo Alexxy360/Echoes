@@ -38,6 +38,7 @@ Do pracy z emulatorami dodaj **ECHOES_USE_EMULATORS=1** i uruchom lokalny backen
 swift test --package-path EchoesCore
 npm ci --ignore-scripts
 npm --prefix backend ci --ignore-scripts
+npm run test:tooling
 npm run test:backend
 npm run test:integration
 ```
@@ -45,6 +46,8 @@ npm run test:integration
 Testy UI uruchom przez Product → Test w schemacie Echoes. Testują prywatne wejście, wysłanie wiadomości, błąd bez utraty szkicu, ustawienia i największy Dynamic Type. Korzystają wyłącznie z trybu demonstracyjnego. Skrypt scripts/ci-ios.py automatyzuje kompilację Release i testy UI w CI; w jego środowisku może uruchomić dostępny symulator.
 
 Workflow [.github/workflows/checks.yml](.github/workflows/checks.yml) sprawdza Swift, backend, reguły w emulatorze, audyt npm i aplikację iOS. Nie wdraża produkcji ani nie używa kluczy administracyjnych.
+
+Narzędzia w głównym katalogu wymagają Node22+ (sprawdzone22.23.5, Java25 dla emulatorów). Root `.npmrc` pomija niewykorzystywane natywne zależności optional; osobne instalacje przez `--prefix backend` i `--prefix gateway` zachowują własną konfigurację. TAR8 jest przypisany tylko do FirebaseCLI, a test pakowania wywołuje jego rzeczywistą funkcję i odczytuje wynik systemowym tar. Test wymaga też nieobecności opcjonalnych re2/node-gyp. **Pełny rozwiązany graf optional nadal zawiera podatny TAR7:** nie włączać go ponownie bez migracji jego klienta i ponownej weryfikacji. Nie jest to stwierdzenie, że cały lockfile ma0luk. [Zakres i dowód aktualizacji](Docs/evidence/dependency-hardening-20261202.json).
 
 Zależności runtime backendu i narzędzia mają pliki blokady. Root package.json zawiera jawne poprawki pośrednich zależności Firebase CLI; ich zgodność sprawdzono przebiegiem emulatorów. Przy aktualizacjach ponawiać te testy oraz sprawdzać pakowanie i wdrożenie na środowisku testowym.
 

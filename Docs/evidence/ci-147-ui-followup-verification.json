@@ -1,0 +1,340 @@
+{
+  "stage": "R-10-CI147-ui-followup",
+  "verifiedAtUTC": "2026-12-02T18:55:58.321836+00:00",
+  "baseCommit": "78be8b6710e144d97fd48a7a20217b9116fd2fe5",
+  "remoteRun": 46808637879,
+  "remoteRunRemainsFailed": true,
+  "final": {
+    "exitCode": 0,
+    "timedOut": false,
+    "methodTimeouts": [],
+    "startedAtUTC": "2026-12-02T18:40:47.752753+00:00",
+    "elapsedSeconds": 126.05,
+    "sourceUnchanged": true,
+    "sourceFilesChecked": 217,
+    "sourceManifestSHA256": "c3d62b135de68d9d81e2843ad0a8cd3f4f08b519faa28cb1e4a54c6c3297e1d8",
+    "testSourceSHA256": {
+      "GatewayAvatarEditorUITests": "547a52e5d5ef478696e5ae7b98df4993ad8dfb7d6656abc17359bcf15533eeec",
+      "GatewayReportReviewUITests": "7530d0eff8f04985bfafd2d263dcca483d583887952c7cb5e233a33d9e24eed7",
+      "GatewayAvatarReportReviewUITests": "a72d821d06265108f7c0777a94531711475a9074ac174eb739f3d99be4d5589e"
+    },
+    "logSHA256": "520f9057efb91f65b7342258d465f211d8d45452fc150e6e976805d3b97bd4e3",
+    "runtime": "26.4",
+    "runtimeBuild": "23E244",
+    "Xcode": "Xcode 27.1\nBuild version 27A9275",
+    "classes": [
+      "GatewayAvatarEditorUITests",
+      "GatewayReportReviewUITests",
+      "GatewayAvatarReportReviewUITests"
+    ],
+    "expectedMethods": 4,
+    "cases": [
+      [
+        "GatewayAvatarEditorUITests",
+        "testExpiredSelectionCanBeForgottenWithoutRetransmissionAndAllowsANewChoice",
+        "passed",
+        "46.627"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+        "passed",
+        "23.192"
+      ],
+      [
+        "GatewayAvatarReportReviewUITests",
+        "testBackgroundDropsMaterialAndRequiresExplicitReopen",
+        "passed",
+        "19.698"
+      ],
+      [
+        "GatewayReportReviewUITests",
+        "testDismissAndAcknowledgementCloseOnlyResolvedReport",
+        "passed",
+        "20.448"
+      ]
+    ],
+    "passed": 4,
+    "failed": 0,
+    "selectedCasesComplete": true,
+    "methodTimeoutSeconds": 180,
+    "jobTimeoutSeconds": 2100,
+    "testRetries": 0,
+    "textSize": "standard; no largest-text methods selected",
+    "productSourceSHA256": "41e564073c70036addf61f14f5f5feb155e0229b92c998c9954eece9ae012d59",
+    "actualCloudAcceptance": false
+  },
+  "xcresultSummary": {
+    "devicesAndConfigurations": [
+      {
+        "device": {
+          "architecture": "arm64",
+          "deviceId": "D59288F1-12CF-425F-9C55-8589CC815C95",
+          "deviceName": "Echoes CI iOS26.4 reproduction",
+          "modelName": "iPhone 17 Pro",
+          "osBuildNumber": "23E244",
+          "osVersion": "26.4",
+          "platform": "iOS Simulator"
+        },
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "passedTests": 4,
+        "skippedTests": 0,
+        "testPlanConfiguration": {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      }
+    ],
+    "environmentDescription": "Echoes · Built with macOS 27.0.1",
+    "expectedFailures": 0,
+    "failedTests": 0,
+    "finishTime": 1796236973.333,
+    "passedTests": 4,
+    "result": "Passed",
+    "runtimeWarnings": [],
+    "skippedTests": 0,
+    "startTime": 1796236853.389,
+    "statistics": [],
+    "testFailures": [],
+    "title": "Test - Echoes",
+    "topInsights": [],
+    "totalTestCount": 4
+  },
+  "xcresultSummarySHA256": "30fb03b86a3387b8d43a7fab8ed467f7631bd65a36befd54357f6dd517396017",
+  "sourceSHA256": {
+    "EchoesUITests/GatewayAvatarEditorUITests.swift": "547a52e5d5ef478696e5ae7b98df4993ad8dfb7d6656abc17359bcf15533eeec",
+    "EchoesUITests/GatewayReportReviewUITests.swift": "7530d0eff8f04985bfafd2d263dcca483d583887952c7cb5e233a33d9e24eed7",
+    "EchoesUITests/GatewayAvatarReportReviewUITests.swift": "a72d821d06265108f7c0777a94531711475a9074ac174eb739f3d99be4d5589e"
+  },
+  "productViewUnchanged": true,
+  "unchangedNonUITestSwiftFiles": 201,
+  "switchGesture": "Native thumb drag; unchanged explicit-consent value assertion, no direct state injection.",
+  "cleanup": "Always terminate each case process, including failure; original failure remains recorded. No retry or timeout increase.",
+  "attempts": [
+    {
+      "attempt": "normal-focus4",
+      "receiptSHA256": "2060f22f83eb5f945fed9101746a91fcd0f09e8d815897176a62f937b41afdaf",
+      "result": {
+        "exitCode": 65,
+        "timedOut": false,
+        "methodTimeouts": [],
+        "startedAtUTC": "2026-12-02T18:24:57.682139+00:00",
+        "elapsedSeconds": 140.79,
+        "sourceUnchanged": true,
+        "sourceFilesChecked": 217,
+        "sourceManifestSHA256": "e23d678bba2d71f712eb9c46f358fd749bb77665f28b8e3d69f516a7366eb8ea",
+        "testSourceSHA256": {
+          "GatewayAvatarEditorUITests": "17bb4e0a924e175db51cf9f158e41211dfaf0d09bba0256bbecde7bf07021b43",
+          "GatewayReportReviewUITests": "7530d0eff8f04985bfafd2d263dcca483d583887952c7cb5e233a33d9e24eed7",
+          "GatewayAvatarReportReviewUITests": "a72d821d06265108f7c0777a94531711475a9074ac174eb739f3d99be4d5589e"
+        },
+        "logSHA256": "cd90a3495f565ad2a6bbc65d79ea374c45dce9198eb91f916d79fc9588c2e6ee",
+        "runtime": "26.4",
+        "runtimeBuild": "23E244",
+        "Xcode": "Xcode 27.1\nBuild version 27A9275",
+        "classes": [
+          "GatewayAvatarEditorUITests",
+          "GatewayReportReviewUITests",
+          "GatewayAvatarReportReviewUITests"
+        ],
+        "expectedMethods": 4,
+        "cases": [
+          [
+            "GatewayAvatarEditorUITests",
+            "testExpiredSelectionCanBeForgottenWithoutRetransmissionAndAllowsANewChoice",
+            "failed",
+            "32.148"
+          ],
+          [
+            "GatewayAvatarEditorUITests",
+            "testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+            "failed",
+            "32.401"
+          ],
+          [
+            "GatewayAvatarReportReviewUITests",
+            "testBackgroundDropsMaterialAndRequiresExplicitReopen",
+            "passed",
+            "22.045"
+          ],
+          [
+            "GatewayReportReviewUITests",
+            "testDismissAndAcknowledgementCloseOnlyResolvedReport",
+            "passed",
+            "23.087"
+          ]
+        ],
+        "passed": 2,
+        "failed": 2,
+        "selectedCasesComplete": true,
+        "methodTimeoutSeconds": 180,
+        "jobTimeoutSeconds": 2100,
+        "testRetries": 0,
+        "textSize": "standard; no largest-text methods selected",
+        "productSourceSHA256": "e5149d502df5932db2c002168a6fb650db90fe2a305406d8f83bf34bf9038222",
+        "actualCloudAcceptance": false
+      },
+      "interpretation": "Rejected view layout plus semantic tap: two passed, two failed; original product view restored."
+    },
+    {
+      "attempt": "consent-trace1",
+      "receiptSHA256": "99b29b32f55090c5d5210da3bfe887eb33b295b346a78725edd2e743002fe190",
+      "result": {
+        "exitCode": 65,
+        "timedOut": false,
+        "methodTimeouts": [],
+        "startedAtUTC": "2026-12-02T18:31:59.058626+00:00",
+        "elapsedSeconds": 47.18,
+        "sourceUnchanged": true,
+        "sourceFilesChecked": 217,
+        "sourceManifestSHA256": "206767e093f3d5d7944c9e8bd6af006ba05dcb348f56f7ca734e40689fbb5e02",
+        "testSourceSHA256": {
+          "GatewayAvatarEditorUITests": "1483c1e2fafb9689b08bc5f3a8ffd98bce3346e8c2c14f3b0c926166f7121ab7"
+        },
+        "logSHA256": "e2e07ab9408706159a6f65a661865a56f2db8ff82f0d91fbd3989544534814fc",
+        "runtime": "26.4",
+        "runtimeBuild": "23E244",
+        "Xcode": "Xcode 27.1\nBuild version 27A9275",
+        "classes": [
+          "GatewayAvatarEditorUITests"
+        ],
+        "expectedMethods": 1,
+        "cases": [
+          [
+            "GatewayAvatarEditorUITests",
+            "testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+            "failed",
+            "29.305"
+          ]
+        ],
+        "passed": 0,
+        "failed": 1,
+        "selectedCasesComplete": true,
+        "methodTimeoutSeconds": 180,
+        "jobTimeoutSeconds": 2100,
+        "testRetries": 0,
+        "textSize": "standard; no largest-text methods selected",
+        "productSourceSHA256": "41e564073c70036addf61f14f5f5feb155e0229b92c998c9954eece9ae012d59",
+        "actualCloudAcceptance": false
+      },
+      "interpretation": "Typed native switch query still failed with semantic tap. Both queries exposed the complete row and value remained zero."
+    },
+    {
+      "attempt": "consent-thumb1",
+      "receiptSHA256": "1761c4404b87ff3f931a74630da9f62a1cc92b28fb7445eb556abc584a8d371b",
+      "result": {
+        "exitCode": 0,
+        "timedOut": false,
+        "methodTimeouts": [],
+        "startedAtUTC": "2026-12-02T18:35:58.537034+00:00",
+        "elapsedSeconds": 41.6,
+        "sourceUnchanged": true,
+        "sourceFilesChecked": 217,
+        "sourceManifestSHA256": "88dac69ba1677163ef5a33fe46223c7def5a8b593c76b33de29cdeb682b09b5d",
+        "testSourceSHA256": {
+          "GatewayAvatarEditorUITests": "52084616faaf69f7bc841ed47bc9277c4e1f48cbca34cad7ad13f29d8eab49fb"
+        },
+        "logSHA256": "e7418ed01c0b81f8445679b8f33328968d8b216cf0a763bea9ea18775e08d0cb",
+        "runtime": "26.4",
+        "runtimeBuild": "23E244",
+        "Xcode": "Xcode 27.1\nBuild version 27A9275",
+        "classes": [
+          "GatewayAvatarEditorUITests"
+        ],
+        "expectedMethods": 1,
+        "cases": [
+          [
+            "GatewayAvatarEditorUITests",
+            "testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+            "passed",
+            "26.043"
+          ]
+        ],
+        "passed": 1,
+        "failed": 0,
+        "selectedCasesComplete": true,
+        "methodTimeoutSeconds": 180,
+        "jobTimeoutSeconds": 2100,
+        "testRetries": 0,
+        "textSize": "standard; no largest-text methods selected",
+        "productSourceSHA256": "41e564073c70036addf61f14f5f5feb155e0229b92c998c9954eece9ae012d59",
+        "actualCloudAcceptance": false
+      },
+      "interpretation": "A native thumb drag changed value from zero to one; temporary diagnostic trace removed before the final run."
+    },
+    {
+      "attempt": "final-normal4",
+      "receiptSHA256": "8b1aebae1525be9277dbb6b3c4a5841c869d23957da993d76ee75584ec3c2264",
+      "result": {
+        "exitCode": 0,
+        "timedOut": false,
+        "methodTimeouts": [],
+        "startedAtUTC": "2026-12-02T18:40:47.752753+00:00",
+        "elapsedSeconds": 126.05,
+        "sourceUnchanged": true,
+        "sourceFilesChecked": 217,
+        "sourceManifestSHA256": "c3d62b135de68d9d81e2843ad0a8cd3f4f08b519faa28cb1e4a54c6c3297e1d8",
+        "testSourceSHA256": {
+          "GatewayAvatarEditorUITests": "547a52e5d5ef478696e5ae7b98df4993ad8dfb7d6656abc17359bcf15533eeec",
+          "GatewayReportReviewUITests": "7530d0eff8f04985bfafd2d263dcca483d583887952c7cb5e233a33d9e24eed7",
+          "GatewayAvatarReportReviewUITests": "a72d821d06265108f7c0777a94531711475a9074ac174eb739f3d99be4d5589e"
+        },
+        "logSHA256": "520f9057efb91f65b7342258d465f211d8d45452fc150e6e976805d3b97bd4e3",
+        "runtime": "26.4",
+        "runtimeBuild": "23E244",
+        "Xcode": "Xcode 27.1\nBuild version 27A9275",
+        "classes": [
+          "GatewayAvatarEditorUITests",
+          "GatewayReportReviewUITests",
+          "GatewayAvatarReportReviewUITests"
+        ],
+        "expectedMethods": 4,
+        "cases": [
+          [
+            "GatewayAvatarEditorUITests",
+            "testExpiredSelectionCanBeForgottenWithoutRetransmissionAndAllowsANewChoice",
+            "passed",
+            "46.627"
+          ],
+          [
+            "GatewayAvatarEditorUITests",
+            "testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+            "passed",
+            "23.192"
+          ],
+          [
+            "GatewayAvatarReportReviewUITests",
+            "testBackgroundDropsMaterialAndRequiresExplicitReopen",
+            "passed",
+            "19.698"
+          ],
+          [
+            "GatewayReportReviewUITests",
+            "testDismissAndAcknowledgementCloseOnlyResolvedReport",
+            "passed",
+            "20.448"
+          ]
+        ],
+        "passed": 4,
+        "failed": 0,
+        "selectedCasesComplete": true,
+        "methodTimeoutSeconds": 180,
+        "jobTimeoutSeconds": 2100,
+        "testRetries": 0,
+        "textSize": "standard; no largest-text methods selected",
+        "productSourceSHA256": "41e564073c70036addf61f14f5f5feb155e0229b92c998c9954eece9ae012d59",
+        "actualCloudAcceptance": false
+      },
+      "interpretation": "Final test sources, ordinary text size only; no test retries, skips or new product view changes."
+    }
+  ],
+  "limitations": [
+    "Only four existing normal-size methods selected locally; no largest-text method or manual largest-font review.",
+    "The two remote startup failures were not reproduced locally; teardown addresses process isolation, not a proven complete root cause.",
+    "Full remote CI for the new commit remains required. Synthetic identity/backend fixtures do not accept hosted CloudKit, ordinary A/B or a device trial."
+  ],
+  "providerDeployments": 0,
+  "CloudKitOperations": 0,
+  "physicalDeviceInstalls": 0
+}

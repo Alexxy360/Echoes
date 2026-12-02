@@ -48,3 +48,8 @@ Nowy pakiet index SHA-256 `3e5992a337d35c58ef85abd882e5efa12b04abf69b4416ec86760
 Żadnego tokenu wdrożenia nie utworzono. Nie przesłano sekretów, nie utworzono instancji/rekordów, nie zainstalowano aplikacji i nie uruchomiono telefonu w tym nowym zakresie. Najpierw konkretna zgoda właściciela na powyższy zakres i dostępność w tym oknie.
 
 Operator create-only bootstrap również jest przygotowany, SHA-256 `6e05cf043cdbf8fa8295be99661a70d3bfc2c83ea121aab7a54949168fd5ee44`. Wykonanie wymaga zgody, receipt aktywacji i obserwacji świeżego pustego registry nie starszej niż 5 minut. Ma oddzielny jednorazowy intent i najwyżej 3 żądania, stały kontener/środowisko/ID, bez query, replace lub automatycznej ponownej próby. Sprawdzono składnię i nieaktywny tryb z 0 żądań; rzeczywistego bootstrapu jeszcze nie wykonano.
+
+
+## Sprostowanie opisu lokalizacji — 2 grudnia 2026
+
+Powyższy historyczny zakres błędnie wiązał przekazanie dokładnej pozycji do Cloudflare wyłącznie z jawną obecnością. Kod przekazuje pozycję również do odczytu okolicy/mapy/czatu przy ukrytym profilu, po włączeniu przepływu i dostępie do lokalizacji. Widoczność kontroluje publikację. Ta próba została zamknięta bez instalacji lub publikacji, więc nie wysłano w niej GPS z aplikacji. Nie rozszerzamy starej zgody; poprawiony [nowy zakres](ZAKRES_PONOWNEJ_PROBY_SPOLECZNOSCIOWEJ.md) wymaga własnego aktualnego terminu i konkretnej zgody.
