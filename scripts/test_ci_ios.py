@@ -128,14 +128,14 @@ class CIIOSTests(unittest.TestCase):
             read.assert_not_called()
 
     def test_simulator_boot_timeout_stops_before_build_or_tests(self):
-        failure = ci.subprocess.TimeoutExpired("simctl bootstatus", 300)
+        failure = ci.subprocess.TimeoutExpired("simctl bootstatus", 600)
         with patch.object(ci.subprocess, "run", side_effect=failure) as run, patch.object(
                 ci.subprocess, "check_output", return_value=json.dumps(DEVICES)):
             with self.assertRaises(ci.subprocess.TimeoutExpired):
                 ci.run("ui")
             self.assertEqual(run.call_count, 1)
             self.assertEqual(run.call_args.args[0][:3], ["xcrun", "simctl", "bootstatus"])
-            self.assertEqual(run.call_args.kwargs["timeout"], 300)
+            self.assertEqual(run.call_args.kwargs["timeout"], 600)
 
     def test_invalid_shard_cannot_run_a_build_or_device_command(self):
         for mode, shard in [("release", 0), ("all", 0), ("ui", -1),

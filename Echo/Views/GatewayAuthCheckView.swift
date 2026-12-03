@@ -30,7 +30,8 @@
             if isLifecycleTrial {
                 return "Kontrolowana próba sesji i usunięcia konta."
             }
-            return "Kontrolowany test Development. Mapa i czat używają nowego adaptera; zwykła wersja aplikacji nie jest jeszcze przełączona."
+            return
+                "Kontrolowany test Development. Mapa i czat używają nowego adaptera; zwykła wersja aplikacji nie jest jeszcze przełączona."
         }
 
         var body: some View {
@@ -43,7 +44,7 @@
                         Form {
                             Section("Logowanie Apple") {
                                 Text(trialDescription)
-                                .font(.caption).foregroundStyle(.secondary)
+                                    .font(.caption).foregroundStyle(.secondary)
                                 if host.phase == .ready {
                                     Label("Zalogowano", systemImage: "checkmark.circle")
                                         .accessibilityIdentifier("gateway.auth.ready")
@@ -254,7 +255,11 @@
                     if let closing, !current.contains(.community(closing)) {
                         await runtime?.closeCommunity(closing)
                     }
-                    if path.isEmpty, current.isEmpty { await runtime?.authentication.activate() }
+                    // A forced close already carries an authentication error. Restoring immediately
+                    // would clear that error and silently return to "Zalogowano" after a failed save.
+                    if path.isEmpty, current.isEmpty {
+                        await runtime?.authentication.refreshAfterNavigation()
+                    }
                 }
             }
             .onDisappear {

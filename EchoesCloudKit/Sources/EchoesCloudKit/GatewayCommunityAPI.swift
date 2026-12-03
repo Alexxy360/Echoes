@@ -12,7 +12,12 @@ public enum GatewayCommunityFailure: Error, Equatable, Sendable, LocalizedError 
         case .stale: "Stan zmienił się. Odśwież dane przed ponowną próbą."
         case .invalidCursor: "Odśwież rozmowę, aby pobrać aktualne wiadomości."
         case .textRejected: "Zmień treść. Wiadomość nie spełnia zasad społeczności."
-        case .limited: "Wykonano zbyt wiele prób. Odczekaj przed kolejną."
+        case .limited(let seconds):
+            if let seconds, (1...86_400).contains(seconds) {
+                "Wykonano zbyt wiele prób. Spróbuj ponownie za \(seconds) s."
+            } else {
+                "Wykonano zbyt wiele prób. Odczekaj przed kolejną."
+            }
         case .storage: "Odblokuj urządzenie. Nie udało się zapisać operacji."
         case .superseded: "Konto lub stan aplikacji zmieniły się."
         case .busy: "Poczekaj na zakończenie bieżącej operacji."

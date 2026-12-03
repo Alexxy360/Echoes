@@ -117,6 +117,55 @@ private final class Clock {
     }
 }
 
+@MainActor @Test func rapidVisibilityRestartWaitsWithoutDelayingPrivacyStopOrPublishingAutomatically() async {
+    let client = MockClient()
+    let clock = Clock()
+    let session = CommunitySession(client: client, now: { clock.date })
+    await session.connect(name: "Gość")
+    await session.setForeground(true)
+    session.updateLocation(clock.fix)
+    await session.setSharing(true)
+    #expect(session.isSharing && client.publishCount == 1)
+
+    let stopsBefore = client.stopCount
+    await session.setSharing(false)
+    #expect(!session.isSharing && client.stopCount == stopsBefore + 1)
+    await session.setSharing(true)
+    #expect(!session.isSharing && client.publishCount == 1)
+    #expect(session.errorMessage == nil)
+    #expect(session.sharingCooldownSeconds == 5)
+
+    clock.date += 4.1
+    #expect(session.sharingCooldownSeconds == 1)
+    await session.setSharing(true)
+    #expect(client.publishCount == 1)
+    clock.date += 0.9
+    await session.tick()
+    #expect(session.sharingCooldownSeconds == 0)
+    #expect(!session.isSharing && client.publishCount == 1)
+    await session.setSharing(true)
+    #expect(session.isSharing && client.publishCount == 2)
+}
+
+@MainActor @Test func visibilityCooldownDoesNotCarryThePreviousAccountsPublicationIntoANewSession() async {
+    let client = MockClient()
+    let clock = Clock()
+    let session = CommunitySession(client: client, now: { clock.date })
+    await session.connect(name: "Pierwszy")
+    await session.setForeground(true)
+    session.updateLocation(clock.fix)
+    await session.setSharing(true)
+    #expect(session.sharingCooldownSeconds == 5)
+    session.invalidateForAccountChange()
+    #expect(session.sharingCooldownSeconds == 0)
+    client.uid = "another-account"
+    await session.connect(name: "Drugi")
+    await session.setForeground(true)
+    session.updateLocation(clock.fix)
+    await session.setSharing(true)
+    #expect(session.userID == "another-account" && session.isSharing && client.publishCount == 2)
+}
+
 @MainActor @Test func failedSendPreservesDraftAndRetryReusesIdempotencyKey() async {
     let client = MockClient()
     let tested = CommunitySession(client: client)

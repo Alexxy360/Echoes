@@ -96,6 +96,13 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
         } catch { await fail(error, operation: operation) }
     }
 
+    /// Normal navigation may refresh a valid grant. A forced close preserves its failure until
+    /// explicit recovery or foreground activation, instead of silently swallowing the error.
+    public func refreshAfterNavigation() async {
+        guard foreground, phase == .ready else { return }
+        await activate()
+    }
+
     /// Explicit user action only. No automatic sheet or code exchange during activate/restore.
     public func signIn() async {
         guard foreground, [.signedOut, .unavailable].contains(phase) else { return }

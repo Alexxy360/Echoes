@@ -57,17 +57,27 @@ private struct OpenChatButton: View {
 private struct SharingToggle: View {
     let session: CommunitySession
     var body: some View {
-        Toggle(
-            "Profil widoczny",
-            isOn: Binding(
-                get: { session.isSharing }, set: { value in Task { await session.setSharing(value) } })
-        )
-        .fixedSize(horizontal: false, vertical: true)
-        .disabled(
-            session.phase != .ready || session.isChangingVisibility
-                || (session.usableCoordinate == nil && !session.isSharing)
-        )
-        .accessibilityLabel("Widoczność na mapie")
+        TimelineView(.periodic(from: .now, by: 1)) { _ in
+            VStack(alignment: .leading, spacing: 4) {
+                Toggle(
+                    "Profil widoczny",
+                    isOn: Binding(
+                        get: { session.isSharing },
+                        set: { value in Task { await session.setSharing(value) } })
+                )
+                .fixedSize(horizontal: false, vertical: true)
+                .disabled(
+                    session.phase != .ready || session.isChangingVisibility
+                        || (!session.isSharing
+                            && (session.usableCoordinate == nil || session.sharingCooldownSeconds > 0))
+                )
+                .accessibilityLabel("Widoczność na mapie")
+                if !session.isSharing, session.sharingCooldownSeconds > 0 {
+                    Text("Możesz włączyć widoczność za \(session.sharingCooldownSeconds) s.")
+                        .font(.caption).accessibilityIdentifier("map.sharingCooldown")
+                }
+            }
+        }
     }
 }
 
@@ -83,7 +93,10 @@ struct MapStatusView: View {
                         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                     }
                 } else {
-                    Button("Udostępnij lokalizację podczas używania") {
+                    Button(
+                        services.location.hasAuthorization
+                            ? "Odśwież lokalizację" : "Udostępnij lokalizację podczas używania"
+                    ) {
                         services.requestLocationPermission()
                     }
                 }

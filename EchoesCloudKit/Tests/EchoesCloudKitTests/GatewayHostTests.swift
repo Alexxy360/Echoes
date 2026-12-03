@@ -52,7 +52,7 @@ private actor HostAPI: GatewayAuthenticationAPI {
     var loginLimited = false
     var resetFailure: GatewayFailure?
     var statusFailure: GatewayFailure?
-    func setStatusFailure(_ failure: GatewayFailure) { statusFailure = failure }
+    func setStatusFailure(_ failure: GatewayFailure?) { statusFailure = failure }
     var holdNextReset = false
     var resetWaiter: CheckedContinuation<Void, Never>?
     func setLoginLimited(_ limited: Bool = true) { loginLimited = limited }
@@ -599,6 +599,48 @@ private func activationInfo(expires: Date = hostNow.addingTimeInterval(3_600)) -
     await #expect(throws: GatewayFailure.accountMismatch) { try await f.host.authorizePrivateWrite(wrong) }
     #expect(await f.api.statuses == 0)
     #expect(f.host.phase == .ready)
+    f.host.stop()
+}
+
+@Test @MainActor func failedPrivateWriteKeepsItsErrorWhenNavigationClosesAndRecoversOnlyWhenRequested()
+    async throws
+{
+    let f = HostFixture()
+    await f.signIn()
+    let config = try CloudKitConfiguration(
+        containerIdentifier: "iCloud.example.private", environment: .development)
+    let scope = try #require(f.host.privateDataScope(configuration: config))
+    await f.api.setStatusFailure(.transport)
+    await #expect(throws: GatewayFailure.transport) { try await f.host.authorizePrivateWrite(scope) }
+    let message = try #require(f.host.errorMessage)
+    let checksAfterFailure = f.apple.requests
+    #expect(f.host.phase == .unavailable && f.host.authenticatedIdentity == nil)
+
+    await f.api.setStatusFailure(nil)
+    await f.host.refreshAfterNavigation()
+    #expect(f.host.phase == .unavailable && f.host.errorMessage == message)
+    #expect(f.apple.requests == checksAfterFailure)
+    #expect(await f.api.statuses == 1)
+
+    await f.host.activate()
+    #expect(f.host.phase == .ready && f.host.accountID == hostAccountID)
+    #expect(f.host.errorMessage == nil)
+    #expect(f.apple.requests > checksAfterFailure)
+    f.host.stop()
+}
+
+@Test @MainActor func normalNavigationStillRevalidatesTheNativeAccountAndServerSession() async throws {
+    let f = HostFixture()
+    await f.signIn()
+    let checks = f.apple.requests
+    await f.host.refreshAfterNavigation()
+    #expect(f.host.phase == .ready && f.host.accountID == hostAccountID)
+    #expect(f.apple.requests == checks + 1)
+    #expect(await f.api.statuses == 1)
+    f.host.suspend()
+    await f.host.refreshAfterNavigation()
+    #expect(f.host.phase == .suspended && f.host.authenticatedIdentity == nil)
+    #expect(f.apple.requests == checks + 1)
     f.host.stop()
 }
 

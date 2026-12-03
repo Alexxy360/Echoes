@@ -92,7 +92,9 @@ def run(mode="all", shard=None, root=ROOT, summary_path=None, batch=None):
                 print("UI environment summary could not be written; continuing checks.", flush=True)
         if device["state"] != "Booted":
             subprocess.run(["xcrun", "simctl", "boot", device["udid"]], check=True, timeout=60)
-        subprocess.run(["xcrun", "simctl", "bootstatus", device["udid"], "-b"], check=True, timeout=300)
+        # A hosted ARM runner in CI151 remained in "Waiting on System App" past five minutes.
+        # Give initial system startup its own bounded window; do not retry boot or relax test limits.
+        subprocess.run(["xcrun", "simctl", "bootstatus", device["udid"], "-b"], check=True, timeout=600)
         classes = UI_BATCHES[batch] if batch is not None else UI_SHARDS[shard] if shard is not None else None
         selected = [] if classes is None else ["-only-testing:EchoesUITests/" + name for name in classes]
         print("UI selection: " + (", ".join(classes) if classes is not None else "all"), flush=True)

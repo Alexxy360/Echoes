@@ -172,6 +172,15 @@ public final class CommunitySession {
             && (try? InputValidation.message(draft)) != nil
     }
 
+    /// Stopping is always available. Only a new publication waits for the server's minimum interval.
+    public var sharingCooldownSeconds: Int {
+        let remaining =
+            CommunityPolicy.minimumPresencePublicationInterval
+            - now().timeIntervalSince(lastPublish)
+        guard remaining.isFinite else { return Int(CommunityPolicy.minimumPresencePublicationInterval) }
+        return Int(max(0, min(CommunityPolicy.minimumPresencePublicationInterval, ceil(remaining))))
+    }
+
     /// Synchronous boundary used before changing native accounts or closing their foreground UI.
     public func invalidateForAccountChange() {
         sessionEpoch = UUID()
@@ -326,6 +335,7 @@ public final class CommunitySession {
             errorMessage = ValidationError.location.localizedDescription
             return
         }
+        guard sharingCooldownSeconds == 0 else { return }
         isChangingVisibility = true
         let epoch = visibilityEpoch
         defer { if session == sessionEpoch { isChangingVisibility = false } }
@@ -380,7 +390,9 @@ public final class CommunitySession {
         }
         guard isCurrent(session) else { return }
         if isSharing
-            && (elapsed(since: lastPublish) >= 30 || (trackDirty && elapsed(since: lastPublish) >= 5))
+            && (elapsed(since: lastPublish) >= 30
+                || (trackDirty
+                    && elapsed(since: lastPublish) >= CommunityPolicy.minimumPresencePublicationInterval))
         {
             await refreshPresence()
         }

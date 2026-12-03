@@ -31,6 +31,10 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         return .init(latitude: location.coordinate.latitude, longitude: location.coordinate.longitude)
     }
 
+    var hasAuthorization: Bool {
+        [.authorizedWhenInUse, .authorizedAlways].contains(manager.authorizationStatus)
+    }
+
     func requestPermission() {
         switch manager.authorizationStatus {
         case .notDetermined: manager.requestWhenInUseAuthorization()
@@ -45,8 +49,8 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         switch manager.authorizationStatus {
         case .authorizedAlways, .authorizedWhenInUse:
             status = coordinate == nil ? .waiting : .ready
+            lastRequest = Date()
             manager.startUpdatingLocation()
-            manager.requestLocation()
         case .denied, .restricted:
             location = nil
             status = .denied
@@ -72,7 +76,10 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         else { return }
         if location == nil || Date().timeIntervalSince(location!.timestamp) >= 30 {
             lastRequest = Date()
-            manager.requestLocation()
+            // requestLocation does nothing while the standard service is running. A bounded
+            // restart obtains a new initial fix even when a stationary device stopped delivering.
+            manager.stopUpdatingLocation()
+            manager.startUpdatingLocation()
         }
     }
 

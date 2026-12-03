@@ -1,0 +1,156 @@
+{
+  "startedAtUTC": "2026-12-03T17:52:30.722786+00:00",
+  "baseCommit": "f5ed7215830cee56eca4ecf71a5ae6579d1f597d",
+  "changedSwiftFiles": [
+    "Echo/Services/LocationService.swift",
+    "Echo/Views/GatewayAuthCheckView.swift",
+    "Echo/Views/MapComponents.swift",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayCommunityAPI.swift",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewaySignInHost.swift",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayHostTests.swift",
+    "EchoesCore/Sources/EchoesCore/Community.swift",
+    "EchoesCore/Sources/EchoesCore/CommunitySession.swift",
+    "EchoesCore/Tests/EchoesCoreTests/SessionTests.swift"
+  ],
+  "sourceFilesChecked": 217,
+  "sourceMapSHA256": "733a6bce1a5e79c53b507bd6dac270831b979fac064163653b2c337a7ee799bc",
+  "changedSourceSHA256": {
+    "Echo/Services/LocationService.swift": "d74db3d9493095062ee8dfd99d45faf653401d8a8c778ff7fc07c86e3c87ca5f",
+    "Echo/Views/GatewayAuthCheckView.swift": "53a48a38aa4c27dea22403576fa5001fec2350c274a66879e1c482e2bb861e74",
+    "Echo/Views/MapComponents.swift": "d43d6e893923e7d34dbb5b2abf318814d53ff6538cfaecd03c7b26698851ef76",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayCommunityAPI.swift": "89bfef51792b130a6635f8719e6c6fefb45949d095e0ec84aa130de95921abc9",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewaySignInHost.swift": "f642a85ec2b452a3060cd3a3dd7f945cd4b4756a868b3203b9f1401373f9bccc",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayHostTests.swift": "9893a9ec91c4764ba1a5602f42117759df8a02cdbc31fbb1c6bb7aeb125b7ec3",
+    "EchoesCore/Sources/EchoesCore/Community.swift": "d4f5034bd8aedaa91e35e80b01e607935bab70e0df1b5309f7b0f97253126b5e",
+    "EchoesCore/Sources/EchoesCore/CommunitySession.swift": "8896674b1df2f86052a517b83299b021d11e0ac3bfd6a130b0966969f0033634",
+    "EchoesCore/Tests/EchoesCoreTests/SessionTests.swift": "8463ee7547fb6dc312c6104d7c6aa4bd2f6efa086fb1ac74c64affdf59f08710"
+  },
+  "selectedMethods": {
+    "GatewayProfileUITests": [
+      "testConflictPreservesDraftAndOnlyExplicitSaveAfterReloadChangesSessionName",
+      "testUnknownWriteRequiresReloadWithoutChangingActiveNameOrLosingDraft"
+    ],
+    "GatewayCommunityUITests": [
+      "testNativeChatSendsAndSettingsRouteToAppleDeletionFlow"
+    ]
+  },
+  "testRetries": 0,
+  "textSize": "Three existing normal-size profile/chat methods; no manual font-setting changes.",
+  "externalServicesActivated": false,
+  "CloudKitAcceptance": false,
+  "physicalDeviceChanged": false,
+  "accountSimulatorsChanged": false,
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-4",
+  "architecture": "arm64",
+  "cases": [
+    [
+      "GatewayCommunityUITests",
+      "testNativeChatSendsAndSettingsRouteToAppleDeletionFlow",
+      "passed",
+      "27.109"
+    ],
+    [
+      "GatewayProfileUITests",
+      "testConflictPreservesDraftAndOnlyExplicitSaveAfterReloadChangesSessionName",
+      "passed",
+      "22.425"
+    ],
+    [
+      "GatewayProfileUITests",
+      "testUnknownWriteRequiresReloadWithoutChangingActiveNameOrLosingDraft",
+      "passed",
+      "21.843"
+    ]
+  ],
+  "sourceUnchangedDuringVerification": true,
+  "protectedProjectUnchanged": true,
+  "ownedSimulatorShutdown": true,
+  "xcodeVersion": "Xcode 27.1\nBuild version 27A9275",
+  "phases": [
+    {
+      "name": "core",
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 5.588,
+      "limitSeconds": 300,
+      "logSHA256": "0321b3f6afd373bed013c0038433d07ecfd9b667ae3e02be3e892b370e574cbd"
+    },
+    {
+      "name": "cloudkit",
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 34.069,
+      "limitSeconds": 600,
+      "logSHA256": "f3e81314b0bb12b5a51435783e5fdbaf43e90680e6207feb3f97e70815deb3e6"
+    },
+    {
+      "name": "release",
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 38.678,
+      "limitSeconds": 600,
+      "logSHA256": "45bf674d342016894ca96936b0e6f8aad891b021a1f815f9b5517dba3cc8f02b"
+    },
+    {
+      "name": "debug-ui",
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 93.954,
+      "limitSeconds": 900,
+      "logSHA256": "641c4342bd5cf6076de7cea3314bcd2aeb7a0b7eebb8ef3dbc756d36fc720568"
+    }
+  ],
+  "packageTests": {
+    "core": {
+      "reported": 30,
+      "passed": 30,
+      "skipped": 0,
+      "skipReasons": [],
+      "failed": 0
+    },
+    "cloudkit": {
+      "reported": 858,
+      "passed": 856,
+      "skipped": 2,
+      "skipReasons": [
+        "\udbc1\ude5f  Test avatarUploadJournalPhysicalFileProtectionIsComplete() skipped: \"FileProtection requires a physical iOS device; Simulator is not encryption evidence.\"",
+        "\udbc1\ude5f  Test avatarDiskCachePhysicalFileProtectionIsComplete() skipped: \"Data Protection requires a physical iOS device; Simulator returned no attribute.\""
+      ],
+      "failed": 0
+    }
+  },
+  "uiSummary": {
+    "result": "Passed",
+    "totalTestCount": 3,
+    "passedTests": 3,
+    "failedTests": 0,
+    "skippedTests": 0,
+    "expectedFailures": 0
+  },
+  "xcresultSummarySHA256": "05082e2ddd9754996b421a717d5d01a7f8bd3e335129f2b92a61f2ad97b8e3fe",
+  "strictSwiftFormatFiles": 9,
+  "ciDriverContractsPassed": 14,
+  "ciDriverChanges": {
+    "simulatorBootTimeoutSeconds": 600,
+    "automaticBootRetries": 0,
+    "methodTimeoutSeconds": 180,
+    "wholeClassBatches": [
+      51,
+      55
+    ],
+    "allExistingUIMethodsRetained": 106,
+    "fullRemoteAcceptance": false
+  },
+  "provenLimits": [
+    "Real cause of the failed physical private-profile update remains unknown.",
+    "Navigation recovery no longer automatically clears the authentication error.",
+    "GPS refresh corrects a documented ignored API call; a real-device sensor acceptance remains required.",
+    "No claim that CI151 largest-text timeouts are fixed.",
+    "Release still contains the legacy Firebase root; final cutover remains open."
+  ],
+  "applePrimarySources": [
+    "https://developer.apple.com/documentation/corelocation/cllocationmanager/requestlocation()",
+    "https://developer.apple.com/documentation/corelocation/cllocationmanager/startupdatinglocation()",
+    "https://developer.apple.com/documentation/corelocation/cllocationmanager/pauseslocationupdatesautomatically"
+  ]
+}

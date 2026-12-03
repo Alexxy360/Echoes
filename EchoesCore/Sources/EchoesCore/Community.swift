@@ -4,6 +4,7 @@ public enum CommunityPolicy {
     public static let radiusMeters = 3_000.0
     public static let areaRefreshDistanceMeters = 250.0
     public static let presenceLifetime = 600.0
+    public static let minimumPresencePublicationInterval = 5.0
     public static let messageLifetime = 7_200.0
     public static let maximumLocationAge = 60.0
     public static let maximumAccuracyMeters = 500.0

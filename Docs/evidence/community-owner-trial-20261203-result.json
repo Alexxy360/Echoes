@@ -1,0 +1,58 @@
+{
+  "observedAtUTC": "2026-12-03T17:56:47.494060+00:00",
+  "sourceCommit": "f5ed7215830cee56eca4ecf71a5ae6579d1f597d",
+  "result": "incomplete_and_closed_early_for_user_laptop_shutdown",
+  "service": "echoes-lifecycle-development",
+  "environment": "CloudKit Development / Workers Free",
+  "activationAccepted": true,
+  "activationAtUTC": "2026-12-03T10:29:45.924Z",
+  "originalDeadlineUTC": "2026-12-03T13:20:31Z",
+  "deadlineExtended": false,
+  "activationControlRequestsCumulative": 18,
+  "keylessRequestsCumulative": 3,
+  "originalTransportFailure": {
+    "status": 404,
+    "body": "error code: 1042",
+    "preserved": true,
+    "causeUnproven": true
+  },
+  "bootstrap": {
+    "verified": true,
+    "requests": 3,
+    "ownFreshEmptyRegistryOnly": true
+  },
+  "phone": {
+    "debugInstalledWithoutUninstall": true,
+    "userConfirmedAppleLogin": true,
+    "freshOwnAccountVerified": true,
+    "physicalMapObserved": true,
+    "initialPrivateNameRead": true,
+    "editedNamePersisted": false,
+    "unexpectedReturnToAuthenticationReady": true,
+    "rapidVisibilityRestartRateLimited": true,
+    "staleLocationPromptObserved": true,
+    "twoMessagesSent": false,
+    "accountDeleted": false,
+    "remoteStopConfirmed": false,
+    "remoteStopError": "CoreDevice 4016 disconnected; user instructed to close app"
+  },
+  "retentionAccepted": false,
+  "ownAccountDataRemainForScopedCleanup": true,
+  "closure": {
+    "flagsOff": 13,
+    "activeSecretBindings": 0,
+    "workerURL": false,
+    "previewURL": false,
+    "confirmedAtUTC": "2026-12-03T11:04:44.593Z",
+    "historicalProviderCopiesRemoved": false,
+    "requests": 11
+  },
+  "deploymentTokenRevoked": true,
+  "deploymentTokenRevokedAtUTC": "2026-12-03T11:08:29.808422+00:00",
+  "independentCloserStoppedAfterConfirmedClosure": true,
+  "privateRecoveryStoredOutsideGit": true,
+  "activationAutomaticallyResumed": false,
+  "productionOrFirebaseChanged": false,
+  "newPaidServices": false,
+  "sensitiveDataIncluded": false
+}
