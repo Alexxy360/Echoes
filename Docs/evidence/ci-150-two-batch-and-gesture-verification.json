@@ -1,0 +1,94 @@
+{
+  "startedAtUTC": "2026-12-03T09:48:08.123030+00:00",
+  "elapsedSeconds": 149.123,
+  "exitCode": 0,
+  "timedOut": false,
+  "overallLimitSeconds": 900,
+  "testMethodLimitSeconds": 180,
+  "selectedMethods": {
+    "GatewayAvatarEditorUITests": [
+      "testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+      "testExpiredSelectionCanBeForgottenWithoutRetransmissionAndAllowsANewChoice",
+      "testPublishedOwnPhotoReloadsWithoutLocationOrAnUnsentDraft"
+    ]
+  },
+  "expectedMethods": 3,
+  "sourceUnchanged": true,
+  "sourceFilesChecked": 217,
+  "sourceMapSHA256": "f97144acd06f39587f830a90c835dcf3c4f217269b91d2f3e6f68d49eef4cd77",
+  "testSourceSHA256": {
+    "GatewayAvatarEditorUITests": "de70db06bc0d0afc69396dd1b8e675527e28fd35c5e32e927ee10419e3bdb950"
+  },
+  "logSHA256": "922bb9948d051bca50b8fa2659db5995747bb9fbe6a9b1f7a71c5af4d9e87a51",
+  "testRetries": 0,
+  "textSize": "Only three existing normal-size editor methods selected. No largest-text method or manual font setting change.",
+  "ownedSimulator": "D59288F1-12CF-425F-9C55-8589CC815C95",
+  "otherSimulatorChanged": false,
+  "physicalDeviceChanged": false,
+  "CloudKitAcceptance": false,
+  "architecture": "arm64",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-4",
+  "CI150RemoteCauseEstablished": false,
+  "xcresultSummary": {
+    "result": "Passed",
+    "totalTestCount": 3,
+    "passedTests": 3,
+    "failedTests": 0,
+    "skippedTests": 0,
+    "expectedFailures": 0
+  },
+  "testFailures": [],
+  "ownedSimulatorShutdown": true,
+  "stage": "R-10-CI150-two-batches-and-frozen-gesture",
+  "baseCommit": "6d8c562bc8f8b35baec20b350d236ba11792f1d5",
+  "verifiedAtUTC": "2026-12-03T10:00:10.940934+00:00",
+  "cases": [
+    [
+      "GatewayAvatarEditorUITests",
+      "testExpiredSelectionCanBeForgottenWithoutRetransmissionAndAllowsANewChoice",
+      "passed",
+      "45.921"
+    ],
+    [
+      "GatewayAvatarEditorUITests",
+      "testPublishedOwnPhotoReloadsWithoutLocationOrAnUnsentDraft",
+      "passed",
+      "48.643"
+    ],
+    [
+      "GatewayAvatarEditorUITests",
+      "testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+      "passed",
+      "21.852"
+    ]
+  ],
+  "CIConfiguration": {
+    "batchMethods": [
+      51,
+      55
+    ],
+    "classes": 15,
+    "allMethods": 106,
+    "driverContractsPassed": 14,
+    "YAMLExactChangeVerified": true,
+    "PrettierWorkflowPassed": true,
+    "remoteAccepted": false
+  },
+  "workflowAST": {
+    "exactASTChangesVerified": true,
+    "jobMinutesPerBatch": 120,
+    "methodSeconds": 180,
+    "newBuildsPerUIJob": 1,
+    "newUIJobs": 2,
+    "paidResources": false
+  },
+  "changedUITestSources": {
+    "EchoesUITests/UIFailureContext.swift": "c5f9f3008a0b963dd7263602b4b89f8c3604b668f87eb24113645fac484b3e1e",
+    "EchoesUITests/GatewayAvatarEditorUITests.swift": "de70db06bc0d0afc69396dd1b8e675527e28fd35c5e32e927ee10419e3bdb950"
+  },
+  "productionCodeChanged": false,
+  "testRetryAdded": false,
+  "methodLimitsOrAssertionsRelaxed": false,
+  "hardwareOrCloudAccepted": false,
+  "remainingRemoteFailures": "The large-text report assertions and four method timeouts remain recorded. No manual largest-text reproductions were run. The two-batch topology and frozen drag require a new remote result; local3/3 is not a full106 UI pass."
+}

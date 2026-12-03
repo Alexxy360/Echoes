@@ -575,3 +575,7 @@ CI148 zakończony5success/5cancelled/1failure: wszystkie wykonywane zadania mery
 ### R-10-CI149 — wynik końcowy i lokalna kontrola startu
 
 [Wynik końcowy #149](evidence/ci-149-terminal-result.json): 2 sukcesy, 8 anulowanych, 1 niepowodzenie; niezaliczony. UI0 zatrzymała kompilacja, lecz UI2/UI3 zgłosiły również konkretne błędy startu i snapshotów. Ich cztery oryginalne metody przy standardowym tekście lokalnie przeszły bez zmian kodu i bez retry; [log i xcresult](evidence/ci-149-avatar-startup-verification.json). Przyczyny zdalnej nie odtworzono, pełnego UI nie zastępuje ten focus. CI #150 dla SHA `03f6c18` pozostaje odrębnym wymaganym odbiorem, bez przerywania go zmianą samych dokumentów. Pozostałe bramki i wygasłe zgody pozostają bez zmian.
+
+### R-10-CI150 — pełny wynik i ograniczenie narzutu testów
+
+[CI150](evidence/ci-150-terminal-result.json) niezaliczony: 3 sukcesy / 1 anulowane / 1 niepowodzenie; pełny UI przekroczył 120 min, cztery metody przekroczyły 180 s i widoczne są trzy błędy asercji. Przygotowano dwie pełne grupy 51/55, max-parallel=2, 120 min każda i nadal 180 s/metodę. Wszystkie 15 klas / 106 metod zachowane; bez retry, cache lub nowych opłat. Opis błędu używa jednej hierarchii, gest zgody zamraża współrzędne. [Lokalny focus standardowego tekstu 3/3 i kontrakty 14/14](evidence/ci-150-two-batch-and-gesture-verification.json); zdalnej przyczyny nie uznano za udowodnioną, nowy pełny CI wymagany. Właściciel dostępny do rzeczywistej próby; nadal potrzebne preflight i świeży konkretny zakres. Pozostałe bramki niezaliczone.

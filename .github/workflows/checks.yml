@@ -66,10 +66,15 @@ jobs:
           sw_vers -productVersion
       - run: python3 scripts/ci-ios.py --mode release
   ios-ui:
-    name: iOS UI (all)
-    # Compile once, then run every UI test on the same native Apple Silicon host.
+    name: iOS UI batch (${{ matrix.batch }})
+    # Two full class groups; each native ARM host compiles once and keeps real restart cases.
     runs-on: macos-26
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        batch: [0, 1]
     steps:
       - uses: actions/checkout@v7
       - name: Surface Swift and XCTest errors
@@ -86,7 +91,7 @@ jobs:
           message = json.dumps(data).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
           print("::notice title=iOS toolchain::" + message)
           PYCODE
-      - run: python3 scripts/ci-ios.py --mode ui
+      - run: python3 scripts/ci-ios.py --mode ui --batch ${{ matrix.batch }}
   ios:
     if: always()
     needs: [ios-unit, ios-release, ios-ui]

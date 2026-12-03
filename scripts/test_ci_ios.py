@@ -87,6 +87,46 @@ class CIIOSTests(unittest.TestCase):
                 self.assertEqual(commands[-1][-1], "test")
                 self.assertFalse(any(item.startswith("-only-testing:") for item in commands[-1]))
 
+    def test_two_batches_cover_every_class_once_and_keep_original_classes_intact(self):
+        ci.validate_shards(shards=ci.UI_BATCHES)
+        expected = [name for group in ci.UI_SHARDS for name in group]
+        selected = []
+        for batch in range(len(ci.UI_BATCHES)):
+            with patch.object(ci.subprocess, "run") as run, patch.object(
+                    ci.subprocess, "check_output", return_value=json.dumps(DEVICES)):
+                ci.run("ui", batch=batch)
+                self.assertEqual(run.call_count, 2)
+                command = run.call_args.args[0]
+                self.assertEqual(command[-1], "test")
+                self.assertNotIn("-retry-tests-on-failure", command)
+                self.assertNotIn("-skip-testing", command)
+                self.assertEqual(command[command.index("-maximum-test-execution-time-allowance") + 1], "180")
+                classes = [item.split("/", 1)[1] for item in command if item.startswith("-only-testing:")]
+                self.assertEqual(classes, list(ci.UI_BATCHES[batch]))
+                selected.extend(classes)
+        self.assertEqual(selected, expected)
+        self.assertEqual(len(selected), len(set(selected)))
+
+    def test_invalid_or_combined_batch_stops_before_any_io(self):
+        for mode, shard, batch in [("release", None, 0), ("all", None, 0), ("ui", 0, 0),
+                                   ("ui", None, -1), ("ui", None, len(ci.UI_BATCHES)),
+                                   ("ui", None, True), ("ui", None, "0")]:
+            with self.subTest(mode=mode, shard=shard, batch=batch), patch.object(
+                    ci.subprocess, "run") as run, patch.object(ci.subprocess, "check_output") as read:
+                with self.assertRaises(ValueError):
+                    ci.run(mode, shard, batch=batch)
+                run.assert_not_called()
+                read.assert_not_called()
+
+    def test_missing_class_in_batch_stops_before_simulator_or_build(self):
+        broken = (ci.UI_BATCHES[0][1:], ci.UI_BATCHES[1])
+        with patch.object(ci, "UI_BATCHES", broken), patch.object(ci.subprocess, "run") as run, patch.object(
+                ci.subprocess, "check_output") as read:
+            with self.assertRaises(ValueError):
+                ci.run("ui", batch=0)
+            run.assert_not_called()
+            read.assert_not_called()
+
     def test_simulator_boot_timeout_stops_before_build_or_tests(self):
         failure = ci.subprocess.TimeoutExpired("simctl bootstatus", 300)
         with patch.object(ci.subprocess, "run", side_effect=failure) as run, patch.object(

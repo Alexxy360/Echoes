@@ -1,4 +1,4 @@
-"""Run Release and/or demo UI checks; CI runs the full UI suite after one build."""
+"""Run Release and/or demo UI checks; CI covers every class in two complete batches."""
 from pathlib import Path
 import argparse
 import json
@@ -20,6 +20,12 @@ UI_SHARDS = (
     ("GatewayAvatarReportUITests",
      "GatewayReportJournalStorageUITests", "GatewayAvatarReportJournalStorageUITests",
      "GatewayAvatarReportReviewJournalStorageUITests"),
+)
+# Two hosts avoid the observed two-hour single-host cutoff without seven repeated builds.
+# Keep whole classes, including their process restart and Keychain cases, on the same host.
+UI_BATCHES = (
+    tuple(name for group in UI_SHARDS[:3] for name in group),
+    tuple(name for group in UI_SHARDS[3:] for name in group),
 )
 
 
@@ -49,13 +55,16 @@ def select_simulator(devices):
     return next((item for item in candidates if item["state"] == "Booted"), candidates[0])
 
 
-def run(mode="all", shard=None, root=ROOT, summary_path=None):
+def run(mode="all", shard=None, root=ROOT, summary_path=None, batch=None):
     if mode not in ("all", "release", "ui") or (shard is not None and
             (mode != "ui" or isinstance(shard, bool) or not isinstance(shard, int) or
              not 0 <= shard < len(UI_SHARDS))):
         raise ValueError(f"A shard is valid only for UI mode and must be between 0 and {len(UI_SHARDS) - 1}.")
+    if batch is not None and (mode != "ui" or shard is not None or isinstance(batch, bool) or
+                              not isinstance(batch, int) or not 0 <= batch < len(UI_BATCHES)):
+        raise ValueError(f"A batch requires UI mode, no shard, and an index from 0 to {len(UI_BATCHES) - 1}.")
     if mode != "release":
-        validate_shards(root)
+        validate_shards(root, UI_BATCHES if batch is not None else UI_SHARDS)
     base = ["xcodebuild", "-project", str(root / "Echoes.xcodeproj"), "-scheme", "Echoes",
             "-derivedDataPath", str(root / ".ci-deriveddata"),
             "COMPILATION_CACHE_ENABLE_CACHING=NO"]
@@ -69,7 +78,7 @@ def run(mode="all", shard=None, root=ROOT, summary_path=None):
         device = select_simulator(devices)
         runtime = next(name for name, entries in devices["devices"].items()
                        if any(item["udid"] == device["udid"] for item in entries))
-        environment = json.dumps({"simulator": device["name"], "runtime": runtime, "shard": shard})
+        environment = json.dumps({"simulator": device["name"], "runtime": runtime, "shard": shard, "batch": batch})
         print("UI environment: " + environment, flush=True)
         if __name__ == "__main__" and os.environ.get("GITHUB_ACTIONS") == "true":
             # Public annotations remain readable when full logs/job summaries require sign-in.
@@ -84,9 +93,9 @@ def run(mode="all", shard=None, root=ROOT, summary_path=None):
         if device["state"] != "Booted":
             subprocess.run(["xcrun", "simctl", "boot", device["udid"]], check=True, timeout=60)
         subprocess.run(["xcrun", "simctl", "bootstatus", device["udid"], "-b"], check=True, timeout=300)
-        selected = [] if shard is None else [
-            "-only-testing:EchoesUITests/" + name for name in UI_SHARDS[shard]]
-        print("UI selection: " + (", ".join(UI_SHARDS[shard]) if shard is not None else "all"), flush=True)
+        classes = UI_BATCHES[batch] if batch is not None else UI_SHARDS[shard] if shard is not None else None
+        selected = [] if classes is None else ["-only-testing:EchoesUITests/" + name for name in classes]
+        print("UI selection: " + (", ".join(classes) if classes is not None else "all"), flush=True)
         # Simulator Keychain requires app entitlements. Ad-hoc signing needs no Apple certificate/profile.
         subprocess.run(base + ["CODE_SIGNING_ALLOWED=YES", "CODE_SIGN_IDENTITY=-",
                               "-configuration", "Debug", "-destination",
@@ -103,15 +112,19 @@ def run(mode="all", shard=None, root=ROOT, summary_path=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("all", "release", "ui"), default="all")
-    parser.add_argument("--shard", type=int, choices=range(len(UI_SHARDS)))
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--shard", type=int, choices=range(len(UI_SHARDS)))
+    selection.add_argument("--batch", type=int, choices=range(len(UI_BATCHES)))
     args = parser.parse_args()
     if args.shard is not None and args.mode != "ui":
         parser.error("--shard requires --mode ui")
+    if args.batch is not None and args.mode != "ui":
+        parser.error("--batch requires --mode ui")
     started = time.monotonic()
     try:
-        run(args.mode, args.shard, summary_path=os.environ.get("GITHUB_STEP_SUMMARY"))
+        run(args.mode, args.shard, summary_path=os.environ.get("GITHUB_STEP_SUMMARY"), batch=args.batch)
     finally:
-        print(f"CI iOS mode={args.mode} shard={args.shard}: {time.monotonic() - started:.1f}s", flush=True)
+        print(f"CI iOS mode={args.mode} shard={args.shard} batch={args.batch}: {time.monotonic() - started:.1f}s", flush=True)
 
 
 if __name__ == "__main__":

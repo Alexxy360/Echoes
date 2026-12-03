@@ -171,17 +171,25 @@ import XCTest
     private func acceptConsent(_ app: XCUIApplication) {
         _ = visibleElement(app, "avatar.editor.consent")
         let consent = app.switches.matching(identifier: "avatar.editor.consent").firstMatch
-        XCTAssertTrue(consent.exists)
-        XCTAssertFalse(consent.label.isEmpty)
-        XCTAssertEqual(consent.value as? String, "0")
+        guard let control = try? consent.snapshot() else {
+            XCTFail("Consent switch is unavailable; " + failureState(app))
+            return
+        }
+        XCTAssertFalse(control.label.isEmpty)
+        XCTAssertTrue(control.isEnabled)
+        XCTAssertEqual(control.value as? String, "0")
         // Form exposes the complete label row as the switch's AX frame. Slide the
         // off thumb across the native control, rather than tapping the label/track.
-        let controlWidth = min(consent.frame.width, UISwitch().intrinsicContentSize.width)
+        let controlWidth = min(control.frame.width, UISwitch().intrinsicContentSize.width)
         XCTAssertGreaterThan(controlWidth, 0)
-        let inset: CGFloat = consent.frame.width > controlWidth + 32 ? 16 : 0
-        let trailing = consent.coordinate(withNormalizedOffset: .init(dx: 1, dy: 0.5))
-        let start = trailing.withOffset(.init(dx: -(inset + controlWidth * 0.75), dy: 0))
-        let end = trailing.withOffset(.init(dx: -(inset + controlWidth * 0.25), dy: 0))
+        let inset: CGFloat = control.frame.width > controlWidth + 32 ? 16 : 0
+        // Freeze both endpoints from the same visible hierarchy. Element-relative coordinates
+        // otherwise resolve the whole AX row repeatedly while XCTest synthesizes the drag.
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        let start = origin.withOffset(
+            .init(dx: control.frame.maxX - inset - controlWidth * 0.75, dy: control.frame.midY))
+        let end = origin.withOffset(
+            .init(dx: control.frame.maxX - inset - controlWidth * 0.25, dy: control.frame.midY))
         start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.1)
         let accepted = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "value == %@", "1"), object: consent)
