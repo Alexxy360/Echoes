@@ -8,6 +8,8 @@ Aktualizacja lokalna 4 grudnia: [automatyczny przebieg usuwania](evidence/deleti
 
 CI153 jest już [terminalny i niezaliczony](evidence/ci-153-terminal-result.json). Backend/unit przeszły; Release przekroczył35min mimo BUILD SUCCEEDED/2073,6s, UI obie grupy niepoprawne. [Korekta4grudnia](evidence/ci-153-corrections-local-verification.json):6/6 istniejących UI, Release i14kontraktów lokalnie, AST YAML/format poprawne;106metod zachowane. Release otrzyma45min, nie metoda UI. Wyjaśnienie cyklu potwierdzenia pozostaje kandydatem, a problem zakończenia procesu nie został odtworzony; nowy pełny zdalny odbiór wymagany. Brak nowej aktywacji lub dokończenia bieżącego konta.
 
+[CI154](evidence/ci-154-terminal-result.json) zakończony: backend i Release poprawne, unit nie dostał hostaARM i nie uruchomił żadnego kroku, UI pominięte przez zależność. Przygotowano tylko zmianę hosta pakietów na ten sam standardowy Intel co Release; UI pozostająARM. Lokalnych testów x86 nie wykonano (Mac/SwiftARM-only); kolejne rzeczywiste CI i pełny UI nadal wymagane. Uzupełniono instrukcję T12 o automatyczny przebieg i własne checkpointy. Brak nowej aktywacji; bieżące konto nadal prywatnie niepotwierdzone.
+
 To główna mapa bieżących dowodów i następnej pracy, uzupełniająca [plan migracji](PLAN_MIGRACJI_CLOUDKIT.md). **Migracja nie jest zakończona.** Zwykły klient i Release nadal korzystają z Firebase. Nie reaktywować zamkniętej lub wygasłej próby bez nowej zgody.
 
 ## Co jest potwierdzone

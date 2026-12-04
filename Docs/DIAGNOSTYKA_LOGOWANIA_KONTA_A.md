@@ -9,3 +9,15 @@ Przy rzeczywistym błędzie o17:03:31 CET logi AuthKit zawierają -7005, AppleID
 Przygotowano nieuruchomioną diagnostykę statusu/tożsamości SDK, bez operacji na rekordach. Sprawdzono CloudKit Development w sekcji __TEXT,__entitlements pliku Simulator; sama odpowiedź codesign dla symulatora nie wystarczała do tej kontroli. Nie wykonano instalacji, kontroli SDK ani prób ACL. Brak konta lub dostępu do całego kontenera nie może uchodzić za poprawną odmowę dostępu do istniejącego rekordu.
 
 Nie ponawiamy tego samego logowania bez nowej przesłanki. Nie resetujemy kont, nie zmieniamy Apple ID fizycznego iPhone'a i nie wyłączamy zabezpieczeń sieci. Test właściciela na iPhonie kontynuuje podstawowy przepływ, lecz nie zamyka R-05: konto właściciela jest administratorem; nadal potrzebne są dwa zwykłe konta z pozytywną kontrolą SDK i sprawdzeniem granic dostępu.
+
+
+## Przegląd oficjalnych źródeł — 4 grudnia 2026
+
+Dokumentacja Apple nadal wymaga logowania iCloud w każdym używanym symulatorze lub urządzeniu przed dostępem do prywatnej bazy; konto iCloud jest odrębne od członkostwa Developer. [Enabling CloudKit in Your App](https://developer.apple.com/documentation/cloudkit/enabling-cloudkit-in-your-app).
+
+Apple opisuje także ograniczony dostęp web-only iCloud oraz uzyskanie pełnych funkcji po zalogowaniu konta na urządzeniu Apple. Sam działający panel w przeglądarce nie rozstrzyga więc stanu natywnego konta. Nie potwierdzono, że web-only jest przyczyną błędu tego konkretnego konta A. [Web-only access to iCloud](https://support.apple.com/en-us/102447).
+
+Ograniczone wyszukanie dokładnych kodów i objawu w źródłach Apple nie dostarczyło potwierdzonego rozwiązania dla zestawu -7005/AppleIDAuthSupport6/3840 z tej próby. Starsze relacje innych użytkowników o regulaminie lub resetach nie są takim dowodem i nie uzasadniają powtarzania już nieudanych czynności. Nie wykonywano nowego logowania, resetu, zmiany konta, zabezpieczeń, diagnostyki SDK lub kontaktu z Apple. R-05 pozostaje otwarty.
+
+
+Odczyt zainstalowanych środowisk z4grudnia: iOS26.1 (23B80 i23B86) oraz26.4 (23E244). Nie znaleziono innego zainstalowanego wydania do nowej próby porównawczej. Odczyt w piaskownicy nie połączył się z CoreSimulator; poprawny inwentarz uzyskano poza nią. Nie jest to dowód awarii symulatora ani przyczyny logowania. Żadnego środowiska nie pobrano, uruchomiono lub zresetowano.

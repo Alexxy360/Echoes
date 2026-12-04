@@ -2046,3 +2046,24 @@ Zmiany: .github/workflows/checks.yml daje wyłącznie Release45min na build i za
 Weryfikacja:6/6 istniejących UI na identycznych217źródłach w dwóch rozłącznych wywołaniach5+1,0fail/skip/retry; unsigned Release poprawny;14kontraktów i AST YAML poprawne; strict format3plików. Wszystkie106metod/15klas/51+55 zachowane, nadal120min/grupę/180s/metodę i sekwencjaARM. Nie powtarzano niezmienionego modułu867raportowanych/2sprzętowe skipy ani backendu. Zrzut standardowego testu zgody obejrzany, bez ręcznych testów największej czcionki. [Lokalne dowody](evidence/ci-153-corrections-local-verification.json).
 
 Dedykowany symulator zamknięty; zastany projekt właściciela zachowany. Bez telefonu, usług, nowych sekretów lub ponowienia CI153. Dalszy push obejmuje też dwa przygotowane wcześniej commity9786ab6 i04e17df; czekano na terminalny stan CI153 zamiast go anulować. R-05/R-06/R-07/R-09/R-10 i pełny nowy CI nadal wymagane.
+
+
+## R-10-deletion-test-guide — 2026-12-04 — zgodna instrukcja automatycznego usuwania
+
+Uzupełniono instrukcję TestFlight o rzeczywisty nieukończony stan prywatnego etapu z3grudnia i obecny kod w repozytorium. T12 obejmuje teraz jeden potwierdzony przebieg,8kroków/12odczytów co10s, zapis kursora, zatrzymanie po błędzie/przerwaniu i jawne wznowienie tego samego biletu. Sukces wymaga własnych checkpointów oraz serwera; stary receipt lub ACK innego urządzenia nie wystarczają. Wyraźnie oddzielono przyszły T14 od nieplanowanej teraz ręcznej sesji największej czcionki.
+
+TRWALY_BILET_USUWANIA wyjaśnia różnicę między samym resetem checkpointów sterownika i przyciskiem hosta, który następnie uruchamia ograniczony skan. Kontrola oparta na aktualnym GatewayDeletionHost/Controller i istniejących lokalnych dowodach; bez nowych testów, kodu, instalacji lub usług. Nie przyjęto pełnego usunięcia konta, CI154 ani TestFlight. Zmiany dokumentacyjne przygotowano lokalnie podczas trwającego CI154; nie przerywają go pushem.
+
+
+## R-05-source-review — 2026-12-04 — brak potwierdzonego obejścia logowania
+
+Uzupełniono DIAGNOSTYKA_LOGOWANIA_KONTA_A o aktualny odczyt oficjalnej konfiguracji CloudKit i opisu web-only. Źródła nie rozstrzygają przyczyny natywnego błędu A; ograniczone wyszukanie kodów nie dało potwierdzonego obejścia. Nie ponawiano logowania ani nie zmieniano kont, ustawień, członkostwa lub ról. Brak SDK/A-B nadal jawny; dokumentacja przygotowana lokalnie podczas CI154, bez przerywania przebiegu.
+
+
+## R-10-ci154-intel-unit — 2026-12-04 — testy pakietów na standardowym Intelu
+
+CI154/2653972 terminalny: backend i Release success, ios-unit cancelled bez runnera/0kroków z konkretną adnotacją braku przydziału; cała macierz UI pominięta, agregat failure. Żadnego scenariusza UI tego przebiegu nie uznano za wykonanego. [Wynik](evidence/ci-154-terminal-result.json).
+
+.github/workflows/checks.yml zmienia tylko host ios-unit zmacos-26 na macos-26-intel, ten sam standardowy typ co działający Release. Timeout20min, komendy i wszystkie testy zachowane; UI nadal natywneARM, sekwencyjne po unit. Brak nowych usług, płatnych hostów, tokenów lub retry. Lokalny Mac/Swift sąARM-only; nie instalowano Rosetty i nie udawano lokalnego testu Intel. Weryfikacja: parsowanie i pełne porównanie AST YAML z jedną zmianą runs-on; identyczne217źródeł Swift i106metod względem2653972. Pakietów/UI/Release lokalnie nie powtarzano dla samej etykiety hosta; rzeczywisty wynik Intel oraz całe UI ma ustalić kolejny CI.
+
+Do tego etapu dołączono przygotowaną wcześniej instrukcję T12 i aktualizację diagnostyki kontaA. CI154 jest zakończony, więc push go nie przerywa. Wymogi A/B, prywatny etap obecnego konta, retencja, końcowe przełączenie klienta i gotowość TestFlight pozostają otwarte.

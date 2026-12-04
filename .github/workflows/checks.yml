@@ -33,8 +33,9 @@ jobs:
       - run: npm run test:backend
       - run: npm run test:integration
   ios-unit:
-    # Native Apple Silicon for the package tests; Release stays on standard Intel.
-    runs-on: macos-26
+    # Package tests need macOS, not an iOS Simulator. CI154 never acquired its ARM host.
+    # Use the same standard Intel image as Release; iOS UI keeps native ARM coverage.
+    runs-on: macos-26-intel
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7

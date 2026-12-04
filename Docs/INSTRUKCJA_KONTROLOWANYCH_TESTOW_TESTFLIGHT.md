@@ -1,6 +1,6 @@
 # Instrukcja kontrolowanych testów TestFlight
 
-Pierwszy przegląd: 28 listopada 2026, baza `6bbab1f`; aktualizacja bieżącego stanu: 30 listopada. Dokument przygotowuje odbiór i przekazanie wersji testerom. **Nie potwierdza gotowości buildu i nie upoważnia do publikacji, promocji schematu lub przekazywania kluczy.**
+Pierwszy przegląd: 28 listopada 2026, baza `6bbab1f`; aktualizacja bieżącego stanu: 4 grudnia. Dokument przygotowuje odbiór i przekazanie wersji testerom. **Nie potwierdza gotowości buildu i nie upoważnia do publikacji, promocji schematu lub przekazywania kluczy.**
 
 ## Stan wejściowy
 
@@ -9,6 +9,8 @@ Zwykły `EchoApp` i Release nadal wybierają Firebase. Pełne składanie zależn
 Apple podaje, że aplikacje CloudKit dystrybuowane przez TestFlight korzystają ze środowiska Production. Dlatego zatwierdzona próba Development na iPhonie oraz lokalny unsigned Release nie zastępują konfiguracji wydania. Zmiany Production i upload są osobnymi operacjami wymagającymi przygotowanego zakresu. [Apple: Testing Your CloudKit App](https://developer.apple.com/library/archive/documentation/DataManagement/Conceptual/CloudKitQuickStart/TestingYourApp/TestingYourApp.html).
 
 Bieżące dowody i otwarte bramki: [ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md](ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md). [Jeden cykl konta Development zakończony](WYNIK_CYKLU_KONTA_DEVELOPMENT.md): rzeczywiste odnowienie po25,74h, usunięcie/revoke oraz wyłączenie dostępu i cleanup zaliczone. Nie obejmuje niepustego konta społecznościowego, dwóch zwykłych kont lub docelowego buildu. [Późniejsza próba społecznościowa](WYNIK_PROBY_SPOLECZNOSCIOWEJ_JEDNEGO_KONTA.md) nie doszła do logowania i publikacji; została zamknięta ze spóźnionym odłączeniem konfiguracji. Nie stanowi odbioru R-06/R-07. Obecnie backend Development jest wyłączony i nie ma aktywnych sekretów.
+
+Aktualizacja 4 grudnia: [wieczorna próba z 3 grudnia](STAN_PROBY_2026-12-03.md) potwierdziła zapis i odczyt zmienionej nazwy na obecnym koncie, lecz jego pełne usunięcie nadal nie jest odebrane: publiczne dane/sesje/credentials wyczyszczono, a private ACK pozostał0 i konto zablokowane. Zachowano bilet, dostęp zamknięto, token usunięto. [Automatyczny przebieg](evidence/deletion-automatic-continuation-verification.json) i [lokalne poprawki UI](evidence/ci-153-corrections-local-verification.json) są w repozytorium; nie były instalowane na telefonie w tej aktualizacji. [CI154](evidence/ci-154-terminal-result.json) potwierdził backend/Release, lecz unit nie dostał hosta ARM, a UI nie wystartowały; kolejny pełny odbiór nadal wymagany. Nie oznacza to gotowości archiwum lub TestFlight.
 
 ## Warunki przekazania buildu
 
@@ -84,9 +86,21 @@ Przy każdym scenariuszu zapisać PASS, FAIL lub NIEWYKONANY, build, urządzenie
 | T09 — zgłoszenia | B zgłasza własną testową wiadomość/zdjęcie A, operator odczytuje właściwe zgłoszenie i podejmuje decyzję. Sprawdzić odwołanie/nieznany wynik i ponowny start. | Właściwy cel/powód/revision, trwałe odzyskiwanie bez podwójnej decyzji, aktualny materiał przed potwierdzeniem. Po ukryciu treść traci dostęp. Działający rzeczywisty kontakt i przypisana obsługa. |
 | T10 — konto/cache/cykl życia | Zimny start, tło, brak sieci i bezpieczna zmiana testowego konta na urządzeniu przeznaczonym do tego testu. | Poprzedni pseudonim, wiadomości, zdjęcia i szkice nie są renderowane dla nowego konta. Spóźnione operacje nie przywracają starej prezentacji ani lokalnych uprawnień. |
 | T11 — sesje | Wylogować urządzenie, wylogować wszystkie, sprawdzić odnowienie krótkiej sesji i po24h; osobno odwołać zgodę Apple. | Stare tokeny/dowody nie reaktywują sesji. Prawdziwy refresh ma osobny dowód od krótkiej rotacji. Ręczne cofnięcie zgody i serwerowy revoke są raportowane oddzielnie. |
-| T12 — usuwanie konta | Usunąć wyłącznie własne konto z uzgodnionego inwentarza. Przerwać proces/sieć i wznowić ten sam bilet. | Brak nowej publikacji; publiczne treści i prywatny scope/caches czyszczone przez właściwe adaptery. Status osobno potwierdza dane, private ACK, zachowane tokeny Apple i konto lokalne. manual-required nie zalicza serwerowego revoke. Nie usuwać starszych nieprzypisanych profili. |
+| T12 — usuwanie konta | Potwierdzić usunięcie wyłącznie własnego uzgodnionego konta i pozostawić ekran otwarty. Sprawdzić automatyczne kroki; osobno przerwać proces/sieć i jawnie wznowić ten sam zachowany bilet, bez nowego konta lub żądania. | Brak nowej publikacji. Usuwanie wymaga zgodnych własnych checkpointów prywatnych/lokalnych, własnego ACK i ukończonego zadania serwera. Limit lub błąd pozostawia stan niezakończony. Historyczne potwierdzenie ani ACK innego urządzenia nie wystarczają. manual-required nie zalicza serwerowego revoke; nie usuwać starszych nieprzypisanych profili. |
 | T13 — hosting/retencja | W ograniczonej próbie technicznej zmierzyć alarm bez klienta, odzyskiwanie własnych zapisów i odtworzenie starego SQLite. Zmierzyć CPU/SQL/Free przy uzgodnionym obciążeniu. | Alarm wykonuje pracę i nie wskrzesza danych/sesji po PITR. Fizyczne usunięcie treści/plików ma rzeczywisty dowód lub status niepotwierdzony. Wyczerpanie Free zamyka funkcję, bez płatnego upgrade. |
 | T14 — dostępność/sprzęt | VoiceOver, największy tekst, klawiatura, zredukowany ruch, słabsze urządzenie i dłuższa sesja. | Główne akcje i potwierdzenia dostępne; brak utraty szkicu i wyświetlenia danych w tle. Raport CPU/pamięci/baterii z fizycznego urządzenia. Sprzętowe skipy pozostają niewykonane do takiego dowodu. |
+
+### Szczegóły T12 — postęp, przerwanie i rzeczywiste ukończenie
+
+Po poprawnym przyjęciu nowego żądania lub odzyskaniu biletu natywny host sam przechodzi przez najwyżej8 kroków prywatnego cleanera. Kursor i potwierdzone checkpointy zapisuje po każdym kroku. Po prywatnej zawartości i lokalnym cache wysyła własny ACK, a następnie sprawdza status najwyżej12 razy co10s. To limit planowania, nie obietnica ukończenia w dwie minuty — operacje sieciowe również trwają.
+
+Samo ponowne otwarcie widoku tylko odczytuje dziennik. Po przerwaniu tester wybiera raz „Kontynuuj usuwanie” przy bieżącym niezakończonym zadaniu; ważny bilet nie wymaga kolejnego arkusza Apple. Błąd nie uruchamia automatycznej nowej mutacji lub nowego żądania. Celowy ponowny skan jest osobną akcją i także uruchamia ograniczony przebieg. W przygotowanym, jeszcze nieuruchomionym zakresie z 4 grudnia przewidziano wyłącznie dotychczasowy bilet — jego brak lub niezgodność oznacza zatrzymanie, bez samodzielnego rozszerzenia zakresu na odzyskiwanie.
+
+Sprawdzić, że tło, zamknięcie widoku, anulowanie, zmiana konta i wyłączenie konfiguracji odcinają następny krok. Spóźniona odpowiedź nie może nadpisać wznowionego hosta ani wyczyścić innego konta. Osiągnięcie limitu stron/odczytów pozostawia możliwość późniejszego jawnego wznowienia; nie jest sukcesem usuwania.
+
+Ukończenie na tym urządzeniu wymaga równocześnie własnego wyczyszczenia prywatnej zawartości i danych lokalnych, własnego ACK oraz końcowego statusu serwera. Niezakończone żądania są nad historią. Nie wybierać starego potwierdzenia jako dowodu nowego żądania i nie usuwać lokalnego biletu w celu ukrycia błędu. Operator porównuje wynik UI z uzgodnionym stanem serwera; tester nie przekazuje tokenu lub danych logowania. Minimalne bariery zapobiegające wskrzeszeniu treści oraz checkpoint mogą pozostać zgodnie z osobno opisaną polityką; ich istnienie należy jawnie odnotować.
+
+Bieżąca instrukcja nie zleca nowej ręcznej sesji największej czcionki. Istniejące przypadki automatyczne pozostają w regresji; T14 jest przyszłym scenariuszem odbioru urządzenia, a nie deklaracją wykonania tych testów teraz.
 
 ## Raport i zgłaszanie błędów
 

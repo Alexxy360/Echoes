@@ -617,3 +617,11 @@ R-07-private-resume-prep: gotowy [zakres dokończenia bieżącego biletu](ZAKRES
 ### R-10 — 4 grudnia, zakończenie CI153 i korekta konkretnych błędów
 
 [CI153](evidence/ci-153-terminal-result.json) niezaliczony: backend/unit poprawne, UI0/UI1/aggregate failure, Release cancelled po35min. Pełny log pokazuje jednak poprawny build2073,6s; budżet tylko Release45min. Krótki natywny wiersz zgody zachowuje pełne objaśnienie/AX; stabilny kontener potwierdzenia i wspólny cel gestu długiego komunikatu przygotowano do zdalnego sprawdzenia. Lokalnie6/6 istniejących UI(5+1 na identycznych źródłach), Release,14kontraktów, AST YAML i format poprawne.106metod/15klas bez zmian; brak ręcznego odbioru największej czcionki, telefonu i aktywacji. [Dowody i granice](evidence/ci-153-corrections-local-verification.json). Następnie jeden spójny push wraz z9786ab6/04e17df i odczyt dokładnego nowego CI; nie wznawiać starego przebiegu ani testu konta bez świeżej zgody.
+
+
+R-10-deletion-test-guide: przygotowano aktualizację [T12 i instrukcji TestFlight](INSTRUKCJA_KONTROLOWANYCH_TESTOW_TESTFLIGHT.md#szczegóły-t12--postęp-przerwanie-i-rzeczywiste-ukończenie) zgodną z automatycznym hostem i zachowanym biletem, bez deklaracji ukończenia bieżącego konta. Oddzielono czysty reset checkpointów sterownika od kolejnego skanu hosta. Bez zmian źródeł/testów/usług; dokumentację przygotowano podczas CI154, a po jego zakończeniu dołączono do etapu R-10-ci154-intel-unit, bez anulowania przebiegu.
+
+
+### R-10 — 4 grudnia, CI154 i host pakietów
+
+[CI154](evidence/ci-154-terminal-result.json) niezaliczony: backend/Release success, unit bez hosta/0kroków, macierz UI pominięta. Dla pakietów macOS wybrano standardowy macos-26-intel z istniejącego Release; natywneARM zachowano dla UI. Jedyna zmiana AST to runs-on;217źródeł/106metod i wszystkie komendy/limity bez zmian. Brak lokalnej obsługi x86, instalacji Rosetty lub deklaracji Intel pass. Następny rzeczywisty CI jest wymagany; nie ponawiać154. T12/diagnostykaA uzupełnione, brak nowych logowań, telefonu lub usług.
