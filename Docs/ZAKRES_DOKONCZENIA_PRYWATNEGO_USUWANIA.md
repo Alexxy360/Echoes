@@ -1,0 +1,22 @@
+# Dokończenie prywatnego etapu istniejącego konta testowego
+
+Stan: przygotowane 4 grudnia 2026, **bez nowej zgody i bez aktywacji**. Kod: `9786ab6`; [lokalna weryfikacja](evidence/deletion-automatic-continuation-verification.json), [nieaktywny podpisany szablon](evidence/private-deletion-resume-preparation.json).
+
+## Cel i warunek wejścia
+
+3 grudnia usunięto dane publiczne, sesje i zachowane credentials własnego konta testowego, lecz prywatny ACK pozostał równy 0, a konto nadal zablokowane. Na telefonie zachował się bilet. Kontynuujemy wyłącznie to zadanie, bez tworzenia konta, ponownego logowania, nowego dowodu Apple lub nowego żądania usunięcia. Jeśli biletu brakuje, jest nieaktualny albo nie odpowiada dotychczasowemu kontu, zatrzymujemy próbę; odzyskiwanie przez Apple nie należy do tego zakresu.
+
+## Przygotowany przebieg
+
+1. Przed zamrożeniem okna sprawdzić zasilanie/Internet Maca, połączenie odblokowanego iPhone’a 15 Pro, gotowy pakiet i wyłączony stan usługi. Nie rozpoczynać zegara w oczekiwaniu na telefon.
+2. Po konkretnej zgodzie ustalić jeden stały początek i koniec 20 minut później. Aktywacja najpóźniej w ciągu 5 minut; spóźnienie zatrzymuje próbę, bez przesuwania okna. Utworzyć najwyżej jeden token Editor wyłącznie istniejącego Workera, ważny do 25 minut od zamrożenia. Szerszy zakres uprawnień jest niedopuszczalny.
+3. Wyłącznie `echoes-lifecycle-development`, Workers Free; dotychczasowa instancja SQLite i checkpoint z 3 grudnia. Wgrać ten sam sprawdzony backend i ograniczoną konfigurację logowania/sesji/usuwania, bez funkcji społecznościowych i zdjęć. Bez nowych zasobów lub kluczy Apple. Do 12 wywołań konfiguracji i 2 kontroli bez sekretów; odczekać 30 s propagacji trasy przed kontrolą. Niepoprawna kontrola kończy próbę przed transferem kluczy.
+4. Przekazać wyłącznie tej usłudze pięć istniejących sekretów: `APPLE_SIGNIN_PRIVATE_KEY` (SIWA QPBMSAY553), `CLOUDKIT_PRIVATE_KEY` (Development e6017216…), `REFRESH_KEYS_JSON`, `RENEWAL_KEYS_JSON`, `REQUEST_BUDGET_KEY`. Obecna kompozycja backendu wymaga ich również do wznowienia biletem. Klucz CloudKit daje Cloudflare administracyjny dostęp do całej publicznej bazy Development, także poza 3 km; prywatna baza iCloud pozostaje na telefonie. SIWA nie rozdziela Development/Production. Historyczne kopie sekretów u dostawcy mogą pozostać. Ta próba nie rozpoczyna logowania ani wymiany nowego kodu Apple.
+5. Zainstalować podpisany Debug ze sprawdzonym kodem bez odinstalowania aplikacji i zachować Keychain. Szablon ma już zweryfikowane osobne podpisy dwóch dołączonych bibliotek i istniejący profil. Po zgodzie zmienia się tylko niejawna aktywacja czasowa w lokalnym Info.plist i ponowny podpis. Ekran lifecycle nie udostępnia mapy; bez GPS, obecności, Muzyki, zdjęć, czatu lub edycji profilu.
+6. Użytkownik otwiera „Usuwanie konta” i raz „Kontynuuj usuwanie” przy bieżącym niezakończonym zadaniu. Aplikacja sama wykonuje do 8 kroków tylko własnej strefy prywatnej, czyści własne dane lokalne i wysyła własny ACK. Następnie najwyżej 12 sprawdzeń statusu co 10 s. Błąd zatrzymuje automatyczną pracę; bez nowego skanu, retry lub kolejnej aktywacji. Cleaner może sprawdzić wyłącznie istnienie dawnego stałego rekordu bez odczytu pól/usuwania; jego wykrycie zatrzymuje operację.
+7. Do 4 ograniczonych zapytań SQL wyłącznie dotychczasowego własnego konta/zadania, przed i po wznowieniu. Brak ręcznych lookup rekordów CloudKit lub odczytu treści. Wynik przyjmujemy tylko przy zgodnym ukończeniu UI, własnym private ACK, końcowym stanie zadania i nieobecnym koncie/sesjach/credentials. Minimalny guard prywatny, publiczna bariera erased, checkpoint i lokalne potwierdzenie mogą pozostać — chronią przed wznowieniem usuniętej zawartości.
+8. Po uzyskaniu wyniku od razu zamknąć dostęp. Niezależny proces rozpoczyna zamknięcie najpóźniej 3 minuty przed stałym końcem: do 11 wywołań, 13 flag 0, wyłączony Worker/preview URL, odłączenie pięciu aktywnych sekretów. Usunąć token wdrożeniowy i potwierdzić jego brak. Nie usuwać biletu z telefonu. Mac musi pozostać zasilany i online; awaria może opóźnić odłączenie sekretów, mimo że kod odcina żądania po stałym terminie.
+
+## Granice
+
+Jedna próba, bez opłat, CloudKit Production, zmian Firebase, cudzych danych, nowych kont/instancji i obejść błędu biletu. Brak nowej zgody oznacza pozostawienie usług wyłączonych. Dokończenie tego konta nie zalicza A/B, retencji 10 min/2 h, pełnego przepływu społecznościowego, przełączenia Release ani gotowości TestFlight.

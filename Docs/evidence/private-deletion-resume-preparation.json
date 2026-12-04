@@ -1,0 +1,44 @@
+{
+  "stage": "R-07-private-deletion-resume-preparation",
+  "atUTC": "2026-12-04T11:39:22.220774+00:00",
+  "sourceHead": "9786ab63e2061eaf7ce65502d979b84c058bbbec",
+  "DebugBuildPassed": true,
+  "existingSigningProfileReused": true,
+  "nestedLibrariesIndividuallyVerified": [
+    "Echoes.debug.dylib",
+    "__preview.dylib"
+  ],
+  "topLevelSignatureVerified": true,
+  "templateActivationEnabled": false,
+  "templateActivationExpired": true,
+  "lifecycleOnlyNoMap": true,
+  "installedOrLaunched": false,
+  "keysReadOrTransferredToCloudflare": false,
+  "hostingActivated": false,
+  "newResources": false,
+  "newAppleKeys": false,
+  "trialAuthorized": false,
+  "scopeSHA256": "4ac3aebce0d8a40a07bd72c7c5ec22082ab9f9154e775c61ff8e6ad81dbeada4",
+  "sourceSHA256": {
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayDeletionHost.swift": "b1ffbf95c373523085c33ec3a2d52a0b530f616909247cbf04c17cbe066fa86e",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayDeletionController.swift": "1c3806449e826aa21ded75c136ca74928d18698e813c9b2e162a156a456a4a88",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayDeletionHostTests.swift": "77e5e94c37c7b690bc897ad9393345e95cd157cc3af6e1345d3e49f318d16817",
+    "Echo/Views/GatewayAccountDeletionView.swift": "d1bef2830b4ffad9e30b2798ba4471a112d9a2d4409e8b3c919a53f5d3fab180"
+  },
+  "scope": "Existing protected ticket only; one foreground continuation, no new sign-in, Apple sheet, account, job or public content.",
+  "limits": {
+    "maximumWindowSeconds": 1200,
+    "latestActivationSeconds": 300,
+    "closureLeadSeconds": 180,
+    "tokenLifetimeSeconds": 1500,
+    "maximumConfigActivationCalls": 12,
+    "keylessChecks": 2,
+    "maximumClosureCalls": 11,
+    "maximumOwnSQLQueries": 4,
+    "maximumAppPrivateSteps": 8,
+    "maximumAppStatusPolls": 12,
+    "appPollWaitSeconds": 10
+  },
+  "privateAccountStillPending": true,
+  "protectedUserProjectUnchanged": true
+}

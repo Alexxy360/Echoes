@@ -609,3 +609,6 @@ CI czeka na unit przed UI i uruchamia po jednej grupie ARM. Zakres106metod, grup
 Host po potwierdzeniu sam kontynuuje do 8 stron prywatnego cleanera i po własnym ACK do 12 odczytów statusu co 10 s; zachowuje bilet/kursor, bariery tożsamości i przerwania. Błędy zatrzymują pracę bez automatycznych ponowień mutacji; samo otwarcie widoku nie usuwa danych. 867 testów raportowanych / 865 funkcji poprawnych / 2 sprzętowe skipy, 27 hosta (8 nowych), dwa standardowe UI i Release poprawne, format 4 plików. [Dowody i granice](evidence/deletion-automatic-continuation-verification.json).
 
 Następnie: przygotować świeże krótkie wznowienie wyłącznie bieżącego zachowanego biletu, bez nowego konta/logowania, i potwierdzić prywatny etap oraz końcowy stan serwera. Konto nie jest dotąd w pełni usunięte. CI153 wcześniejszego d75 nadal obserwowany bez anulowania; nowe lokalne wyniki nie zastępują pełnego zdalnego CI ani R-05/R-06/R-07/R-09/R-10.
+
+
+R-07-private-resume-prep: gotowy [zakres dokończenia bieżącego biletu](ZAKRES_DOKONCZENIA_PRYWATNEGO_USUWANIA.md), bez ponownego SIWA lub nowego konta. Nieaktywny podpisany Debug z 9786ab6, oba nested signatures sprawdzone; brak instalacji/aktywacji/transferu. Przed próbą potrzebna dostępność użytkownika i jedna konkretna zgoda; stare okna nie obowiązują. [Przygotowanie](evidence/private-deletion-resume-preparation.json).
