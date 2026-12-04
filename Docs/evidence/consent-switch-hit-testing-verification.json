@@ -1,0 +1,146 @@
+{
+  "baseCommit": "a20dd6d500e3d5949387d80fe78db8b6e301e4ca",
+  "verifiedSourceHashes": {
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayDeletionHost.swift": "04248d0cc941b0e9ff3d2bfd006f83a3eaa1bb24cc2399a2da27634ba040c481",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayDeletionHostTests.swift": "014a8a7b827b01f1c45cfa911c954fe5684698ca16e5ad2d4b9a72a432bd3af8",
+    "EchoesUITests/GatewayAvatarEditorUITests.swift": "d674b249076dd511afab541c1b5d749d63b62ca4f5ede3c74bf480688340a495",
+    ".github/workflows/checks.yml": "867c184471340a219e5d59acfa7bda0f49d912aab99a396d8b0c4e2cc267791f"
+  },
+  "allFinalSourcesUnchanged": true,
+  "protectedProjectUnchanged": true,
+  "protectedProjectSHA256": "740d486097d43f074f0e44b40d51eab2268224fabc95969536e9bed7c6248e66",
+  "UI": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "expectedFailures": 0,
+    "retries": 0,
+    "cases": [
+      [
+        "GatewayAvatarEditorUITests",
+        "testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+        "passed",
+        "25.106"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testExpiredSelectionRemainsRecoverableAtLargestAccessibilityTextSize",
+        "passed",
+        "136.926"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize",
+        "passed",
+        "148.533"
+      ]
+    ],
+    "sameFinalSourceMapSHA256": "bf4f9ea311ec7263be1a2e10b2bf6fe53e7d86a305948f494e3c3cd8149a9fa6",
+    "methodLimitSeconds": 180,
+    "manualLargestFontWork": false
+  },
+  "Release": {
+    "passed": true,
+    "unsigned": true,
+    "seconds": 13.395,
+    "logSHA256": "0ba9f0f30ba480af36c4a8a593e4e6e6d86e97717eff99abe52bbb9d256f66bc"
+  },
+  "deletionHost": {
+    "passed": 19,
+    "failed": 0,
+    "newScenario": "An older completed receipt and a new unfinished account deletion remain correctly ordered after reactivation."
+  },
+  "controlEvidence": {
+    "scope": "One existing normal-size synthetic UI test; not a new account or cloud test.",
+    "nativeTapRecordedPoint": {
+      "x": 201.0,
+      "y": 632.5
+    },
+    "AXFrame": {
+      "x": 16.0,
+      "y": 596.3333333333334,
+      "width": 370.0,
+      "height": 72.33333333333337
+    },
+    "normalSizeScreenshotSHA256": "d532cdb0e6580fdae407639098abef25e2cf99cf7308d3319f6b9acebcee0cb8",
+    "observation": "Native tap hit label centre. Screenshot places the visible switch at the trailing edge. Final single tap uses that edge; real value must change 0 to1 before submit.",
+    "inferredThumbSizeOrDragRemoved": true,
+    "nativeProductToggleOrConsentPolicyChanged": false
+  },
+  "priorFailedExperiments": [
+    {
+      "stage": "splitLabelDidNotNarrowAXFrame",
+      "phases": [
+        {
+          "name": "release",
+          "exitCode": 0,
+          "timedOut": false,
+          "seconds": 35.268,
+          "logSHA256": "c7df4d5badf74b4793594b4f64ee0c2db1558b842e0740937332e92f57c6e88a"
+        },
+        {
+          "name": "ui",
+          "exitCode": 65,
+          "timedOut": false,
+          "seconds": 126.573,
+          "logSHA256": "1ec3ddb277b6d0e7c6a8d745d9f293a67861a98fe55385c7aa53fce691123db0"
+        }
+      ],
+      "sourceMapSHA256": "4fa63404683e4fe865e119c1c416c521101a7c97c49d083d013a6191d5832e17",
+      "discardedProductLayoutChanges": true
+    },
+    {
+      "stage": "explicitContainerDidNotNarrowAXFrame",
+      "phases": [
+        {
+          "name": "ui",
+          "exitCode": 65,
+          "timedOut": false,
+          "seconds": 70.538,
+          "logSHA256": "54585e84e03771fbe2ea936928c43dd1001fdc5881efcb5f49616dd49909ee79"
+        }
+      ],
+      "sourceMapSHA256": "3c8227c8e521819ad3600adfe98eb260f63381485d2789499e1e91d97043f511",
+      "discardedProductLayoutChanges": true
+    },
+    {
+      "stage": "nativeCentreTapDidNotChangeValue",
+      "phases": [
+        {
+          "name": "ui",
+          "exitCode": 65,
+          "timedOut": false,
+          "seconds": 48.112,
+          "logSHA256": "bac33c301baa4f0731fea7a92b87919c4d5dfa01b1dcc9ac5579de33ed6bdd9a"
+        }
+      ],
+      "sourceMapSHA256": "343824be1097ec66980aca2e8975e64b7cd4f8672fa945e53324866fbb63e981",
+      "discardedProductLayoutChanges": true
+    }
+  ],
+  "coverage": {
+    "UIClasses": 15,
+    "UIMethods": 106,
+    "batchMethodCounts": [
+      51,
+      55
+    ],
+    "methodsAddedRemovedSkippedOrRetried": false
+  },
+  "CI": {
+    "yamlParsed": true,
+    "driverContractsPassed": 14,
+    "unitBeforeUI": true,
+    "maxConcurrentUIGroups": 1,
+    "batchTimeoutMinutes": 120,
+    "failFast": false,
+    "allIOSChecksRequired": true,
+    "runnerAvailabilityNotGuaranteed": true,
+    "fullNewRemoteRunRequired": true
+  },
+  "servicesActivatedOrPhysicalPhoneChangedInThisLocalVerification": false,
+  "accountSimulatorsTouched": false,
+  "dedicatedSimulatorShutDown": true,
+  "toolchain": "Local Xcode27.1/27A9275, iOS26.4 simulator; CI152 used Xcode26.6/17F113.",
+  "fullSDKSuiteNotRepeatedForPresentationAndTestTargetChanges": true
+}

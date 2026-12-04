@@ -1,6 +1,6 @@
 # Stan próby społecznościowej — 3 grudnia 2026
 
-Próba została zakończona wcześniej, ponieważ użytkownik musiał wyłączyć Maca z baterią 7%. Nie zaliczamy pełnego scenariusza profilu, mapy, czatu, retencji ani usuwania niepustego konta. Baza kodu: `f5ed721`.
+Poranna próba została zakończona wcześniej, ponieważ użytkownik musiał wyłączyć Maca z baterią 7%. Nie zaliczamy pełnego scenariusza profilu, mapy, czatu, retencji ani usuwania niepustego konta. Baza kodu: `f5ed721`.
 
 ## Potwierdzone
 
@@ -38,3 +38,27 @@ Pierwsza próba CI151: backend, testy jednostkowe i Release zaliczone; oba zadan
 - Limit oczekiwania CI na start symulatora wynosi teraz 600 zamiast 300 sekund. Brak automatycznego ponowienia startu, zmiany limitu testów 180 sekund lub pomijania scenariuszy; 14 kontraktów sterownika poprawnych. Nie deklarujemy naprawy dwóch timeoutów największego tekstu.
 
 Następny zewnętrzny etap powinien być krótką diagnostyką i kontrolowanym usunięciem istniejącego własnego konta, po przygotowaniu świeżego konkretnego zakresu i zgody. Nie zaczynać kolejnej długiej retencji przed rozpoznaniem błędu zapisu.
+
+## Wieczorna diagnostyka istniejącego konta — zamknięta
+
+[Dowody](evidence/community-recovery-trial-20261203-result.json). Po świeżej konkretnej zgodzie użyto tej samej usługi/instancji/checkpointu i istniejącego konta, bez nowego logowania, bootstrapu lub kluczy Apple. Stały koniec 20:10 CET, zamknięcie od 20:07. Wykonano 12 wywołań aktywacji, 2 kontrole bez sekretów, 6 ograniczonych zapytań SQL i 2 dokładne odczyty jednego własnego rekordu CloudKit.
+
+- Dotychczasowa sesja wróciła bez SIWA. Użytkownik zapisał nazwę i po ponownym otwarciu ustawień potwierdził odczyt „EchoTest03B”. Przyjęto ten ograniczony scenariusz, bez dowodu zimnego restartu ani ustalenia pierwotnej przyczyny porannego błędu.
+- Nie włączano obecności, Muzyki, zdjęć lub wiadomości. Własny dawny rekord obecności już nie zawierał treści; po żądaniu usunięcia potwierdzono minimalną barierę deletion. To nie odbiór terminowej retencji 10 minut/2 godzin.
+- **Bieżące konto nie jest w pełni usunięte.** Końcowy SQL: 1 rekord konta, 0 sesji, 0 zachowanych credentials providera, 0 nieusuniętych rekordów publicznych, 1 minimalna bariera, public_status=deleted, private_ack=0, apple_status=retained-tokens-processed, local_status=blocked i brak completed_at. Bilet „Zapisane usuwanie 2” pozostaje na telefonie. Nie tworzyć nowego żądania ani konta.
+- Starsze zakończone potwierdzenie było wyświetlone nad bieżącym. Deklaracja użytkownika „usunęło” nie została uznana za pełny odbiór po sprzecznym SQL. Poproszono o dokończenie istniejącego żądania; do zamknięcia nie potwierdzono prywatnego etapu. Sterowanie podglądem Device Hub było niedostępne; nie zastosowano innego mechanizmu klikania.
+- Przy pierwszym pakowaniu dwie biblioteki Debug nie miały podpisu mimo udanego top-level deep verify. Podpisano i osobno sprawdzono obie oraz podpis główny; ta sama kompilacja uruchomiła się po ponownej instalacji bez odinstalowania. Przed kolejną instalacją sprawdzać każdy dołączony dylib, a nie tylko cały pakiet.
+
+Niezależny proces zamknął dostęp o **20:07:11 CET**: 11 wywołań, 13 flag 0, 0 aktywnych sekretów, Worker i preview URL wyłączone. Token usunięto przed jego wygaśnięciem; panel pokazał pustą listę. Próba zatrzymania procesu telefonu została odrzucona przez automatyczną kontrolę i nie została wykonana ani ponowiona. Nie deklarujemy zatrzymania aplikacji. Biletu i danych telefonu nie kasowano. Receipts zachowano lokalnie poza Git; kopii historycznych dostawcy nie usuwano. Nie reaktywować tego planu.
+
+## Poprawka kolejności żądań i CI152
+
+GatewayDeletionHost zachowuje niezakończone żądania przed zakończonymi potwierdzeniami, bez usuwania historii i automatycznego rozpoczynania pracy. Nowy test odtwarza stare zakończone konto i nowe bieżące żądanie oraz ponowne otwarcie hosta. Wszystkie 19 testów tego hosta i strict format przeszły. Ta poprawka nie była instalowana na telefonie.
+
+[CI152](evidence/ci-152-terminal-result.json), commit a20dd6d: backend i unsigned Release zaliczone; unit oraz UI1 nie dostały maszyny ARM i nie rozpoczęły testów. UI0 zgłosił trzy błędy w oczekiwaniu na stan zgody=1, w tym jeden przy standardowym tekście. Bez retry. Nie zaliczono całego UI ani nie wyliczano liczby sukcesów z niepełnego zestawienia. [Końcowa poprawka testu](evidence/consent-switch-hit-testing-verification.json) używa jednego tapnięcia w widoczny przełącznik przy prawej krawędzi wiersza. Natywny Toggle i polityka zgody pozostają zachowane; odrzucono eksperymentalne zmiany układu. Wszystkie trzy wskazane scenariusze przeszły na tej samej wersji źródeł (1 standardowy + 2 istniejące automatyczne), bez retry/skip, a końcowy unsigned Release przeszedł. To nie odbiór całego zdalnego UI.
+
+## R-10 — 4 grudnia, stabilizacja testów i kolejki ARM
+
+Zapis zdarzenia i zrzut standardowego testu pokazały, że natywne tapnięcie trafiało w środek etykiety, a nie widoczny switch. Wcześniejsze rozdzielenie etykiety i kontener dostępności nadal dawały ramkę370pt i oblały dodatkową diagnostyczną asercję przed tapnięciem; wycofano te zmiany produktu. Natywne tapnięcie środka oblało rzeczywiste value=1. Końcowy helper kieruje pojedynczy tap w trailing control, nie wylicza rozmiaru kciuka z UIKit ani nie wykonuje drag. Zachowano label/enabled, początkowe value0, końcowe value1, brak automatycznej publikacji i nową zgodę po ponownym wyborze. [Pełny lokalny wynik i nieudane warianty](evidence/consent-switch-hit-testing-verification.json).
+
+Workflow uruchamia UI po zaliczeniu unit oraz po jednej grupie naraz. Zachowano106metod/15klas, grupy51/55, fail-fast=false,120min/grupę i180s/metodę. Jeśli unit nie przejdzie, UI nie startuje, a agregat pozostaje niezaliczony. To zmniejsza jednoczesne zapotrzebowanie na ARM po dwóch rzeczywistych nieudanych pozyskaniach hostów; nie gwarantuje dostępności dostawcy. YAML i14kontraktów poprawne; potrzebny pełny nowy CI.

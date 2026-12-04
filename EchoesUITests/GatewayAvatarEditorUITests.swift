@@ -178,19 +178,15 @@ import XCTest
         XCTAssertFalse(control.label.isEmpty)
         XCTAssertTrue(control.isEnabled)
         XCTAssertEqual(control.value as? String, "0")
-        // Form exposes the complete label row as the switch's AX frame. Slide the
-        // off thumb across the native control, rather than tapping the label/track.
-        let controlWidth = min(control.frame.width, UISwitch().intrinsicContentSize.width)
-        XCTAssertGreaterThan(controlWidth, 0)
-        let inset: CGFloat = control.frame.width > controlWidth + 32 ? 16 : 0
-        // Freeze both endpoints from the same visible hierarchy. Element-relative coordinates
-        // otherwise resolve the whole AX row repeatedly while XCTest synthesizes the drag.
+        // Form's accessibility frame includes the label. A native tap hits its centre,
+        // so tap the trailing control without inferring thumb size or synthesising a drag.
+        XCTAssertGreaterThan(control.frame.width, 0)
         let origin = app.coordinate(withNormalizedOffset: .zero)
-        let start = origin.withOffset(
-            .init(dx: control.frame.maxX - inset - controlWidth * 0.75, dy: control.frame.midY))
-        let end = origin.withOffset(
-            .init(dx: control.frame.maxX - inset - controlWidth * 0.25, dy: control.frame.midY))
-        start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.1)
+        origin.withOffset(
+            .init(
+                dx: control.frame.maxX - min(30, control.frame.width / 2),
+                dy: control.frame.midY)
+        ).tap()
         let accepted = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "value == %@", "1"), object: consent)
         XCTAssertEqual(XCTWaiter.wait(for: [accepted], timeout: 5), .completed, failureState(app))
@@ -228,7 +224,8 @@ import XCTest
         UIFailureContext.describe(
             app, since: launchedAt,
             ids: [
-                "avatar.editor.form", "avatar.editor.consent", "avatar.editor.fixedActions",
+                "avatar.editor.form", "avatar.editor.consent",
+                "avatar.editor.fixedActions",
                 "avatar.editor.status", "avatar.editor.error", "avatar.editor.approvedPreviewUnavailable",
                 "avatar.editor.approvedImage", "avatar.editor.confirmationContent", "avatar.editor.confirm",
                 "avatar.editor.loadApprovedPreview", "avatar.editor.publish",

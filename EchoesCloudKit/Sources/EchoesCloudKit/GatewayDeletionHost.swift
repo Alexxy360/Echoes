@@ -316,7 +316,8 @@ private final class DeletionIdentityObservers: @unchecked Sendable {
             }
         }
         try check(operation)
-        requests = result
+        // Keep unfinished work above historical receipts so an old success cannot look current.
+        requests = result.filter { !$0.completed } + result.filter { $0.completed }
         bindings = mapping
     }
     private func controller(_ binding: GatewayIdentityBinding) -> GatewayDeletionController {

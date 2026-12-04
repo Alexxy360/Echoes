@@ -1,0 +1,275 @@
+{
+  "runID": 47169208668,
+  "headSHA": "a20dd6d500e3d5949387d80fe78db8b6e301e4ca",
+  "runURL": "https://github.com/Alexxy360/Echoes/actions/runs/47169208668",
+  "observedAtUTC": "2026-12-03T19:03:40.115910+00:00",
+  "jobs": [
+    {
+      "id": 144477601206,
+      "name": "ios-release",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-03T18:02:21Z",
+      "completed_at": "2026-12-03T18:10:39Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47169208668/job/144477601206",
+      "labels": [
+        "macos-26-intel"
+      ]
+    },
+    {
+      "id": 144477601217,
+      "name": "ios-unit",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "started_at": "2026-12-03T18:02:18Z",
+      "completed_at": "2026-12-03T18:17:19Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47169208668/job/144477601217",
+      "labels": [
+        "macos-26"
+      ]
+    },
+    {
+      "id": 144477601510,
+      "name": "iOS UI batch (0)",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-03T18:12:23Z",
+      "completed_at": "2026-12-03T19:02:53Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47169208668/job/144477601510",
+      "labels": [
+        "macos-26"
+      ]
+    },
+    {
+      "id": 144477601591,
+      "name": "iOS UI batch (1)",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "started_at": "2026-12-03T18:02:18Z",
+      "completed_at": "2026-12-03T18:17:19Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47169208668/job/144477601591",
+      "labels": [
+        "macos-26"
+      ]
+    },
+    {
+      "id": 144477601669,
+      "name": "backend",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-03T18:02:20Z",
+      "completed_at": "2026-12-03T18:04:02Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47169208668/job/144477601669",
+      "labels": [
+        "ubuntu-latest"
+      ]
+    },
+    {
+      "id": 144518631432,
+      "name": "ios",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-03T19:02:56Z",
+      "completed_at": "2026-12-03T19:03:00Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47169208668/job/144518631432",
+      "labels": [
+        "ubuntu-latest"
+      ]
+    }
+  ],
+  "failureAnnotations": {
+    "144477601217": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/a20dd6d500e3d5949387d80fe78db8b6e301e4ca/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/a20dd6d500e3d5949387d80fe78db8b6e301e4ca/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "raw_details": ""
+      }
+    ],
+    "144477601591": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/a20dd6d500e3d5949387d80fe78db8b6e301e4ca/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/a20dd6d500e3d5949387d80fe78db8b6e301e4ca/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "raw_details": ""
+      }
+    ],
+    "144477601510": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/a20dd6d500e3d5949387d80fe78db8b6e301e4ca/.github",
+        "start_line": 13430,
+        "start_column": null,
+        "end_line": 13430,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "Process completed with exit code 1.",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/a20dd6d500e3d5949387d80fe78db8b6e301e4ca/.github",
+        "start_line": 11117,
+        "start_column": null,
+        "end_line": 11117,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "EchoesUITests.GatewayAvatarEditorUITests testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+        "raw_details": ""
+      },
+      {
+        "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/a20dd6d500e3d5949387d80fe78db8b6e301e4ca/EchoesUITests/GatewayAvatarEditorUITests.swift",
+        "start_line": 196,
+        "start_column": null,
+        "end_line": 196,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "-[EchoesUITests.GatewayAvatarEditorUITests testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=48s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 802.0),value:,label:}; avatar.editor.consent={enabled:true,frame:(16.0, 596.3333333333334, 370.0, 72.33333333333337),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status={enabled:true,frame:(16.0, 112.0, 370.0, 52.0),value:,label:Brak opublikowanego zdjęcia.}; avatar.editor.error=absent; avatar.editor.approvedPreviewUnavailable=absent; avatar.editor.approvedImage=absent; avatar.editor.confirmationContent=absent; avatar.editor.confirm=absent; avatar.editor.loadApprovedPreview=absent; avatar.editor.publish=absent; avatar.editor.pendingPublication=absent",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/a20dd6d500e3d5949387d80fe78db8b6e301e4ca/.github",
+        "start_line": 10808,
+        "start_column": null,
+        "end_line": 10808,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "EchoesUITests.GatewayAvatarEditorUITests testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize",
+        "raw_details": ""
+      },
+      {
+        "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/a20dd6d500e3d5949387d80fe78db8b6e301e4ca/EchoesUITests/GatewayAvatarEditorUITests.swift",
+        "start_line": 196,
+        "start_column": null,
+        "end_line": 196,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "-[EchoesUITests.GatewayAvatarEditorUITests testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=75s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 801.9999999999998),value:,label:}; avatar.editor.consent={enabled:true,frame:(16.0, 486.3333333333335, 370.0, 341.33333333333326),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status=absent; avatar.editor.error=absent; avatar.editor.approvedPreviewUnavailable=absent; avatar.editor.approvedImage=absent; avatar.editor.confirmationContent=absent; avatar.editor.confirm=absent; avatar.editor.loadApprovedPreview=absent; avatar.editor.publish=absent; avatar.editor.pendingPublication=absent",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/a20dd6d500e3d5949387d80fe78db8b6e301e4ca/.github",
+        "start_line": 10258,
+        "start_column": null,
+        "end_line": 10258,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "EchoesUITests.GatewayAvatarEditorUITests testExpiredSelectionRemainsRecoverableAtLargestAccessibilityTextSize",
+        "raw_details": ""
+      },
+      {
+        "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/a20dd6d500e3d5949387d80fe78db8b6e301e4ca/EchoesUITests/GatewayAvatarEditorUITests.swift",
+        "start_line": 196,
+        "start_column": null,
+        "end_line": 196,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "-[EchoesUITests.GatewayAvatarEditorUITests testExpiredSelectionRemainsRecoverableAtLargestAccessibilityTextSize] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=60s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 801.9999999999998),value:,label:}; avatar.editor.consent={enabled:true,frame:(16.0, 486.3333333333335, 370.0, 341.33333333333326),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status=absent; avatar.editor.error=absent; avatar.editor.approvedPreviewUnavailable=absent; avatar.editor.approvedImage=absent; avatar.editor.confirmationContent=absent; avatar.editor.confirm=absent; avatar.editor.loadApprovedPreview=absent; avatar.editor.publish=absent; avatar.editor.pendingPublication=absent",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/a20dd6d500e3d5949387d80fe78db8b6e301e4ca/.github",
+        "start_line": 6,
+        "start_column": null,
+        "end_line": 6,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "iOS UI environment",
+        "message": "{\"simulator\": \"iPhone 17 Pro\", \"runtime\": \"com.apple.CoreSimulator.SimRuntime.iOS-26-4\", \"shard\": null, \"batch\": 0}",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/a20dd6d500e3d5949387d80fe78db8b6e301e4ca/.github",
+        "start_line": 14,
+        "start_column": null,
+        "end_line": 14,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "iOS toolchain",
+        "message": "{\"xcode\": \"Xcode 26.6\\nBuild version 17F113\", \"macOS\": \"26.7.2\", \"architecture\": \"arm64\"}",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/a20dd6d500e3d5949387d80fe78db8b6e301e4ca/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "raw_details": ""
+      }
+    ],
+    "144518631432": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/Alexxy360/Echoes/blob/a20dd6d500e3d5949387d80fe78db8b6e301e4ca/.github",
+        "start_line": 9,
+        "start_column": null,
+        "end_line": 9,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "Process completed with exit code 1.",
+        "raw_details": ""
+      }
+    ]
+  },
+  "allUIAccepted": false,
+  "passedUICaseCountNotInferredFromPartialResults": true,
+  "workflowReruns": 0,
+  "knownFailure": "Three avatar editor methods retain consent switch value 0; line196 predicate failure. Two jobs did not acquire a hosted ARM runner.",
+  "toolchainDifference": "CI Xcode26.6/17F113, macOS26.7.2 arm64; local Xcode27.1/27A9275."
+}

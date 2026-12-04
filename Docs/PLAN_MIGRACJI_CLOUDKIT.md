@@ -588,3 +588,17 @@ CI148 zakończony5success/5cancelled/1failure: wszystkie wykonywane zadania mery
 Lokalne poprawki zachowują błąd autoryzacji po wymuszonym powrocie, respektują 5 s odstępu bez blokowania ukrycia/automatycznej publikacji i poprawiają odświeżanie standardowej usługi GPS zgodnie z dokumentacją Apple. Przyczyna samego błędu zapisu profilu nadal niepotwierdzona. Core 30/30, CloudKit 858 raportowanych / 856 pass / 2 sprzętowe skipy, standardowe UI profilu/czatu 3/3, Release i format 9 plików poprawne; [dowody i granice](evidence/community-recovery-local-verification.json). Następny etap: krótka diagnostyka/cleanup istniejącego własnego konta po świeżym gotowym zakresie i zgodzie; długą retencję wykonać dopiero po rozpoznaniu nieudanego zapisu. Nie reaktywować wygasłego okna.
 
 [CI151, obie próby](evidence/ci-151-terminal-result.json) niezaliczone. Oczekiwanie startu systemu zwiększono 300 → 600 s po rzeczywistym timeout przed testami, bez retry lub zmiany 180 s/metodę. 14 kontraktów poprawnych, 106 metod zachowanych. Dwa zdalne timeouty największego tekstu nie są uznane za naprawione; pełny następny CI, A/B, pozostałe bramki i przełączenie Release z Firebase nadal otwarte.
+
+
+### R-07 — 3 grudnia wieczorem, zapis nazwy i częściowe usunięcie
+
+[Zamknięta próba istniejącego konta](STAN_PROBY_2026-12-03.md): nazwa zapisana i potwierdzona po ponownym otwarciu ustawień; bez nowego SIWA/konta/instancji. Publiczna treść, sesje i zachowane credentials wyczyszczone, ale private_ack=0 i konto nadal zablokowane — pełnego usunięcia nie przyjęto. Bilet bieżącego żądania zachowano. Niezależne zamknięcie o20:07:11 CET potwierdziło 13flag0/0aktywnych sekretów/wyłączone trasy, token usunięty. Do kontynuacji potrzebny nowy przygotowany zakres; stare okno wygasło.
+
+Lokalna poprawka pokazuje niezakończone żądania przed historią, 19/19 testów hosta i format poprawne. Nie była częścią kompilacji na telefonie. CI152 terminalny: backend/Release poprawne, unit/UI1 bez hosta ARM, UI0 z trzema błędami przełączenia zgody. R-05/R-06/R-07/R-09/R-10 nadal otwarte. [Dowody próby](evidence/community-recovery-trial-20261203-result.json), [CI152](evidence/ci-152-terminal-result.json).
+
+
+### R-10 — 4 grudnia, switch i sekwencja hostów ARM
+
+[Końcowy lokalny odbiór](evidence/consent-switch-hit-testing-verification.json): 3/3 dotychczasowe scenariusze zgody/wygaśnięcia (1+2 na identycznych źródłach), bez retry/skip; 19/19 hosta usuwania, końcowy unsigned Release i format poprawne. Produkt zachowuje natywny Toggle; helper trafia w rzeczywistą kontrolkę przy prawej krawędzi, bez wymyślania rozmiaru kciuka. Nieudane warianty zachowane w dowodach.
+
+CI czeka na unit przed UI i uruchamia po jednej grupie ARM. Zakres106metod, grupy51/55, fail-fast=false i limity120min/180s zachowane. YAML i14kontraktów poprawne. Cały nowy CI nadal wymagany; zwykły Root/Release pozostają Firebase, a pozostałe bramki niezaliczone.

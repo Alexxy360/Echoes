@@ -76,6 +76,31 @@ import Testing
     }
 }
 
+@Test @MainActor func unfinishedDeletionAppearsBeforeAnOlderCompletedReceipt() async throws {
+    let f = try DeletionHostFixture()
+    f.flow.cleanup.complete = true
+    let old = try await f.start()
+    await f.host.continueDeletion(journalID: old.journalID)
+    #expect(f.host.progress?.completed == true)
+
+    let nextAccountID = UUID().uuidString.lowercased()
+    f.flow.api.accountID = nextAccountID
+    f.flow.api.activeTicket = nil
+    f.flow.api.serverAck = false
+    f.flow.api.serverCompleted = false
+    f.flow.cleanup.complete = false
+    f.setAuthentication(.init(accountID: nextAccountID, binding: f.flow.binding))
+    let current = try await f.start()
+
+    #expect(!current.completed)
+    #expect(f.host.requests.map(\.journalID) == [current.journalID, old.journalID])
+    #expect(f.host.requests.last?.completed == true)
+    let requestCalls = f.flow.api.requestCalls
+    await f.host.activate()
+    #expect(f.host.requests.map(\.journalID) == [current.journalID, old.journalID])
+    #expect(f.flow.api.requestCalls == requestCalls)
+}
+
 @Test @MainActor func completedReceiptRemovalNeedsExplicitConfirmationButNoNewAppleProof()
     async throws
 {

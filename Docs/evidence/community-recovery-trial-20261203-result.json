@@ -1,0 +1,115 @@
+{
+  "recordedAtUTC": "2026-12-03T19:19:36.874533+00:00",
+  "sourceCommitOnPhone": "a20dd6d500e3d5949387d80fe78db8b6e301e4ca",
+  "purpose": "Existing own test account: one private name edit/read, then deletion; not a new account or full community acceptance.",
+  "newInstanceCheckpointAppleKeyOrRole": false,
+  "newAppleLogin": false,
+  "backendPlan": "Workers Free confirmed current before activation",
+  "runtimeWindowUTC": {
+    "start": "2026-12-03T18:30:17Z",
+    "fixedEnd": "2026-12-03T19:10:00Z",
+    "independentClosureScheduled": "2026-12-03T19:07:00Z",
+    "closureConfirmed": "2026-12-03T19:07:11.331Z"
+  },
+  "consent": "Explicit user answer call_d36c3dba32254046b24d2bd511e53113; expired previous scope was not reused.",
+  "maximumAndActualCalls": {
+    "activationConfiguration": [
+      12,
+      12
+    ],
+    "keylessTransport": [
+      2,
+      2
+    ],
+    "closureConfiguration": [
+      11,
+      11
+    ],
+    "SQLReadQueries": [
+      6,
+      6
+    ],
+    "exactOwnCloudKitLookupBatches": [
+      2,
+      2
+    ]
+  },
+  "physicalUI": {
+    "sessionRestoredWithoutNewAppleLogin": true,
+    "userReportedNameWritePassed": true,
+    "userConfirmedReadAfterReopeningSettings": "EchoTest03B",
+    "coldRestartPersistenceTested": false,
+    "originalFailedSaveRootCauseEstablished": false,
+    "presenceMusicMessagesPhotosEnabled": false,
+    "mapReadMayUsePreciseGPSAtGateway": true,
+    "deletionAppleProofConfirmedByUser": true,
+    "oldCompletedReceiptVisibleBeforeCurrentPendingReceipt": true,
+    "currentAccountDeletionAccepted": false,
+    "privateCleanupAcknowledged": false,
+    "phoneStopAttemptRejectedAndNotExecuted": true,
+    "phoneJournalPreserved": true
+  },
+  "finalOwnAccountMetadata": {
+    "accounts": 1,
+    "sessions": 0,
+    "provider_credentials": 0,
+    "non_erased_records": 0,
+    "erased_records": 1,
+    "public_status": "deleted",
+    "private_ack": 0,
+    "apple_status": "retained-tokens-processed",
+    "local_status": "blocked",
+    "tokens_processed": 1,
+    "completed_at": null
+  },
+  "ownPublicRecordVerification": {
+    "count": 1,
+    "kind": "presence",
+    "beforeAlreadyErasedWithMinimalRetentionFence": true,
+    "afterMinimalDeletionFence": true,
+    "rawCoordinatesTextOrCredentialsPersistedInEvidence": false,
+    "timely10MinuteOrTwoHourRetentionAccepted": false
+  },
+  "closedService": {
+    "flagsOff": 13,
+    "activeSecretBindings": 0,
+    "workerURL": false,
+    "previewURL": false,
+    "confirmedAtUTC": "2026-12-03T19:07:11.331Z",
+    "historicalProviderCopiesRemoved": false
+  },
+  "deploymentToken": {
+    "revoked": true,
+    "emptyListObserved": true,
+    "observedAtUTC": "2026-12-03T19:09:04.991Z",
+    "usableWindowUTC": [
+      "2026-12-03T18:30:00Z",
+      "2026-12-03T19:15:00Z"
+    ]
+  },
+  "packagingCorrection": {
+    "firstLaunchEndedBeforeAppUI": true,
+    "twoBundledDevelopmentDylibsInitiallyUnsigned": true,
+    "bothIndividuallySignedVerifiedBeforeSuccessfulInstallAndLaunch": true,
+    "topLevelDeepVerifyAloneWasInsufficient": true,
+    "newSigningProfileOrAppleKey": false
+  },
+  "localPendingBeforeHistoryFix": {
+    "deviceInstalled": false,
+    "hostTestsSelected": 19,
+    "exitCode": 0,
+    "testCountPassed": 19,
+    "testRetries": 0,
+    "sourceHashes": {
+      "EchoesCloudKit/Sources/EchoesCloudKit/GatewayDeletionHost.swift": "04248d0cc941b0e9ff3d2bfd006f83a3eaa1bb24cc2399a2da27634ba040c481",
+      "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayDeletionHostTests.swift": "014a8a7b827b01f1c45cfa911c954fe5684698ca16e5ad2d4b9a72a432bd3af8"
+    },
+    "strictFormatPassed": true
+  },
+  "remaining": [
+    "Current saved deletion 2 needs private SDK cleanup and acknowledgement under a fresh prepared scope; no new login/deletion request.",
+    "Real chat, timely retention, offline/restart, GPS/presence acceptance, ordinary A/B, photos and Release cutover remain open."
+  ],
+  "noChargesProductionFirebaseOrOtherUserDataChanges": true,
+  "neverReactivateThisExpiredPlan": true
+}
