@@ -1,0 +1,128 @@
+{
+  "stage": "R-10-ci153-corrections",
+  "verifiedAtUTC": "2026-12-04T15:16:19.627591+00:00",
+  "sourceBase": "04e17dfc715f713310de24075ebb9335d7cfe8c2",
+  "sourceMapSHA256": "2dd8e8773627ade1b3e7b30360c44e0aea7afc7cf655c77e23bdeb09944bc75b",
+  "sourceFilesChecked": 217,
+  "changedSourceSHA256": {
+    "Echo/Views/AvatarEditorSelectionSection.swift": "95a5ebfd498b6a8b3577bfe279152abb8cecdba375cf642be687f93f081bf182",
+    "Echo/Views/AvatarReviewView.swift": "68e678270f8eecb3d72a2c02ea62400a17cb636573810433569c05e595612c52",
+    "EchoesUITests/GatewayAvatarReportUITests.swift": "394d02cf94ae6c8a2b757b11349638907734fd8c236461e3de2d93756243778e"
+  },
+  "workflowSHA256": "eff7236f07c7068aad10d957b3e45d304d95afd03b4f08d922564a72aec7a770",
+  "changes": {
+    "consent": "Full visible explanation above a short native Toggle row; full accessibility label and selection-bound consent retained.",
+    "reviewLifecycle": "Stable VStack owns task/disappearance while the form is replaced by retirement confirmation.",
+    "materialScroll": "Same first-line target determines direction and distance for the tall expiry notice; existing visibility requirements retained.",
+    "Release": "Job budget35→45min after CI153 logged BUILD SUCCEEDED at2073.6s but hit the job deadline during finalization."
+  },
+  "UI": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "retries": 0,
+    "invocations": [
+      5,
+      1
+    ],
+    "identicalSources": true,
+    "cases": [
+      [
+        "GatewayAvatarEditorUITests",
+        "testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize",
+        "passed",
+        "147.891"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+        "passed",
+        "21.843"
+      ],
+      [
+        "GatewayAvatarReportUITests",
+        "testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting",
+        "passed",
+        "105.175"
+      ],
+      [
+        "GatewayAvatarReviewUITests",
+        "testClosureConfirmationLargestTextAndBackgroundCannotDispatch",
+        "passed",
+        "50.021"
+      ],
+      [
+        "GatewayAvatarReviewUITests",
+        "testLostClosureReplySurvivesProcessRestartAndRecoveryNeverResends",
+        "passed",
+        "37.267"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testConsentAndSubmitAreReachableWithLargestAccessibilityText",
+        "passed",
+        "96.597"
+      ]
+    ],
+    "phases": [
+      {
+        "name": "ui",
+        "exitCode": 0,
+        "seconds": 391.468,
+        "timedOut": false,
+        "logSHA256": "d5f90eadc3d6f6729124695ece2a878dce634e60e58d98e4b73b44355b793aac"
+      },
+      {
+        "name": "release",
+        "exitCode": 0,
+        "seconds": 30.445,
+        "timedOut": false,
+        "logSHA256": "59a6b06ed32118ac9dd164b85340f5767dbada0249eb16ccd8396862938042c8"
+      },
+      {
+        "name": "ui",
+        "exitCode": 0,
+        "seconds": 113.63,
+        "timedOut": false,
+        "logSHA256": "2ec3502ce769b3f3d4296ed905682cd377aa872d475ef8b303d27147fd36af28"
+      }
+    ]
+  },
+  "ReleasePassed": true,
+  "CIContractsPassed": 14,
+  "onlyWorkflowSemanticChange": "ios-release timeout-minutes35→45",
+  "UIInventory": {
+    "methods": 106,
+    "classes": 15,
+    "groups": [
+      51,
+      55
+    ],
+    "removedOrAddedMethods": false,
+    "maxParallel": 1,
+    "needsUnit": true,
+    "jobMinutes": 120,
+    "methodSeconds": 180,
+    "retryAdded": false
+  },
+  "strictFormatFiles": 3,
+  "protectedUserProjectUnchanged": true,
+  "physicalPhoneChanged": false,
+  "servicesActivated": false,
+  "SDKOrBackendRetested": false,
+  "SDKReason": "Neither package nor backend changed since accepted local867 reported/2 hardware skipped/0failed.",
+  "normalScreenshotReviewed": {
+    "artifact": "BCD8D130-5900-4256-B02C-FFE0C32762AC.png",
+    "SHA256": "279c62535504d5a78b5f06e2a23e40981be6647ab6864aba4f9ce4eef2996017",
+    "test": "GatewayAvatarEditorUITests/testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish()",
+    "textSize": "Existing standard scenario; no manual font-setting changes."
+  },
+  "manualLargestFontPass": false,
+  "remoteAcceptance": false,
+  "limitations": [
+    "Local tests are not proof that every remote failure is resolved.",
+    "The retirement lifecycle explanation remains a candidate cause pending remote evidence.",
+    "CI153 process-termination failure was not reproduced by its single local case; not declared fixed.",
+    "A/B, current private cleanup, retention, full device acceptance and Release cutover remain open."
+  ]
+}

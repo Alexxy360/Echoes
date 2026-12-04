@@ -54,7 +54,8 @@ jobs:
   ios-release:
     # Standard Intel runner; Apple Silicon/device acceptance is tracked separately.
     runs-on: macos-26-intel
-    timeout-minutes: 35
+    # CI153 completed its build in 34m34s; allow runner setup and final cleanup too.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - name: Surface Swift and XCTest errors

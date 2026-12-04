@@ -612,3 +612,8 @@ Następnie: przygotować świeże krótkie wznowienie wyłącznie bieżącego za
 
 
 R-07-private-resume-prep: gotowy [zakres dokończenia bieżącego biletu](ZAKRES_DOKONCZENIA_PRYWATNEGO_USUWANIA.md), bez ponownego SIWA lub nowego konta. Nieaktywny podpisany Debug z 9786ab6, oba nested signatures sprawdzone; brak instalacji/aktywacji/transferu. Przed próbą potrzebna dostępność użytkownika i jedna konkretna zgoda; stare okna nie obowiązują. [Przygotowanie](evidence/private-deletion-resume-preparation.json).
+
+
+### R-10 — 4 grudnia, zakończenie CI153 i korekta konkretnych błędów
+
+[CI153](evidence/ci-153-terminal-result.json) niezaliczony: backend/unit poprawne, UI0/UI1/aggregate failure, Release cancelled po35min. Pełny log pokazuje jednak poprawny build2073,6s; budżet tylko Release45min. Krótki natywny wiersz zgody zachowuje pełne objaśnienie/AX; stabilny kontener potwierdzenia i wspólny cel gestu długiego komunikatu przygotowano do zdalnego sprawdzenia. Lokalnie6/6 istniejących UI(5+1 na identycznych źródłach), Release,14kontraktów, AST YAML i format poprawne.106metod/15klas bez zmian; brak ręcznego odbioru największej czcionki, telefonu i aktywacji. [Dowody i granice](evidence/ci-153-corrections-local-verification.json). Następnie jeden spójny push wraz z9786ab6/04e17df i odczyt dokładnego nowego CI; nie wznawiać starego przebiegu ani testu konta bez świeżej zgody.

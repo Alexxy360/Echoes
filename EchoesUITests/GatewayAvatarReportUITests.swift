@@ -147,12 +147,15 @@ import XCTest
                 return id
             }
             guard visible.height > 60 else { break }
-            let up =
-                frame.map {
-                    id == "avatar.report.confirmation.expired"
-                        ? $0.minY > visible.minY : $0.midY > visible.midY
-                } ?? false
-            scroll(app, in: visible, up: up, toward: frame)
+            // Direction and distance must aim at the same part of a tall expiry notice.
+            // Its centre can be far below the viewport even when the first line is above it;
+            // mixing those targets oscillates past the beginning on every gesture.
+            let target = frame.map {
+                id == "avatar.report.confirmation.expired"
+                    ? CGRect(x: $0.minX, y: $0.minY, width: $0.width, height: min(64, $0.height)) : $0
+            }
+            let up = target.map { $0.midY > visible.midY } ?? false
+            scroll(app, in: visible, up: up, toward: target)
         }
         revealFailure("avatar.report.confirmation.material", "Nie widać zdjęcia lub komunikatu wygaśnięcia")
         return nil

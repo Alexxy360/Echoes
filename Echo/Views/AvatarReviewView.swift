@@ -26,7 +26,8 @@ struct AvatarReviewView: View {
         if case .retirement(let value) = confirmation { value } else { nil }
     }
     var body: some View {
-        Group {
+        // Keep lifecycle modifiers on a stable container while the confirmation replaces the form.
+        VStack(spacing: 0) {
             if scenePhase != .active {
                 Text("Echoes").font(.title.bold())
             } else if let intent = retirementIntent {

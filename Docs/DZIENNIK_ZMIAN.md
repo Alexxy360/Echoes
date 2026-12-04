@@ -2035,3 +2035,14 @@ Bez telefonu, aktywacji Cloudflare, transferu sekretów lub zmian danych chmurow
 ## R-07-private-resume-prep — 2026-12-04 — nieaktywny wariant zachowanego biletu
 
 Zbudowano lokalny Debug generic iOS z kodu 9786ab6 i podpisano istniejącym certyfikatem/profilem, weryfikując osobno Echoes.debug.dylib, __preview.dylib oraz cały pakiet. Szablon lifecycle ukrywa mapę, ma enabled=false i wygasły termin; nie instalowano ani nie uruchamiano telefonu. Przygotowano [konkretny zakres](ZAKRES_DOKONCZENIA_PRYWATNEGO_USUWANIA.md): wyłącznie dotychczasowy bilet i jedno wznowienie własnego prywatnego etapu, bez nowego SIWA/Face ID/konta/żądania. Jedno przyszłe okno20min, aktywacja≤5min, closer3min przed końcem, token≤25min; brak świeżej zgody/aktywacji/transferu sekretów. [Dowody](evidence/private-deletion-resume-preparation.json). Pozostałe warunki odbioru niezaliczone.
+
+
+## R-10-ci153-corrections — 2026-12-04 — zgoda, cykl potwierdzenia i budżet Release
+
+CI153/d75 jest terminalny: backend/unit success, obie grupy UI i agregat failure, Release cancelled po35min. Z pełnego logu odczytano BUILD SUCCEEDED/2073,6s przed przerwaniem; nie uznano całego zadania za zaliczone. Zachowano publiczne adnotacje, konkretny gest zgody i pierwszą rozbieżność licznika zamknięć, bez mylenia późniejszego braku ACK z pierwotną przyczyną. [Wynik](evidence/ci-153-terminal-result.json).
+
+Zmiany: .github/workflows/checks.yml daje wyłącznie Release45min na build i zakończenie; AvatarEditorSelectionSection pokazuje pełne objaśnienie nad krótkim natywnym Toggle z pełną etykietą dostępności; AvatarReviewView mocuje cykl życia do stabilnego VStack podczas zmiany formularza na potwierdzenie; helper w GatewayAvatarReportUITests kieruje i wymierza gest do tej samej początkowej części wysokiego komunikatu. Nie zmieniono reguł zgody, autoryzacji, TTL, decyzji, odzyskiwania lub wymagań widoczności. Przyczyna zdalnego braku zamknięcia nadal nie jest dowiedziona, a sam stabilny kontener nie jest deklaracją pełnej naprawy.
+
+Weryfikacja:6/6 istniejących UI na identycznych217źródłach w dwóch rozłącznych wywołaniach5+1,0fail/skip/retry; unsigned Release poprawny;14kontraktów i AST YAML poprawne; strict format3plików. Wszystkie106metod/15klas/51+55 zachowane, nadal120min/grupę/180s/metodę i sekwencjaARM. Nie powtarzano niezmienionego modułu867raportowanych/2sprzętowe skipy ani backendu. Zrzut standardowego testu zgody obejrzany, bez ręcznych testów największej czcionki. [Lokalne dowody](evidence/ci-153-corrections-local-verification.json).
+
+Dedykowany symulator zamknięty; zastany projekt właściciela zachowany. Bez telefonu, usług, nowych sekretów lub ponowienia CI153. Dalszy push obejmuje też dwa przygotowane wcześniej commity9786ab6 i04e17df; czekano na terminalny stan CI153 zamiast go anulować. R-05/R-06/R-07/R-09/R-10 i pełny nowy CI nadal wymagane.

@@ -6,6 +6,8 @@ Lokalna poprawka pokazuje niezakończone żądania przed starymi potwierdzeniami
 
 Aktualizacja lokalna 4 grudnia: [automatyczny przebieg usuwania](evidence/deletion-automatic-continuation-verification.json) usuwa konieczność klikania po każdej stronie. Do 8 kroków prywatnych, następnie najwyżej 12 odczytów statusu co 10 s; błędy/przerwania zachowują bilet i stan pending. Pełny moduł 867 raportowanych / 2 sprzętowe skipy / 0 błędów, 27 hosta, dwa standardowe UI, Release i format poprawne. Nie zainstalowano na telefonie ani nie wznowiono usług. Następna rzeczywista praca: wyłącznie bieżący bilet i prywatny ACK po świeżym przygotowaniu; CI153 d75 nadal oczekuje na pełny wynik.
 
+CI153 jest już [terminalny i niezaliczony](evidence/ci-153-terminal-result.json). Backend/unit przeszły; Release przekroczył35min mimo BUILD SUCCEEDED/2073,6s, UI obie grupy niepoprawne. [Korekta4grudnia](evidence/ci-153-corrections-local-verification.json):6/6 istniejących UI, Release i14kontraktów lokalnie, AST YAML/format poprawne;106metod zachowane. Release otrzyma45min, nie metoda UI. Wyjaśnienie cyklu potwierdzenia pozostaje kandydatem, a problem zakończenia procesu nie został odtworzony; nowy pełny zdalny odbiór wymagany. Brak nowej aktywacji lub dokończenia bieżącego konta.
+
 To główna mapa bieżących dowodów i następnej pracy, uzupełniająca [plan migracji](PLAN_MIGRACJI_CLOUDKIT.md). **Migracja nie jest zakończona.** Zwykły klient i Release nadal korzystają z Firebase. Nie reaktywować zamkniętej lub wygasłej próby bez nowej zgody.
 
 ## Co jest potwierdzone
