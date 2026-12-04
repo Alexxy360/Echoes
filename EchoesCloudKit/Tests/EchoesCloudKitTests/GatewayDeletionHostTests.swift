@@ -42,7 +42,12 @@ import Testing
     let apple = DeletionAppleState(), sheet = DeletionAppleSheet(), center = NotificationCenter()
     var current: GatewayAuthenticatedIdentity?
     let host: GatewayDeletionHost
-    init() throws {
+    init(
+        waitBeforeStatus: @escaping @MainActor () async throws -> Void = {
+            Issue.record("Unexpected automatic status wait in this fixture")
+            throw GatewayFailure.cancelled
+        }
+    ) throws {
         let flow = try DeletionFlowFixture()
         self.flow = flow
         // The callback intentionally reads a separate holder to avoid capturing a partly initialized self.
@@ -59,7 +64,7 @@ import Testing
             makeController: { binding in
                 #expect(binding == flow.binding)
                 return flow.controller()
-            }, isEnabled: { flow.enabled }, notificationCenter: center)
+            }, isEnabled: { flow.enabled }, notificationCenter: center, waitBeforeStatus: waitBeforeStatus)
     }
     private let holder: IdentityHolder
     @MainActor private final class IdentityHolder {
@@ -313,7 +318,7 @@ import Testing
     f.host.ask(.recover(journalID: nil))
     await f.host.confirm(try #require(f.host.confirmation))
     #expect(f.host.progress?.accountID == flowAccountID)
-    #expect(f.flow.fences == 1 && f.flow.api.recoveryCalls == 1 && f.flow.api.requestCalls == 0)
+    #expect(f.flow.fences == 9 && f.flow.api.recoveryCalls == 1 && f.flow.api.requestCalls == 0)
 }
 
 @Test @MainActor func nativeRevocationPausesTheUIButDoesNotDeleteTheTicketOrRequireFreshAppleForItsResume()
@@ -398,4 +403,163 @@ import Testing
     #expect(f.flow.api.requestCalls == 1 && f.sheet.calls == 1)
     f.host.confirmFromUserAction(selected)
     #expect(f.flow.api.requestCalls == 1)
+}
+
+@Test @MainActor func oneConfirmationAutomaticallyCleansEveryPrivatePageAndAcknowledgesOnlyAfterLocalCleanup()
+    async throws
+{
+    let f = try DeletionHostFixture()
+    f.flow.cleanup.onStep = {
+        #expect(f.flow.api.ackCalls == 0 && f.flow.localClears == 0)
+        f.flow.cleanup.complete = f.flow.cleanup.calls == 3
+    }
+    f.flow.api.beforeACK = {
+        #expect(f.flow.cleanup.calls == 3 && f.flow.localClears == 1)
+    }
+    let result = try await f.start()
+    #expect(result.completed && f.host.phase == .ready)
+    #expect(f.flow.cleanup.calls == 3 && (f.flow.cleanup.cursors.first ?? nil) == nil)
+    #expect(f.flow.cleanup.cursors.dropFirst().allSatisfy { $0 != nil })
+    #expect(f.flow.api.ackCalls == 1 && f.sheet.calls == 1 && f.flow.api.requestCalls == 1)
+    #expect(f.host.requests == [result])
+}
+
+@MainActor private final class DeletionStatusWait {
+    var calls = 0
+    var hook: (() throws -> Void)?
+    var pending: CheckedContinuation<Void, Never>?
+    var hold = false
+    func wait() async throws {
+        calls += 1
+        try hook?()
+        if hold { await withCheckedContinuation { pending = $0 } }
+    }
+    func resume() {
+        pending?.resume()
+        pending = nil
+    }
+}
+
+@Test @MainActor func automaticDeletionWaitsForServerDrainWithoutRepeatingAppleOrPrivateCleanup()
+    async throws
+{
+    let wait = DeletionStatusWait()
+    let f = try DeletionHostFixture(waitBeforeStatus: { try await wait.wait() })
+    f.flow.cleanup.complete = true
+    f.flow.api.completesOnACK = false
+    wait.hook = {
+        #expect(f.host.isBusy && f.host.progress?.ownAcknowledgement == true)
+        #expect(f.flow.api.ackCalls == 1 && f.flow.cleanup.calls == 1)
+        if wait.calls == 7 { f.flow.api.serverCompleted = true }
+    }
+    let result = try await f.start()
+    #expect(result.completed && wait.calls == 7)
+    #expect(f.flow.api.requestCalls == 1 && f.flow.api.ackCalls == 1 && f.sheet.calls == 1)
+    #expect(f.flow.localClears == 1 && f.flow.cleanup.calls == 1)
+}
+
+@Test @MainActor func privatePageBudgetPersistsItsCursorAndRequiresAnExplicitResume() async throws {
+    let f = try DeletionHostFixture()
+    let saved = try await f.start()
+    #expect(!saved.completed && f.host.phase == .ready && f.host.errorMessage == nil)
+    #expect(f.flow.cleanup.calls == 8 && f.flow.api.ackCalls == 0)
+    let entry = try #require(try f.flow.storage.journal().requests.first)
+    #expect(entry.cursor != nil && !entry.contentDeleted)
+    await f.host.activate()
+    #expect(f.flow.cleanup.calls == 8)  // Loading tickets never resumes mutations.
+    f.flow.cleanup.complete = true
+    await f.host.continueDeletion(journalID: saved.journalID)
+    #expect(f.flow.cleanup.calls == 9 && (f.flow.cleanup.cursors.last ?? nil) != nil)
+    #expect(f.host.progress?.completed == true && f.flow.api.ackCalls == 1 && f.sheet.calls == 1)
+}
+
+@Test @MainActor func serverPollingBudgetReturnsAnHonestPendingReceiptWithoutRepeatingAnACK() async throws {
+    let wait = DeletionStatusWait()
+    let f = try DeletionHostFixture(waitBeforeStatus: { try await wait.wait() })
+    f.flow.cleanup.complete = true
+    f.flow.api.completesOnACK = false
+    let pending = try await f.start()
+    #expect(wait.calls == 12 && !pending.completed && pending.ownAcknowledgement)
+    #expect(f.host.phase == .ready && f.host.errorMessage == nil)
+    #expect(f.flow.api.ackCalls == 1 && f.flow.cleanup.calls == 1)
+    let statusCalls = f.flow.api.statusCalls
+    await f.host.activate()
+    #expect(f.flow.api.statusCalls == statusCalls && wait.calls == 12)
+    f.flow.api.serverCompleted = true
+    await f.host.poll(journalID: pending.journalID)
+    #expect(f.host.progress?.completed == true && f.flow.api.ackCalls == 1)
+}
+
+@Test @MainActor func unknownAcknowledgementStopsAutomaticWorkAndKeepsTheDurablePrivateCheckpoint()
+    async throws
+{
+    let f = try DeletionHostFixture()
+    f.flow.cleanup.complete = true
+    f.flow.api.loseACK = true
+    await f.host.activate()
+    f.host.ask(.deleteAccount)
+    await f.host.confirm(try #require(f.host.confirmation))
+    #expect(f.host.phase == .unavailable && f.host.errorMessage != nil)
+    #expect(f.flow.api.ackCalls == 1 && f.flow.cleanup.calls == 1 && f.flow.localClears == 1)
+    let pending = try #require(f.host.requests.first)
+    #expect(!pending.completed && pending.privateContentDeleted && pending.localDataDeleted)
+    #expect(!pending.ownAcknowledgement)
+    await f.host.activate()
+    #expect(f.flow.api.ackCalls == 1)
+    await f.host.continueDeletion(journalID: pending.journalID)
+    #expect(f.host.progress?.completed == true && f.flow.api.ackCalls == 2)
+    #expect(f.flow.cleanup.calls == 1 && f.flow.localClears == 1 && f.sheet.calls == 1)
+}
+
+@Test @MainActor func backgroundDuringAutomaticWaitCannotPollOrOverwriteAReactivatedHost() async throws {
+    let wait = DeletionStatusWait()
+    wait.hold = true
+    let f = try DeletionHostFixture(waitBeforeStatus: { try await wait.wait() })
+    f.flow.cleanup.complete = true
+    f.flow.api.completesOnACK = false
+    await f.host.activate()
+    f.host.ask(.deleteAccount)
+    let selected = try #require(f.host.confirmation)
+    let work = Task { await f.host.confirm(selected) }
+    for _ in 0..<1000 where wait.pending == nil { await Task.yield() }
+    #expect(wait.pending != nil)
+    let calls = f.flow.api.statusCalls
+    f.host.suspend()
+    await f.host.activate()
+    let restored = f.host.requests
+    #expect(restored.count == 1 && !restored[0].completed)
+    wait.resume()
+    await work.value
+    #expect(f.flow.api.statusCalls == calls && f.host.phase == .ready)
+    #expect(f.host.requests == restored && f.host.progress == nil && f.host.errorMessage == nil)
+}
+
+@Test @MainActor func cloudAccountSwitchDuringAutomaticWaitStopsBeforeTheNextServerRead() async throws {
+    let wait = DeletionStatusWait()
+    let f = try DeletionHostFixture(waitBeforeStatus: { try await wait.wait() })
+    f.flow.cleanup.complete = true
+    f.flow.api.completesOnACK = false
+    var callsAtSwitch = 0
+    wait.hook = {
+        callsAtSwitch = f.flow.api.statusCalls
+        f.flow.owner.name = "owner-B"
+    }
+    await f.host.activate()
+    f.host.ask(.deleteAccount)
+    await f.host.confirm(try #require(f.host.confirmation))
+    #expect(wait.calls == 1 && f.flow.api.statusCalls == callsAtSwitch)
+    #expect(f.host.phase == .unavailable && f.host.requests.isEmpty && f.host.errorMessage != nil)
+    #expect(f.flow.api.ackCalls == 1 && f.flow.cleanup.calls == 1)
+}
+
+@Test @MainActor func stoppingBetweenAutomaticPrivatePagesPreventsEveryFurtherStepAndACK() async throws {
+    let f = try DeletionHostFixture()
+    f.flow.cleanup.onStep = { f.host.stop() }
+    await f.host.activate()
+    f.host.ask(.deleteAccount)
+    await f.host.confirm(try #require(f.host.confirmation))
+    #expect(f.flow.cleanup.calls == 1 && f.flow.api.ackCalls == 0 && f.flow.localClears == 0)
+    #expect(f.host.phase == .suspended && f.host.requests.isEmpty && f.host.progress == nil)
+    let saved = try #require(try f.flow.storage.journal().requests.first)
+    #expect(!saved.contentDeleted && saved.cursor == nil && saved.ticket != nil)
 }

@@ -1,0 +1,129 @@
+{
+  "stage": "R-07-deletion-continuation",
+  "verifiedAtUTC": "2026-12-04T11:34:28.011460+00:00",
+  "sourceBase": "d75eca7d6f5dee65eaf6f3da96cb75305db7f8b9",
+  "change": "One explicit deletion confirmation or continuation advances persisted private pages and then polls the same server job while foregrounded.",
+  "bounds": {
+    "privateStepsPerAction": 8,
+    "serverStatusChecksAfterOwnACK": 12,
+    "defaultStatusWaitSeconds": 10,
+    "automaticMutationRetriesAfterError": 0,
+    "automaticMutationOnActivate": false,
+    "newAppleProofDuringContinuation": false
+  },
+  "sourceSHA256": {
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayDeletionHost.swift": "b1ffbf95c373523085c33ec3a2d52a0b530f616909247cbf04c17cbe066fa86e",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayDeletionController.swift": "1c3806449e826aa21ded75c136ca74928d18698e813c9b2e162a156a456a4a88",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayDeletionHostTests.swift": "77e5e94c37c7b690bc897ad9393345e95cd157cc3af6e1345d3e49f318d16817",
+    "Echo/Views/GatewayAccountDeletionView.swift": "d1bef2830b4ffad9e30b2798ba4471a112d9a2d4409e8b3c919a53f5d3fab180"
+  },
+  "SDK": {
+    "reportedTests": 867,
+    "passedTestFunctions": 865,
+    "hardwareSkipped": [
+      "avatarUploadJournalPhysicalFileProtectionIsComplete",
+      "avatarDiskCachePhysicalFileProtectionIsComplete"
+    ],
+    "failed": 0,
+    "seconds": 32.072,
+    "hostTestsPassed": [
+      "unfinishedDeletionAppearsBeforeAnOlderCompletedReceipt",
+      "completedReceiptRemovalNeedsExplicitConfirmationButNoNewAppleProof",
+      "incompleteOrChangedIdentityCannotConfirmLocalReceiptRemoval",
+      "localReceiptConfirmationDoesNotDiscardAConcurrentlyRotatedRecoveryTicket",
+      "deletionHostRequiresOneUseConfirmationAndPinsTheSignedInAppleAndApplicationAccount",
+      "staleConfirmationCannotEraseANewerConfirmationOrDispatchAfterAuthenticationChanges",
+      "cancelledConfirmationAndBackgroundNeverPresentASheetOrStartADeletion",
+      "freshDeletionRejectsAnotherAppleUserAndRevokedNativeProofBeforeDispatch",
+      "aCloudSwitchDuringTheAppleSheetClearsHintsAndNeverStartsTheDeletion",
+      "returningFromTheHostsOwnSheetDoesNotCancelItButBackgroundFencesItsLateProof",
+      "existingDeletionResumesWithTheTicketAfterAppleRevocationWithoutAnotherNativeSheet",
+      "anUnknownInitialResultLoadsTheProtectedTicketAndPollDoesNotReplayAppleProof",
+      "recoveryUsesItsOwnPurposeAndPreservesASameOwnerStoredJob",
+      "recoveringAMissingTicketBindsTheServerAccountBeforeItFencesLocalAccess",
+      "nativeRevocationPausesTheUIButDoesNotDeleteTheTicketOrRequireFreshAppleForItsResume",
+      "disabledOrCorruptStorageNeverShowsAPretendEmptyAccountOrStartsANativeSheet",
+      "unacceptedInitialRequestCanBeExplicitlyReconfirmedAfterARecoveryReportsNoJob",
+      "aQueuedIdentityNotificationCannotReopenADeletionFeatureAfterItStops",
+      "theUIConfirmationIsReservedSynchronouslyBeforeAutomaticAlertDismissal",
+      "oneConfirmationAutomaticallyCleansEveryPrivatePageAndAcknowledgesOnlyAfterLocalCleanup",
+      "automaticDeletionWaitsForServerDrainWithoutRepeatingAppleOrPrivateCleanup",
+      "privatePageBudgetPersistsItsCursorAndRequiresAnExplicitResume",
+      "serverPollingBudgetReturnsAnHonestPendingReceiptWithoutRepeatingAnACK",
+      "unknownAcknowledgementStopsAutomaticWorkAndKeepsTheDurablePrivateCheckpoint",
+      "backgroundDuringAutomaticWaitCannotPollOrOverwriteAReactivatedHost",
+      "cloudAccountSwitchDuringAutomaticWaitStopsBeforeTheNextServerRead",
+      "stoppingBetweenAutomaticPrivatePagesPreventsEveryFurtherStepAndACK"
+    ],
+    "logSHA256": "158b522375428cd561df5c70ceee23fb533a4b8782b0548e57f71c735b5168d3",
+    "command": [
+      "swift",
+      "test",
+      "--package-path",
+      "EchoesCloudKit",
+      "--skip-build",
+      "--enable-swift-testing"
+    ],
+    "initialBuildOnlyInvocation": "Exited0 but emitted no test execution summary; excluded from acceptance."
+  },
+  "iOS": {
+    "selectedMethods": [
+      "testPendingDeletionNeedsAnExplicitStepAndShowsManualAppleStateSeparately",
+      "testConfirmActionSurvivesAlertDismissalAndReportsThePreviewAuthorizerFailure"
+    ],
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "retries": 0,
+    "cases": [
+      [
+        "GatewayDeletionUITests",
+        "testConfirmActionSurvivesAlertDismissalAndReportsThePreviewAuthorizerFailure",
+        "passed",
+        "9.840"
+      ],
+      [
+        "GatewayDeletionUITests",
+        "testPendingDeletionNeedsAnExplicitStepAndShowsManualAppleStateSeparately",
+        "passed",
+        "9.234"
+      ]
+    ],
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-4",
+    "device": "iPhone 17 Pro Simulator",
+    "sourceFilesChecked": 217,
+    "sourceMapSHA256": "af0e4f6edac696898dcf32254c0c89b8a85ddba3a894e2d988e4e4b2ce0cc0a7",
+    "phases": [
+      {
+        "name": "ui",
+        "exitCode": 0,
+        "seconds": 52.107,
+        "timedOut": false,
+        "logSHA256": "8e97948ab0232af39372fa3233ce1a76d1dda59cf58a7590bc126efdb5a7cc28"
+      },
+      {
+        "name": "release",
+        "exitCode": 0,
+        "seconds": 28.352,
+        "timedOut": false,
+        "logSHA256": "57d242bac5d77826ebef47a1a9e90f09b1fbd2efbb91ba9bd4853d1816f1d16a"
+      }
+    ],
+    "dedicatedSimulatorShutdown": true,
+    "textSize": "Only two existing normal-size automated scenarios; no manual font-setting changes or largest-font pass."
+  },
+  "strictFormatFiles": 4,
+  "protectedUserProjectUnchanged": true,
+  "liveServicesActivated": false,
+  "physicalPhoneChanged": false,
+  "liveAccountDeletionAccepted": false,
+  "latestLiveAccountState": "Dec3: public deleted, private_ack0, local blocked, completed_at null; server access closed; protected ticket retained.",
+  "remoteCI": "Run153 for base d75 still pending at preparation; local verification does not imply remote or service acceptance.",
+  "openGates": [
+    "current own private cleanup/ACK",
+    "ordinary A/B",
+    "full social/retention/device acceptance",
+    "Release Firebase cutover",
+    "remote full CI and distribution readiness"
+  ]
+}

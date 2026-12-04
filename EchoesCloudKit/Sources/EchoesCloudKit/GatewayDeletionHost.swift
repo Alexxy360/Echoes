@@ -77,6 +77,7 @@ private final class DeletionIdentityObservers: @unchecked Sendable {
         @MainActor (GatewayIdentityBinding) -> GatewayDeletionController
     @ObservationIgnored private let isEnabled: @MainActor () -> Bool
     @ObservationIgnored private let center: NotificationCenter
+    @ObservationIgnored private let waitBeforeStatus: @MainActor () async throws -> Void
     @ObservationIgnored private var observers: DeletionIdentityObservers?
     @ObservationIgnored private var controllers: [String: GatewayDeletionController] = [:]
     private var bindings: [String: GatewayIdentityBinding] = [:]
@@ -91,7 +92,10 @@ private final class DeletionIdentityObservers: @unchecked Sendable {
         currentAuthentication: @escaping @MainActor () -> GatewayAuthenticatedIdentity?,
         resumeBindings: @escaping @MainActor (String) throws -> [GatewayIdentityBinding],
         makeController: @escaping @MainActor (GatewayIdentityBinding) -> GatewayDeletionController,
-        isEnabled: @escaping @MainActor () -> Bool, notificationCenter: NotificationCenter = .default
+        isEnabled: @escaping @MainActor () -> Bool, notificationCenter: NotificationCenter = .default,
+        waitBeforeStatus: @escaping @MainActor () async throws -> Void = {
+            try await Task.sleep(for: .seconds(10))
+        }
     ) {
         self.api = api
         self.cloudKitAccount = cloudKitAccount
@@ -102,6 +106,7 @@ private final class DeletionIdentityObservers: @unchecked Sendable {
         self.makeController = makeController
         self.isEnabled = isEnabled
         center = notificationCenter
+        self.waitBeforeStatus = waitBeforeStatus
     }
     public func activate() async {
         foreground = true
@@ -255,10 +260,9 @@ private final class DeletionIdentityObservers: @unchecked Sendable {
             case .forgetCompleted:
                 throw GatewayFailure.superseded
             }
+            try await show(result, operation: operation)
+            _ = try await continueAccepted(result, controller: controller, operation: operation)
             try check(operation)
-            try await reloadRequests(operation)
-            try check(operation)
-            progress = result
             phase = .ready
         } catch { await fail(error, operation: operation) }
     }
@@ -267,7 +271,9 @@ private final class DeletionIdentityObservers: @unchecked Sendable {
     public func restartPrivateScan(journalID: String) async { await run(journalID, action: .restart) }
     private enum Step { case poll, advance, restart }
     private func run(_ id: String, action: Step) async {
-        guard foreground, !isBusy, let binding = bindings[id] else { return }
+        guard foreground, !isBusy, let binding = bindings[id],
+            let saved = requests.first(where: { $0.journalID == id })
+        else { return }
         confirmation = nil
         progress = nil
         errorMessage = nil
@@ -281,15 +287,56 @@ private final class DeletionIdentityObservers: @unchecked Sendable {
             let result: GatewayDeletionProgress
             switch action {
             case .poll: result = try await controller.poll(journalID: id)
-            case .advance: result = try await controller.advance(journalID: id)
-            case .restart: result = try await controller.restartPrivateScan(journalID: id)
+            case .advance:
+                result = try await continueAccepted(saved, controller: controller, operation: operation)
+            case .restart:
+                let restarted = try await controller.restartPrivateScan(journalID: id)
+                try await show(restarted, operation: operation)
+                result = try await continueAccepted(restarted, controller: controller, operation: operation)
             }
-            try check(operation)
-            try await reloadRequests(operation)
-            try check(operation)
-            progress = result
+            try await show(result, operation: operation)
             phase = .ready
         } catch { await fail(error, operation: operation) }
+    }
+    /// One confirmed foreground workflow, bounded independently of data size or server progress.
+    /// Each controller step persists its cursor and reauthorizes before irreversible private work.
+    /// Errors never trigger an automatic mutation retry; activate only restores the saved ticket.
+    private func continueAccepted(
+        _ initial: GatewayDeletionProgress, controller: GatewayDeletionController, operation: UUID
+    ) async throws -> GatewayDeletionProgress {
+        var result = initial
+        for _ in 0..<8 {
+            try check(operation)
+            guard !result.completed, !result.needsFreshProof, let status = result.status,
+                !status.attentionRequired
+            else { return result }
+            if result.privateContentDeleted && result.localDataDeleted && result.ownAcknowledgement {
+                break
+            }
+            await Task.yield()
+            try check(operation)
+            result = try await controller.advance(journalID: result.journalID)
+            try await show(result, operation: operation)
+        }
+        guard !result.completed, result.privateContentDeleted, result.localDataDeleted,
+            result.ownAcknowledgement, result.status?.attentionRequired == false
+        else { return result }
+        // The server intentionally drains in-flight operations for at least 60 seconds.
+        // Poll at most twelve times, ten seconds apart; no new Apple proof or cleanup replay.
+        for _ in 0..<12 {
+            try await waitBeforeStatus()
+            try check(operation)
+            result = try await controller.poll(journalID: result.journalID)
+            try await show(result, operation: operation)
+            if result.completed || result.status?.attentionRequired == true { return result }
+        }
+        return result
+    }
+    private func show(_ result: GatewayDeletionProgress, operation: UUID) async throws {
+        try check(operation)
+        try await reloadRequests(operation)
+        try check(operation)
+        progress = result
     }
     private func reloadRequests(_ operation: UUID) async throws {
         try check(operation)

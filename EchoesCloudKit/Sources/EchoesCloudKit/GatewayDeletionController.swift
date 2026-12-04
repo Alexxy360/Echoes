@@ -213,7 +213,7 @@ import Observation
             return try self.publish(journalID)
         }
     }
-    /// At most ONE private page. The host schedules further explicit steps while foregrounded.
+    /// At most ONE private page. The host bounds and schedules subsequent steps while foregrounded.
     /// Persisted content/local checkpoints survive failures; ACK is sent only after both succeed.
     public func advance(journalID: String) async throws -> GatewayDeletionProgress {
         try await work { operation in

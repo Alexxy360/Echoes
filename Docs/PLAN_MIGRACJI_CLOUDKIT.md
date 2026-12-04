@@ -602,3 +602,10 @@ Lokalna poprawka pokazuje niezakończone żądania przed historią, 19/19 testó
 [Końcowy lokalny odbiór](evidence/consent-switch-hit-testing-verification.json): 3/3 dotychczasowe scenariusze zgody/wygaśnięcia (1+2 na identycznych źródłach), bez retry/skip; 19/19 hosta usuwania, końcowy unsigned Release i format poprawne. Produkt zachowuje natywny Toggle; helper trafia w rzeczywistą kontrolkę przy prawej krawędzi, bez wymyślania rozmiaru kciuka. Nieudane warianty zachowane w dowodach.
 
 CI czeka na unit przed UI i uruchamia po jednej grupie ARM. Zakres106metod, grupy51/55, fail-fast=false i limity120min/180s zachowane. YAML i14kontraktów poprawne. Cały nowy CI nadal wymagany; zwykły Root/Release pozostają Firebase, a pozostałe bramki niezaliczone.
+
+
+### R-07 — 4 grudnia, automatyczny przebieg zatwierdzonego usuwania
+
+Host po potwierdzeniu sam kontynuuje do 8 stron prywatnego cleanera i po własnym ACK do 12 odczytów statusu co 10 s; zachowuje bilet/kursor, bariery tożsamości i przerwania. Błędy zatrzymują pracę bez automatycznych ponowień mutacji; samo otwarcie widoku nie usuwa danych. 867 testów raportowanych / 865 funkcji poprawnych / 2 sprzętowe skipy, 27 hosta (8 nowych), dwa standardowe UI i Release poprawne, format 4 plików. [Dowody i granice](evidence/deletion-automatic-continuation-verification.json).
+
+Następnie: przygotować świeże krótkie wznowienie wyłącznie bieżącego zachowanego biletu, bez nowego konta/logowania, i potwierdzić prywatny etap oraz końcowy stan serwera. Konto nie jest dotąd w pełni usunięte. CI153 wcześniejszego d75 nadal obserwowany bez anulowania; nowe lokalne wyniki nie zastępują pełnego zdalnego CI ani R-05/R-06/R-07/R-09/R-10.

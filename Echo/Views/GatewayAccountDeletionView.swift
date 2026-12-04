@@ -17,7 +17,7 @@
                 }
                 Section {
                     Text(
-                        "Usuwanie dotyczy konta Echoes. Prywatne dane dokończysz na urządzeniu z właściwym kontem iCloud."
+                        "Usuwanie dotyczy konta Echoes. Po potwierdzeniu pozostaw ten ekran otwarty. Kolejne etapy wykonają się automatycznie; przerwane usuwanie możesz wznowić na urządzeniu z właściwym kontem iCloud."
                     )
                     .font(.callout)
 
@@ -26,7 +26,10 @@
                 if host.isBusy {
                     Section {
                         ProgressView(
-                            host.phase == .authorizing ? "Potwierdzanie tożsamości…" : "Sprawdzanie etapu…")
+                            host.phase == .authorizing
+                                ? "Potwierdzanie tożsamości…"
+                                : host.progress?.ownAcknowledgement == true
+                                    ? "Oczekiwanie na potwierdzenie serwera…" : "Usuwanie danych…")
                     }
                 }
                 if let error = host.errorMessage {

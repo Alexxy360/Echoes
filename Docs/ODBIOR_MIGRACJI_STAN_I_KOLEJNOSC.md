@@ -4,6 +4,8 @@ Aktualizacja 3 grudnia wieczorem: [krótka próba istniejącego konta](STAN_PROB
 
 Lokalna poprawka pokazuje niezakończone żądania przed starymi potwierdzeniami; 19/19 testów hosta poprawne, bez instalacji tej zmiany na telefonie. [CI152](evidence/ci-152-terminal-result.json) nadal niezaliczony: backend/Release poprawne; unit/UI1 nie dostały maszyny; UI0 trzy błędy przełączenia zgody. [Poprawka celu tapnięcia](evidence/consent-switch-hit-testing-verification.json) zalicza lokalnie3/3 odpowiednie UI oraz końcowy Release; YAML/14kontraktów poprawne. UI czeka teraz na unit i uruchamia jedną grupę ARM naraz. Pełny nowy CI nadal wymagany. Pełny R-07 oraz R-05/R-06/R-09/R-10 pozostają otwarte.
 
+Aktualizacja lokalna 4 grudnia: [automatyczny przebieg usuwania](evidence/deletion-automatic-continuation-verification.json) usuwa konieczność klikania po każdej stronie. Do 8 kroków prywatnych, następnie najwyżej 12 odczytów statusu co 10 s; błędy/przerwania zachowują bilet i stan pending. Pełny moduł 867 raportowanych / 2 sprzętowe skipy / 0 błędów, 27 hosta, dwa standardowe UI, Release i format poprawne. Nie zainstalowano na telefonie ani nie wznowiono usług. Następna rzeczywista praca: wyłącznie bieżący bilet i prywatny ACK po świeżym przygotowaniu; CI153 d75 nadal oczekuje na pełny wynik.
+
 To główna mapa bieżących dowodów i następnej pracy, uzupełniająca [plan migracji](PLAN_MIGRACJI_CLOUDKIT.md). **Migracja nie jest zakończona.** Zwykły klient i Release nadal korzystają z Firebase. Nie reaktywować zamkniętej lub wygasłej próby bez nowej zgody.
 
 ## Co jest potwierdzone
