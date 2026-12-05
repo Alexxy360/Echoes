@@ -1,0 +1,206 @@
+{
+  "baseCommit": "5789f8cf6d4a85cd20a5402734dae3dc0767cd65",
+  "observedAtUTC": "2026-12-05T15:54:57.793911+00:00",
+  "sourceFilesChecked": 217,
+  "sourceMapSHA256": "473c539e93445019fc2b07f575c0a3983dc3085c207b31cc97dbf26e2f69ef97",
+  "changedSourceSHA256": {
+    "Echo/Views/AvatarEditorSelectionSection.swift": "2876d628f41ccda2e8501a2d890c5ff55b42d535b7710054a4215043c4217aed",
+    "EchoesUITests/GatewayAvatarEditorUITests.swift": "7316b92c735d3372dcf041abf72d277bc22af63c279d139c5f1e45813fea7ac3"
+  },
+  "workflowSHA256": "d9bd9d374136b4c6000ec0f7763130ba8834450e83702bcf267f2a6aa5f3330d",
+  "workflowUnchanged": true,
+  "UI": {
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "expectedFailures": 0,
+    "retries": 0,
+    "class": "GatewayAvatarEditorUITests",
+    "cases": [
+      [
+        "GatewayAvatarEditorUITests",
+        "testApprovedImageExpiresInConfirmationAndRequiresNewExplicitPreview",
+        "passed",
+        "66.431"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation",
+        "passed",
+        "52.154"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testBackgroundDropsApprovedPreviewAndReopenRequiresNewFetchAndDisplay",
+        "passed",
+        "24.908"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testBackgroundDropsUnsentPreviewAndClosesItsDomain",
+        "passed",
+        "23.178"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testClosingDraftDropsItsPreviewAndConsentOnReopen",
+        "passed",
+        "25.414"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testConsentAndSubmitAreReachableWithLargestAccessibilityText",
+        "passed",
+        "87.519"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testExistingApprovedPhotoNeedsCurrentPreviewAndSeparateConfirmationWithoutUpload",
+        "passed",
+        "39.361"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testExistingApprovedPublicationConfirmationSupportsLargestAccessibilityText",
+        "passed",
+        "107.970"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testExistingPendingPhotoCannotPreviewOrPublishWithoutUploadJournal",
+        "passed",
+        "12.270"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testExpiredSelectionCanBeForgottenWithoutRetransmissionAndAllowsANewChoice",
+        "passed",
+        "42.850"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testExpiredSelectionRemainsRecoverableAtLargestAccessibilityTextSize",
+        "passed",
+        "132.134"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testLostPublicationReplyKeepsMetadataAndRecoversWithoutBlindPublishOrDiscard",
+        "passed",
+        "43.551"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testLostReplyIsRecoveredAfterReopeningEditorWithoutRechoosingPhoto",
+        "passed",
+        "26.452"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize",
+        "passed",
+        "144.945"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testPublishedOwnPhotoReloadsWithoutLocationOrAnUnsentDraft",
+        "passed",
+        "47.124"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+        "passed",
+        "21.022"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testSystemPhotoPickerCanBeCancelledWithoutUploadingOrClosingTheEditor",
+        "passed",
+        "16.494"
+      ]
+    ],
+    "xcresultSummary": {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "D59288F1-12CF-425F-9C55-8589CC815C95",
+            "deviceName": "Echoes CI iOS26.4 reproduction",
+            "modelName": "iPhone 17 Pro",
+            "osBuildNumber": "23E244",
+            "osVersion": "26.4",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 17,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "Echoes · Built with macOS 27.0.1",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1796485984.252,
+      "passedTests": 17,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1796485049.889,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - Echoes",
+      "topInsights": [],
+      "totalTestCount": 17
+    }
+  },
+  "ReleasePassed": true,
+  "phases": [
+    {
+      "name": "ui",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 944.187,
+      "logPath": "/private/tmp/echoes-ci155-editor-cbwi0djc/ui.log",
+      "logSHA256": "cd9709334171f66cdd6e7c90731f3415aaef5104e811ba8e8a4eb43c1cda21f8"
+    },
+    {
+      "name": "release",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 12.306,
+      "logPath": "/private/tmp/echoes-ci155-editor-cbwi0djc/release.log",
+      "logSHA256": "54f509d09666665cd2c0cfe1251cf57d2bd63f816792b3d9cbabf4a7086d62d3"
+    }
+  ],
+  "UIInventory": {
+    "methods": 106,
+    "classes": 15,
+    "groups": [
+      51,
+      55
+    ],
+    "methodNamesUnchanged": true
+  },
+  "strictFormatPassed": true,
+  "sourcesUnchangedDuringVerification": true,
+  "protectedProjectPreserved": true,
+  "dedicatedSimulatorShutdown": true,
+  "standardScreenshot": {
+    "test": "testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+    "filename": "148F3684-80AB-476D-B8A2-66200FE20435.png",
+    "SHA256": "fb23fe281ea7772e25c4b28a13b6ce368e4a7a7d06223adaa41de04e88fabd3c",
+    "visuallyInspected": true,
+    "manualLargestFontPass": false,
+    "imageNotCommitted": true
+  },
+  "unchangedModulesNotRepeated": "No Swift package or backend changes; their exact CI155 jobs passed. This UI correction was verified with the entire affected existing editor class and Release.",
+  "remoteAcceptance": false,
+  "phoneOrServicesChanged": false,
+  "timeoutRootCauseProven": false,
+  "remainingAcceptance": "New full CI, current own private deletion, ordinaryA/B, hosted retention/runtime, client cutover and controlled distribution remain open."
+}

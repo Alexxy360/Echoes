@@ -62,10 +62,12 @@ import XCTest
             if frames[node.identifier] == nil, !node.identifier.isEmpty, !node.frame.isEmpty {
                 frames[node.identifier] = node.frame
             }
-            if navigationBottom == nil, node.elementType == .navigationBar,
+            if node.elementType == .navigationBar,
                 node.frame.height > 0, node.frame.intersects(root.frame)
             {
-                navigationBottom = node.frame.maxY
+                // A presented editor can retain the map's navigation bar in the tree.
+                // Keep content below every visible bar, including the foreground sheet.
+                navigationBottom = max(navigationBottom ?? root.frame.minY, node.frame.maxY)
             }
             pending.append(contentsOf: node.children.reversed())
         }
@@ -178,15 +180,9 @@ import XCTest
         XCTAssertFalse(control.label.isEmpty)
         XCTAssertTrue(control.isEnabled)
         XCTAssertEqual(control.value as? String, "0")
-        // Form's accessibility frame includes the label. A native tap hits its centre,
-        // so tap the trailing control without inferring thumb size or synthesising a drag.
         XCTAssertGreaterThan(control.frame.width, 0)
-        let origin = app.coordinate(withNormalizedOffset: .zero)
-        origin.withOffset(
-            .init(
-                dx: control.frame.maxX - min(30, control.frame.width / 2),
-                dy: control.frame.midY)
-        ).tap()
+        // The label is separate, so the identified native switch owns its hit target.
+        consent.tap()
         let accepted = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "value == %@", "1"), object: consent)
         XCTAssertEqual(XCTWaiter.wait(for: [accepted], timeout: 5), .completed, failureState(app))

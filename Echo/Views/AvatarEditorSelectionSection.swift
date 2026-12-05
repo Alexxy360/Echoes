@@ -28,13 +28,17 @@ struct AvatarEditorSelectionSection: View {
                     "Obsługa sprawdzi zdjęcie. Udostępnisz je dopiero przyciskiem „Opublikuj”. Zgodę możesz później wycofać."
                 ).font(.caption)
                 Text("Zgoda dotyczy przesłania i sprawdzenia wybranego zdjęcia.")
-                Toggle(
-                    "Zgoda",
-                    isOn: Binding(
-                        get: { session.consentAccepted }, set: { session.consent($0, for: selection) })
-                )
-                .accessibilityLabel("Zgadzam się na przesłanie i sprawdzenie zdjęcia")
-                .disabled(session.isBusy).accessibilityIdentifier("avatar.editor.consent")
+                HStack {
+                    Text("Zgoda")
+                    Spacer()
+                    Toggle(
+                        "Zgadzam się na przesłanie i sprawdzenie zdjęcia",
+                        isOn: Binding(
+                            get: { session.consentAccepted }, set: { session.consent($0, for: selection) })
+                    )
+                    .labelsHidden().fixedSize()
+                    .disabled(session.isBusy).accessibilityIdentifier("avatar.editor.consent")
+                }
                 Text(
                     "Przesyłamy przygotowaną kopię przez Cloudflare do CloudKit. Usuwamy metadane źródłowe, w tym GPS i informacje o aparacie. Oryginału nie zapisujemy w magazynie aplikacji."
                 ).font(.caption)
