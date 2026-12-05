@@ -6,6 +6,9 @@ struct AvatarEditorSelectionSection: View {
     let session: GatewayAvatarEditorSession
     @Binding var photo: PhotosPickerItem?
     var previewSelection: GatewayAvatarPreparation?
+    #if DEBUG
+        var consentTrace: AvatarConsentTrace?
+    #endif
     var body: some View {
         Section("Wybierz zdjęcie") {
             PhotosPicker(selection: $photo, matching: .images, preferredItemEncoding: .current) {
@@ -34,7 +37,7 @@ struct AvatarEditorSelectionSection: View {
                     Toggle(
                         "Zgadzam się na przesłanie i sprawdzenie zdjęcia",
                         isOn: Binding(
-                            get: { session.consentAccepted }, set: { session.consent($0, for: selection) })
+                            get: { session.consentAccepted }, set: { consent($0, for: selection) })
                     )
                     .labelsHidden().fixedSize()
                     .disabled(session.isBusy).accessibilityIdentifier("avatar.editor.consent")
@@ -56,9 +59,41 @@ struct AvatarEditorSelectionSection: View {
             }
         }
     }
+    private func consent(_ accepted: Bool, for selection: UUID) {
+        #if DEBUG
+            if previewSelection != nil, let consentTrace {
+                let current = session.isCurrent
+                let busy = session.isBusy
+                let sameSelection = session.selectionID == selection
+                session.consent(accepted, for: selection)
+                consentTrace.record(
+                    requested: accepted, accepted: session.consentAccepted,
+                    current: current, busy: busy, sameSelection: sameSelection)
+                return
+            }
+        #endif
+        session.consent(accepted, for: selection)
+    }
     private func submit() { Task { await session.perform(.submit) } }
     private func preparePreview() {
         guard let previewSelection else { return }
         Task { await session.prepare { try await previewSelection() } }
     }
 }
+
+#if DEBUG
+    // Deliberately not observable: recording an input must not refresh the tested view.
+    // A snapshot is exposed only when the preview's diagnostic button is pressed.
+    @MainActor final class AvatarConsentTrace {
+        private var count = 0
+        private var events: [String] = []
+        var snapshot: String { events.isEmpty ? "e0" : events.joined(separator: "|") }
+        func record(requested: Bool, accepted: Bool, current: Bool, busy: Bool, sameSelection: Bool) {
+            count += 1
+            let event =
+                "e\(count)r\(requested ? 1 : 0)a\(accepted ? 1 : 0)"
+                + "c\(current ? 1 : 0)b\(busy ? 1 : 0)s\(sameSelection ? 1 : 0)"
+            events = Array((events + [event]).suffix(3))
+        }
+    }
+#endif

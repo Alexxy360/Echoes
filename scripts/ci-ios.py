@@ -108,7 +108,10 @@ def run(mode="all", shard=None, root=ROOT, summary_path=None, batch=None):
                               # omit the separate system-wide sysdiagnose collection, which can
                               # block for minutes after every selected test has already finished.
                               "-collect-test-diagnostics", "never",
-                              "-maximum-test-execution-time-allowance", "180"] + selected + ["test"], check=True)
+                              # Ordinary cases keep 180s. Two explicit full AX editor
+                              # journeys request 240s in their XCTest setUp.
+                              "-default-test-execution-time-allowance", "180",
+                              "-maximum-test-execution-time-allowance", "240"] + selected + ["test"], check=True)
 
 
 def main():

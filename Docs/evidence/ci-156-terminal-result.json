@@ -1,0 +1,140 @@
+{
+  "runID": 47539027138,
+  "headSHA": "c75946a1c7e133c7b27c35c42c6cc4735f0a32ae",
+  "workflowObservedAtUTC": "2026-12-05T18:12:43.797260+00:00",
+  "jobsObservedAtUTC": "2026-12-05T18:12:44.403784+00:00",
+  "runNumber": 156,
+  "URL": "https://github.com/Alexxy360/Echoes/actions/runs/47539027138",
+  "status": "completed",
+  "conclusion": "failure",
+  "runAttempt": 1,
+  "allJobsTerminal": true,
+  "allRequiredJobsPassed": false,
+  "jobs": [
+    {
+      "id": 145732859250,
+      "name": "backend",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-05T15:55:54Z",
+      "completed_at": "2026-12-05T15:57:39Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47539027138/job/145732859250",
+      "labels": [
+        "ubuntu-latest"
+      ]
+    },
+    {
+      "id": 145732859418,
+      "name": "ios-release",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-05T15:55:56Z",
+      "completed_at": "2026-12-05T16:04:04Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47539027138/job/145732859418",
+      "labels": [
+        "macos-26-intel"
+      ]
+    },
+    {
+      "id": 145732859491,
+      "name": "ios-unit",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-05T15:55:56Z",
+      "completed_at": "2026-12-05T16:03:32Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47539027138/job/145732859491",
+      "labels": [
+        "macos-26-intel"
+      ]
+    },
+    {
+      "id": 145735151183,
+      "name": "iOS UI batch (1)",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-05T16:57:03Z",
+      "completed_at": "2026-12-05T18:11:01Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47539027138/job/145735151183",
+      "labels": [
+        "macos-26"
+      ]
+    },
+    {
+      "id": 145735151230,
+      "name": "iOS UI batch (0)",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-05T16:03:39Z",
+      "completed_at": "2026-12-05T16:56:58Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47539027138/job/145735151230",
+      "labels": [
+        "macos-26"
+      ]
+    },
+    {
+      "id": 145774095978,
+      "name": "ios",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-05T18:11:03Z",
+      "completed_at": "2026-12-05T18:11:06Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47539027138/job/145774095978",
+      "labels": [
+        "ubuntu-latest"
+      ]
+    }
+  ],
+  "UI0": {
+    "started": 51,
+    "passed": 47,
+    "failed": 4,
+    "consentAssertions": 3,
+    "methodTimeouts": 1,
+    "receipt": "ci-156-ui0-result.json"
+  },
+  "UI1": {
+    "runID": 47539027138,
+    "headSHA": "c75946a1c7e133c7b27c35c42c6cc4735f0a32ae",
+    "jobID": 145735151183,
+    "publicJobURL": "https://github.com/Alexxy360/Echoes/actions/runs/47539027138/job/145735151183",
+    "observedAtUTC": "2026-12-05T18:15:34.635339+00:00",
+    "source": "Authenticated GitHub raw log DOM, no signed URL persisted.",
+    "rawLogCharacters": 3316417,
+    "rawLogLines": 18009,
+    "expectedSHAPresent": true,
+    "startedMethods": 55,
+    "startedUniqueMethods": 55,
+    "passedMethods": 54,
+    "failedMethods": 1,
+    "explicitFailedCaseLines": 0,
+    "timedOutMethods": 1,
+    "passedByClass": {
+      "GatewayAvatarReportJournalStorageUITests": 3,
+      "GatewayAvatarReportReviewJournalStorageUITests": 2,
+      "GatewayAvatarReportReviewUITests": 15,
+      "GatewayAvatarReportUITests": 7,
+      "GatewayAvatarReviewUITests": 12,
+      "GatewayReportJournalStorageUITests": 1,
+      "GatewayReportReviewUITests": 14
+    },
+    "allExpectedMethodsObserved": true,
+    "timeout": {
+      "class": "GatewayAvatarReportUITests",
+      "method": "testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting",
+      "startLine": 11811,
+      "timeoutLine": 12260,
+      "limitSeconds": 180,
+      "lastAction": "Find avatar.report.confirmation.reason StaticText at179.88s",
+      "rootCauseNotProven": true
+    },
+    "lastRestartSummaryNotMistakenForAll55": "Trailing Executed30tests/0failures is only the resumed XCTest process after the timed-out method; it does not erase the timeout.",
+    "noWorkflowRerun": true
+  },
+  "noWorkflowRerun": true,
+  "noPhoneOrCloudServiceActivation": true,
+  "UI": {
+    "total": 106,
+    "passed": 101,
+    "failed": 5
+  }
+}

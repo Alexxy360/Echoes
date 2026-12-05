@@ -1,0 +1,422 @@
+{
+  "baseCommit": "c75946a1c7e133c7b27c35c42c6cc4735f0a32ae",
+  "observedAtUTC": "2026-12-05T18:29:05.241088+00:00",
+  "sourceFilesCheckedPerSegment": 217,
+  "changedSourceSHA256": {
+    "Echo/Views/AvatarEditorSelectionSection.swift": "243ee274745e0ebb2173b3f14acfba6b37834b866c7e6d6b446a87574ef315d0",
+    "Echo/Views/AvatarEditorView.swift": "6cddaa9346381e6014563ff3f6024c181616eaef5cc49d7418fc36dd31403999",
+    "EchoesUITests/GatewayAvatarEditorUITests.swift": "e36c64a333dc8c1b113f212c77a62d85a378592c4a3ecd8e030e668d3b7901e6",
+    "EchoesUITests/GatewayAvatarReportUITests.swift": "7846bb2a6c92c421dccae04b2e5573c5aa24572d186ab8a6a4a4ea58e74d744d"
+  },
+  "driverSHA256": {
+    "scripts/ci-ios.py": "66f92b7efaa5ea61859be88336083b2afb0b2760ca7b55f7c113791945d67388",
+    "scripts/test_ci_ios.py": "4d38746e639ed055fb082044f21fb00f52fa1352c12e93c4faaf08ee93372ac1"
+  },
+  "workflowUnchanged": true,
+  "workflowSHA256": "d9bd9d374136b4c6000ec0f7763130ba8834450e83702bcf267f2a6aa5f3330d",
+  "UI": {
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0,
+    "expectedFailures": 0,
+    "retries": 0,
+    "segments": [
+      {
+        "selectedMethods": {
+          "GatewayAvatarEditorUITests": [
+            "testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+            "testExpiredSelectionCanBeForgottenWithoutRetransmissionAndAllowsANewChoice",
+            "testExpiredSelectionRemainsRecoverableAtLargestAccessibilityTextSize",
+            "testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize",
+            "testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation",
+            "testLostPublicationReplyKeepsMetadataAndRecoversWithoutBlindPublishOrDiscard",
+            "testClosingDraftDropsItsPreviewAndConsentOnReopen",
+            "testLostReplyIsRecoveredAfterReopeningEditorWithoutRechoosingPhoto",
+            "testBackgroundDropsUnsentPreviewAndClosesItsDomain",
+            "testPublishedOwnPhotoReloadsWithoutLocationOrAnUnsentDraft",
+            "testSystemPhotoPickerCanBeCancelledWithoutUploadingOrClosingTheEditor",
+            "testExistingApprovedPhotoNeedsCurrentPreviewAndSeparateConfirmationWithoutUpload",
+            "testExistingPendingPhotoCannotPreviewOrPublishWithoutUploadJournal",
+            "testApprovedImageExpiresInConfirmationAndRequiresNewExplicitPreview",
+            "testExistingApprovedPublicationConfirmationSupportsLargestAccessibilityText",
+            "testBackgroundDropsApprovedPreviewAndReopenRequiresNewFetchAndDisplay",
+            "testConsentAndSubmitAreReachableWithLargestAccessibilityText"
+          ]
+        },
+        "sourceMapSHA256": "49ed380ee68762065d1fbca919ab46e94310f7c7700629174509122b27fe4e2c",
+        "changedSourceSHA256": {
+          "Echo/Views/AvatarEditorSelectionSection.swift": "243ee274745e0ebb2173b3f14acfba6b37834b866c7e6d6b446a87574ef315d0",
+          "Echo/Views/AvatarEditorView.swift": "6cddaa9346381e6014563ff3f6024c181616eaef5cc49d7418fc36dd31403999",
+          "EchoesUITests/GatewayAvatarEditorUITests.swift": "e36c64a333dc8c1b113f212c77a62d85a378592c4a3ecd8e030e668d3b7901e6"
+        },
+        "UI": {
+          "devicesAndConfigurations": [
+            {
+              "device": {
+                "architecture": "arm64",
+                "deviceId": "D59288F1-12CF-425F-9C55-8589CC815C95",
+                "deviceName": "Echoes CI iOS26.4 reproduction",
+                "modelName": "iPhone 17 Pro",
+                "osBuildNumber": "23E244",
+                "osVersion": "26.4",
+                "platform": "iOS Simulator"
+              },
+              "expectedFailures": 0,
+              "failedTests": 0,
+              "passedTests": 17,
+              "skippedTests": 0,
+              "testPlanConfiguration": {
+                "configurationId": "1",
+                "configurationName": "Test Scheme Action"
+              }
+            }
+          ],
+          "environmentDescription": "Echoes · Built with macOS 27.0.1",
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "finishTime": 1796494781.248,
+          "passedTests": 17,
+          "result": "Passed",
+          "runtimeWarnings": [],
+          "skippedTests": 0,
+          "startTime": 1796493860.123,
+          "statistics": [],
+          "testFailures": [],
+          "title": "Test - Echoes",
+          "topInsights": [],
+          "totalTestCount": 17
+        },
+        "cases": [
+          [
+            "GatewayAvatarEditorUITests",
+            "testApprovedImageExpiresInConfirmationAndRequiresNewExplicitPreview",
+            "passed",
+            "63.095"
+          ],
+          [
+            "GatewayAvatarEditorUITests",
+            "testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation",
+            "passed",
+            "51.921"
+          ],
+          [
+            "GatewayAvatarEditorUITests",
+            "testBackgroundDropsApprovedPreviewAndReopenRequiresNewFetchAndDisplay",
+            "passed",
+            "26.275"
+          ],
+          [
+            "GatewayAvatarEditorUITests",
+            "testBackgroundDropsUnsentPreviewAndClosesItsDomain",
+            "passed",
+            "24.162"
+          ],
+          [
+            "GatewayAvatarEditorUITests",
+            "testClosingDraftDropsItsPreviewAndConsentOnReopen",
+            "passed",
+            "27.983"
+          ],
+          [
+            "GatewayAvatarEditorUITests",
+            "testConsentAndSubmitAreReachableWithLargestAccessibilityText",
+            "passed",
+            "93.653"
+          ],
+          [
+            "GatewayAvatarEditorUITests",
+            "testExistingApprovedPhotoNeedsCurrentPreviewAndSeparateConfirmationWithoutUpload",
+            "passed",
+            "37.041"
+          ],
+          [
+            "GatewayAvatarEditorUITests",
+            "testExistingApprovedPublicationConfirmationSupportsLargestAccessibilityText",
+            "passed",
+            "106.195"
+          ],
+          [
+            "GatewayAvatarEditorUITests",
+            "testExistingPendingPhotoCannotPreviewOrPublishWithoutUploadJournal",
+            "passed",
+            "12.423"
+          ],
+          [
+            "GatewayAvatarEditorUITests",
+            "testExpiredSelectionCanBeForgottenWithoutRetransmissionAndAllowsANewChoice",
+            "passed",
+            "45.083"
+          ],
+          [
+            "GatewayAvatarEditorUITests",
+            "testExpiredSelectionRemainsRecoverableAtLargestAccessibilityTextSize",
+            "passed",
+            "118.283"
+          ],
+          [
+            "GatewayAvatarEditorUITests",
+            "testLostPublicationReplyKeepsMetadataAndRecoversWithoutBlindPublishOrDiscard",
+            "passed",
+            "42.388"
+          ],
+          [
+            "GatewayAvatarEditorUITests",
+            "testLostReplyIsRecoveredAfterReopeningEditorWithoutRechoosingPhoto",
+            "passed",
+            "28.298"
+          ],
+          [
+            "GatewayAvatarEditorUITests",
+            "testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize",
+            "passed",
+            "144.776"
+          ],
+          [
+            "GatewayAvatarEditorUITests",
+            "testPublishedOwnPhotoReloadsWithoutLocationOrAnUnsentDraft",
+            "passed",
+            "45.165"
+          ],
+          [
+            "GatewayAvatarEditorUITests",
+            "testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+            "passed",
+            "27.522"
+          ],
+          [
+            "GatewayAvatarEditorUITests",
+            "testSystemPhotoPickerCanBeCancelledWithoutUploadingOrClosingTheEditor",
+            "passed",
+            "16.301"
+          ]
+        ],
+        "executionTimeAllowances": {
+          "defaultSeconds": 180,
+          "maximumSeconds": 240,
+          "actualOrdinary180": 15,
+          "actualExtended240": 2
+        },
+        "phases": [
+          {
+            "name": "ui",
+            "exitCode": 0,
+            "timedOut": false,
+            "seconds": 928.061,
+            "logSHA256": "d7c8de07babf6fbed02e35f8a749047745f94377dd01ee0238c95989bae2dc4b"
+          },
+          {
+            "name": "release",
+            "exitCode": 0,
+            "timedOut": false,
+            "seconds": 12.14,
+            "logSHA256": "eea21127b553c9a8a0be5194043ec19839ae74e441277bfc713590d3f11d6064"
+          }
+        ]
+      },
+      {
+        "selectedMethods": {
+          "GatewayAvatarReportUITests": [
+            "testActualProfilePhotoRequiresReasonAndConfirmationBeforeOneSubmissionAndAck",
+            "testLostSubmissionACKRestartsAndRecoversFromSettingsWithoutNewPhotoOrSecondSubmission",
+            "testLostCancellationACKRestartsAsCancellingAndReadOnlyRecoveryConfirmsSameFence",
+            "testUnknownResultStaysPendingUntilUserExplicitlyConfirmsCancellation",
+            "testExpiredPhotoPreservesReasonAndExplicitFreshReadRequiresNewDisplayBeforeConfirmation",
+            "testExpiredFormFetchesFreshConfirmationAndExpiredConfirmationKeepsReasonAndBack",
+            "testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting",
+            "testBackgroundRemovesPhotoReasonAndConfirmationFromOldDomain"
+          ]
+        },
+        "sourceMapSHA256": "b138d1da111a18e99a3711057d3c2d9ba2ffb46311ea3fb143a5047ae8c04781",
+        "changedSourceSHA256": {
+          "Echo/Views/AvatarEditorSelectionSection.swift": "243ee274745e0ebb2173b3f14acfba6b37834b866c7e6d6b446a87574ef315d0",
+          "Echo/Views/AvatarEditorView.swift": "6cddaa9346381e6014563ff3f6024c181616eaef5cc49d7418fc36dd31403999",
+          "EchoesUITests/GatewayAvatarEditorUITests.swift": "e36c64a333dc8c1b113f212c77a62d85a378592c4a3ecd8e030e668d3b7901e6",
+          "EchoesUITests/GatewayAvatarReportUITests.swift": "7846bb2a6c92c421dccae04b2e5573c5aa24572d186ab8a6a4a4ea58e74d744d"
+        },
+        "UI": {
+          "devicesAndConfigurations": [
+            {
+              "device": {
+                "architecture": "arm64",
+                "deviceId": "D59288F1-12CF-425F-9C55-8589CC815C95",
+                "deviceName": "Echoes CI iOS26.4 reproduction",
+                "modelName": "iPhone 17 Pro",
+                "osBuildNumber": "23E244",
+                "osVersion": "26.4",
+                "platform": "iOS Simulator"
+              },
+              "expectedFailures": 0,
+              "failedTests": 0,
+              "passedTests": 8,
+              "skippedTests": 0,
+              "testPlanConfiguration": {
+                "configurationId": "1",
+                "configurationName": "Test Scheme Action"
+              }
+            }
+          ],
+          "environmentDescription": "Echoes · Built with macOS 27.0.1",
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "finishTime": 1796495315.559,
+          "passedTests": 8,
+          "result": "Passed",
+          "runtimeWarnings": [],
+          "skippedTests": 0,
+          "startTime": 1796494828.227,
+          "statistics": [],
+          "testFailures": [],
+          "title": "Test - Echoes",
+          "topInsights": [],
+          "totalTestCount": 8
+        },
+        "cases": [
+          [
+            "GatewayAvatarReportUITests",
+            "testActualProfilePhotoRequiresReasonAndConfirmationBeforeOneSubmissionAndAck",
+            "passed",
+            "45.626"
+          ],
+          [
+            "GatewayAvatarReportUITests",
+            "testBackgroundRemovesPhotoReasonAndConfirmationFromOldDomain",
+            "passed",
+            "32.583"
+          ],
+          [
+            "GatewayAvatarReportUITests",
+            "testExpiredFormFetchesFreshConfirmationAndExpiredConfirmationKeepsReasonAndBack",
+            "passed",
+            "80.631"
+          ],
+          [
+            "GatewayAvatarReportUITests",
+            "testExpiredPhotoPreservesReasonAndExplicitFreshReadRequiresNewDisplayBeforeConfirmation",
+            "passed",
+            "53.136"
+          ],
+          [
+            "GatewayAvatarReportUITests",
+            "testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting",
+            "passed",
+            "105.256"
+          ],
+          [
+            "GatewayAvatarReportUITests",
+            "testLostCancellationACKRestartsAsCancellingAndReadOnlyRecoveryConfirmsSameFence",
+            "passed",
+            "56.738"
+          ],
+          [
+            "GatewayAvatarReportUITests",
+            "testLostSubmissionACKRestartsAndRecoversFromSettingsWithoutNewPhotoOrSecondSubmission",
+            "passed",
+            "51.671"
+          ],
+          [
+            "GatewayAvatarReportUITests",
+            "testUnknownResultStaysPendingUntilUserExplicitlyConfirmsCancellation",
+            "passed",
+            "49.335"
+          ]
+        ],
+        "executionTimeAllowances": {
+          "defaultSeconds": 180,
+          "maximumSeconds": 240,
+          "actualOrdinary180": 7,
+          "actualExtended240": 1
+        },
+        "phases": [
+          {
+            "name": "ui",
+            "exitCode": 0,
+            "timedOut": false,
+            "seconds": 494.308,
+            "logSHA256": "df17dfadab6358eeb38eda8aabbd561a3f0ee2175e22435dde497bce997e4719"
+          },
+          {
+            "name": "release",
+            "exitCode": 0,
+            "timedOut": false,
+            "seconds": 6.415,
+            "logSHA256": "5f206878da14e527488bac01bb5b4ac0b0910698505e45373df471a6daab3a8d"
+          }
+        ]
+      }
+    ],
+    "executionTimeAllowances": {
+      "defaultSeconds": 180,
+      "maximumSeconds": 240,
+      "actualOrdinary180": 22,
+      "actualExtended240": 3
+    }
+  },
+  "ReleasePassed": true,
+  "sourceDifferenceBetweenSegments": "Only GatewayAvatarReportUITests.swift gains an explicit per-case budget setter after the complete editor run. All application files and the editor tests are byte-identical. Two separate17+8invocations, not one full25case run.",
+  "diagnostic": {
+    "configuration": "DEBUG and synthetic preview only",
+    "store": "Plain non-observable reference owned by root editor; recording does not write observable SwiftUI state.",
+    "boundedEvents": 3,
+    "fields": {
+      "e": "event count",
+      "r": "requested consent",
+      "a": "accepted after original guarded model call",
+      "c": "current session before call",
+      "b": "busy before call",
+      "s": "selection ID matches before call"
+    },
+    "containsUUIDOrUserData": false,
+    "failureInspection": "Original outcome, hierarchy and screenshot are captured before opening alert; failure result remains immutable. No retry.",
+    "standardJourneyInspection": "One existing standard test verifies e1r1a1c1b0s1 only after every product assertion and normal attachment. Native alert message is read by displayed text.",
+    "validated": true
+  },
+  "UIInventory": {
+    "methods": 106,
+    "classes": 15,
+    "groups": [
+      51,
+      55
+    ],
+    "methodNamesUnchanged": true,
+    "ordinary180": 103,
+    "explicit240": 3
+  },
+  "driverContracts": {
+    "passed": 14,
+    "failed": 0,
+    "sourceUnchangedSinceObservedContractRun": true
+  },
+  "strictFormatPassed": true,
+  "sourcesUnchangedDuringEachVerification": true,
+  "protectedProjectPreserved": true,
+  "dedicatedSimulatorShutdown": true,
+  "intermediateResultsNotUsedAsFinalAcceptance": [
+    "Earlier17+2 candidate results had an observable trace; review corrected it before commit.",
+    "Non-observable Section-toolbar candidate exposed an actual Gotowe overflow failure; own failed process stopped and log retained.",
+    "Root-toolbar controls passed2product journeys; initial native-alert identifier lookup failed its new diagnostic assertion.",
+    "Visible alert text lookup then passed the targeted standard test before the final17-case run."
+  ],
+  "localToolchain": {
+    "Xcode": "27.1",
+    "build": "27A9275",
+    "architecture": "arm64",
+    "matchesRemoteXcode": false
+  },
+  "remoteConsentRootCauseProven": false,
+  "remoteAcceptance": false,
+  "physicalPhoneChanged": false,
+  "externalServicesActivated": false,
+  "unchangedModulesNotRepeated": "Exact CI156 backend/unit passed; local package/backend source unchanged. Unit log shows Core30 and CloudKit867 reported with2hardware skips.",
+  "remainingAcceptance": "New remote regression, private ACK, ordinary A/B, hosted runtime/retention, final client cutover and distribution remain open.",
+  "standardScreenshot": {
+    "test": "testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+    "filename": "85A68FAE-2FCD-4BF5-A151-C62FA50632DE.png",
+    "SHA256": "c641561e1252894ba33716f0a248cdc4c435abc7fca9a4c80c45105fb5c85d06",
+    "visuallyInspected": true,
+    "GotoweVisibleWithoutOverflow": true,
+    "singleDiagnosticIcon": true,
+    "consentOffAndSubmitDisabled": true,
+    "manualLargestFontPass": false,
+    "imageNotCommitted": true
+  }
+}

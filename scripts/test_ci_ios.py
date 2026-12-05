@@ -68,7 +68,8 @@ class CIIOSTests(unittest.TestCase):
                 self.assertNotIn("-allowProvisioningUpdates", command)
                 self.assertNotIn("-retry-tests-on-failure", command)
                 self.assertEqual(command[command.index("-collect-test-diagnostics") + 1], "never")
-                self.assertEqual(command[command.index("-maximum-test-execution-time-allowance") + 1], "180")
+                self.assertEqual(command[command.index("-default-test-execution-time-allowance") + 1], "180")
+                self.assertEqual(command[command.index("-maximum-test-execution-time-allowance") + 1], "240")
                 self.assertEqual(command[command.index("-test-timeouts-enabled") + 1], "YES")
                 classes = [item.split("/", 1)[1] for item in command if item.startswith("-only-testing:")]
                 self.assertEqual(classes, list(ci.UI_SHARDS[shard]))
@@ -100,7 +101,8 @@ class CIIOSTests(unittest.TestCase):
                 self.assertEqual(command[-1], "test")
                 self.assertNotIn("-retry-tests-on-failure", command)
                 self.assertNotIn("-skip-testing", command)
-                self.assertEqual(command[command.index("-maximum-test-execution-time-allowance") + 1], "180")
+                self.assertEqual(command[command.index("-default-test-execution-time-allowance") + 1], "180")
+                self.assertEqual(command[command.index("-maximum-test-execution-time-allowance") + 1], "240")
                 classes = [item.split("/", 1)[1] for item in command if item.startswith("-only-testing:")]
                 self.assertEqual(classes, list(ci.UI_BATCHES[batch]))
                 selected.extend(classes)

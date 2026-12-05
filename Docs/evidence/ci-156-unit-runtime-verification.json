@@ -1,0 +1,50 @@
+{
+  "runID": 47539027138,
+  "runNumber": 156,
+  "headSHA": "c75946a1c7e133c7b27c35c42c6cc4735f0a32ae",
+  "jobID": 145732859491,
+  "publicJobURL": "https://github.com/Alexxy360/Echoes/actions/runs/47539027138/job/145732859491",
+  "observedAtUTC": "2026-12-05T16:20:13.755972+00:00",
+  "source": "Authenticated GitHub raw job log read through browser DOM; no temporary signed URL saved.",
+  "jobConclusion": "success",
+  "rawLogCharacters": 455555,
+  "rawLogLines": 4251,
+  "unitHost": {
+    "architecture": "x86_64",
+    "macOS": "26.6.1",
+    "Xcode": "26.6",
+    "XcodeBuild": "17F113"
+  },
+  "Core": {
+    "framework": "Swift Testing",
+    "reportedTests": 30,
+    "summaryLine": 260,
+    "summaryUTC": "2026-12-05T15:57:48.8329040Z",
+    "seconds": 0.018
+  },
+  "CloudKit": {
+    "framework": "Swift Testing",
+    "reportedTests": 867,
+    "explicitSkippedTests": [
+      {
+        "function": "avatarUploadJournalPhysicalFileProtectionIsComplete",
+        "line": 2445,
+        "reason": "Requires physical iOS Data Protection evidence."
+      },
+      {
+        "function": "avatarDiskCachePhysicalFileProtectionIsComplete",
+        "line": 3072,
+        "reason": "Requires physical iOS Data Protection evidence."
+      }
+    ],
+    "summaryLine": 4207,
+    "summaryUTC": "2026-12-05T16:03:26.0868840Z",
+    "seconds": 37.793
+  },
+  "legacyXCTestZeroCountNotMistakenForSwiftTestingResult": true,
+  "physicalProtectionAccepted": false,
+  "fullCIStillPending": true,
+  "noWorkflowRerun": true,
+  "noLocalTestRerun": true,
+  "noPhoneOrCloudServiceActivation": true
+}

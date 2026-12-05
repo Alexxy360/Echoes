@@ -25,6 +25,14 @@ import XCTest
     override func setUp() {
         super.setUp()
         continueAfterFailure = false
+        // These journeys upload, expire, discard and choose again at AX XXXL.
+        // CI156 reached the second choice at 166s; keep their full sequence intact.
+        let extendedJourneys = [
+            "testExpiredSelectionRemainsRecoverableAtLargestAccessibilityTextSize",
+            "testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize",
+        ]
+        executionTimeAllowance = extendedJourneys.contains { name.contains($0) } ? 240 : 180
+        print("Avatar editor test allowance: \(executionTimeAllowance)s; \(name)")
     }
     override func tearDown() {
         // XCTest has already recorded a failed assertion and its attachments. Close the
@@ -168,7 +176,7 @@ import XCTest
         let low = area.midY + distance / 2
         origin.withOffset(.init(dx: area.midX, dy: up ? low : high)).press(
             forDuration: 0.03, thenDragTo: origin.withOffset(.init(dx: area.midX, dy: up ? high : low)),
-            withVelocity: .slow, thenHoldForDuration: 0.2)
+            withVelocity: .default, thenHoldForDuration: 0.2)
     }
     private func acceptConsent(_ app: XCUIApplication) {
         _ = visibleElement(app, "avatar.editor.consent")
@@ -181,11 +189,42 @@ import XCTest
         XCTAssertTrue(control.isEnabled)
         XCTAssertEqual(control.value as? String, "0")
         XCTAssertGreaterThan(control.frame.width, 0)
-        // The label is separate, so the identified native switch owns its hit target.
-        consent.tap()
+        // Anchor a single human-length press inside the switch's off thumb. This uses
+        // its current frame at dispatch, not the Form row or an AX activation point.
+        consent.coordinate(withNormalizedOffset: .init(dx: 0.25, dy: 0.5)).press(forDuration: 0.1)
         let accepted = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "value == %@", "1"), object: consent)
-        XCTAssertEqual(XCTWaiter.wait(for: [accepted], timeout: 5), .completed, failureState(app))
+        let outcome = XCTWaiter.wait(for: [accepted], timeout: 5)
+        let originalState = failureState(app)
+        var trace = ""
+        if outcome != .completed {
+            attach(app, "consent-not-accepted-before-inspection")
+            trace = "; consentEvents=" + inspectConsentEvents(app)
+        }
+        // Inspect only after freezing the failed outcome. Never retry the input or
+        // let the diagnostic alert's redraw change the original assertion result.
+        XCTAssertEqual(outcome, .completed, originalState + trace)
+    }
+    private func inspectConsentEvents(_ app: XCUIApplication) -> String {
+        let inspect = app.buttons["avatar.editor.consent.inspect"]
+        guard inspect.waitForExistence(timeout: 2), inspect.isHittable else {
+            return "inspection-unavailable"
+        }
+        inspect.tap()
+        let alert = app.alerts["Zdarzenia zgody"]
+        guard alert.waitForExistence(timeout: 2) else { return "inspection-alert-unavailable" }
+        // The native alert does not retain SwiftUI Text's accessibility identifier.
+        let labels = alert.staticTexts.allElementsBoundByIndex.map(\.label)
+        let value =
+            labels.first {
+                $0 == "e0"
+                    || $0.range(
+                        of: #"^e[0-9]+r[01]a[01]c[01]b[01]s[01]"#, options: .regularExpression) != nil
+            } ?? "inspection-events-unavailable"
+        print("Avatar consent events: " + value)
+        let close = alert.buttons["Zamknij"]
+        if close.exists, close.isHittable { close.tap() }
+        return value
     }
     private func closeEditor(_ app: XCUIApplication) {
         app.navigationBars["Twoje zdjęcie"].buttons["Gotowe"].tap()
@@ -246,6 +285,8 @@ import XCTest
         XCTAssertFalse(app.buttons["avatar.editor.publish"].exists)
         XCTAssertFalse(element(app, "avatar.editor.preview").exists)
         attach(app, "owner-photo-pending-review")
+        // Validate the diagnostic only after this complete journey's assertions.
+        XCTAssertEqual(inspectConsentEvents(app), "e1r1a1c1b0s1")
     }
     func testExpiredSelectionCanBeForgottenWithoutRetransmissionAndAllowsANewChoice() {
         let app = application("avatar-owner-expired")

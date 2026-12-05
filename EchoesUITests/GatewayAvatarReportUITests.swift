@@ -25,6 +25,12 @@ import XCTest
     override func setUp() {
         super.setUp()
         continueAfterFailure = false
+        // CI156 reached the second reason check at 179.88s after real expiry.
+        // Preserve the full confirmation/expiry/back journey with its own limit.
+        executionTimeAllowance =
+            name.contains("testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting")
+            ? 240 : 180
+        print("Avatar report test allowance: \(executionTimeAllowance)s; \(name)")
     }
     private struct Layout {
         let bounds: CGRect

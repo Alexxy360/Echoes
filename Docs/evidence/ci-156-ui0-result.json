@@ -1,0 +1,227 @@
+{
+  "runID": 47539027138,
+  "headSHA": "c75946a1c7e133c7b27c35c42c6cc4735f0a32ae",
+  "job": {
+    "id": 145735151230,
+    "name": "iOS UI batch (0)",
+    "status": "completed",
+    "conclusion": "failure",
+    "started_at": "2026-12-05T16:03:39Z",
+    "completed_at": "2026-12-05T16:56:58Z",
+    "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47539027138/job/145735151230",
+    "labels": [
+      "macos-26"
+    ],
+    "runner_name": "GitHub Actions 1000000792",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-05T16:03:40Z",
+        "completed_at": "2026-12-05T16:03:42Z"
+      },
+      {
+        "name": "Run actions/checkout@v7",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-05T16:03:42Z",
+        "completed_at": "2026-12-05T16:03:46Z"
+      },
+      {
+        "name": "Surface Swift and XCTest errors",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-05T16:03:46Z",
+        "completed_at": "2026-12-05T16:03:47Z"
+      },
+      {
+        "name": "Record iOS toolchain",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-05T16:03:47Z",
+        "completed_at": "2026-12-05T16:03:47Z"
+      },
+      {
+        "name": "Run python3 scripts/ci-ios.py --mode ui --batch 0",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-12-05T16:03:47Z",
+        "completed_at": "2026-12-05T16:56:40Z"
+      },
+      {
+        "name": "Post Run actions/checkout@v7",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-05T16:56:40Z",
+        "completed_at": "2026-12-05T16:56:43Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-05T16:56:43Z",
+        "completed_at": "2026-12-05T16:56:57Z"
+      }
+    ]
+  },
+  "observedAtUTC": "2026-12-05T17:14:05.206035+00:00",
+  "jobSnapshotObservedAtUTC": "2026-12-05T17:08:24.266134+00:00",
+  "workflowNotTerminalInThisReceipt": true,
+  "UI1NotAcceptedInThisReceipt": true,
+  "annotations": [
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/Alexxy360/Echoes/blob/c75946a1c7e133c7b27c35c42c6cc4735f0a32ae/.github",
+      "start_line": 13884,
+      "start_column": null,
+      "end_line": 13884,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "Process completed with exit code 1.",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/Alexxy360/Echoes/blob/c75946a1c7e133c7b27c35c42c6cc4735f0a32ae/.github",
+      "start_line": 11245,
+      "start_column": null,
+      "end_line": 11245,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "EchoesUITests.GatewayAvatarEditorUITests testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize",
+      "raw_details": ""
+    },
+    {
+      "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+      "blob_href": "https://github.com/Alexxy360/Echoes/blob/c75946a1c7e133c7b27c35c42c6cc4735f0a32ae/EchoesUITests/GatewayAvatarEditorUITests.swift",
+      "start_line": 188,
+      "start_column": null,
+      "end_line": 188,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "-[EchoesUITests.GatewayAvatarEditorUITests testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=77s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 802.0),value:,label:}; avatar.editor.consent={enabled:true,frame:(309.0, 609.6666666666666, 61.0, 28.0),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status=absent; avatar.editor.error=absent; avatar.editor.approvedPreviewUnavailable=absent; avatar.editor.approvedImage=absent; avatar.editor.confirmationContent=absent; avatar.editor.confirm=absent; avatar.editor.loadApprovedPreview=absent; avatar.editor.publish=absent; avatar.editor.pendingPublication=absent",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/Alexxy360/Echoes/blob/c75946a1c7e133c7b27c35c42c6cc4735f0a32ae/.github",
+      "start_line": 9983,
+      "start_column": null,
+      "end_line": 9983,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "EchoesUITests.GatewayAvatarEditorUITests testExpiredSelectionCanBeForgottenWithoutRetransmissionAndAllowsANewChoice",
+      "raw_details": ""
+    },
+    {
+      "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+      "blob_href": "https://github.com/Alexxy360/Echoes/blob/c75946a1c7e133c7b27c35c42c6cc4735f0a32ae/EchoesUITests/GatewayAvatarEditorUITests.swift",
+      "start_line": 188,
+      "start_column": null,
+      "end_line": 188,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "-[EchoesUITests.GatewayAvatarEditorUITests testExpiredSelectionCanBeForgottenWithoutRetransmissionAndAllowsANewChoice] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=31s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 802.0),value:,label:}; avatar.editor.consent={enabled:true,frame:(309.0, 636.3333333333333, 61.0, 28.0),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status={enabled:true,frame:(16.0, 64.66666666666667, 370.0, 52.0),value:,label:Brak opublikowanego zdjęcia.}; avatar.editor.error=absent; avatar.editor.approvedPreviewUnavailable=absent; avatar.editor.approvedImage=absent; avatar.editor.confirmationContent=absent; avatar.editor.confirm=absent; avatar.editor.loadApprovedPreview=absent; avatar.editor.publish=absent; avatar.editor.pendingPublication=absent",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/Alexxy360/Echoes/blob/c75946a1c7e133c7b27c35c42c6cc4735f0a32ae/.github",
+      "start_line": 8385,
+      "start_column": null,
+      "end_line": 8385,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "EchoesUITests.GatewayAvatarEditorUITests testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation",
+      "raw_details": ""
+    },
+    {
+      "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+      "blob_href": "https://github.com/Alexxy360/Echoes/blob/c75946a1c7e133c7b27c35c42c6cc4735f0a32ae/EchoesUITests/GatewayAvatarEditorUITests.swift",
+      "start_line": 188,
+      "start_column": null,
+      "end_line": 188,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "-[EchoesUITests.GatewayAvatarEditorUITests testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=35s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 802.0),value:,label:}; avatar.editor.consent={enabled:true,frame:(309.0, 636.3333333333333, 61.0, 28.0),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status={enabled:true,frame:(16.0, 64.66666666666667, 370.0, 52.0),value:,label:Brak opublikowanego zdjęcia.}; avatar.editor.error=absent; avatar.editor.approvedPreviewUnavailable=absent; avatar.editor.approvedImage=absent; avatar.editor.confirmationContent=absent; avatar.editor.confirm=absent; avatar.editor.loadApprovedPreview=absent; avatar.editor.publish=absent; avatar.editor.pendingPublication=absent",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/Alexxy360/Echoes/blob/c75946a1c7e133c7b27c35c42c6cc4735f0a32ae/.github",
+      "start_line": 6,
+      "start_column": null,
+      "end_line": 6,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "iOS UI environment",
+      "message": "{\"simulator\": \"iPhone 17 Pro\", \"runtime\": \"com.apple.CoreSimulator.SimRuntime.iOS-26-4\", \"shard\": null, \"batch\": 0}",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/Alexxy360/Echoes/blob/c75946a1c7e133c7b27c35c42c6cc4735f0a32ae/.github",
+      "start_line": 14,
+      "start_column": null,
+      "end_line": 14,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "iOS toolchain",
+      "message": "{\"xcode\": \"Xcode 26.6\\nBuild version 17F113\", \"macOS\": \"26.7.2\", \"architecture\": \"arm64\"}",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/Alexxy360/Echoes/blob/c75946a1c7e133c7b27c35c42c6cc4735f0a32ae/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "",
+      "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "raw_details": ""
+    }
+  ],
+  "browserLogFindings": {
+    "rawLogDOMCharacters": 2910982,
+    "rawLogLines": 14057,
+    "startedMethods": 51,
+    "passedMethods": 47,
+    "failedMethods": 4,
+    "consentAssertionFailures": 3,
+    "timeout": {
+      "method": "testExpiredSelectionRemainsRecoverableAtLargestAccessibilityTextSize",
+      "line": 10762,
+      "limitSeconds": 180,
+      "sampleChosenAgainAtSeconds": 166.79
+    },
+    "failedConsentNativeFrames": [
+      [
+        309.0,
+        636.3333333333333,
+        61.0,
+        28.0
+      ],
+      [
+        309.0,
+        609.6666666666666,
+        61.0,
+        28.0
+      ]
+    ],
+    "nativeControlHasOwnFrame": true,
+    "tapBindingCallbackWasNotTraced": true,
+    "rootCauseNotProven": true
+  },
+  "noWorkflowRerun": true,
+  "noPhoneOrCloudServiceActivation": true
+}

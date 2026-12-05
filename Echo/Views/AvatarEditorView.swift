@@ -10,6 +10,11 @@ struct AvatarEditorView: View {
     var previewSelection: GatewayAvatarPreparation? = nil
     @State private var photo: PhotosPickerItem?
     @State private var confirmation: AvatarEditorConfirmation?
+    #if DEBUG
+        @State private var consentTrace = AvatarConsentTrace()
+        @State private var inspectedConsentEvents = ""
+        @State private var showingConsentEvents = false
+    #endif
     var body: some View {
         NavigationStack {
             Form {
@@ -32,11 +37,7 @@ struct AvatarEditorView: View {
                                 .font(.caption)
                         }
                     }
-                    AvatarEditorSelectionSection(
-                        session: session, photo: $photo,
-                        previewSelection: previewSelection.map { action in
-                            { @Sendable in try await action() }
-                        })
+                    selectionSection
                     AvatarApprovedPreviewSection(session: session)
                     AvatarEditorActionsSection(session: session) { confirmation = $0 }
                 } else {
@@ -48,7 +49,23 @@ struct AvatarEditorView: View {
             }
             .accessibilityIdentifier("avatar.editor.form")
             .navigationTitle("Twoje zdjęcie")
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Gotowe", action: close) } }
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) { Button("Gotowe", action: close) }
+                #if DEBUG
+                    if previewSelection != nil {
+                        ToolbarItem(placement: .topBarLeading) {
+                            Button {
+                                inspectedConsentEvents = consentTrace.snapshot
+                                showingConsentEvents = true
+                            } label: {
+                                Image(systemName: "waveform.path.ecg")
+                            }
+                            .accessibilityLabel("Zdarzenia testu")
+                            .accessibilityIdentifier("avatar.editor.consent.inspect")
+                        }
+                    }
+                #endif
+            }
             .navigationDestination(item: $confirmation) { intent in
                 AvatarEditorConfirmationView(session: session, confirmation: intent)
             }
@@ -61,6 +78,24 @@ struct AvatarEditorView: View {
         .onDisappear { session.close() }
         .onChange(of: scenePhase) { _, phase in if phase != .active { close() } }
         .accessibilityIdentifier("avatar.editor")
+        #if DEBUG
+            .alert("Zdarzenia zgody", isPresented: $showingConsentEvents) {
+                Button("Zamknij", role: .cancel) {}
+            } message: {
+                Text(inspectedConsentEvents).accessibilityIdentifier("avatar.editor.consent.events")
+            }
+        #endif
+    }
+    private var selectionSection: AvatarEditorSelectionSection {
+        var section = AvatarEditorSelectionSection(
+            session: session, photo: $photo,
+            previewSelection: previewSelection.map { action in
+                { @Sendable in try await action() }
+            })
+        #if DEBUG
+            section.consentTrace = previewSelection != nil ? consentTrace : nil
+        #endif
+        return section
     }
     private func close() {
         photo = nil
