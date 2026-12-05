@@ -39,7 +39,10 @@ import XCTest
     }
     private func wait(_ target: XCUIElement, _ format: String, timeout: TimeInterval = 10) {
         let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: format), object: target)
-        XCTAssertEqual(XCTWaiter.wait(for: [expectation], timeout: timeout), .completed)
+        let result = XCTWaiter.wait(for: [expectation], timeout: timeout)
+        let context =
+            result == .completed ? "" : currentApplication.map(failureState) ?? "No current application"
+        XCTAssertEqual(result, .completed, context)
     }
     private func visibleBottom(_ app: XCUIApplication, confirmation: Bool) -> CGFloat {
         var bottom = element(app, "report.review.fixture.count").frame.minY - 8

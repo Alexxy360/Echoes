@@ -226,6 +226,8 @@ public struct GatewayReportReviewResolution: Equatable, Sendable, CustomStringCo
         guard let value = liveInspection(), value.id == handle.id, materialReadID == value.id else {
             throw GatewayReportReviewHostFailure.displayRequired
         }
+        // Repeated visibility callbacks for this live presentation are already acknowledged.
+        guard displayID != value.id else { return }
         displayID = value.id
         presentationRevision = UUID()
     }

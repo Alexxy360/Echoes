@@ -732,3 +732,16 @@ func reportReviewHostExplicitCancellationDuringStoragePreservesUnknownIntentAndR
     try f.host.acknowledgeDisplay(fresh)
     #expect(f.host.canDecide)
 }
+
+@Test @MainActor func reportReviewHostRepeatedDisplayAcknowledgementIsIdempotent() async throws {
+    let f = try ReportHostFixture()
+    let shown = try await f.show(acknowledge: false)
+    let before = f.host.presentationRevision
+    try f.host.acknowledgeDisplay(shown)
+    #expect(f.host.presentationRevision != before)
+    let acknowledged = f.host.presentationRevision
+    // Repeated viewport callbacks must not restart observation for the same live image/material.
+    for _ in 0..<3 { try f.host.acknowledgeDisplay(shown) }
+    #expect(f.host.presentationRevision == acknowledged)
+    #expect(f.host.presentation == shown)
+}

@@ -555,3 +555,17 @@ func avatarReportHostParentFenceDuringDurablePrepareWithholdsMutationAndKeepsOwn
     #expect(f.host.canSubmit)
     #expect(await f.api.calls.isEmpty)
 }
+
+@Test @MainActor func photoReportHostRepeatedDisplayAcknowledgementIsIdempotent() async throws {
+    let f = try await PhotoReportHostFixture()
+    defer { f.close() }
+    let (_, _, shown) = try await f.show(acknowledge: false)
+    let before = f.host.presentationRevision
+    try f.host.acknowledgeDisplay(shown)
+    #expect(f.host.presentationRevision != before)
+    let acknowledged = f.host.presentationRevision
+    // Repeated viewport callbacks must not restart observation for the same live image/material.
+    for _ in 0..<3 { try f.host.acknowledgeDisplay(shown) }
+    #expect(f.host.presentationRevision == acknowledged)
+    #expect(f.host.presentation == shown)
+}

@@ -259,6 +259,8 @@ public struct GatewayAvatarReportReviewResolution: Equatable, Sendable, CustomSt
         guard let value = liveInspection(), value.id == handle.id, materialReadID == value.id else {
             throw GatewayAvatarReportReviewHostFailure.displayRequired
         }
+        // Repeated visibility callbacks for this live presentation are already acknowledged.
+        guard displayID != value.id else { return }
         displayID = value.id
         presentationRevision = UUID()
     }

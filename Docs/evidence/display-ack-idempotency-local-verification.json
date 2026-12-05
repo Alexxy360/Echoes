@@ -1,0 +1,308 @@
+{
+  "baseCommit": "7f939c24b31010bab99365baeb9db78507f5d348",
+  "observedAtUTC": "2026-12-05T22:31:58.150448+00:00",
+  "sourceFilesCheckedPerSegment": 217,
+  "sourceMapSHA256Final": "58f1a18e2c67d94215b38f7fb804628e6f3ad58f2f8ece9fb618f72e3cd17f20",
+  "changedSourceSHA256": {
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarOwnerPreviewHost.swift": "289d4fc213863d4c0e3b83dbfab8e18dc639a5e3ac3d590090e6076c0f321e81",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarReportHost.swift": "9f182405fc485df77e4b01a4fd8da0229a4b6e32f6e36a0c9a505c4bbb8f434f",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarReportReviewHost.swift": "24209bde738ff5f24c5b8d500a809a77f76b4a72c78a68e9ac97d97bf7a0d42c",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarReviewHost.swift": "83c0bc47de91b720235d24a24107e0d0cad6a3a77f1bc73b042166a5178c13ec",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayReportReviewHost.swift": "8ba386ded4d694ce1ce3cbdd8a59b065cdf09be26d54f4ea7d427000c6c97c87",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayAvatarOwnerPreviewHostTests.swift": "c1b106b2ec4cd612f1e62e40c85202e33790e9de395e08c72e66f2245e8d2f12",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayAvatarReportHostTests.swift": "435fa7fd0a52d9fa5ca32a09510e1b6bd3a010b72bc6a9bdd866377b9578a655",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayAvatarReportReviewHostTests.swift": "da1b62bd8d878ae4e1f41a9323518f2b80ad2d1b49f2920f2c5ebdc4b70ac027",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayAvatarReviewHostTests.swift": "fd2d1c157a5c338d57680914b1d7058c1e14ada566b684d7d025697f90b484b0",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayReportReviewHostTests.swift": "2f5fcb47e4758c9cd6384ad1950f8007fee2bdf0537d3000947541b5d187464f",
+    "EchoesUITests/GatewayAvatarEditorUITests.swift": "2d178824c9fee181ffb79bd3dc214a319573c64c30851179e3e83bf8ca2a2756",
+    "EchoesUITests/GatewayAvatarReviewUITests.swift": "e73777a2e17afc484bc252a23e87f0deb69a3b48dd0c617981c3ba3880b336b9",
+    "EchoesUITests/GatewayReportReviewUITests.swift": "f7a8c57679dd98a81e0b79ee0072b1cedd19e9c0516956e409cdbbf0a68a6f6a"
+  },
+  "SDK": {
+    "atUTC": "2026-12-05T22:14:01.881498+00:00",
+    "baseCommit": "7f939c24b31010bab99365baeb9db78507f5d348",
+    "sourceSHA256": {
+      "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarOwnerPreviewHost.swift": "289d4fc213863d4c0e3b83dbfab8e18dc639a5e3ac3d590090e6076c0f321e81",
+      "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayAvatarOwnerPreviewHostTests.swift": "c1b106b2ec4cd612f1e62e40c85202e33790e9de395e08c72e66f2245e8d2f12",
+      "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarReviewHost.swift": "83c0bc47de91b720235d24a24107e0d0cad6a3a77f1bc73b042166a5178c13ec",
+      "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayAvatarReviewHostTests.swift": "fd2d1c157a5c338d57680914b1d7058c1e14ada566b684d7d025697f90b484b0",
+      "EchoesCloudKit/Sources/EchoesCloudKit/GatewayReportReviewHost.swift": "8ba386ded4d694ce1ce3cbdd8a59b065cdf09be26d54f4ea7d427000c6c97c87",
+      "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayReportReviewHostTests.swift": "2f5fcb47e4758c9cd6384ad1950f8007fee2bdf0537d3000947541b5d187464f",
+      "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarReportReviewHost.swift": "24209bde738ff5f24c5b8d500a809a77f76b4a72c78a68e9ac97d97bf7a0d42c",
+      "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayAvatarReportReviewHostTests.swift": "da1b62bd8d878ae4e1f41a9323518f2b80ad2d1b49f2920f2c5ebdc4b70ac027",
+      "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarReportHost.swift": "9f182405fc485df77e4b01a4fd8da0229a4b6e32f6e36a0c9a505c4bbb8f434f",
+      "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayAvatarReportHostTests.swift": "435fa7fd0a52d9fa5ca32a09510e1b6bd3a010b72bc6a9bdd866377b9578a655"
+    },
+    "negative": {
+      "reportedTests": 5,
+      "issues": 5,
+      "expectedExitCode": 1,
+      "logSHA256": "91bb4ca5ef7c516f358ad945d5c410b23b3e9480e5422abc2295bbf7ad5f7f5c"
+    },
+    "full": {
+      "reportedTests": 872,
+      "hardwareSkips": 2,
+      "failed": 0,
+      "exitCode": 0,
+      "seconds": 31.93,
+      "logSHA256": "a7d0de18908d9cf208fe5c16f06bf23686750e127c11eed6deb59f19934ed792"
+    },
+    "timeAndAuthorizationChecksPreserved": true,
+    "noPhoneOrCloudServiceActivation": true,
+    "UIWasNotTestedByThisSDKPhase": true
+  },
+  "UI": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "retries": 0,
+    "cases": [
+      [
+        "GatewayAvatarEditorUITests",
+        "testClosingDraftDropsItsPreviewAndConsentOnReopen",
+        "passed",
+        "29.611"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testLostPublicationReplyKeepsMetadataAndRecoversWithoutBlindPublishOrDiscard",
+        "passed",
+        "44.309"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize",
+        "passed",
+        "146.142"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+        "passed",
+        "27.501"
+      ],
+      [
+        "GatewayAvatarReportReviewUITests",
+        "testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+        "passed",
+        "77.629"
+      ],
+      [
+        "GatewayAvatarReportUITests",
+        "testActualProfilePhotoRequiresReasonAndConfirmationBeforeOneSubmissionAndAck",
+        "passed",
+        "45.489"
+      ],
+      [
+        "GatewayAvatarReviewUITests",
+        "testExpiryClosesPendingConfirmationAndRequiresNewImage",
+        "passed",
+        "107.761"
+      ],
+      [
+        "GatewayAvatarReviewUITests",
+        "testLargestTextKeepsImageDecisionAndOutcomeReachable",
+        "passed",
+        "24.998"
+      ],
+      [
+        "GatewayReportReviewUITests",
+        "testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+        "passed",
+        "103.135"
+      ]
+    ],
+    "scope": "Nine existing scenarios across five native display hosts; all six unique CI157 failed methods plus three controls. Not full106UIacceptance.",
+    "segments": [
+      {
+        "selectedMethods": {
+          "GatewayAvatarEditorUITests": [
+            "testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+            "testClosingDraftDropsItsPreviewAndConsentOnReopen",
+            "testLostPublicationReplyKeepsMetadataAndRecoversWithoutBlindPublishOrDiscard",
+            "testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize"
+          ]
+        },
+        "passed": 4,
+        "xcresultSummary": {
+          "devicesAndConfigurations": [
+            {
+              "device": {
+                "architecture": "arm64",
+                "deviceId": "D59288F1-12CF-425F-9C55-8589CC815C95",
+                "deviceName": "Echoes CI iOS26.4 reproduction",
+                "modelName": "iPhone 17 Pro",
+                "osBuildNumber": "23E244",
+                "osVersion": "26.4",
+                "platform": "iOS Simulator"
+              },
+              "expectedFailures": 0,
+              "failedTests": 0,
+              "passedTests": 4,
+              "skippedTests": 0,
+              "testPlanConfiguration": {
+                "configurationId": "1",
+                "configurationName": "Test Scheme Action"
+              }
+            }
+          ],
+          "environmentDescription": "Echoes · Built with macOS 27.0.1",
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "finishTime": 1796509876.956,
+          "passedTests": 4,
+          "result": "Passed",
+          "runtimeWarnings": [],
+          "skippedTests": 0,
+          "startTime": 1796509616.524,
+          "statistics": [],
+          "testFailures": [],
+          "title": "Test - Echoes",
+          "topInsights": [],
+          "totalTestCount": 4
+        },
+        "sourceMapSHA256": "58f1a18e2c67d94215b38f7fb804628e6f3ad58f2f8ece9fb618f72e3cd17f20"
+      },
+      {
+        "passed": 5,
+        "cases": [
+          [
+            "GatewayAvatarReportReviewUITests",
+            "testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+            "passed",
+            "77.629"
+          ],
+          [
+            "GatewayAvatarReportUITests",
+            "testActualProfilePhotoRequiresReasonAndConfirmationBeforeOneSubmissionAndAck",
+            "passed",
+            "45.489"
+          ],
+          [
+            "GatewayAvatarReviewUITests",
+            "testExpiryClosesPendingConfirmationAndRequiresNewImage",
+            "passed",
+            "107.761"
+          ],
+          [
+            "GatewayAvatarReviewUITests",
+            "testLargestTextKeepsImageDecisionAndOutcomeReachable",
+            "passed",
+            "24.998"
+          ],
+          [
+            "GatewayReportReviewUITests",
+            "testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+            "passed",
+            "103.135"
+          ]
+        ],
+        "sourceMapSHA256": "df2de35b940f709d9bdfa0e54f6494bf8aaff08973efd54d5461151e250f7510",
+        "scope": "Only the five unchanged non-editor cases from the original mixed9run. That entire run was NOT accepted."
+      }
+    ],
+    "sourceDifferenceBetweenSegments": "Only the editor UITest helper reverted to its original complete reveal. All application/package files and the other UI classes are byte-identical. Disjoint4+5acceptance, not one9case successful invocation."
+  },
+  "ReleasePassed": true,
+  "phasesFinal": [
+    {
+      "name": "ui",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 268.372,
+      "logSHA256": "be75c5e9accfcced757cd96b422300eb6cc2565fbc9549d3b825dab1af68c798"
+    },
+    {
+      "name": "release",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 24.343,
+      "logSHA256": "84949ee13fe42dda76cb304e3aec904f47927e63095a93fea13dba51eb755b34"
+    }
+  ],
+  "intermediateFailedRun": {
+    "passed": 8,
+    "failed": 1,
+    "cases": [
+      [
+        "GatewayAvatarEditorUITests",
+        "testClosingDraftDropsItsPreviewAndConsentOnReopen",
+        "passed",
+        "31.537"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testLostPublicationReplyKeepsMetadataAndRecoversWithoutBlindPublishOrDiscard",
+        "passed",
+        "44.616"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize",
+        "failed",
+        "31.300"
+      ],
+      [
+        "GatewayAvatarEditorUITests",
+        "testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+        "passed",
+        "28.606"
+      ],
+      [
+        "GatewayAvatarReportReviewUITests",
+        "testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+        "passed",
+        "77.629"
+      ],
+      [
+        "GatewayAvatarReportUITests",
+        "testActualProfilePhotoRequiresReasonAndConfirmationBeforeOneSubmissionAndAck",
+        "passed",
+        "45.489"
+      ],
+      [
+        "GatewayAvatarReviewUITests",
+        "testExpiryClosesPendingConfirmationAndRequiresNewImage",
+        "passed",
+        "107.761"
+      ],
+      [
+        "GatewayAvatarReviewUITests",
+        "testLargestTextKeepsImageDecisionAndOutcomeReachable",
+        "passed",
+        "24.998"
+      ],
+      [
+        "GatewayReportReviewUITests",
+        "testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+        "passed",
+        "103.135"
+      ]
+    ],
+    "failure": "choose waitForExistence does not materialize offscreen Form row at AX XXXL. Original full reveal restored; all4selected editor journeys rechecked.",
+    "acceptedAsWhole": false,
+    "logSHA256": "f939931de7be5e3707111cdab4287ebd11d4e5d7d25b4bf0ab6d7205252246bd"
+  },
+  "guardsPreserved": "Idempotency return occurs only after original current-account/parent/scene/time/render checks. New context/handle still requires first display ACK. No lifetime or authorization relaxation.",
+  "nativeInput": "One horizontal nativeSwitchgesture; no retry or programmatic model assignment. Initial0/final1/enabled/label and5s wait kept.",
+  "diagnostic": "Two moderation classes capture failure-only context. AvatarReview stops after first assertion failure; every original test method/assertion is retained.",
+  "UIInventory": {
+    "methods": 106,
+    "classes": 15,
+    "groups": [
+      51,
+      55
+    ],
+    "methodNamesUnchanged": true
+  },
+  "workflowUnchanged": true,
+  "driverUnchanged": true,
+  "strictFormatPassed": true,
+  "sourcesUnchangedDuringEachVerification": true,
+  "protectedProjectPreserved": true,
+  "dedicatedSimulatorShutdown": true,
+  "allRemoteRootCausesProven": false,
+  "remoteAcceptance": false,
+  "noPhoneOrCloudServiceActivation": true,
+  "remainingAcceptance": "New remote regression and all real privateACK/A-B/retention/runtime/cutover/distribution gates remain open."
+}

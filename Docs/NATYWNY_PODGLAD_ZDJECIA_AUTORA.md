@@ -33,3 +33,8 @@ Tożsamości, platforma i Apple/CloudKit w fixture są modelami. URLProtocol nie
 Następny CK-04e.3j.3c.4c.3 musi dodać host właściciela z natywnym/prywatnym/lifecycle/parent scope, jednym retained slotem do końca decode, opaque bieżącym obrazem i wygaszeniem. Następnie edytor musi rzeczywiście wyświetlić ten dokładny obraz, potwierdzić jego obecność i uzyskać osobną zgodę autora przed trwałym publish intent. API nie zastępuje tych wymagań; publikacja bez upload journala nadal pozostaje zamknięta w interfejsie. Nadal obowiązuje pełny rzeczywisty odbiór i pozostały plan migracji; standardowe wejście nadal używa Firebase.
 
 CK-04e.3j.3c.4c.3 kontynuuje tę pracę w [hoście i osobnym potwierdzeniu edytora](PUBLIKACJA_Z_PODGLADEM_IOS.md). W kontrolowanym Runtime interfejs otwiera publikację dopiero po aktualnym chronionym obrazie/display ACK i osobnym potwierdzeniu. Nadal nie jest to aktywacja środowiska ani odbiór rzeczywistej usługi.
+
+
+## Powtarzane potwierdzenie wyświetlenia — 5 grudnia 2026
+
+Ten sam aktualny uchwyt można ponownie potwierdzić bez kolejnej zmiany obserwowalnej rewizji. Każde wywołanie nadal przechodzi pełne kontrole aktualności, konta, ważności oraz pobrania/renderowania materiału; nowy uchwyt wymaga nowego pierwszego ACK. Ta sama reguła dotyczy GatewayAvatarOwnerPreviewHost, GatewayAvatarReviewHost, GatewayReportReviewHost, GatewayAvatarReportReviewHost i GatewayAvatarReportHost. Nie zmieniono terminów, pobierania lub uprawnień decyzji. [Regresje i zakres odbioru](evidence/display-ack-idempotency-local-verification.json).

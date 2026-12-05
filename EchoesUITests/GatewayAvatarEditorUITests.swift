@@ -189,9 +189,12 @@ import XCTest
         XCTAssertTrue(control.isEnabled)
         XCTAssertEqual(control.value as? String, "0")
         XCTAssertGreaterThan(control.frame.width, 0)
-        // Anchor a single human-length press inside the switch's off thumb. This uses
-        // its current frame at dispatch, not the Form row or an AX activation point.
-        consent.coordinate(withNormalizedOffset: .init(dx: 0.25, dy: 0.5)).press(forDuration: 0.1)
+        // CI157 recorded e0 after a press: no binding callback. Exercise the native
+        // switch with one horizontal thumb gesture, independent of the Form's tap routing.
+        consent.coordinate(withNormalizedOffset: .init(dx: 0.25, dy: 0.5)).press(
+            forDuration: 0.1,
+            thenDragTo: consent.coordinate(withNormalizedOffset: .init(dx: 0.75, dy: 0.5)),
+            withVelocity: .slow, thenHoldForDuration: 0.1)
         let accepted = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "value == %@", "1"), object: consent)
         let outcome = XCTWaiter.wait(for: [accepted], timeout: 5)

@@ -268,6 +268,7 @@ public struct GatewayAvatarReportResolution: Equatable, Sendable, CustomStringCo
         guard let photo = livePhoto(), photo.id == handle.id, renderedID == photo.id else {
             throw GatewayAvatarReportHostFailure.displayRequired
         }
+        guard displayedID != photo.id else { return }
         displayedID = photo.id
         presentationRevision = UUID()
     }

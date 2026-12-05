@@ -145,6 +145,8 @@ public struct GatewayAvatarOwnerPreviewPresentation: Hashable, Sendable, CustomS
         guard let value = live(), value.id == handle.id else {
             throw GatewayAvatarOwnerPreviewHostFailure.displayRequired
         }
+        // Repeated visibility callbacks for this live presentation are already acknowledged.
+        guard displayID != value.id else { return }
         displayID = value.id
         presentationRevision = UUID()
     }

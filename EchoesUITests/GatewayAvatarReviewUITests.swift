@@ -2,11 +2,18 @@ import XCTest
 
 /// Real moderator view/host/journal/codec with synthetic disk storage, identities and HTTP provider.
 @MainActor final class GatewayAvatarReviewUITests: XCTestCase {
+    private var launchedAt: TimeInterval = 0
+    private var currentApplication: XCUIApplication?
+    override func setUp() {
+        super.setUp()
+        continueAfterFailure = false
+    }
     private func element(_ app: XCUIApplication, _ id: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
     }
     private func application(_ mode: String = "normal", large: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
+        currentApplication = app
         app.launchEnvironment["ECHOES_AVATAR_REVIEW_UI_PREVIEW"] = mode
         app.launchEnvironment["ECHOES_AVATAR_REVIEW_UI_RUN"] = UUID().uuidString.lowercased()
         if large {
@@ -14,6 +21,7 @@ import XCTest
                 "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL",
             ]
         }
+        launchedAt = ProcessInfo.processInfo.systemUptime
         app.launch()
         XCTAssertTrue(element(app, "avatar.review.previewNotice").waitForExistence(timeout: 15))
         XCTAssertTrue(element(app, "avatar.review").exists)
@@ -65,7 +73,20 @@ import XCTest
     }
     private func wait(_ value: XCUIElement, _ predicate: String, timeout: TimeInterval = 12) {
         let expected = XCTNSPredicateExpectation(predicate: NSPredicate(format: predicate), object: value)
-        XCTAssertEqual(XCTWaiter.wait(for: [expected], timeout: timeout), .completed)
+        let result = XCTWaiter.wait(for: [expected], timeout: timeout)
+        let context =
+            result == .completed ? "" : currentApplication.map(failureState) ?? "No current application"
+        XCTAssertEqual(result, .completed, context)
+    }
+    private func failureState(_ app: XCUIApplication) -> String {
+        UIFailureContext.describe(
+            app, since: launchedAt,
+            ids: [
+                "avatar.review.previewNotice", "avatar.review.busy", "avatar.review.closed",
+                "avatar.review.expired", "avatar.review.error", "avatar.review.image",
+                "avatar.review.item.0", "avatar.review.approve", "avatar.review.reject",
+                "avatar.review.outcome", "avatar.review.fixture.count",
+            ])
     }
     private func image(_ app: XCUIApplication) {
         tap(app, "avatar.review.item.0")
