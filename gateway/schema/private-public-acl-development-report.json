@@ -1,0 +1,21 @@
+{
+  "scope": {
+    "team": "22YC9RAP4P",
+    "container": "iCloud.mpvEcho.Echo",
+    "environment": "development"
+  },
+  "inputSHA256": "495cdbdc95308a0d88b6b0e2d73b8d3bae7f5988aad1acac24e13f3cf4d01543",
+  "proposedSHA256": "64a263225972b9b9bd2c1956a9d4b4101e53e3ddd12f4c8dfc587db50aa2ac06",
+  "changedTypes": [
+    "EchoesAccessProbeV1",
+    "EchoesPrivateProfileV1",
+    "EchoesPrivateScopeV1"
+  ],
+  "rolesUnchanged": true,
+  "fieldsAndIndexesUnchanged": true,
+  "otherTypesByteIdentical": true,
+  "roleAssignments": [],
+  "remoteValidation": "not performed",
+  "remoteImport": false,
+  "dataOperations": []
+}

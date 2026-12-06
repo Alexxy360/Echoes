@@ -1,0 +1,18 @@
+{
+  "attemptStartedAtUTC": "2026-12-06T19:19:20.845121+00:00",
+  "exitCode": 70,
+  "selectedTests": 2,
+  "executedTests": 0,
+  "passed": 0,
+  "accepted": false,
+  "reason": "Xcode rejects tool-hosted testing on physical device destinations; application test host required.",
+  "regularEchoesReplaced": false,
+  "cloudAccess": false,
+  "automaticRetry": false,
+  "sourceBase": "9f38101150fd4fab90a1c4b7606436c02255b20e",
+  "artifactManifestSHA256": "85c8e74f0eb03cc7dc2f43ce038d9d75de1d6e16f37b341236ecce63506059d1",
+  "deviceConnectedAndUnlockedAtPreflight": true,
+  "attempts": 1,
+  "regularApplicationReplacement": false,
+  "nextAction": "Prepare application-hosted physical tests and include installation in a later concrete device scope; do not retry tool-hosted xctestrun."
+}
