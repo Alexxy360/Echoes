@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "runNumber": 166,
+  "runID": 47704112968,
+  "headSHA": "1fc8f34b2fe0dc7c7ec3479338d7634240f3fd73",
+  "runURL": "https://github.com/Alexxy360/Echoes/actions/runs/47704112968",
+  "conclusion": "failure",
+  "runAttempt": 1,
+  "workflowObservedAtUTC": "2026-12-06T22:36:31.561512+00:00",
+  "jobsObservedAtUTC": "2026-12-06T22:36:32.307953+00:00",
+  "jobs": [
+    {
+      "id": 146254608022,
+      "name": "ios-release",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-06T21:28:33Z",
+      "completed_at": "2026-12-06T21:31:21Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47704112968/job/146254608022"
+    },
+    {
+      "id": 146254608216,
+      "name": "ios-unit",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-06T21:28:36Z",
+      "completed_at": "2026-12-06T21:34:32Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47704112968/job/146254608216"
+    },
+    {
+      "id": 146254608236,
+      "name": "backend",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-06T21:28:32Z",
+      "completed_at": "2026-12-06T21:30:15Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47704112968/job/146254608236"
+    },
+    {
+      "id": 146256568735,
+      "name": "iOS UI batch (0)",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-06T21:34:35Z",
+      "completed_at": "2026-12-06T22:32:40Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47704112968/job/146256568735"
+    },
+    {
+      "id": 146256568771,
+      "name": "iOS UI batch (1)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-06T21:34:34Z",
+      "completed_at": "2026-12-06T22:36:20Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47704112968/job/146256568771"
+    },
+    {
+      "id": 146276756306,
+      "name": "ios",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-06T22:36:22Z",
+      "completed_at": "2026-12-06T22:36:25Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47704112968/job/146276756306"
+    }
+  ],
+  "UI": [
+    {
+      "batch": 0,
+      "totalTestCount": 54,
+      "passedTests": 50,
+      "failedTests": 4,
+      "skippedTests": 0,
+      "expectedFailures": 0,
+      "available": true,
+      "result": "Failed",
+      "xcodebuildSucceeded": false,
+      "allReportedTestsPassed": false,
+      "omittedFailureEntries": 0,
+      "firstFailures": [
+        {
+          "test": "GatewayAvatarEditorUITests/testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation()",
+          "message": "XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=39s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 802.0),value:,label:}; avatar.editor.consent={enabled:true,frame:(309.0, 479.3333333333333, 61.0, 28.0),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status=absent; avatar.editor.error=absent; avatar.editor.approvedPreviewUnavailable=absent; av"
+        },
+        {
+          "test": "GatewayAvatarEditorUITests/testExpiredSelectionRemainsRecoverableAtLargestAccessibilityTextSize()",
+          "message": "Test exceeded execution time allowance of 4 minutes"
+        },
+        {
+          "test": "GatewayAvatarEditorUITests/testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize()",
+          "message": "Test exceeded execution time allowance of 4 minutes"
+        }
+      ]
+    },
+    {
+      "batch": 1,
+      "totalTestCount": 55,
+      "passedTests": 55,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "expectedFailures": 0,
+      "available": true,
+      "result": "Passed",
+      "xcodebuildSucceeded": true,
+      "allReportedTestsPassed": true,
+      "omittedFailureEntries": 0,
+      "firstFailures": []
+    }
+  ],
+  "failures": [
+    {
+      "batch": 0,
+      "message": "EchoesUITests/testSendErrorKeepsDraftAndShowsFeedbackInsideChat(): failed - Draft entry did not finish before Send; actual value: Optional(Zachowaj szkic po błędzie)"
+    },
+    {
+      "batch": 0,
+      "message": "GatewayAvatarEditorUITests/testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize(): Test exceeded execution time allowance of 4 minutes"
+    },
+    {
+      "batch": 0,
+      "message": "GatewayAvatarEditorUITests/testExpiredSelectionRemainsRecoverableAtLargestAccessibilityTextSize(): Test exceeded execution time allowance of 4 minutes"
+    },
+    {
+      "batch": 0,
+      "message": "GatewayAvatarEditorUITests/testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation(): XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=39s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 802.0),value:,label:}; avatar.editor.consent={enabled:true,frame:(309.0, 479.3333333333333, 61.0, 28.0),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status=absent; avatar.editor.error=absent; avatar.editor.approvedPreviewUnavailable=absent; avatar.editor.approvedImage=absent; avatar.editor.confirmationContent=absent; avatar.editor.confirm=absent; avatar.editor.loadApprovedPreview=absent; avatar.editor.publish=absent; avatar.editor.pendingPublication=absent; consentEvents=e0"
+    }
+  ],
+  "fullAcceptance": false,
+  "retried": false,
+  "canceled": false,
+  "notes": [
+    "Counts are from terminal xcresult reporter annotations, not inferred from job colors.",
+    "Failure text is preserved; causes are not all confirmed."
+  ],
+  "totalUI": {
+    "reported": 109,
+    "passed": 105,
+    "failed": 4,
+    "skipped": 0
+  }
+}

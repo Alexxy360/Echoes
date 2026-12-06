@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "scopeCommit": "9dbde31878354452004df2b6e89088f79c17ac85",
+  "scopeDocument": "Docs/ZAKRES_PROBY_A_PO_ZACHOWANIU_BLEDOW.md",
+  "inventorySHA256": "7100502cff5468f65d363abf8b977745318754c3ec05fa2007b134c7b97157ea",
+  "environment": "CloudKit Development",
+  "container": "iCloud.mpvEcho.Echo",
+  "team": "22YC9RAP4P",
+  "approvedByOwner": true,
+  "attempts": 1,
+  "automaticRetry": false,
+  "window": {
+    "issuedAtUTC": "2026-12-06T23:05:27.486000+00:00",
+    "expiresAtUTC": "2026-12-06T23:35:27.486000+00:00",
+    "closedAtUTC": "2026-12-06T23:06:00.492030+00:00",
+    "extended": false
+  },
+  "privateSDKControl": {
+    "accountAvailable": true,
+    "changeTagsPresent": true,
+    "cleanedZoneCount": 2,
+    "cleanupVerified": true,
+    "codes": [
+      2,
+      14,
+      22
+    ],
+    "createdAndRestored": true,
+    "deletionGuardEnforced": true,
+    "namespacesInitiallyAbsent": true,
+    "sameICloudNamespacesIsolated": true,
+    "staleWriteRejectedByServer": true
+  },
+  "publicSDK": {
+    "positiveControlPassed": true,
+    "completed": false,
+    "failure": "inconclusive",
+    "logicalOperationsExecuted": 1,
+    "logicalOperationsMaximum": 48,
+    "operations": [
+      {
+        "inconclusiveCode": 11,
+        "operation": "read",
+        "permissionDenied": false,
+        "recordType": "EchoesAccessProbeV1",
+        "unexpectedlyAllowed": false
+      }
+    ],
+    "aclAccepted": false
+  },
+  "server": {
+    "batchCallsExecuted": 6,
+    "batchCallsMaximum": 9,
+    "seededAndReadRecords": 12,
+    "cleanupVerified": true,
+    "absentNamesConfirmed": 24,
+    "skippedExistingNames": 0,
+    "all12SeedsStillPresentAndUnchangedAfterSDK": true
+  },
+  "closure": {
+    "applicationStopped": true,
+    "installedPlanAbsent": true,
+    "privateZonesCleaned": 2,
+    "publicNamesAbsent": 24,
+    "newCloudflareActivation": false,
+    "newPrivilegesOrKeys": false,
+    "ProductionChanged": false,
+    "physicalPhoneChanged": false
+  },
+  "limits": [
+    "Private controls including real CAS now passed, but this does not establish public ACL or A/B.",
+    "First native public read of EchoesAccessProbeV1 returned CKError.unknownItem(11). No allowed response was observed; permissionFailure was not proven.",
+    "unknownItem remains inconclusive. The classifier and acceptance requirements were not loosened.",
+    "Further investigation must reconcile exact record/zone/environment and a positive public native control before any new live trial."
+  ],
+  "references": {
+    "unknownItem": "https://developer.apple.com/documentation/cloudkit/ckerror/unknownitem",
+    "permissionFailure": "https://developer.apple.com/documentation/cloudkit/ckerror/permissionfailure"
+  }
+}

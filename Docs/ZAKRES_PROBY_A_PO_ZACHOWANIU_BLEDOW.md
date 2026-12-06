@@ -14,3 +14,8 @@ Poprzednia próba jest zakończona: [autentyczny negatywny raport i cleanup](evi
 - Po każdej instalacji sterownik odczytuje aktualny kontener danych. Maksymalnie około22minut na raport, potem zatrzymanie i cleanup w pierwotnym oknie. Na końcu instalacja pakietu bez planu oraz kontrola jego braku w faktycznie zainstalowanej aplikacji. Błąd zatrzymuje tę próbę; nie tworzy nowego inwentarza lub okna.
 
 Bez Cloudflare, fizycznego telefonu, GPS, Muzyki, zdjęć/ASSET, danych innych osób, opłat, Production lub zmian Firebase. Pełne konto B i test bramkowy A/B nie są zaliczane przez tę próbę. Nowa zgoda jest potrzebna wyłącznie na ten świeży zapis/usunięcie własnych danych po zakończeniu poprzedniego okna.
+
+
+## Wynik — 7 grudnia 2026
+
+[Jedna zatwierdzona próba wykonana i zamknięta](evidence/ordinary-account-acl-a-error-fix-result-20261207.json). Prywatna kontrola przeszła w całości, w tym rzeczywisty konflikt, dwa zakresy i bariera usuwania. Pierwszy publiczny read zwrócił unknownItem11, więc wykonawca zatrzymał się po1/48operacji jako inconclusive. Nie zmieniono kryterium odmowy. Dwie prywatne strefy i24publiczne nazwy posprzątane;6batchS2Słącznie, pakiet bez aktywnego planu. Zakres jest zużyty; nie służy do kolejnego przebiegu.

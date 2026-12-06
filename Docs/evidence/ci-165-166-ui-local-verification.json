@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "8b240bc212f0a8428befc60c94d12ce61dbbb27e",
+  "sourceSHA256": {
+    "Echo/Views/AvatarEditorSelectionSection.swift": "8640ff51aea0b808ba72540a5dd597a3ea585b32b8dec1ee8dc2d586b5b4f2a7",
+    "EchoesUITests/GatewayAvatarEditorUITests.swift": "3b5e39bc3ee5aa78fad9ac6099b00f0092f830743576ef766d5e230d76c1e9ff",
+    "EchoesUITests/GatewayAvatarReportUITests.swift": "718b6bb4296f907ff50267850a3069812968cf364bc797d64a24292738710d5e",
+    "EchoesUITests/EchoesUITests.swift": "0c0aa33ebb73f77dfd86794ae5ec0198646ce7ae6f4eff98c84c160584fa1f27"
+  },
+  "changes": [
+    "Native fully labelled Form Toggle retains selection-scoped consent and separate upload/publication.",
+    "One measured tap on native track instead of drag or full AX-row midpoint; no retry or state injection.",
+    "Photo report helper brings refreshed Form photo into visible geometry and checks original display ACK. Noninteractive photo does not require hit testing; buttons retain it.",
+    "Chat input wait uses Swift canonical text equality like its original final assertion; no trimming, retries or timeout increase."
+  ],
+  "verification": {
+    "editor": {
+      "summary": {
+        "totalTestCount": 17,
+        "passedTests": 17,
+        "failedTests": 0,
+        "skippedTests": 0,
+        "expectedFailures": 0
+      },
+      "cases": [
+        {
+          "class": "GatewayAvatarEditorUITests",
+          "method": "testApprovedImageExpiresInConfirmationAndRequiresNewExplicitPreview",
+          "result": "passed",
+          "seconds": 63.807
+        },
+        {
+          "class": "GatewayAvatarEditorUITests",
+          "method": "testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation",
+          "result": "passed",
+          "seconds": 51.295
+        },
+        {
+          "class": "GatewayAvatarEditorUITests",
+          "method": "testBackgroundDropsApprovedPreviewAndReopenRequiresNewFetchAndDisplay",
+          "result": "passed",
+          "seconds": 26.847
+        },
+        {
+          "class": "GatewayAvatarEditorUITests",
+          "method": "testBackgroundDropsUnsentPreviewAndClosesItsDomain",
+          "result": "passed",
+          "seconds": 24.293
+        },
+        {
+          "class": "GatewayAvatarEditorUITests",
+          "method": "testClosingDraftDropsItsPreviewAndConsentOnReopen",
+          "result": "passed",
+          "seconds": 27.905
+        },
+        {
+          "class": "GatewayAvatarEditorUITests",
+          "method": "testConsentAndSubmitAreReachableWithLargestAccessibilityText",
+          "result": "passed",
+          "seconds": 99.073
+        },
+        {
+          "class": "GatewayAvatarEditorUITests",
+          "method": "testExistingApprovedPhotoNeedsCurrentPreviewAndSeparateConfirmationWithoutUpload",
+          "result": "passed",
+          "seconds": 37.74
+        },
+        {
+          "class": "GatewayAvatarEditorUITests",
+          "method": "testExistingApprovedPublicationConfirmationSupportsLargestAccessibilityText",
+          "result": "passed",
+          "seconds": 109.486
+        },
+        {
+          "class": "GatewayAvatarEditorUITests",
+          "method": "testExistingPendingPhotoCannotPreviewOrPublishWithoutUploadJournal",
+          "result": "passed",
+          "seconds": 12.301
+        },
+        {
+          "class": "GatewayAvatarEditorUITests",
+          "method": "testExpiredSelectionCanBeForgottenWithoutRetransmissionAndAllowsANewChoice",
+          "result": "passed",
+          "seconds": 44.599
+        },
+        {
+          "class": "GatewayAvatarEditorUITests",
+          "method": "testExpiredSelectionRemainsRecoverableAtLargestAccessibilityTextSize",
+          "result": "passed",
+          "seconds": 132.581
+        },
+        {
+          "class": "GatewayAvatarEditorUITests",
+          "method": "testLostPublicationReplyKeepsMetadataAndRecoversWithoutBlindPublishOrDiscard",
+          "result": "passed",
+          "seconds": 46.394
+        },
+        {
+          "class": "GatewayAvatarEditorUITests",
+          "method": "testLostReplyIsRecoveredAfterReopeningEditorWithoutRechoosingPhoto",
+          "result": "passed",
+          "seconds": 30.471
+        },
+        {
+          "class": "GatewayAvatarEditorUITests",
+          "method": "testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize",
+          "result": "passed",
+          "seconds": 144.036
+        },
+        {
+          "class": "GatewayAvatarEditorUITests",
+          "method": "testPublishedOwnPhotoReloadsWithoutLocationOrAnUnsentDraft",
+          "result": "passed",
+          "seconds": 45.985
+        },
+        {
+          "class": "GatewayAvatarEditorUITests",
+          "method": "testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+          "result": "passed",
+          "seconds": 27.853
+        },
+        {
+          "class": "GatewayAvatarEditorUITests",
+          "method": "testSystemPhotoPickerCanBeCancelledWithoutUploadingOrClosingTheEditor",
+          "result": "passed",
+          "seconds": 16.376
+        }
+      ],
+      "sourceStable": true
+    },
+    "report": {
+      "summary": {
+        "totalTestCount": 8,
+        "passedTests": 8,
+        "failedTests": 0,
+        "skippedTests": 0,
+        "expectedFailures": 0
+      },
+      "cases": [
+        {
+          "class": "GatewayAvatarReportUITests",
+          "method": "testActualProfilePhotoRequiresReasonAndConfirmationBeforeOneSubmissionAndAck",
+          "result": "passed",
+          "seconds": 45.178
+        },
+        {
+          "class": "GatewayAvatarReportUITests",
+          "method": "testBackgroundRemovesPhotoReasonAndConfirmationFromOldDomain",
+          "result": "passed",
+          "seconds": 32.791
+        },
+        {
+          "class": "GatewayAvatarReportUITests",
+          "method": "testExpiredFormFetchesFreshConfirmationAndExpiredConfirmationKeepsReasonAndBack",
+          "result": "passed",
+          "seconds": 80.242
+        },
+        {
+          "class": "GatewayAvatarReportUITests",
+          "method": "testExpiredPhotoPreservesReasonAndExplicitFreshReadRequiresNewDisplayBeforeConfirmation",
+          "result": "passed",
+          "seconds": 53.907
+        },
+        {
+          "class": "GatewayAvatarReportUITests",
+          "method": "testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting",
+          "result": "passed",
+          "seconds": 107.27
+        },
+        {
+          "class": "GatewayAvatarReportUITests",
+          "method": "testLostCancellationACKRestartsAsCancellingAndReadOnlyRecoveryConfirmsSameFence",
+          "result": "passed",
+          "seconds": 57.243
+        },
+        {
+          "class": "GatewayAvatarReportUITests",
+          "method": "testLostSubmissionACKRestartsAndRecoversFromSettingsWithoutNewPhotoOrSecondSubmission",
+          "result": "passed",
+          "seconds": 51.729
+        },
+        {
+          "class": "GatewayAvatarReportUITests",
+          "method": "testUnknownResultStaysPendingUntilUserExplicitlyConfirmsCancellation",
+          "result": "passed",
+          "seconds": 50.072
+        }
+      ],
+      "sourceStable": true
+    },
+    "chat": {
+      "cases": [
+        {
+          "class": "EchoesUITests",
+          "method": "testChatSendsDraftAndKeepsNewMessageVisible",
+          "result": "passed",
+          "seconds": 11.361
+        },
+        {
+          "class": "EchoesUITests",
+          "method": "testSendErrorKeepsDraftAndShowsFeedbackInsideChat",
+          "result": "passed",
+          "seconds": 12.861
+        }
+      ],
+      "chatSourceStableAcrossBothUIRuns": true
+    },
+    "unsignedRelease": {
+      "phase": "release",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 16.701,
+      "sourceHashesUnchanged": true
+    },
+    "swiftFormat": {
+      "files": 4,
+      "passed": true
+    },
+    "unicodeExperiment": [
+      {
+        "expected": true,
+        "form": "NFC",
+        "oldMatch": true,
+        "swiftMatch": true,
+        "utf8": [
+          90,
+          97,
+          99,
+          104,
+          111,
+          119,
+          97,
+          106,
+          32,
+          115,
+          122,
+          107,
+          105,
+          99,
+          32,
+          112,
+          111,
+          32,
+          98,
+          197,
+          130,
+          196,
+          153,
+          100,
+          122,
+          105,
+          101
+        ]
+      },
+      {
+        "expected": true,
+        "form": "NFD",
+        "oldMatch": false,
+        "swiftMatch": true,
+        "utf8": [
+          90,
+          97,
+          99,
+          104,
+          111,
+          119,
+          97,
+          106,
+          32,
+          115,
+          122,
+          107,
+          105,
+          99,
+          32,
+          112,
+          111,
+          32,
+          98,
+          197,
+          130,
+          101,
+          204,
+          168,
+          100,
+          122,
+          105,
+          101
+        ]
+      },
+      {
+        "expected": false,
+        "form": "truncated",
+        "oldMatch": false,
+        "swiftMatch": false,
+        "utf8": [
+          90,
+          97,
+          99,
+          104,
+          111,
+          119,
+          97,
+          106,
+          32,
+          115,
+          122,
+          107,
+          105,
+          99,
+          32,
+          112,
+          111,
+          32,
+          98,
+          197,
+          130,
+          196,
+          153,
+          100,
+          122,
+          105
+        ]
+      },
+      {
+        "expected": false,
+        "form": "different",
+        "oldMatch": false,
+        "swiftMatch": false,
+        "utf8": [
+          90,
+          97,
+          99,
+          104,
+          111,
+          119,
+          97,
+          106,
+          32,
+          115,
+          122,
+          107,
+          105,
+          99,
+          32,
+          112,
+          111,
+          32,
+          98,
+          197,
+          130,
+          196,
+          153,
+          100,
+          122,
+          105,
+          101,
+          120
+        ]
+      },
+      {
+        "expected": false,
+        "form": "leading-space",
+        "oldMatch": false,
+        "swiftMatch": false,
+        "utf8": [
+          32,
+          90,
+          97,
+          99,
+          104,
+          111,
+          119,
+          97,
+          106,
+          32,
+          115,
+          122,
+          107,
+          105,
+          99,
+          32,
+          112,
+          111,
+          32,
+          98,
+          197,
+          130,
+          196,
+          153,
+          100,
+          122,
+          105,
+          101
+        ]
+      },
+      {
+        "expected": false,
+        "form": "trailing-space",
+        "oldMatch": false,
+        "swiftMatch": false,
+        "utf8": [
+          90,
+          97,
+          99,
+          104,
+          111,
+          119,
+          97,
+          106,
+          32,
+          115,
+          122,
+          107,
+          105,
+          99,
+          32,
+          112,
+          111,
+          32,
+          98,
+          197,
+          130,
+          196,
+          153,
+          100,
+          122,
+          105,
+          101,
+          32
+        ]
+      }
+    ],
+    "standardScreenshot": {
+      "name": "owner-photo-consent-before-upload",
+      "SHA256": "e4dbdce3a90a996c78e9923a675a2997a643c704bc9bc1f89f71756c508938c4",
+      "inspected": true,
+      "consentInitiallyOff": true,
+      "uploadInitiallyDisabled": true,
+      "manualLargestFontSession": false
+    }
+  },
+  "preservation": {
+    "existingUIClassCount": 15,
+    "existingUIMethodCount": 108,
+    "editor17AndReport8BodiesUnchanged": true,
+    "chatOriginalSendFailureAssertionsPreserved": true,
+    "workflowUnchanged": true,
+    "applicationSourceOtherThanToggleUnchanged": true,
+    "packageSourcesUnchanged": true,
+    "cloudServicesActivatedByUI": false,
+    "protectedUserProjectUnchanged": true
+  },
+  "redExperimentsPreserved": [
+    {
+      "experiment": "full Form row midpoint tap",
+      "reported": 12,
+      "passed": 6,
+      "failed": 6,
+      "interrupted": true,
+      "observedTapPoint": [
+        201,
+        493.1666666667
+      ],
+      "nativeTrackCenter": [
+        340,
+        493
+      ],
+      "notSameSourceAsRemoteSmallSwitchDrag": true
+    },
+    {
+      "experiment": "photo reveal incorrectly required hittability for decorative image",
+      "reported": 7,
+      "passed": 2,
+      "failed": 5,
+      "interrupted": true,
+      "corrected": "full visible geometry and original display ACK; all8 report cases subsequently passed"
+    }
+  ],
+  "limitations": [
+    "These are three disjoint local UI ranges (17+2+8), not a full108-method remote acceptance.",
+    "CI165/166 remain failed historical runs. Original remote causes are not all established.",
+    "CI166 later value was NFC and byte-identical; separate NFD regression does not prove that remote cause.",
+    "Local photo/identity backends are synthetic; this does not accept CloudKit A/B, hosted runtime, real retention or TestFlight."
+  ]
+}

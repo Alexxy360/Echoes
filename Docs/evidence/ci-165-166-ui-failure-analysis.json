@@ -1,0 +1,88 @@
+{
+  "CI165Report": {
+    "runID": 47703313397,
+    "jobID": 146253855767,
+    "rawLogReadAuthenticatedBrowser": true,
+    "rawLogCharacters": 3193837,
+    "failedMethod": "GatewayAvatarReportUITests/testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting",
+    "firstDisplayACKAtSeconds": 20.72,
+    "refreshTappedAtSeconds": 45.9,
+    "waitPhotoStartedAtSeconds": 47.07,
+    "photoWaitTimedOutAtSeconds": 59.37,
+    "failedSourceLine": 197,
+    "assertionSeconds": 61.15,
+    "fullPhotoRowNotExplicitlyRevealedAfterRefresh": true,
+    "actualHierarchyWasTruncated": true,
+    "allRootCausesProven": false
+  },
+  "CI166Timeouts": {
+    "runID": 47704112968,
+    "jobID": 146256568735,
+    "rawLogReadAuthenticatedBrowser": true,
+    "rawLogCharacters": 980243,
+    "cases": [
+      {
+        "method": "testExpiredSelectionRemainsRecoverableAtLargestAccessibilityTextSize",
+        "inputAndScrollEvents": 41,
+        "secondSampleTapSeconds": 209.57,
+        "lastScrollSeconds": 235.35,
+        "allowanceSeconds": 240
+      },
+      {
+        "method": "testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize",
+        "inputAndScrollEvents": 46,
+        "secondConsentGestureSeconds": 208.68,
+        "submitTapSeconds": 228.03,
+        "lastScrollSeconds": 235.47,
+        "allowanceSeconds": 240
+      }
+    ],
+    "observation": "Both cases were driving multiple UI gestures near the cutoff; no proof of product deadlock. No allowance increase or method removal."
+  },
+  "CI166Draft": {
+    "inputAtSeconds": 29.74,
+    "firstPredicateReadSeconds": 35.88,
+    "failurePropertyReadSeconds": 40.13,
+    "failureReportedSeconds": 42.22,
+    "actualFailureValueNFC": true,
+    "actualFailureValueMatchesExpectedUTF8": true,
+    "NFDHypothesisProvenForThisFailure": false,
+    "oldPredicateCanonicalMismatchProvenSeparately": true,
+    "actualUTF8": [
+      90,
+      97,
+      99,
+      104,
+      111,
+      119,
+      97,
+      106,
+      32,
+      115,
+      122,
+      107,
+      105,
+      99,
+      32,
+      112,
+      111,
+      32,
+      98,
+      197,
+      130,
+      196,
+      153,
+      100,
+      122,
+      105,
+      101
+    ],
+    "literalValueInLaterDiagnosticMatchesExpected": true
+  },
+  "purpose": "Observed remote timing evidence for local UI correction; no production or CloudKit data.",
+  "limitations": [
+    "CI166 final value was NFC and byte-identical to expected. The separate canonical Unicode regression does not establish this as the remote cause.",
+    "CI165 post-refresh photo row was not explicitly revealed by the old helper; full original hierarchy was truncated, so all root causes are not proven.",
+    "CI166 long journeys were executing UI gestures near the cutoff, not proven deadlocked. Runtime budgets and case coverage stay unchanged."
+  ]
+}

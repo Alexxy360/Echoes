@@ -115,7 +115,11 @@ final class EchoesUITests: XCTestCase {
         draft.typeText("Zachowaj szkic po błędzie")
         // Establish the complete input before testing whether a failed send preserves it.
         let completeDraft = XCTNSPredicateExpectation(
-            predicate: NSPredicate(format: "value == %@", "Zachowaj szkic po błędzie"), object: draft)
+            predicate: NSPredicate { element, _ in
+                // Match the final Swift assertion's canonical Unicode equality.
+                // The Polish keyboard can expose the same text as decomposed scalars.
+                (element as? XCUIElement)?.value as? String == "Zachowaj szkic po błędzie"
+            }, object: draft)
         guard XCTWaiter.wait(for: [completeDraft], timeout: 5) == .completed else {
             XCTFail(
                 "Draft entry did not finish before Send; actual value: \(String(describing: draft.value))")
