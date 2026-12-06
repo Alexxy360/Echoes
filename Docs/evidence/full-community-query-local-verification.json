@@ -1,0 +1,72 @@
+{
+  "atUTC": "2026-12-06T22:21:03.205302+00:00",
+  "status": "offline-full-query-preparation-not-live-acceptance",
+  "sourceBaseCommit": "7a8e5f3f331d75fe80ab7bf6654ab49df8cc49c9",
+  "sources": {
+    "gateway/scripts/community-query-canonical.mjs": "dd64803f6e1d62fb407f25dab965b2d256a8ad894cc7bfa559fc74eec81c49e2",
+    "gateway/scripts/community-full-query-plan.mjs": "4c59534f3741781f15613fa4208bbd9ea6c75545a4e51182739d7ebf2e810fab",
+    "gateway/scripts/community-query-plan.mjs": "5f17319cb62c99731e3e957ab151d2c0314048c363c0c4159d33a60d44987600",
+    "gateway/scripts/community-query-runner.mjs": "5f8e12cc3feb1491ed8cd0fda740849ef21f9d21cfc6050499dc628df5f141e9",
+    "gateway/scripts/community-query-transport.mjs": "071389adcd04b8676ea6ee2c6b58ef5e8ff37bb5cfcf2ae3f8ab26925381941d",
+    "gateway/scripts/community-query-journal.mjs": "d055373f714a020091bcbd29bb217062b7f286a66a6bd885a1260db0d787d4d7",
+    "gateway/scripts/community-query-cli.mjs": "2a2dd5218009cda73ed12ab73de8d00c4d58605b3e60e85d39f477e0cfab8fa2",
+    "gateway/test/support/community-query-fixture.mjs": "6d69780172bb2176c8f8d021b40258defb88e6e40ac4e8a1d34811a6fbdb1708",
+    "gateway/test/community-full-query.test.mjs": "c2c2a60792fe9461a495580c5fc448e445989e6e8e4d1e294657104b662f0b25"
+  },
+  "tests": {
+    "node22": {
+      "exitCode": 0,
+      "timedOut": false,
+      "version": "v22.23.5",
+      "seconds": 21.844,
+      "atUTC": "2026-12-06T22:15:41.613364+00:00",
+      "passed": 1089,
+      "failed": 0,
+      "skipped": 0,
+      "logSHA256": "c638a8b30279df434f1502ad222e6a8907d1b8df11f926782d032d2a232d60df"
+    },
+    "node24": {
+      "exitCode": 0,
+      "timedOut": false,
+      "version": "v24.22.3",
+      "seconds": 27.899,
+      "atUTC": "2026-12-06T22:16:09.512190+00:00",
+      "passed": 1089,
+      "failed": 0,
+      "skipped": 0,
+      "logSHA256": "417a8f7a4e2a99601f90f97dfcf3d7a7c3439e5490c79e3bf4b9288c60ce05e0"
+    }
+  },
+  "newTestCount": 9,
+  "legacyV1DeterministicHashUnchanged": "7382a58f40a3654573d724e6cba3ec2460226ebc0964b5176ff8bcc6aa25db67",
+  "recordCount": 80,
+  "perKindExpectedCandidates": 34,
+  "resultsLimit": 25,
+  "usualBatchCalls": 11,
+  "maximumBatchCalls": 32,
+  "maximumWindowMilliseconds": 1800000,
+  "createBatchRecords": 40,
+  "signerBodyLimitUnchanged": 65536,
+  "privateFileReadWriteCapUnchanged": 65536,
+  "fullInventoryManifestBytes": 243,
+  "fullReplyCapBytes": 262144,
+  "fullSQLitePlanCapBytes": 262144,
+  "futureCutoffDays": 7,
+  "minimumFutureFenceThroughoutWindowDays": 1,
+  "payloadsExactlyEqualProductionIncludingContinuations": true,
+  "queryINFilterUsed": false,
+  "runtimeSourcesUnchanged": true,
+  "cloudOrSecretsUsed": false,
+  "liveNetworkRequests": 0,
+  "approved": false,
+  "windowActivated": false,
+  "preparedInventorySHA256": "800d8b55685efffca8021c27585f9941d51e83bc8262eb3fa395bd0919f9174e",
+  "liveQueryAccepted": false,
+  "ordinaryABAccepted": false,
+  "previousLocalIssues": [
+    "Initial development checks used the wrong report field names. Corrected the new assertions; all original tests retained.",
+    "Existing private-file64KiB and signer64KiB caps rejected the initial big inventory approach. Kept both caps; v2 stores a compact seed manifest and creates two distinct40-record batches.",
+    "New purpose-forgery regression first failed against the permissive comparison; verifier now regenerates the exact reviewed plan before accepting a permit."
+  ],
+  "noCIWorkflowOrIOSTestChanges": true
+}

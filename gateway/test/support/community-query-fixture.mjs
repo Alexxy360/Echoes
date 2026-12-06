@@ -38,8 +38,8 @@ export class CommunityQueryModel extends CommunityProtocolModel {
     ...(more ? { continuationMarker: String(offset + resultsLimit) } : {}) };
   }
 }
-export async function queryFixture(t) {
-  const root = await mkdtemp(join(tmpdir(), "echoes-query-test-")), prepared = makeCommunityQueryPlan();
+export async function queryFixture(t, prepared = makeCommunityQueryPlan()) {
+  const root = await mkdtemp(join(tmpdir(), "echoes-query-test-"));
   const journal = await CommunityQueryJournal.create(root, prepared);
   let wall = prepared.plan.seed.startedAt, mono = 0;
   const f = { root, prepared, journal, model: new CommunityQueryModel(), report: null,

@@ -1,10 +1,10 @@
+import { fullQueryPurpose, verifyCommunityFullQueryPlan, communityFullQueryPayload } from "./community-full-query-plan.mjs";
 import { randomUUID } from "node:crypto";
 import { plain, publicUUID, digest, recordIdentity, normalizePublicInput, inputHash, liveFields } from "../src/public-record-schema.mjs";
 import { communityPolicy } from "../src/community-domain.mjs";
 
-export const queryCanonical = value => JSON.stringify(value && typeof value === "object" ? Array.isArray(value) ?
-  value.map(item => JSON.parse(queryCanonical(item))) : Object.fromEntries(Object.keys(value).sort().map(key =>
-    [key, JSON.parse(queryCanonical(value[key]))])) : value);
+import { queryCanonical } from "./community-query-canonical.mjs";
+export { queryCanonical };
 const freeze = value => {
   if (value && typeof value === "object") { Object.values(value).forEach(freeze); Object.freeze(value); }
   return value;
@@ -50,6 +50,7 @@ export function makeCommunityQueryPlan(seed = { runID: randomUUID(), startedAt: 
 }
 
 export function verifyCommunityQueryPlan(plan, sha256) {
+  if (plan?.purpose === fullQueryPurpose) return verifyCommunityFullQueryPlan(plan, sha256);
   if (!plain(plan) || !/^[a-f0-9]{64}$/.test(sha256 ?? "")) throw new Error("Invalid query plan.");
   const prepared = makeCommunityQueryPlan(plan.seed);
   if (prepared.sha256 !== sha256 || queryCanonical(plan) !== queryCanonical(prepared.plan)) throw new Error("Query inventory changed.");
@@ -58,6 +59,7 @@ export function verifyCommunityQueryPlan(plan, sha256) {
 
 /** Every continuation repeats the full predicate, including all six exact owned references. */
 export function communityQueryPayload(plan, kind, marker = null) {
+  if (plan?.purpose === fullQueryPurpose) return communityFullQueryPayload(plan, kind, marker);
   if (!["presence", "message"].includes(kind) || marker !== null &&
       (typeof marker !== "string" || !marker.length || marker.length > 8192)) throw new Error("Invalid query cursor.");
   const filterBy = [
@@ -85,7 +87,7 @@ export class CommunityQueryPages {
   accept(body) {
     const fail = () => { throw new Error("Incomplete or invalid synthetic query result."); };
     if (this.#done || !plain(body) || Object.keys(body).some(key => !["records", "continuationMarker"].includes(key)) ||
-        !Array.isArray(body.records) || body.records.length > 2 || ++this.#pages > this.#plan.query.maximumPagesPerKind) fail();
+        !Array.isArray(body.records) || body.records.length > this.#plan.query.resultsLimit || ++this.#pages > this.#plan.query.maximumPagesPerKind) fail();
     const names = [...this.#names];
     for (const row of body.records) {
       const item = this.#plan.records.find(item => item.recordName === row?.recordName && item.kind === this.#kind);

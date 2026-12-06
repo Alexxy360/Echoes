@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { plain, digest } from "../src/public-record-schema.mjs";
 import { CloudKitDevelopmentSigner } from "../src/cloudkit-request.mjs";
 import { makeCommunityQueryPlan, verifyCommunityQueryPlan } from "./community-query-plan.mjs";
+import { makeCommunityFullQueryPlan, fullQueryPurpose } from "./community-full-query-plan.mjs";
 import { CommunityQueryJournal, ProtocolJournalError } from "./community-query-journal.mjs";
 import { isCommunityProtocolWindow, CommunityProtocolError } from "./community-protocol-runner.mjs";
 import { runCommunityQuery } from "./community-query-runner.mjs";
@@ -23,19 +24,30 @@ export const retiredDiagnosticKey = Object.freeze({
 
 /** An operator attestation binds separately obtained approval; this file cannot prove consent or Apple revocation. */
 export function verifyCommunityQueryPermit(value, prepared, mode, now) {
+  try { verifyCommunityQueryPlan(prepared?.plan, prepared?.sha256); } catch { fail("CLI_PERMIT"); }
   const expected = ["schemaVersion", "purpose", "scope", "planSHA256", "window", "keyID", "publicKeySHA256", "retiredKeyID", "retiredPublicKeySHA256", "identityModel"];
-  if (!keys(value, expected) || value.schemaVersion !== 1 || value.purpose !== "echoes-community-query-development-v1" ||
+  if (!keys(value, expected) || value.schemaVersion !== 1 || value.purpose !== prepared.plan.purpose ||
       value.identityModel !== "individual-owner-administrator-v1" || value.planSHA256 !== prepared.sha256 ||
       !keys(value.scope, Object.keys(prepared.plan.scope)) || Object.keys(prepared.plan.scope).some(name => value.scope[name] !== prepared.plan.scope[name]) ||
       !isCommunityProtocolWindow(value.window) || value.window.mode !== mode || !Number.isSafeInteger(now) || now < value.window.issuedAt || now >= value.window.expiresAt ||
       !keyID(value.keyID) || value.retiredKeyID !== retiredDiagnosticKey.keyID || value.keyID === value.retiredKeyID ||
       !hash(value.publicKeySHA256) || value.retiredPublicKeySHA256 !== retiredDiagnosticKey.publicKeySHA256 ||
       value.publicKeySHA256 === value.retiredPublicKeySHA256) fail("CLI_PERMIT");
+  if (mode === "full" && prepared.plan.purpose === fullQueryPurpose &&
+      (prepared.plan.query.cutoff - value.window.expiresAt < prepared.plan.constraints.futureFenceMinimumMilliseconds ||
+       prepared.plan.query.cutoff - now > 8 * 86400000)) fail("CLI_PERMIT");
   return structuredClone(value);
 }
 
 function inventory(directory, snapshot) {
   const value = parse(readProtocolPrivateFile(join(directory, "inventory.json"), 65536));
+  if (value?.purpose === fullQueryPurpose) {
+    if (!keys(value, ["purpose", "seed", "sha256"]) || snapshot.plan.purpose !== fullQueryPurpose) fail("CLI_INVENTORY");
+    let prepared;
+    try { prepared = makeCommunityFullQueryPlan(value.seed); } catch { fail("CLI_INVENTORY"); }
+    if (prepared.sha256 !== value.sha256 || value.sha256 !== snapshot.sha256) fail("CLI_INVENTORY");
+    return { plan: snapshot.plan, sha256: snapshot.sha256 };
+  }
   if (!keys(value, ["plan", "sha256"])) fail("CLI_INVENTORY");
   try { verifyCommunityQueryPlan(value.plan, value.sha256); } catch { fail("CLI_INVENTORY"); }
   if (value.sha256 !== snapshot.sha256) fail("CLI_INVENTORY");
@@ -49,10 +61,12 @@ export async function communityQueryCommand(args, { env = process.env, clock = D
   try {
     if (!Array.isArray(args) || args.some(value => typeof value !== "string")) fail("CLI_USAGE");
     const [command, directory, sha256, permitPath, keyPath] = args;
-    if (command === "prepare" && args.length === 2) {
+    if (["prepare", "prepare-full"].includes(command) && args.length === 2) {
       await ensureProtocolParent(directory);
-      const prepared = makeCommunityQueryPlan(); journal = await CommunityQueryJournal.create(directory, prepared);
-      await publishProtocolPrivateJSON(join(journal.directory, "inventory.json"), prepared);
+      const prepared = command === "prepare-full" ? makeCommunityFullQueryPlan() : makeCommunityQueryPlan();
+      journal = await CommunityQueryJournal.create(directory, prepared);
+      await publishProtocolPrivateJSON(join(journal.directory, "inventory.json"), command === "prepare-full"
+        ? { purpose: fullQueryPurpose, seed: prepared.plan.seed, sha256: prepared.sha256 } : prepared);
       return { exitCode: 0, status: "prepared", directory: journal.directory, planSHA256: prepared.sha256, scope: prepared.plan.scope,
         records: prepared.plan.records.map(({ recordName, recordType }) => ({ recordName, recordType })), networkRequests: 0, windowActivated: false };
     }

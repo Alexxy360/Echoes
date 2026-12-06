@@ -71,7 +71,7 @@ export class CommunityQueryJournal {
       if (this.#closed) throw new ProtocolJournalError();
       const row = this.#db.prepare("SELECT * FROM snapshot WHERE id=1").get();
       if (!row || row.plan_hash !== this.#hash || !Number.isSafeInteger(row.revision) || row.revision < 0 ||
-          typeof row.state !== "string" || Buffer.byteLength(row.state) > 65536 || typeof row.plan !== "string" || Buffer.byteLength(row.plan) > 65536 ||
+          typeof row.state !== "string" || Buffer.byteLength(row.state) > 65536 || typeof row.plan !== "string" || Buffer.byteLength(row.plan) > 262144 ||
           row.state_hash !== digest(row.revision + "\0" + row.state)) throw new ProtocolJournalError("JOURNAL_SCOPE");
       const prepared = verifyCommunityQueryPlan(JSON.parse(row.plan), this.#hash);
       return { ...prepared, revision: row.revision, state: JSON.parse(row.state) };

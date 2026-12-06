@@ -686,3 +686,6 @@ Przygotowano [jeden świeży zakres A po zachowaniu błędów](ZAKRES_PROBY_A_PO
 
 
 6 grudnia — [podgląd integracji z zastanym projektem właściciela](evidence/client-cutover-user-project-integration-preview.json) jest zweryfikowany: rozwiązano8konfliktów tekstowych przez dokładną różnicę strukturalną SDK, zachowując pozostałe wartości/kolejność. Taki wariant przechodzi unsignedRelease i kontrolę paczki bez Firebase/aktywnych konfiguracji. Nie zastosowano propozycji do oryginalnego projektu SHA740d4860…; końcowe przełączenie nadal czeka na rzeczywisty odbiór wymaganych funkcji i A/B.
+
+
+6 grudnia — [pełny protokół query przygotowany lokalnie](PELNE_QUERY_DEVELOPMENT_OBSLUGA.md):80syntetycznych rekordów, rzeczywiste predykaty bezIN i strony25,34wyniki/typ; minimalny odczytownerKey, future fence, warunkowy exact cleanup i jednorazowe partiecreate. [1089/1089obuNode,9nowych testów](evidence/full-community-query-local-verification.json); v1 i źródła runtime zachowane. Offline inwentarz800d8b55… nie ma zgody/aktywnego okna i wykonał0żądań. Kod nie zalicza rzeczywistego R-02,3km/A-B lub retencji. Najpierw zamknięcie A po odpowiedzi właściciela; później świeży konkretny zakres pełnego query. Push oczekuje na terminalny CI165, bez anulowania/ponowienia przebiegu.

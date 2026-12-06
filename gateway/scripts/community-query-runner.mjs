@@ -38,7 +38,7 @@ function validState(state, plan) {
     state.windowIDs.every(id => publicUUID.test(id)) && state.windowIDs.includes(state.window.id) &&
     state.callsTotal <= state.windowIDs.length * 32 && Number.isSafeInteger(state.lastWall) && state.lastWall >= 0 && typeof state.createAttempted === "boolean" &&
     typeof state.protocolPassed === "boolean" && typeof state.cleanupComplete === "boolean" &&
-    Array.isArray(state.records) && state.records.length === 12 && state.records.every((row, index) => plain(row) &&
+    Array.isArray(state.records) && state.records.length === plan.records.length && state.records.every((row, index) => plain(row) &&
       row.recordName === plan.records[index].recordName && statuses.has(row.status) && typeof row.confirmedCreated === "boolean" &&
       (row.tag === null || validTag(row.tag)) && (row.initialTag === null || validTag(row.initialTag)) &&
       (row.status !== "owned" || row.confirmedCreated && validTag(row.tag))) &&
@@ -92,7 +92,7 @@ export async function runCommunityQuery({ journal, transport, window, isAuthoriz
     const { wall } = permit();
     if (state.windowCalls >= 32 || state.callsTotal >= 256 || storageFailed || drainFailed) fail("PROTOCOL_LIMIT");
     const names = operation === "records/query" ? null : operation === "records/lookup" ? payload.records.map(row => row.recordName) : payload.operations.map(row => row.record.recordName);
-    if (names !== null && (!names.length || names.length > 12 || new Set(names).size !== names.length || names.some(name => !plan.records.some(item => item.recordName === name)))) fail("PROTOCOL_SCOPE");
+    if (names !== null && (!names.length || names.length > plan.records.length || new Set(names).size !== names.length || names.some(name => !plan.records.some(item => item.recordName === name)))) fail("PROTOCOL_SCOPE");
     state.phase = phase; state.windowCalls++; state.callsTotal++; state.lastWall = wall; persist();
     const { remaining } = permit(); // A durable commit may consume most of the remaining permission window.
     const controller = new AbortController(); let rejectAbort;
@@ -106,7 +106,7 @@ export async function runCommunityQuery({ journal, transport, window, isAuthoriz
       const result = await Promise.race([actual, cancelled]);
       // Even a malformed partial create response must never cause deletion of an explicit EXISTS.
       if (phase === "create_pending" && plain(result) && Array.isArray(result.records)) {
-        if (result.records.length > 32) state.unsafeCreateResponse = true;
+        if (result.records.length > Math.max(32, plan.records.length)) state.unsafeCreateResponse = true;
         else for (const row of result.records) if (plain(row) && row.serverErrorCode === "EXISTS") {
           const known = state.records.find(item => item.recordName === row.recordName);
           if (known) known.status = "collision";
@@ -124,15 +124,20 @@ export async function runCommunityQuery({ journal, transport, window, isAuthoriz
     const absent = await lookup(plan.records, "preflight_pending");
     if ([...absent.values()].some(row => !row.serverErrorCode)) fail("PROTOCOL_EXISTING");
     if ([...absent.values()].some(row => row.serverErrorCode !== "NOT_FOUND")) fail("PROTOCOL_REJECTED");
-    state.createAttempted = true; state.records.forEach(row => row.status = "pending");
-    const created = await modify(plan.records, "create", "initial", null, "create_pending");
-    for (const [index, item] of plan.records.entries()) {
-      const row = state.records[index], result = created.get(item.recordName);
-      if (result.serverErrorCode === "EXISTS") row.status = "collision";
-      else if (rejectedCreates.has(result.serverErrorCode)) row.status = "rejected";
-      else if (sameRecord(result, item, item.initial)) Object.assign(row, { status: "owned", confirmedCreated: true, tag: result.recordChangeTag, initialTag: result.recordChangeTag });
+    state.createAttempted = true;
+    const createBatch = plan.constraints.maximumCreateBatchRecords ?? plan.records.length;
+    for (let offset = 0; offset < plan.records.length; offset += createBatch) {
+      const items = plan.records.slice(offset, offset + createBatch);
+      items.forEach((_, index) => state.records[offset + index].status = "pending");
+      const created = await modify(items, "create", "initial", null, "create_pending");
+      for (const [index, item] of items.entries()) {
+        const row = state.records[offset + index], result = created.get(item.recordName);
+        if (result.serverErrorCode === "EXISTS") row.status = "collision";
+        else if (rejectedCreates.has(result.serverErrorCode)) row.status = "rejected";
+        else if (sameRecord(result, item, item.initial)) Object.assign(row, { status: "owned", confirmedCreated: true, tag: result.recordChangeTag, initialTag: result.recordChangeTag });
+      }
+      persist(); if (state.records.slice(offset, offset + items.length).some(row => row.status !== "owned")) fail("PROTOCOL_REJECTED");
     }
-    persist(); if (state.records.some(row => row.status !== "owned")) fail("PROTOCOL_REJECTED");
     const initial = await lookup(plan.records, "initial_read_pending");
     for (const [index, item] of plan.records.entries()) if (!sameRecord(initial.get(item.recordName), item, item.initial) || initial.get(item.recordName).recordChangeTag !== state.records[index].tag) fail("PROTOCOL_RESPONSE");
     state.queryEvidence = {};

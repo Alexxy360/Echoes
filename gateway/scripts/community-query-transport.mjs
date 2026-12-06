@@ -1,3 +1,4 @@
+import { fullQueryPurpose } from "./community-full-query-plan.mjs";
 import { plain, validTag } from "../src/public-record-schema.mjs";
 import { CloudKitDevelopmentSigner } from "../src/cloudkit-request.mjs";
 import { communityQueryPayload, queryCanonical, verifyCommunityQueryPlan } from "./community-query-plan.mjs";
@@ -31,6 +32,10 @@ export class CommunityQueryTransport {
   #validate(operation, payload) {
     let names;
     if (operation === "records/query") {
+      if (this.#plan.purpose === fullQueryPurpose) {
+        const distance = this.#plan.query.cutoff - this.#clock();
+        if (!Number.isSafeInteger(distance) || distance < this.#plan.constraints.futureFenceMinimumMilliseconds || distance > 8 * 86400000) fail("PROTOCOL_SCOPE");
+      }
       const kind = this.#plan.records.find(item => item.recordType === payload?.query?.recordType)?.kind;
       try {
         if (queryCanonical(payload) !== queryCanonical(communityQueryPayload(this.#plan, kind, payload.continuationMarker ?? null))) fail("PROTOCOL_SCOPE");
@@ -38,16 +43,17 @@ export class CommunityQueryTransport {
       return;
     }
     if (operation === "records/lookup") {
-      if (!keys(payload, ["records"]) || !Array.isArray(payload.records) || payload.records.length < 1 || payload.records.length > 12 ||
+      if (!keys(payload, ["records"]) || !Array.isArray(payload.records) || payload.records.length < 1 || payload.records.length > this.#items.size ||
           payload.records.some(row => !keys(row, ["recordName"]))) fail("PROTOCOL_SCOPE");
       names = payload.records.map(row => row.recordName);
     } else if (operation === "records/modify") {
       if (!keys(payload, ["atomic", "operations"]) || payload.atomic !== false || !Array.isArray(payload.operations) ||
-          payload.operations.length < 1 || payload.operations.length > 12) fail("PROTOCOL_SCOPE");
+          payload.operations.length < 1 || payload.operations.length > this.#items.size) fail("PROTOCOL_SCOPE");
       const kinds = new Set(); names = [];
       for (const operation of payload.operations) {
         if (!keys(operation, ["operationType", "record"]) || !["create", "delete"].includes(operation.operationType)) fail("PROTOCOL_SCOPE");
         const { record, operationType } = operation, item = this.#items.get(record?.recordName); kinds.add(operationType);
+        if (operationType === "create" && payload.operations.length > (this.#plan.constraints.maximumCreateBatchRecords ?? this.#items.size)) fail("PROTOCOL_SCOPE");
         if (!item || !keys(record, ["recordName", "recordType", ...(operationType !== "delete" ? ["fields"] : []), ...(operationType !== "create" ? ["recordChangeTag"] : [])]) ||
             record.recordType !== item.recordType || operationType !== "create" && !validTag(record.recordChangeTag) ||
             operationType !== "delete" && !exactFields(record.fields, item.initial)) fail("PROTOCOL_SCOPE");
@@ -55,7 +61,7 @@ export class CommunityQueryTransport {
       }
       if (kinds.size !== 1) fail("PROTOCOL_SCOPE");
     } else fail("PROTOCOL_SCOPE");
-    if (!names.length || names.length > 12 || new Set(names).size !== names.length || names.some(name => !this.#items.has(name))) fail("PROTOCOL_SCOPE");
+    if (!names.length || names.length > this.#items.size || new Set(names).size !== names.length || names.some(name => !this.#items.has(name))) fail("PROTOCOL_SCOPE");
   }
   async #cancel(target) {
     try { await target?.cancel(); } catch { this.#unsafeDrain = true; }
@@ -67,7 +73,7 @@ export class CommunityQueryTransport {
       this.#check(signal);
       if (!response.ok || response.redirected || !/^application\/json(?:\s*;|$)/i.test(response.headers.get("Content-Type") ?? "") || !response.body) fail("PROTOCOL_RESPONSE");
       const length = response.headers.get("Content-Length");
-      if (length !== null && (!/^\d+$/.test(length) || Number(length) > 65536)) fail("PROTOCOL_RESPONSE");
+      if (length !== null && (!/^\d+$/.test(length) || Number(length) > (this.#plan.constraints.maximumJSONBytes ?? 65536))) fail("PROTOCOL_RESPONSE");
       reader = response.body.getReader();
       const cancel = () => cancellation ??= this.#cancel(reader);
       abort = () => { void cancel(); }; signal.addEventListener("abort", abort, { once: true });
@@ -75,7 +81,7 @@ export class CommunityQueryTransport {
       while (true) {
         this.#check(signal);
         const { value, done } = await reader.read(); if (done) break;
-        if (!(value instanceof Uint8Array) || parts.length >= 1024 || (total += value.byteLength) > 65536) fail("PROTOCOL_RESPONSE");
+        if (!(value instanceof Uint8Array) || parts.length >= 1024 || (total += value.byteLength) > (this.#plan.constraints.maximumJSONBytes ?? 65536)) fail("PROTOCOL_RESPONSE");
         parts.push(value);
       }
       this.#check(signal);
