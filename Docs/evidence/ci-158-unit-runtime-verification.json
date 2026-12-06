@@ -1,0 +1,73 @@
+{
+  "runID": 47577773986,
+  "runNumber": 158,
+  "headSHA": "0a0198723e20d6c17871fee595cd878dd6751195",
+  "jobID": 145854962269,
+  "publicJobURL": "https://github.com/Alexxy360/Echoes/actions/runs/47577773986/job/145854962269",
+  "observedAtUTC": "2026-12-05T22:51:48.249308+00:00",
+  "source": "Authenticated GitHub raw job log read through browser DOM; no temporary signed URL saved.",
+  "jobConclusion": "success",
+  "rawLogCharacters": 454764,
+  "rawLogLines": 4234,
+  "unitHost": {
+    "architecture": "x86_64",
+    "targetPlatform": "x86_64-apple-macos14.0",
+    "Xcode": "26.6",
+    "XcodeBuild": "17F113"
+  },
+  "Core": {
+    "framework": "Swift Testing",
+    "reportedTests": 30,
+    "summaryUTC": "2026-12-05T22:37:16.8722440Z",
+    "seconds": 0.011
+  },
+  "CloudKit": {
+    "framework": "Swift Testing",
+    "reportedTests": 872,
+    "explicitSkippedTests": [
+      {
+        "function": "avatarDiskCachePhysicalFileProtectionIsComplete",
+        "reason": "Data Protection requires a physical iOS device; Simulator returned no attribute."
+      },
+      {
+        "function": "avatarUploadJournalPhysicalFileProtectionIsComplete",
+        "reason": "FileProtection requires a physical iOS device; Simulator is not encryption evidence."
+      }
+    ],
+    "summaryUTC": "2026-12-05T22:41:07.1432600Z",
+    "seconds": 36.413,
+    "newIdempotencyRegressions": [
+      {
+        "function": "ownerPreviewHostRepeatedDisplayAcknowledgementIsIdempotent",
+        "result": "passed",
+        "seconds": 3.525
+      },
+      {
+        "function": "photoReportHostRepeatedDisplayAcknowledgementIsIdempotent",
+        "result": "passed",
+        "seconds": 7.043
+      },
+      {
+        "function": "avatarReviewHostRepeatedDisplayAcknowledgementIsIdempotent",
+        "result": "passed",
+        "seconds": 8.744
+      },
+      {
+        "function": "reportedPhotoReviewHostRepeatedDisplayAcknowledgementIsIdempotent",
+        "result": "passed",
+        "seconds": 9.052
+      },
+      {
+        "function": "reportReviewHostRepeatedDisplayAcknowledgementIsIdempotent",
+        "result": "passed",
+        "seconds": 9.267
+      }
+    ]
+  },
+  "legacyXCTestZeroCountNotMistakenForSwiftTestingResult": true,
+  "physicalProtectionAccepted": false,
+  "fullCIStillPendingAtObservation": true,
+  "noWorkflowRerun": true,
+  "noLocalTestRerun": true,
+  "noPhoneOrCloudServiceActivation": true
+}

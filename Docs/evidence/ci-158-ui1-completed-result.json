@@ -1,0 +1,402 @@
+{
+  "runID": 47577773986,
+  "runNumber": 158,
+  "headSHA": "0a0198723e20d6c17871fee595cd878dd6751195",
+  "jobID": 145856645745,
+  "publicJobURL": "https://github.com/Alexxy360/Echoes/actions/runs/47577773986/job/145856645745",
+  "observedAtUTC": "2026-12-06T00:56:42.986185+00:00",
+  "source": "Authenticated GitHub raw job log read through browser DOM; no temporary signed URL saved.",
+  "jobConclusion": "failure",
+  "rawLogCharacters": 3333435,
+  "rawLogLines": 18196,
+  "startLines": 56,
+  "uniqueMethods": 55,
+  "duplicateStarts": [
+    "GatewayAvatarReportReviewUITests/testLostACKSurvivesRealProcessRestartAndRecoveryDoesNotResend"
+  ],
+  "passed": 53,
+  "failed": 2,
+  "skipped": 0,
+  "classResults": {
+    "GatewayAvatarReportJournalStorageUITests": {
+      "passed": 3,
+      "failed": 0
+    },
+    "GatewayAvatarReportReviewJournalStorageUITests": {
+      "passed": 2,
+      "failed": 0
+    },
+    "GatewayAvatarReportReviewUITests": {
+      "passed": 14,
+      "failed": 1
+    },
+    "GatewayAvatarReportUITests": {
+      "passed": 8,
+      "failed": 0
+    },
+    "GatewayAvatarReviewUITests": {
+      "passed": 12,
+      "failed": 0
+    },
+    "GatewayReportJournalStorageUITests": {
+      "passed": 1,
+      "failed": 0
+    },
+    "GatewayReportReviewUITests": {
+      "passed": 13,
+      "failed": 1
+    }
+  },
+  "inventoryVerification": {
+    "methodCount": 55,
+    "sortedMethodNamesFNV1a64": "6fbe186b18e28375",
+    "algorithm": "FNV-1a64 over sorted Class/method names joined by newline; identity comparison aid, not a security digest.",
+    "expectedBatchInventoryMatched": true
+  },
+  "methodResults": [
+    {
+      "class": "GatewayAvatarReportJournalStorageUITests",
+      "method": "testAppKeychainPhotoReportCancellationSurvivesProcessTerminationThenRecoversFence",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportJournalStorageUITests",
+      "method": "testAppKeychainPhotoReportRecoveryCapacityAndExactOwnerCleanup",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportJournalStorageUITests",
+      "method": "testAppKeychainPhotoReportSurvivesProcessTerminationThenRecoversOriginalAttempt",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportReviewJournalStorageUITests",
+      "method": "testAggregatePropagatesReportedPhotoStorageFailureAfterSyntheticCleanup",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportReviewJournalStorageUITests",
+      "method": "testReportedPhotoModeratorAppKeychainTargetRecoveryRetirementAndExactOwnerCleanup",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportReviewUITests",
+      "method": "testBackgroundDropsMaterialAndRequiresExplicitReopen",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportReviewUITests",
+      "method": "testDamagedFrameNeverShowsReasonOrImageAndCannotCreateDecision",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportReviewUITests",
+      "method": "testDismissAndAcknowledgementCloseOnlyResolvedReport",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportReviewUITests",
+      "method": "testEmptyDeniedAndFailedReadNeverClaimMaterialOrSignOut",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportReviewUITests",
+      "method": "testExpiryClosesConfirmationAndRequiresFreshMaterial",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportReviewUITests",
+      "method": "testHideRequiresMaterialAndSeparateCancelableConfirmation",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportReviewUITests",
+      "method": "testLateResponseCannotShowMaterialAfterNativeAccountChange",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportReviewUITests",
+      "method": "testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+      "result": "failed",
+      "seconds": 263.888
+    },
+    {
+      "class": "GatewayAvatarReportReviewUITests",
+      "method": "testLostACKSurvivesRealProcessRestartAndRecoveryDoesNotResend",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportReviewUITests",
+      "method": "testLostRetirementACKSurvivesProcessRestartAndReadOnlyRecovery",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportReviewUITests",
+      "method": "testMissingPhotoAllowsOnlyDismissal",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportReviewUITests",
+      "method": "testNotAppliedCannotBeAcknowledgedUntilExplicitCancelableServerClosure",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportReviewUITests",
+      "method": "testPaginationReplacesPageAndPassesEmptyPageWithProgress",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportReviewUITests",
+      "method": "testRetirementConfirmationAccessibilitySizeAndBackgroundCannotSend",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportReviewUITests",
+      "method": "testSupersededDoesNotClaimSuccessAndCannotRestoreOldMaterial",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportUITests",
+      "method": "testActualProfilePhotoRequiresReasonAndConfirmationBeforeOneSubmissionAndAck",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportUITests",
+      "method": "testBackgroundRemovesPhotoReasonAndConfirmationFromOldDomain",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportUITests",
+      "method": "testExpiredFormFetchesFreshConfirmationAndExpiredConfirmationKeepsReasonAndBack",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportUITests",
+      "method": "testExpiredPhotoPreservesReasonAndExplicitFreshReadRequiresNewDisplayBeforeConfirmation",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportUITests",
+      "method": "testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportUITests",
+      "method": "testLostCancellationACKRestartsAsCancellingAndReadOnlyRecoveryConfirmsSameFence",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportUITests",
+      "method": "testLostSubmissionACKRestartsAndRecoversFromSettingsWithoutNewPhotoOrSecondSubmission",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReportUITests",
+      "method": "testUnknownResultStaysPendingUntilUserExplicitlyConfirmsCancellation",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReviewUITests",
+      "method": "testApprovalRequiresRenderedImageAndExplicitConfirmation",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReviewUITests",
+      "method": "testBackgroundDropsImageAndRestoresPendingIntentOnlyAfterExplicitReopen",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReviewUITests",
+      "method": "testClosureConfirmationLargestTextAndBackgroundCannotDispatch",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReviewUITests",
+      "method": "testEmptyAndDeniedStatesDoNotSignOutOrExposeImages",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReviewUITests",
+      "method": "testExpiryClosesPendingConfirmationAndRequiresNewImage",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReviewUITests",
+      "method": "testLargestTextKeepsImageDecisionAndOutcomeReachable",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReviewUITests",
+      "method": "testLateInspectionCannotRestoreImageAfterSwitchingNativeAccount",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReviewUITests",
+      "method": "testLostClosureReplySurvivesProcessRestartAndRecoveryNeverResends",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReviewUITests",
+      "method": "testLostReplySurvivesRealProcessRestartAndRecoveryDoesNotResendDecision",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReviewUITests",
+      "method": "testNotAppliedNeedsExplicitCancelableClosureBeforeAcknowledgementAndFreshInspection",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReviewUITests",
+      "method": "testRejectionAndAcknowledgementClearOnlyTheResolvedIntent",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayAvatarReviewUITests",
+      "method": "testSupersededDoesNotClaimHistoricalSuccessOrFailure",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayReportJournalStorageUITests",
+      "method": "testAppKeychainReportDecisionRoundTripRecoveryAndExactOwnerCleanup",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayReportReviewUITests",
+      "method": "testBackgroundDropsMaterialAndRequiresExplicitReopen",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayReportReviewUITests",
+      "method": "testDismissAndAcknowledgementCloseOnlyResolvedReport",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayReportReviewUITests",
+      "method": "testEmptyDeniedAndFailedReadNeverClaimMaterialOrSignOut",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayReportReviewUITests",
+      "method": "testExpiryClosesConfirmationAndRequiresFreshMaterial",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayReportReviewUITests",
+      "method": "testHideRequiresMaterialAndSeparateCancelableConfirmation",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayReportReviewUITests",
+      "method": "testLateResponseCannotShowMaterialAfterNativeAccountChange",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayReportReviewUITests",
+      "method": "testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+      "result": "failed",
+      "seconds": 178.568
+    },
+    {
+      "class": "GatewayReportReviewUITests",
+      "method": "testLostACKSurvivesRealProcessRestartAndRecoveryDoesNotResend",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayReportReviewUITests",
+      "method": "testLostRetirementACKSurvivesProcessRestartAndReadOnlyRecovery",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayReportReviewUITests",
+      "method": "testMissingMessageAllowsOnlyDismissal",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayReportReviewUITests",
+      "method": "testNotAppliedCannotBeAcknowledgedUntilExplicitCancelableServerClosure",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayReportReviewUITests",
+      "method": "testPaginationReplacesPageAndPassesEmptyPageWithProgress",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayReportReviewUITests",
+      "method": "testRetirementConfirmationAccessibilitySizeAndBackgroundCannotSend",
+      "result": "passed"
+    },
+    {
+      "class": "GatewayReportReviewUITests",
+      "method": "testSupersededDoesNotClaimSuccessAndCannotRestoreOldMaterial",
+      "result": "passed"
+    }
+  ],
+  "environment": {
+    "simulator": "iPhone 17 Pro",
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-4",
+    "batch": 1,
+    "host": {
+      "xcode": "Xcode 26.6\nBuild version 17F113",
+      "macOS": "26.7.2",
+      "architecture": "arm64"
+    },
+    "hostEvidenceURL": "https://api.github.com/repos/Alexxy360/Echoes/check-runs/145856645745/annotations"
+  },
+  "driverSeconds": 4504.1,
+  "failures": [
+    {
+      "class": "GatewayAvatarReportReviewUITests",
+      "method": "testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+      "firstFailure": "Whole-case180stimeallowance exceeded at23:59:02Z.",
+      "timingSeconds": {
+        "itemTapped": 17.23,
+        "mainReasonAvailable": 19.27,
+        "mainDismissEnabled": 93.81,
+        "mainHideTapped": 103.87,
+        "confirmationAvailable": 105.63,
+        "confirmationEnabled": 173.54,
+        "wholeCaseTimeout": 180,
+        "confirmationEndAttachment": 185.18,
+        "confirmationTapped": 186.96,
+        "expectedOutcomeObserved": 197.6,
+        "decisionCountOneObserved": 199.83,
+        "outcomeAttachment": 200.33,
+        "reportedFailedIncludingTeardown": 263.888
+      },
+      "secondaryFailure": "Failed to terminate app during teardown atline35; occurs after firstwholecasetimeout.",
+      "doesNotProveProductDeadlock": true,
+      "budgetOrHelperChangeNotYetImplemented": true
+    },
+    {
+      "class": "GatewayReportReviewUITests",
+      "method": "testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+      "firstFailure": "line93visiblehelper could not find/hit report.review.hide after repeatedscrolls.",
+      "timingSeconds": {
+        "itemTapped": 10.38,
+        "mainReasonAvailable": 12.4,
+        "mainDismissEnabled": 91.03,
+        "dismissEnabledCheckedAgain": 97.44,
+        "missingHideFinalSnapshot": 175.68,
+        "reportedFailure": 178.568
+      },
+      "failureUITree": "MainZgłoszeniaForm contains report.review.reload (Otwórz zgłoszenie ponownie), not hidebutton.",
+      "interpretation": "Material lifetime and time spent in native helper must be checked; do not infer a hidden gesture/tap was sent or claim root cause fully repaired."
+    }
+  ],
+  "oldCI157FailedMethodsNowPassed": [
+    {
+      "class": "GatewayAvatarReviewUITests",
+      "method": "testExpiryClosesPendingConfirmationAndRequiresNewImage",
+      "seconds": 122.92
+    },
+    {
+      "class": "GatewayAvatarReviewUITests",
+      "method": "testLargestTextKeepsImageDecisionAndOutcomeReachable",
+      "seconds": 49.839
+    }
+  ],
+  "noManualWorkflowRerun": true,
+  "noPhoneOrCloudServiceActivation": true,
+  "scope": "Full55methodnativeUIgroup with synthetic providers, not real Apple/CloudKit/Free runtime or final clientcutover."
+}

@@ -1,0 +1,348 @@
+{
+  "runID": 47577773986,
+  "runNumber": 158,
+  "headSHA": "0a0198723e20d6c17871fee595cd878dd6751195",
+  "jobID": 145856645858,
+  "publicJobURL": "https://github.com/Alexxy360/Echoes/actions/runs/47577773986/job/145856645858",
+  "observedAtUTC": "2026-12-05T23:39:23.667586+00:00",
+  "source": "Authenticated GitHub raw job log read through browser DOM; no temporary signed URL saved.",
+  "jobConclusion": "success",
+  "rawLogCharacters": 2907267,
+  "rawLogLines": 14025,
+  "startLines": 51,
+  "uniqueMethods": 51,
+  "duplicateStarts": [],
+  "passed": 51,
+  "failed": 0,
+  "skipped": 0,
+  "testErrors": [],
+  "results": [
+    {
+      "class": "EchoesUITests",
+      "method": "testChatSendsDraftAndKeepsNewMessageVisible",
+      "result": "passed",
+      "seconds": 56.732
+    },
+    {
+      "class": "EchoesUITests",
+      "method": "testLargeTextKeepsPrimaryNavigationUsable",
+      "result": "passed",
+      "seconds": 28.7
+    },
+    {
+      "class": "EchoesUITests",
+      "method": "testOnboardingEntersPrivatelyAndSettingsOpen",
+      "result": "passed",
+      "seconds": 19.039
+    },
+    {
+      "class": "EchoesUITests",
+      "method": "testSendErrorKeepsDraftAndShowsFeedbackInsideChat",
+      "result": "passed",
+      "seconds": 19.418
+    },
+    {
+      "class": "GatewayAvatarEditorUITests",
+      "method": "testApprovedImageExpiresInConfirmationAndRequiresNewExplicitPreview",
+      "result": "passed",
+      "seconds": 94.459
+    },
+    {
+      "class": "GatewayAvatarEditorUITests",
+      "method": "testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation",
+      "result": "passed",
+      "seconds": 111.154
+    },
+    {
+      "class": "GatewayAvatarEditorUITests",
+      "method": "testBackgroundDropsApprovedPreviewAndReopenRequiresNewFetchAndDisplay",
+      "result": "passed",
+      "seconds": 51.535
+    },
+    {
+      "class": "GatewayAvatarEditorUITests",
+      "method": "testBackgroundDropsUnsentPreviewAndClosesItsDomain",
+      "result": "passed",
+      "seconds": 36.365
+    },
+    {
+      "class": "GatewayAvatarEditorUITests",
+      "method": "testClosingDraftDropsItsPreviewAndConsentOnReopen",
+      "result": "passed",
+      "seconds": 47.71
+    },
+    {
+      "class": "GatewayAvatarEditorUITests",
+      "method": "testConsentAndSubmitAreReachableWithLargestAccessibilityText",
+      "result": "passed",
+      "seconds": 110.78
+    },
+    {
+      "class": "GatewayAvatarEditorUITests",
+      "method": "testExistingApprovedPhotoNeedsCurrentPreviewAndSeparateConfirmationWithoutUpload",
+      "result": "passed",
+      "seconds": 61.408
+    },
+    {
+      "class": "GatewayAvatarEditorUITests",
+      "method": "testExistingApprovedPublicationConfirmationSupportsLargestAccessibilityText",
+      "result": "passed",
+      "seconds": 121.259
+    },
+    {
+      "class": "GatewayAvatarEditorUITests",
+      "method": "testExistingPendingPhotoCannotPreviewOrPublishWithoutUploadJournal",
+      "result": "passed",
+      "seconds": 24.741
+    },
+    {
+      "class": "GatewayAvatarEditorUITests",
+      "method": "testExpiredSelectionCanBeForgottenWithoutRetransmissionAndAllowsANewChoice",
+      "result": "passed",
+      "seconds": 92.656
+    },
+    {
+      "class": "GatewayAvatarEditorUITests",
+      "method": "testExpiredSelectionRemainsRecoverableAtLargestAccessibilityTextSize",
+      "result": "passed",
+      "seconds": 197.86
+    },
+    {
+      "class": "GatewayAvatarEditorUITests",
+      "method": "testLostPublicationReplyKeepsMetadataAndRecoversWithoutBlindPublishOrDiscard",
+      "result": "passed",
+      "seconds": 105.308
+    },
+    {
+      "class": "GatewayAvatarEditorUITests",
+      "method": "testLostReplyIsRecoveredAfterReopeningEditorWithoutRechoosingPhoto",
+      "result": "passed",
+      "seconds": 56.349
+    },
+    {
+      "class": "GatewayAvatarEditorUITests",
+      "method": "testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize",
+      "result": "passed",
+      "seconds": 216.684
+    },
+    {
+      "class": "GatewayAvatarEditorUITests",
+      "method": "testPublishedOwnPhotoReloadsWithoutLocationOrAnUnsentDraft",
+      "result": "passed",
+      "seconds": 90.077
+    },
+    {
+      "class": "GatewayAvatarEditorUITests",
+      "method": "testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+      "result": "passed",
+      "seconds": 55.801
+    },
+    {
+      "class": "GatewayAvatarEditorUITests",
+      "method": "testSystemPhotoPickerCanBeCancelledWithoutUploadingOrClosingTheEditor",
+      "result": "passed",
+      "seconds": 38.899
+    },
+    {
+      "class": "GatewayAvatarUITests",
+      "method": "testAvatarAccountChangeAndBackgroundCloseOldPresentation",
+      "result": "passed",
+      "seconds": 35.227
+    },
+    {
+      "class": "GatewayAvatarUITests",
+      "method": "testAvatarCorruptFileNeverRendersAndExplicitRetryRecovers",
+      "result": "passed",
+      "seconds": 16.05
+    },
+    {
+      "class": "GatewayAvatarUITests",
+      "method": "testAvatarDelayedReplyCannotRestoreWithdrawnPhoto",
+      "result": "passed",
+      "seconds": 27.212
+    },
+    {
+      "class": "GatewayAvatarUITests",
+      "method": "testAvatarDenialShowsInitialAndExplicitRetry",
+      "result": "passed",
+      "seconds": 15.622
+    },
+    {
+      "class": "GatewayAvatarUITests",
+      "method": "testAvatarExpiryRequiresFreshReadBeforePixelsReturn",
+      "result": "passed",
+      "seconds": 45.069
+    },
+    {
+      "class": "GatewayAvatarUITests",
+      "method": "testAvatarProfileAndChatRenderTheProtectedPresentation",
+      "result": "passed",
+      "seconds": 22.442
+    },
+    {
+      "class": "GatewayAvatarUITests",
+      "method": "testAvatarProfileSupportsLargestTextAndBlocking",
+      "result": "passed",
+      "seconds": 18.582
+    },
+    {
+      "class": "GatewayCommunityUITests",
+      "method": "testAccountChangeClearsOldDraftAndStartsHidden",
+      "result": "passed",
+      "seconds": 32.934
+    },
+    {
+      "class": "GatewayCommunityUITests",
+      "method": "testBackgroundClosesChatAndErasesPresentationBeforeReturning",
+      "result": "passed",
+      "seconds": 31.38
+    },
+    {
+      "class": "GatewayCommunityUITests",
+      "method": "testLargestTextCanDismissChatKeyboardWithoutSendingOrLosingDraft",
+      "result": "passed",
+      "seconds": 24.384
+    },
+    {
+      "class": "GatewayCommunityUITests",
+      "method": "testLargeTextKeepsRecoveryActionsWithinScrollableContent",
+      "result": "passed",
+      "seconds": 17.456
+    },
+    {
+      "class": "GatewayCommunityUITests",
+      "method": "testLocalForgetNeedsConfirmationAndPreservesEditedDraft",
+      "result": "passed",
+      "seconds": 27.552
+    },
+    {
+      "class": "GatewayCommunityUITests",
+      "method": "testNativeChatSendsAndSettingsRouteToAppleDeletionFlow",
+      "result": "passed",
+      "seconds": 37.696
+    },
+    {
+      "class": "GatewayCommunityUITests",
+      "method": "testPendingRetryKeepsEditedNewDraft",
+      "result": "passed",
+      "seconds": 26.228
+    },
+    {
+      "class": "GatewayDeletionUITests",
+      "method": "testCompletedReceiptCanBeRemovedLocallyOnlyAfterItsOwnConfirmation",
+      "result": "passed",
+      "seconds": 14.778
+    },
+    {
+      "class": "GatewayDeletionUITests",
+      "method": "testConfirmActionSurvivesAlertDismissalAndReportsThePreviewAuthorizerFailure",
+      "result": "passed",
+      "seconds": 11.594
+    },
+    {
+      "class": "GatewayDeletionUITests",
+      "method": "testLargeTextCompletedReceiptKeepsItsNoticeReadableAndHasNoContinueAction",
+      "result": "passed",
+      "seconds": 24.148
+    },
+    {
+      "class": "GatewayDeletionUITests",
+      "method": "testPendingDeletionNeedsAnExplicitStepAndShowsManualAppleStateSeparately",
+      "result": "passed",
+      "seconds": 13.389
+    },
+    {
+      "class": "GatewayDeletionUITests",
+      "method": "testRecoveryShowsConfirmationAndNeverClaimsCompletionBeforeNewProof",
+      "result": "passed",
+      "seconds": 19.076
+    },
+    {
+      "class": "GatewayDeletionUITests",
+      "method": "testUnconfiguredNativeGatewayDoesNotOfferADeletionOrSignInFallback",
+      "result": "passed",
+      "seconds": 10.323
+    },
+    {
+      "class": "GatewayProfileUITests",
+      "method": "testConflictPreservesDraftAndOnlyExplicitSaveAfterReloadChangesSessionName",
+      "result": "passed",
+      "seconds": 58.573
+    },
+    {
+      "class": "GatewayProfileUITests",
+      "method": "testDelayedReadFromPreviousAccountCannotPopulateNewOnboarding",
+      "result": "passed",
+      "seconds": 23.619
+    },
+    {
+      "class": "GatewayProfileUITests",
+      "method": "testLargestTextCanDismissOnboardingKeyboardWithoutChangingPrivateName",
+      "result": "passed",
+      "seconds": 39.808
+    },
+    {
+      "class": "GatewayProfileUITests",
+      "method": "testLargeTextKeepsRestoredNameAndConsentActionAccessible",
+      "result": "passed",
+      "seconds": 30.157
+    },
+    {
+      "class": "GatewayProfileUITests",
+      "method": "testNewPrivateNameDoesNotImportLegacyAndSurvivesNewPresentation",
+      "result": "passed",
+      "seconds": 86.221
+    },
+    {
+      "class": "GatewayProfileUITests",
+      "method": "testOfflineReadRequiresExplicitRefreshAndNeverFallsBackToLegacyName",
+      "result": "passed",
+      "seconds": 38.679
+    },
+    {
+      "class": "GatewayProfileUITests",
+      "method": "testUnknownWriteRequiresReloadWithoutChangingActiveNameOrLosingDraft",
+      "result": "passed",
+      "seconds": 61.515
+    },
+    {
+      "class": "GatewaySettingsUITests",
+      "method": "testNicknameKeyboardCanBeDismissedWithLargestAccessibilityText",
+      "result": "passed",
+      "seconds": 28.586
+    },
+    {
+      "class": "GatewaySettingsUITests",
+      "method": "testPhotoSettingsRemainReachableWithLargestAccessibilityText",
+      "result": "passed",
+      "seconds": 26.179
+    },
+    {
+      "class": "PrivateSDKProbeUITests",
+      "method": "testMissingSDKPermitStopsAutorunBeforeNativeSourcesAndOffersNoMutation",
+      "result": "passed",
+      "seconds": 6.8
+    }
+  ],
+  "expectedBatchInventoryMatched": true,
+  "environment": {
+    "simulator": "iPhone 17 Pro",
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-4",
+    "batch": 0
+  },
+  "xctestSeconds": 2508.213,
+  "driverSeconds": 3223.7,
+  "testSucceededUTC": "2026-12-05T23:35:14.8183340Z",
+  "previousCI157UI0FailedMethodsNowPassed": [
+    "GatewayAvatarEditorUITests/testClosingDraftDropsItsPreviewAndConsentOnReopen",
+    "GatewayAvatarEditorUITests/testLostPublicationReplyKeepsMetadataAndRecoversWithoutBlindPublishOrDiscard",
+    "GatewayAvatarEditorUITests/testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize"
+  ],
+  "rootCauseOfEveryPreviousFailureProven": false,
+  "fullCIStillPendingAtObservation": true,
+  "secondUIGroupAccepted": false,
+  "noWorkflowRerun": true,
+  "noLocalTestRerun": true,
+  "noPhoneOrCloudServiceActivation": true,
+  "scope": "Full first group with real native simulator UI and synthetic providers. Not full106UIacceptance, real account/CloudKit/Free runtime or final client cutover."
+}

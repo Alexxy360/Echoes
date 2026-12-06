@@ -1,0 +1,80 @@
+{
+  "runID": 47577773986,
+  "runNumber": 158,
+  "headSHA": "0a0198723e20d6c17871fee595cd878dd6751195",
+  "observedAtUTC": "2026-12-05T23:00:00.455173+00:00",
+  "source": "Authenticated GitHub raw job logs read through browser DOM; no temporary signed URLs saved.",
+  "backend": {
+    "jobID": 145854962254,
+    "publicJobURL": "https://github.com/Alexxy360/Echoes/actions/runs/47577773986/job/145854962254",
+    "jobConclusion": "success",
+    "rawLogCharacters": 508537,
+    "rawLogLines": 6973,
+    "ciDriverContracts": {
+      "tests": 14,
+      "result": "OK",
+      "seconds": 0.074
+    },
+    "gateway": {
+      "tests": 1044,
+      "pass": 1044,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "seconds": 59.296778209
+    },
+    "tooling": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "backend": {
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "integration": {
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "audits": {
+      "installedGraphAuditStepsPassed": true,
+      "fullOptionalGraphAccepted": false,
+      "scope": "Successful CI audit/install output is not proof that the previously disclosed optional full-graph TAR7 vulnerability is resolved."
+    }
+  },
+  "release": {
+    "jobID": 145854961985,
+    "publicJobURL": "https://github.com/Alexxy360/Echoes/actions/runs/47577773986/job/145854961985",
+    "jobConclusion": "success",
+    "rawLogCharacters": 2045463,
+    "rawLogLines": 5678,
+    "host": {
+      "architecture": "x86_64",
+      "macOS": "26.6.1",
+      "Xcode": "26.6",
+      "XcodeBuild": "17F113"
+    },
+    "buildSucceeded": true,
+    "buildSucceededLogLine": 5639,
+    "buildSucceededUTC": "2026-12-05T22:41:58.4109560Z",
+    "driverSeconds": 370.0,
+    "configuration": "Release",
+    "destination": "generic/platform=iOS",
+    "codeSigningAllowed": false,
+    "archiveOrDistributionAccepted": false,
+    "scope": "Unsigned compilation of the existing Release configuration; the ordinary Release entry still uses Firebase. This is not CloudKit cutover or TestFlight acceptance."
+  },
+  "unitReceipt": "ci-158-unit-runtime-verification.json",
+  "fullCIStillPendingAtObservation": true,
+  "noWorkflowRerun": true,
+  "noLocalTestRerun": true,
+  "noPhoneOrCloudServiceActivation": true
+}

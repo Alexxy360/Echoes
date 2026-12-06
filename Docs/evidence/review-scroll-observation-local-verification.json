@@ -1,0 +1,221 @@
+{
+  "baseCommit": "0a0198723e20d6c17871fee595cd878dd6751195",
+  "observedAtUTC": "2026-12-06T01:18:23.525481+00:00",
+  "sourceFilesChecked": 217,
+  "sourceMapSHA256": "7454003f6dd3b45797b78a59696cb472c3d9297879f83afb8fe11c6b104d9088",
+  "changedSourceSHA256": {
+    "EchoesUITests/GatewayAvatarReportReviewUITests.swift": "1d38c45b3d2b4b5b9de569436012692b6d40a604c9efc7b59ea6393f0650aaa3",
+    "EchoesUITests/GatewayReportReviewUITests.swift": "d41f35073ee88336cdd0315e93acd6a0ea54fde92786be0f29d946fd684668e7"
+  },
+  "UI": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "retries": 0,
+    "selectedMethods": {
+      "GatewayAvatarReportReviewUITests": [
+        "testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+        "testHideRequiresMaterialAndSeparateCancelableConfirmation",
+        "testExpiryClosesConfirmationAndRequiresFreshMaterial",
+        "testMissingPhotoAllowsOnlyDismissal"
+      ],
+      "GatewayReportReviewUITests": [
+        "testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+        "testHideRequiresMaterialAndSeparateCancelableConfirmation",
+        "testExpiryClosesConfirmationAndRequiresFreshMaterial",
+        "testMissingMessageAllowsOnlyDismissal"
+      ]
+    },
+    "cases": [
+      [
+        "GatewayAvatarReportReviewUITests",
+        "testExpiryClosesConfirmationAndRequiresFreshMaterial",
+        "passed",
+        "30.889"
+      ],
+      [
+        "GatewayAvatarReportReviewUITests",
+        "testHideRequiresMaterialAndSeparateCancelableConfirmation",
+        "passed",
+        "25.894"
+      ],
+      [
+        "GatewayAvatarReportReviewUITests",
+        "testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+        "passed",
+        "70.149"
+      ],
+      [
+        "GatewayAvatarReportReviewUITests",
+        "testMissingPhotoAllowsOnlyDismissal",
+        "passed",
+        "19.540"
+      ],
+      [
+        "GatewayReportReviewUITests",
+        "testExpiryClosesConfirmationAndRequiresFreshMaterial",
+        "passed",
+        "27.734"
+      ],
+      [
+        "GatewayReportReviewUITests",
+        "testHideRequiresMaterialAndSeparateCancelableConfirmation",
+        "passed",
+        "23.119"
+      ],
+      [
+        "GatewayReportReviewUITests",
+        "testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+        "passed",
+        "93.798"
+      ],
+      [
+        "GatewayReportReviewUITests",
+        "testMissingMessageAllowsOnlyDismissal",
+        "passed",
+        "19.829"
+      ]
+    ],
+    "summary": {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "D59288F1-12CF-425F-9C55-8589CC815C95",
+            "deviceName": "Echoes CI iOS26.4 reproduction",
+            "modelName": "iPhone 17 Pro",
+            "osBuildNumber": "23E244",
+            "osVersion": "26.4",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 8,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "Echoes · Built with macOS 27.0.1",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1796519711.72,
+      "passedTests": 8,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1796519386.727,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - Echoes",
+      "topInsights": [],
+      "totalTestCount": 8
+    },
+    "scope": "Eight existing scenarios in two helper classes: fullAX, standard hide, actual expiry, missing material. Not all29classmethods or full106UIacceptance."
+  },
+  "phases": [
+    {
+      "name": "ui",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 333.617,
+      "logSHA256": "58edcd2483a6a5f82a8bd90341b26483c24464de0ebdf24a3aef979edefde678"
+    }
+  ],
+  "localToolchain": "Xcode 27.1\nBuild version 27A9275",
+  "localRuntime": "com.apple.CoreSimulator.SimRuntime.iOS-26-4",
+  "CI158UI1Toolchain": {
+    "xcode": "Xcode 26.6\nBuild version 17F113",
+    "macOS": "26.7.2",
+    "architecture": "arm64"
+  },
+  "localDoesNotReplaceRemoteAcceptance": true,
+  "nativeQueryComparison": {
+    "baseline": "Passed two unchanged segments of mixed9run, not acceptance of that whole run.",
+    "baselineLogSHA256": "f939931de7be5e3707111cdab4287ebd11d4e5d7d25b4bf0ab6d7205252246bd",
+    "afterLogSHA256": "58edcd2483a6a5f82a8bd90341b26483c24464de0ebdf24a3aef979edefde678",
+    "comparisons": [
+      {
+        "class": "GatewayAvatarReportReviewUITests",
+        "method": "testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+        "before": {
+          "seconds": 77.629,
+          "findAttributeCommands": 365,
+          "existenceCommands": 130,
+          "nativeDrags": 17
+        },
+        "after": {
+          "seconds": 70.149,
+          "findAttributeCommands": 228,
+          "existenceCommands": 75,
+          "nativeDrags": 17
+        }
+      },
+      {
+        "class": "GatewayReportReviewUITests",
+        "method": "testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+        "before": {
+          "seconds": 103.135,
+          "findAttributeCommands": 458,
+          "existenceCommands": 156,
+          "nativeDrags": 23
+        },
+        "after": {
+          "seconds": 93.798,
+          "findAttributeCommands": 278,
+          "existenceCommands": 80,
+          "nativeDrags": 23
+        }
+      }
+    ],
+    "scope": "Single local observations, not a statistical or hosted performance claim."
+  },
+  "sourceReview": [
+    {
+      "file": "EchoesUITests/GatewayAvatarReportReviewUITests.swift",
+      "originalTestMethods": 15,
+      "originalBodiesAndAssertionsPreserved": true
+    },
+    {
+      "file": "EchoesUITests/GatewayReportReviewUITests.swift",
+      "originalTestMethods": 14,
+      "originalBodiesAndAssertionsPreserved": true
+    }
+  ],
+  "geometry": "One target frame and viewport observation per gesture; fresh observation after ACK/layout change. No geometry retained across gestures, UI-state assignment, automatic decision, extra tap or retry. Existing20/16looplimits, gesture distance/velocity, fullvisibility/hittability/ACK/expiry checks retained.",
+  "executionTimeAllowances": {
+    "defaultSeconds": 180,
+    "maximumSeconds": 240,
+    "extended240Methods": [
+      "GatewayAvatarEditorUITests/testExpiredSelectionRemainsRecoverableAtLargestAccessibilityTextSize",
+      "GatewayAvatarEditorUITests/testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize",
+      "GatewayAvatarReportUITests/testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting",
+      "GatewayAvatarReportReviewUITests/testLongestMaterialAndConfirmationRemainReachableAtLargestText"
+    ],
+    "other102MethodsDefault180": true,
+    "justificationForNewFourth": "CI158 reached enabled confirmation at173.54s and verified outcome/count at~200s after the180swholecasetimeout. Secondaryterminatefailure follows it; this is not product acceptance or a reason to extend receipts.",
+    "actualNewMethod240PrintedDuringLocalRun": true
+  },
+  "UIInventory": {
+    "methods": 106,
+    "classes": 15,
+    "groups": [
+      51,
+      55
+    ],
+    "allNamesPreserved": true
+  },
+  "driverContractTestsPassed": 14,
+  "strictSwiftFormatPassed": true,
+  "applicationPackagesDriverWorkflowDependenciesUnchanged": true,
+  "SDKBackendReleaseNotRepeatedLocally": "No affected code changed; CI158 current source already verified these jobs. Local UI test target compiled during the eight native tests.",
+  "sourcesUnchangedDuringVerification": true,
+  "protectedProjectPreserved": true,
+  "dedicatedSimulatorShutdown": true,
+  "manualLargestTextSession": false,
+  "noPhoneOrCloudServiceActivation": true,
+  "remoteAcceptance": false,
+  "remainingAcceptance": "New full remote regression plus current ownprivateACK/ordinaryA-B/hostedretention/runtime/cutover/distribution gates."
+}

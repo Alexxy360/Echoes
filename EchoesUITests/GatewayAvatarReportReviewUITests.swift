@@ -44,36 +44,67 @@ import XCTest
     }
     private func visibleBottom(_ app: XCUIApplication, confirmation: Bool) -> CGFloat {
         var bottom = element(app, "avatar.report.review.fixture.count").frame.minY - 8
-        let fixedActions = element(app, "avatar.report.review.fixedActions")
-        if confirmation, fixedActions.exists, fixedActions.frame.height > 0 {
-            bottom = min(bottom, fixedActions.frame.minY - 8)
+        let actions = element(app, "avatar.report.review.fixedActions")
+        if confirmation, actions.exists {
+            let frame = actions.frame
+            if frame.height > 0 { bottom = min(bottom, frame.minY - 8) }
         }
         return bottom
     }
+    private struct ScrollObservation {
+        let top: CGFloat
+        let bottom: CGFloat
+        let targetFrame: CGRect?
+        func contains(_ frame: CGRect?, topInset: CGFloat = 0) -> Bool {
+            guard let frame, frame.height > 0 else { return false }
+            return frame.minY >= top + topInset && frame.maxY <= bottom
+        }
+    }
+    // Sample geometry once per gesture. Each XCUIElement attribute may resolve a new AX snapshot.
+    // A later gesture or post-ACK layout check always samples again.
+    private func observeScroll(
+        _ app: XCUIApplication, confirmation: Bool, targetFrame: CGRect?,
+        navigation: XCUIElement? = nil
+    ) -> ScrollObservation {
+        let currentNavigation: XCUIElement
+        if let navigation {
+            currentNavigation = navigation
+        } else {
+            let confirmationBar = app.navigationBars["Potwierdzenie"]
+            currentNavigation =
+                confirmationBar.exists ? confirmationBar : app.navigationBars["Zgłoszenia zdjęć"]
+        }
+        return .init(
+            top: currentNavigation.frame.maxY + 8,
+            bottom: visibleBottom(app, confirmation: confirmation), targetFrame: targetFrame)
+    }
     private func scroll(
         _ app: XCUIApplication, up: Bool, confirmation: Bool = false, toward target: XCUIElement? = nil,
-        precise: Bool = false
+        precise: Bool = false, observed: ScrollObservation? = nil
     ) {
-        let title = app.navigationBars["Potwierdzenie"].exists ? "Potwierdzenie" : "Zgłoszenia zdjęć"
-        let top = app.navigationBars[title].frame.maxY + 8
-        let bottom = visibleBottom(app, confirmation: confirmation)
+        let observed =
+            observed
+            ?? observeScroll(
+                app, confirmation: confirmation, targetFrame: target.flatMap { $0.exists ? $0.frame : nil })
+        let top = observed.top
+        let bottom = observed.bottom
         guard bottom > top + 50 else {
             XCTFail("No visible scroll viewport")
             return
         }
         let origin = app.coordinate(withNormalizedOffset: .zero)
-        let x = app.frame.midX - app.frame.minX
+        let x = app.frame.width / 2
         let center = (top + bottom) / 2
-        let delta = target.flatMap { $0.exists ? abs($0.frame.midY - center) : nil }
+        let delta = observed.targetFrame.map { abs($0.midY - center) }
         let distance = min(
-            precise ? 320 : .infinity, (bottom - top) * 0.9, max(60, (delta ?? bottom - top) * 0.7))
+            precise ? 320 : .infinity, (bottom - top) * 0.9,
+            max(60, (delta ?? bottom - top) * 0.7))
         let high = center - distance / 2
         let low = center + distance / 2
         let velocity: XCUIGestureVelocity =
             precise
             ? XCUIGestureVelocity(rawValue: 1000)
-            : (delta ?? .infinity) < bottom - top
-                ? .slow : XCUIGestureVelocity(rawValue: 2000)
+            : (delta ?? .infinity) < bottom - top ? .slow : XCUIGestureVelocity(rawValue: 2000)
         origin.withOffset(.init(dx: x, dy: up ? low : high)).press(
             forDuration: 0.03, thenDragTo: origin.withOffset(.init(dx: x, dy: up ? high : low)),
             withVelocity: velocity, thenHoldForDuration: precise ? 0.2 : 0)
@@ -81,12 +112,13 @@ import XCTest
     private func visible(_ app: XCUIApplication, _ id: String, confirmation: Bool = false) -> XCUIElement {
         let target = element(app, id)
         for _ in 0..<16 {
-            if target.exists && target.isHittable { return target }
-            let title = app.navigationBars["Potwierdzenie"].exists ? "Potwierdzenie" : "Zgłoszenia zdjęć"
-            let top = app.navigationBars[title].frame.maxY
+            let exists = target.exists
+            if exists && target.isHittable { return target }
+            let observed = observeScroll(
+                app, confirmation: confirmation, targetFrame: exists ? target.frame : nil)
             scroll(
-                app, up: !target.exists || target.frame.midY > top, confirmation: confirmation,
-                toward: target)
+                app, up: observed.targetFrame.map { $0.midY > observed.top - 8 } ?? true,
+                confirmation: confirmation, toward: target, observed: observed)
         }
         XCTAssertTrue(target.isHittable, failureState(app))
         return target
@@ -94,15 +126,14 @@ import XCTest
     private func fullyVisibleButton(_ app: XCUIApplication, _ id: String) -> XCUIElement {
         let target = app.buttons[id]
         for _ in 0..<16 {
-            let title = app.navigationBars["Potwierdzenie"].exists ? "Potwierdzenie" : "Zgłoszenia zdjęć"
-            let top = app.navigationBars[title].frame.maxY + 8
-            let bottom = element(app, "avatar.report.review.fixture.count").frame.minY - 8
-            if target.exists, target.isHittable, target.frame.minY >= top, target.frame.maxY <= bottom {
-                return target
-            }
-            scroll(app, up: !target.exists || target.frame.maxY > bottom, toward: target)
+            let frame = target.exists ? target.frame : nil
+            let observed = observeScroll(app, confirmation: false, targetFrame: frame)
+            if observed.contains(frame), target.isHittable { return target }
+            scroll(
+                app, up: frame.map { $0.maxY > observed.bottom } ?? true,
+                toward: target, observed: observed)
         }
-        XCTFail("Button is not fully visible: " + id)
+        XCTFail("Button is not fully visible: " + id + "; " + failureState(app))
         return target
     }
     private func tap(_ app: XCUIApplication, _ id: String, confirmation: Bool = false) {
@@ -122,21 +153,14 @@ import XCTest
         if element(app, prefix + ".missingPhoto").exists { return }
         let image = element(app, prefix + ".image")
         for _ in 0..<20 {
-            let title = app.navigationBars["Potwierdzenie"].exists ? "Potwierdzenie" : "Zgłoszenia zdjęć"
-            let top = app.navigationBars[title].frame.maxY + 8
-            let bottom = visibleBottom(app, confirmation: confirmation)
-            if image.exists, image.frame.height > 0, image.frame.width > 0,
-                image.frame.minY >= top, image.frame.maxY <= bottom
-            {
-                return
-            }
+            let frame = image.exists ? image.frame : nil
+            let observed = observeScroll(app, confirmation: confirmation, targetFrame: frame)
+            if let frame, frame.width > 0, observed.contains(frame) { return }
             scroll(
-                app, up: !image.exists || image.frame.maxY > bottom,
-                confirmation: confirmation, toward: image)
+                app, up: frame.map { $0.maxY > observed.bottom } ?? true,
+                confirmation: confirmation, toward: image, observed: observed)
         }
-        XCTFail(
-            "The actual image was not fully visible before reading the reason: "
-                + String(app.debugDescription.suffix(6000)))
+        XCTFail("The actual image was not fully visible before reading the reason: " + failureState(app))
     }
     private func reachEnd(_ app: XCUIApplication, confirmation: Bool = false) {
         reachImage(app, confirmation: confirmation)
@@ -148,20 +172,22 @@ import XCTest
                 XCTFail("Material screen disappeared before reaching its end; " + failureState(app))
                 return
             }
-            let top = navigation.frame.maxY + 8
-            let bottom = visibleBottom(app, confirmation: confirmation)
-            if end.exists, end.frame.height > 0, end.frame.minY >= top, end.frame.maxY <= bottom {
-                // The acknowledgement changes the status row height at AX sizes. Re-query after it
-                // settles, rather than using a frame captured before the layout change.
+            var frame = end.exists ? end.frame : nil
+            var observed = observeScroll(
+                app, confirmation: confirmation, targetFrame: frame, navigation: navigation)
+            if observed.contains(frame) {
                 if !confirmation { wait(app.buttons["avatar.report.review.dismiss"], "enabled == true") }
-                if end.exists, end.frame.minY >= top, end.frame.maxY <= bottom { break }
+                // ACK can change the status row's height. Check fresh geometry after that change.
+                frame = end.exists ? end.frame : nil
+                observed = observeScroll(
+                    app, confirmation: confirmation, targetFrame: frame, navigation: navigation)
+                if observed.contains(frame) { break }
             }
             let up: Bool
-            if end.exists, end.frame.height > 0 {
-                up = end.frame.midY > (top + bottom) / 2
+            if let frame, frame.height > 0 {
+                up = frame.midY > (observed.top + observed.bottom) / 2
             } else {
-                // Form can recycle the end marker and both decision buttons after an overshoot.
-                // A visible following action or queue row locates us below the material.
+                // Form can recycle the marker after an overshoot. Locate the following actions.
                 let followingIDs =
                     confirmation
                     ? ["avatar.report.review.confirm", "avatar.report.review.confirmCancel"]
@@ -172,20 +198,18 @@ import XCTest
                     ]
                 up = !followingIDs.contains { id in
                     let following = element(app, id)
-                    return following.exists && following.frame.height > 0
-                        && following.frame.maxY > top && following.frame.minY < bottom
+                    guard following.exists else { return false }
+                    let frame = following.frame
+                    return frame.height > 0 && frame.maxY > observed.top && frame.minY < observed.bottom
                 }
             }
-            scroll(app, up: up, confirmation: confirmation, toward: end, precise: true)
+            scroll(
+                app, up: up, confirmation: confirmation, toward: end, precise: true, observed: observed)
         }
-        let top = app.navigationBars[confirmation ? "Potwierdzenie" : "Zgłoszenia zdjęć"].frame.maxY
-        let bottom = visibleBottom(app, confirmation: confirmation)
-        XCTAssertTrue(
-            end.exists && end.frame.height > 0 && end.frame.minY >= top && end.frame.maxY <= bottom,
-            "The actual end marker must be fully visible: " + String(app.debugDescription.suffix(6000)))
-        if !confirmation {
-            wait(visible(app, "avatar.report.review.dismiss"), "enabled == true")
-        }
+        let frame = end.exists ? end.frame : nil
+        let observed = observeScroll(app, confirmation: confirmation, targetFrame: frame)
+        XCTAssertTrue(observed.contains(frame, topInset: -8), failureState(app))
+        if !confirmation { wait(visible(app, "avatar.report.review.dismiss"), "enabled == true") }
     }
     private func choose(_ app: XCUIApplication, hide: Bool = true) {
         reachEnd(app)
@@ -434,6 +458,9 @@ import XCTest
         }
     }
     func testLongestMaterialAndConfirmationRemainReachableAtLargestText() {
+        // CI158 reached its verified outcome/count at 200s, after the ordinary 180s case limit.
+        executionTimeAllowance = 240
+        print("Avatar report review test allowance: \(executionTimeAllowance)s; \(name)")
         let app = application("long", large: true)
         openItem(app)
         wait(

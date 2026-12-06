@@ -38,3 +38,8 @@ CK-04e.3j.3c.4c.3 kontynuuje tę pracę w [hoście i osobnym potwierdzeniu edyto
 ## Powtarzane potwierdzenie wyświetlenia — 5 grudnia 2026
 
 Ten sam aktualny uchwyt można ponownie potwierdzić bez kolejnej zmiany obserwowalnej rewizji. Każde wywołanie nadal przechodzi pełne kontrole aktualności, konta, ważności oraz pobrania/renderowania materiału; nowy uchwyt wymaga nowego pierwszego ACK. Ta sama reguła dotyczy GatewayAvatarOwnerPreviewHost, GatewayAvatarReviewHost, GatewayReportReviewHost, GatewayAvatarReportReviewHost i GatewayAvatarReportHost. Nie zmieniono terminów, pobierania lub uprawnień decyzji. [Regresje i zakres odbioru](evidence/display-ack-idempotency-local-verification.json).
+
+
+## Zdalny odbiór edytora w CI158 — 6 grudnia 2026
+
+[Pełna pierwsza grupa](evidence/ci-158-ui0-completed-result.json) zawiera 17/17 zaliczonych metod edytora autora, w tym trzy niezaliczone w CI157. Łącznie pierwsza grupa 51/51; [cały CI158](evidence/ci-158-terminal-result.json) 104/106 przez dwie ścieżki moderacji. Nowa [lokalna korekta funkcji przewijania](evidence/review-scroll-observation-local-verification.json) dotyczy tylko dwóch plików testów moderacji; nie zmienia kodu obrazu autora, jego 30 sekund lub wymogu aktualnego ACK. Rzeczywisty chroniony Runtime, zwykłe A/B i pełne przełączenie klienta pozostają odrębnymi bramkami.

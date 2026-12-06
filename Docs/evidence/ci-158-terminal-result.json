@@ -1,0 +1,94 @@
+{
+  "runID": 47577773986,
+  "runNumber": 158,
+  "headSHA": "0a0198723e20d6c17871fee595cd878dd6751195",
+  "publicRunURL": "https://github.com/Alexxy360/Echoes/actions/runs/47577773986",
+  "workflowObservedAtUTC": "2026-12-06T00:51:17.614880+00:00",
+  "jobsObservedAtUTC": "2026-12-06T00:51:18.227344+00:00",
+  "freshTerminalAllSixJobs": true,
+  "conclusion": "failure",
+  "runAttempt": 1,
+  "jobs": [
+    {
+      "id": 145854961985,
+      "name": "ios-release",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-05T22:35:42Z",
+      "completed_at": "2026-12-05T22:42:02Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47577773986/job/145854961985"
+    },
+    {
+      "id": 145854962254,
+      "name": "backend",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-05T22:35:42Z",
+      "completed_at": "2026-12-05T22:37:26Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47577773986/job/145854962254"
+    },
+    {
+      "id": 145854962269,
+      "name": "ios-unit",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-05T22:35:43Z",
+      "completed_at": "2026-12-05T22:41:22Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47577773986/job/145854962269"
+    },
+    {
+      "id": 145856645745,
+      "name": "iOS UI batch (1)",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-05T23:35:33Z",
+      "completed_at": "2026-12-06T00:51:09Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47577773986/job/145856645745"
+    },
+    {
+      "id": 145856645858,
+      "name": "iOS UI batch (0)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-05T22:41:25Z",
+      "completed_at": "2026-12-05T23:35:31Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47577773986/job/145856645858"
+    },
+    {
+      "id": 145893780395,
+      "name": "ios",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-06T00:51:11Z",
+      "completed_at": "2026-12-06T00:51:15Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47577773986/job/145893780395"
+    }
+  ],
+  "UI": {
+    "uniqueMethods": 106,
+    "passed": 104,
+    "failed": 2,
+    "skipped": 0,
+    "startLines": 107,
+    "groups": [
+      {
+        "uniqueMethods": 51,
+        "passed": 51,
+        "failed": 0,
+        "receipt": "ci-158-ui0-completed-result.json"
+      },
+      {
+        "uniqueMethods": 55,
+        "passed": 53,
+        "failed": 2,
+        "receipt": "ci-158-ui1-completed-result.json"
+      }
+    ]
+  },
+  "unitReceipt": "ci-158-unit-runtime-verification.json",
+  "backendAndReleaseReceipt": "ci-158-completed-build-jobs-verification.json",
+  "noManualWorkflowRerun": true,
+  "noPhoneOrCloudServiceActivation": true,
+  "fullRemoteRegressionAccepted": false,
+  "remainingAcceptance": "TwofullAXscenarios remain unaccepted; ownprivateACK/ordinaryA-B/hostedretention/runtime/cutover/distribution gates also remain open."
+}
