@@ -8,6 +8,16 @@ Po audycie usunięto domyślnego klienta i wewnętrzną fabrykę Firebase z `App
 
 [Weryfikacja](evidence/explicit-community-client-verification.json): poprawne unsigned Release, kompilacja Debug i dwie oryginalne metody UI na iOS 26.4 przy standardowym tekście (2/2, bez skip/retry), ścisły format dwóch zmienionych plików, zachowany projekt właściciela. Nie wykonywano rzeczywistych żądań Firebase/CloudKit. Pełny CI tej zmiany jest oddzielnym następnym odbiorem.
 
+## Przygotowane środowiska klienta — 6 grudnia
+
+[Przygotowano jawne środowiska klienta](evidence/client-environment-local-verification.json): mapa/zdjęcia/zgłoszenia i ich zakresy sprawdzają zgodność deklaracji bramki z CloudKit; edytor także origin podglądu. Sesje Production mają osobny zakres Keychain, zachowano adres Development. Konfiguracja przyszłej aplikacji pochodzi wyłącznie z paczki i odrzuca mieszanie trybów. 880 raportowanych testów / dwa sprzętowe pominięcia / zero błędów, Debug i Release bez podpisu poprawne. Zwykły Root, runtime DEBUG, serwer i podpisy pozostają do przełączenia; Production i usługi nie zostały uruchomione. Nowy pełny zdalny CI nadal wymagany.
+
+`GatewayConfiguration` zawiera teraz jawne środowisko. Domyślne Development zachowuje zgodność istniejących wywołań; Production musi zostać wybrane jawnie. Osiem konstruktorów społeczności/zdjęć/zgłoszeń oraz `GatewayCommunityScope` odrzuca różne środowiska i obcy kontener. Edytor wymaga zgodności kontrolera i podglądu, także ich origin. Prywatne scope i dyskowe skróty już zawierały środowisko; rzeczywisty zapis do lokalnego cache potwierdził izolację tej samej tożsamości i origin między Development/Production oraz odcięcie poprzedniej dzierżawy.
+
+`KeychainGatewaySessionStorage` wybiera osobną usługę Production. Adres Development, hash origin, rozmiar i ochrona wpisów pozostają zgodne. Test adresów nie stanowi próby sprzętowego Keychain lub szyfrowania. `GatewayApplicationConfiguration` odczytuje wyłącznie klucz `EchoesGatewayApplication` z paczki: enabled/origin/container/environment, z wymaganym Production i właściwym Bundle ID. Odrzuca brak/nieprawidłowe pola, inne środowisko/kontener/origin oraz konfigurację Development lub aktywne flagi trial. Nie używa launch env, linków lub odpowiedzi HTTP. Ten typ nie jest jeszcze wybierany przez EchoApp i nie weryfikuje prawdziwego podpisu lub środowiska serwera.
+
+Pierwsza kompilacja nowych testów wskazała dwa brakujące `try` w fixture; poprawiono je przed pełnym zaliczonym przebiegiem. Nie zmieniono istniejącego aktywatora prób, ich dat, backendu, workflow, 106 metod UI ani projektu właściciela. Nie ponawiano testów UI lub niezmienionego backendu. Następny etap: wspólny runtime/start aplikacji, z zachowaniem ograniczeń Development oraz osobną konfiguracją backendu wydania; dopiero po wymaganym odbiorze końcowy R-09.
+
 ## Stan w bazie audytu
 
 

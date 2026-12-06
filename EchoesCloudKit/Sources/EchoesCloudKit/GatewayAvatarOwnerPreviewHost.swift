@@ -63,6 +63,10 @@ public struct GatewayAvatarOwnerPreviewPresentation: Hashable, Sendable, CustomS
         guard let value = live() else { return nil }
         return .init(id: value.id)
     }
+    func hasDeployment(_ gateway: GatewayConfiguration, cloudKit: CloudKitConfiguration) -> Bool {
+        configuration == gateway && self.cloudKit == cloudKit
+    }
+
     public init(
         api: any GatewayAvatarOwnerPreviewAPI, configuration: GatewayConfiguration,
         cloudKit: CloudKitConfiguration, authorization: any GatewayAvatarAuthorizationSource,
@@ -71,7 +75,7 @@ public struct GatewayAvatarOwnerPreviewPresentation: Hashable, Sendable, CustomS
         uptime: @escaping @MainActor () -> TimeInterval = { ProcessInfo.processInfo.systemUptime }
     ) throws {
         guard api.origin == configuration.origin.absoluteString,
-            cloudKit.containerIdentifier == "iCloud.mpvEcho.Echo", cloudKit.environment == .development
+            configuration.accepts(cloudKit)
         else { throw GatewayFailure.configuration }
         self.api = api
         self.configuration = configuration

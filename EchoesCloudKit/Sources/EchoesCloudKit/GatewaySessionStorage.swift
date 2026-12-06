@@ -10,16 +10,15 @@ public protocol GatewaySessionStorage: Sendable {
 }
 
 public struct KeychainGatewaySessionStorage: GatewaySessionStorage {
-    private let account: String
+    private let scope: GatewaySessionStorageScope
     public init(configuration: GatewayConfiguration) {
-        account = SHA256.hash(data: Data(configuration.origin.absoluteString.utf8))
-            .map { String(format: "%02x", $0) }.joined()
+        scope = GatewaySessionStorageScope(configuration: configuration)
     }
     private var query: [String: Any] {
         [
             kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: "mpvEcho.Echo.gateway.development.v1",
-            kSecAttrAccount as String: account,
+            kSecAttrService as String: scope.service,
+            kSecAttrAccount as String: scope.account,
             kSecAttrSynchronizable as String: false,
             kSecUseDataProtectionKeychain as String: true,
         ]
@@ -47,6 +46,18 @@ public struct KeychainGatewaySessionStorage: GatewaySessionStorage {
             status = SecItemAdd(query.merging(attributes) { _, new in new } as CFDictionary, nil)
         }
         guard status == errSecSuccess else { throw GatewayFailure.storageUnavailable }
+    }
+}
+
+/// The legacy Development address remains byte-for-byte stable. Production uses a distinct
+/// Keychain service even when both builds are configured with the same origin.
+struct GatewaySessionStorageScope: Equatable {
+    let service: String
+    let account: String
+    init(configuration: GatewayConfiguration) {
+        service = "mpvEcho.Echo.gateway." + configuration.environment.rawValue.lowercased() + ".v1"
+        account = SHA256.hash(data: Data(configuration.origin.absoluteString.utf8))
+            .map { String(format: "%02x", $0) }.joined()
     }
 }
 

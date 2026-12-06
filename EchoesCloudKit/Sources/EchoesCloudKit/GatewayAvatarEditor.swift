@@ -35,7 +35,7 @@ public enum GatewayAvatarEditorAction: Sendable {
         ownerPreview: GatewayAvatarOwnerPreviewHost? = nil,
         isEnabled: @escaping @MainActor () -> Bool = { false }
     ) throws {
-        guard cloudKit.containerIdentifier == "iCloud.mpvEcho.Echo", cloudKit.environment == .development
+        guard controller.acceptsEditor(cloudKit: cloudKit, ownerPreview: ownerPreview)
         else { throw GatewayFailure.configuration }
         self.controller = controller
         self.cloudKit = cloudKit

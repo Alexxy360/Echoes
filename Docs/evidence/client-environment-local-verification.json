@@ -1,0 +1,94 @@
+{
+  "stage": "R-09-explicit-client-environments",
+  "observedAtUTC": "2026-12-06T14:06:36.737473+00:00",
+  "base": "c8442a57d89db3a8a48dbbe89f6da0a21a6bb2ce",
+  "sourceFilesChecked": 219,
+  "sourceMapSHA256": "c29bd6f93b907b8d973aa1a408277ec58b5017f0a41af7b74641ce22eeda3532",
+  "changedSourceSHA256": {
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayApplicationConfiguration.swift": "b9a323a229a21eabbe4f287908e71f91088bacf224b934af14e1546987fd20d5",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarClient.swift": "1968481d448940e04ed071b3a9d4afa6e24fc4ed3074bdbc59c86824fff53764",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarEditor.swift": "b7cade2dbc19f5278c09154d862d90628f9e9170c4ae3e82dac1bf56fec2a886",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarOwnerController.swift": "89deed88592fb1e09d00e45261506dc3e345432eb719ee99e816aa78746c41f2",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarOwnerPreviewHost.swift": "19105d547bf611c4a59b84f3a1cc8ed5413e9d6135350f19a8b955d6bc25e720",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarReportHost.swift": "807e17065997820851705d998f4be8e888344b2912947b8e0d087976a35e2d12",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarReportReviewHost.swift": "cb81e10b658e177172a23b91b593a66a26355719a39249cd473d561ac517d471",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayAvatarReviewHost.swift": "576b11cd3f244883b74b90c67ab26cad464ea2a19f50c8d93e7064cb8749166f",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayCommunityClient.swift": "5005932a1c0c1a4ae4d92474e79f138950563f3d756512341318c4e7ff9c180c",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayCommunityJournal.swift": "6c08a5980719e12373150e6de43229ae47e3038d3f66ee10c79fd997335d917c",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayHTTPClient.swift": "07ff076e9f5366b119e9cca3f960c5aa40328e57f00a9d2172943b376395a04d",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayReportReviewHost.swift": "bfa6f0f6e00e29476d690b46662dee8c9fd8a02977c6cd647a1ad474ba4972ba",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewaySessionStorage.swift": "823949bae492ececb3430a5f63c7db4e4ba291b05b13b3203c787df299ed8aa3",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayEnvironmentTests.swift": "0339d97126fcca117613c071c23330dc75d72754f12143df27d1fbc2d8d84abf"
+  },
+  "behaviour": [
+    "GatewayConfiguration carries a declared CloudKit environment; existing callers retain Development.",
+    "Eight community/photo/report constructors and the community scope reject a mismatched native environment or foreign container.",
+    "Photo editor additionally requires matching controller and preview deployment, including origin.",
+    "Development session Keychain address is preserved; Production has its own service even for the same origin.",
+    "Signed-bundle application configuration requires explicit Production and rejects absent, malformed, foreign, mixed Development or trial settings."
+  ],
+  "Swift": {
+    "reportedTests": 880,
+    "failed": 0,
+    "hardwareSkipped": 2,
+    "newTests": [
+      "applicationDeploymentAcceptsOnlyExplicitBundledProduction",
+      "applicationDeploymentRejectsMissingForeignMalformedAndDevelopmentValues",
+      "applicationDeploymentRejectsTrialFlagsAndDevelopmentDictionary",
+      "sessionStorageKeepsLegacyDevelopmentAddressAndSeparatesProduction",
+      "communityScopesRejectMixedEnvironmentsAndSeparateSameOwner",
+      "productionPhotoCacheCannotReadSameAccountsDevelopmentEntry",
+      "allCommunityClientsAcceptMatchedAndRejectMixedEnvironmentBeforeOpening",
+      "editorRejectsControllerPreviewEnvironmentAndOriginMixing"
+    ],
+    "wallSeconds": 50.039,
+    "logSHA256": "2b5f0c7f28509eec8f798730d290735b5cb77928dbce12daf136cb1a421adc31",
+    "firstNewTestCompilationFailedForTwoMissingTryMarkers": true,
+    "correctedBeforeSuccessfulFullRun": true,
+    "priorFailedCompileLogSHA256": "58c0f30f823287d34b5492de1ea552f87ae60b9c1ba4deea0d7e4b95b911fc2c"
+  },
+  "nativeIOSBuilds": [
+    {
+      "configuration": "Release",
+      "exitCode": 0,
+      "seconds": 33.928,
+      "buildSucceeded": true,
+      "logSHA256": "b34c786edd25113da76e04e4a40af396294db4897f30884be8a67c3807089a1c"
+    },
+    {
+      "configuration": "Debug",
+      "exitCode": 0,
+      "seconds": 16.994,
+      "buildSucceeded": true,
+      "logSHA256": "d20d8ec3581da5c1a5535700bb331a3fb70e6a6e4e0b2539aad07a3770a959e0"
+    }
+  ],
+  "strictSwiftFormat": {
+    "passed": true,
+    "files": 14
+  },
+  "realLocalFileIO": "Development photo stored and read; same account/origin Production cache empty; old lease rejected; returning to Development recovers only its own entry.",
+  "KeychainIsolationScope": "Address derivation tested, including exact legacy Development address. No claim of physical Keychain/encryption or live Production authentication acceptance.",
+  "sourcesUnchangedDuringVerification": true,
+  "unchanged": {
+    "developmentActivationExpiryAndOriginGuards": true,
+    "ordinaryRootStillFirebase": true,
+    "runtimeStillDEBUGAndDevelopmentOnly": true,
+    "serverStillDevelopmentOnly": true,
+    "unsignedReleaseStillNotDistributionEvidence": true,
+    "UI106MethodsAndWorkflow": true,
+    "backendAndDependencies": true,
+    "protectedOwnerProject": true
+  },
+  "UIWasNotRerunForThisNonUIChange": true,
+  "CloudKitNetworkOrServicesActivated": false,
+  "physicalPhoneChanged": false,
+  "ProductionEntitlementsSchemaKeysOrDataChanged": false,
+  "fullRemoteAcceptance": false,
+  "limits": [
+    "Declared environment agreement does not prove the configured server actually uses that environment.",
+    "Application configuration is prepared code, not selected by EchoApp yet.",
+    "Shared ordinary runtime/root, matching server release configuration, signed entitlements and real Development acceptance still required.",
+    "No real ordinary-account A/B, live retention, complete social runtime, archive or TestFlight acceptance."
+  ]
+}

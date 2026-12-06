@@ -118,8 +118,7 @@ public struct GatewayAvatarReviewResolution: Equatable, Sendable, CustomStringCo
         publicationChanged: @escaping @MainActor (GatewayAvatarReviewPublicationEvent) -> Void = { _ in }
     ) throws {
         guard api.origin == configuration.origin.absoluteString,
-            cloudKit.containerIdentifier == "iCloud.mpvEcho.Echo",
-            cloudKit.environment == .development
+            configuration.accepts(cloudKit)
         else { throw GatewayFailure.configuration }
         self.api = api
         self.configuration = configuration

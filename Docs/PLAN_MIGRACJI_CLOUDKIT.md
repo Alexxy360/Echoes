@@ -8,6 +8,8 @@ Bieżące dowody, brakujące warunki i kolejność prac: [mapa odbioru](ODBIOR_M
 
 [6 grudnia konto A zalogowano natywnie na nowym iOS 27.1](evidence/account-a-ios27-identity-verification.json). SDK potwierdził dostępne iCloud i tożsamość odrębną od operatora, bez odczytu lub zapisu rekordów aplikacji. To zamyka samą diagnostykę logowania/tożsamości A; pozytywna kontrola prywatnego rekordu, odmowa ACL znanego rekordu publicznego i pełne A/B pozostają wymagane. Konto B nadal nie jest przygotowane; nie ustalono liczbowego limitu kont na numer telefonu. Wcześniejsza przyczyna błędów iOS 26.1/26.4 pozostaje nieznana. [Historia diagnostyki](DIAGNOSTYKA_LOGOWANIA_KONTA_A.md).
 
+[Przygotowano jawne środowiska klienta](evidence/client-environment-local-verification.json): mapa/zdjęcia/zgłoszenia i ich zakresy sprawdzają zgodność deklaracji bramki z CloudKit; edytor także origin podglądu. Sesje Production mają osobny zakres Keychain, zachowano adres Development. Konfiguracja przyszłej aplikacji pochodzi wyłącznie z paczki i odrzuca mieszanie trybów. 880 raportowanych testów / dwa sprzętowe pominięcia / zero błędów, Debug i Release bez podpisu poprawne. Zwykły Root, runtime DEBUG, serwer i podpisy pozostają do przełączenia; Production i usługi nie zostały uruchomione. Nowy pełny zdalny CI nadal wymagany.
+
 ## Cel i zakres
 
 Przenieść istniejącą mapę, obecność muzyczną i lokalny czat do architektury opartej o CloudKit. Zachować poprawki sesji, prywatnego startu, GPS, muzyki, szkicu i dostępności. Przygotować model do trwałych profili i zdjęć oraz dalszych funkcji społecznościowych. Konkretne nowe funkcje produktu wymagają osobnej specyfikacji; ten plan nie zakłada automatycznego dodania feedu, znajomych czy prywatnego komunikatora.

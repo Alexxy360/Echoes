@@ -32,7 +32,7 @@ import Foundation
         coordinate: @escaping @MainActor () -> Coordinate?, now: @escaping @MainActor () -> Date = Date.init
     ) throws {
         guard api.origin == configuration.origin.absoluteString,
-            cloudKit.containerIdentifier == "iCloud.mpvEcho.Echo", cloudKit.environment == .development
+            configuration.accepts(cloudKit)
         else { throw GatewayFailure.configuration }
         self.api = api
         self.configuration = configuration

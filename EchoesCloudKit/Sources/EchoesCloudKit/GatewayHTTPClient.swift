@@ -2,8 +2,10 @@ import Foundation
 
 public struct GatewayConfiguration: Equatable, Sendable {
     public let origin: URL
+    public let environment: CloudKitConfiguration.Environment
     /// A trusted, explicit service origin. No fallback to a diagnostic worker or arbitrary redirect.
-    public init(origin: URL) throws {
+    /// Existing Development callers retain their scope; a release must explicitly select Production.
+    public init(origin: URL, environment: CloudKitConfiguration.Environment = .development) throws {
         guard let parts = URLComponents(url: origin, resolvingAgainstBaseURL: false),
             parts.scheme == "https", let host = parts.host, host == host.lowercased(),
             host.contains("."), host != "localhost", host.utf8.count <= 253,
@@ -17,6 +19,11 @@ public struct GatewayConfiguration: Equatable, Sendable {
             let canonical = URL(string: "https://" + host)
         else { throw GatewayFailure.configuration }
         self.origin = canonical
+        self.environment = environment
+    }
+
+    func accepts(_ cloudKit: CloudKitConfiguration) -> Bool {
+        cloudKit.containerIdentifier == "iCloud.mpvEcho.Echo" && cloudKit.environment == environment
     }
 }
 

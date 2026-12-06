@@ -77,6 +77,13 @@ public enum GatewayAvatarOwnerFailure: Error, Equatable, Sendable, LocalizedErro
         _ = presentationRevision
         return !isConnected || refreshRequired
     }
+    func acceptsEditor(
+        cloudKit: CloudKitConfiguration, ownerPreview: GatewayAvatarOwnerPreviewHost?
+    ) -> Bool {
+        self.cloudKit == cloudKit
+            && (ownerPreview?.hasDeployment(configuration, cloudKit: cloudKit) ?? true)
+    }
+
     public init(
         api: any GatewayAvatarMutationAPI, configuration: GatewayConfiguration,
         cloudKit: CloudKitConfiguration,
@@ -85,7 +92,7 @@ public enum GatewayAvatarOwnerFailure: Error, Equatable, Sendable, LocalizedErro
         presentationChanged: @escaping @MainActor (String, GatewayAvatarOwnerSnapshot?) -> Void = { _, _ in }
     ) throws {
         guard api.origin == configuration.origin.absoluteString,
-            cloudKit.containerIdentifier == "iCloud.mpvEcho.Echo", cloudKit.environment == .development
+            configuration.accepts(cloudKit)
         else { throw GatewayFailure.configuration }
         self.api = api
         self.configuration = configuration

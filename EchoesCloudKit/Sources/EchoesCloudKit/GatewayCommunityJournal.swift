@@ -26,7 +26,7 @@ public struct GatewayCommunityScope: Equatable, Sendable, CustomStringConvertibl
         configuration: GatewayConfiguration, cloudKit: CloudKitConfiguration, accountID: String,
         binding: GatewayIdentityBinding
     ) throws {
-        guard cloudKit.containerIdentifier == "iCloud.mpvEcho.Echo", cloudKit.environment == .development,
+        guard configuration.accepts(cloudKit),
             gatewayUUID(accountID), !binding.appleUserID.isEmpty, binding.appleUserID.utf8.count <= 512,
             binding.cloudKitAccountHash.utf8.count == 64,
             binding.cloudKitAccountHash.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) })
