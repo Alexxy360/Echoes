@@ -2231,3 +2231,8 @@ Workflow czeka teraz na zakończenie modułów i Release, następnie dopuszcza o
 [Weryfikacja](evidence/ci-result-reporting-local-verification.json):23/23 testy sterownika (9 nowych), w tym brak starych wyników, nieczytelne/niepoprawne liczniki, timeout kolektora, escapowanie, limity, brak maskowania pierwotnego błędu 65 i brak dodatkowej próby testów. Rzeczywiste dwa wcześniejsze własne xcresult odczytano nowym kodem:3/5 z 2 błędami oraz5/5 bez błędów. To test odczytu raportu, nie nowe uruchomienie UI lub odbiór całej migracji. YAML sparsowany, zależności/warunek/grupy/limity sprawdzone. Niezmienionych modułów/backendu/kompilacji nie powtarzano. Projekt właściciela zachowany.
 
 W chwili przygotowania CI162 wcześniejszego 2e6e80b nadal ma drugą grupę w toku i pierwszą niezaliczoną. Nie przerwano go; push czeka na wynik końcowy. Ten etap nie naprawia ani nie ustala przyczyny wcześniejszego błędu terminate. Szczegóły działania i ograniczeń w CI_IOS_PLAN.md. Bez logowania Apple, instalacji, żądań CloudKit, transferu sekretów lub zmian Firebase/Production. R-05 i pozostałe bramki produktu nadal otwarte.
+
+
+## R-05-acl-active-config-ignore — 2026-12-06 — lokalny plan SDK poza Git
+
+Dodano dokładne wykluczenie `Echo/Resources/EchoesCloudKitACLProbe.json` w `.gitignore`, zgodnie z istniejącą zasadą dla krótkotrwałego planu prywatnego profilu. Ten plik będzie zawierał wyłącznie konkretny aktywny inwentarz/okno próby i ma pozostać lokalny. Nie utworzono go ani nie aktywowano SDK. `git check-ignore --no-index` potwierdził wykluczenie tej ścieżki oraz zachowanie syntetycznego fixture pakietu w Git. Brak zmiany runtime, testów aplikacji, usług lub danych; nie powtarzano niezmienionych kompilacji/testów.

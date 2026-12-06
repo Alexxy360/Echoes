@@ -57,3 +57,4 @@ __pycache__/
 
 # Short-lived, signed SDK diagnostic activation; never commit a live permit.
 Echo/Resources/EchoesPrivateProfileProbe.json
+Echo/Resources/EchoesCloudKitACLProbe.json
