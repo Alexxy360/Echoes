@@ -1,0 +1,73 @@
+{
+  "observedAtUTC": "2026-12-06T11:12:03.951039+00:00",
+  "sourceCommitBase": "40a383e6e288285de0b677190ef6eb6eb2fb65bc",
+  "changedSourceSHA256": {
+    "EchoesUITests/GatewayReportReviewUITests.swift": "c8928ad218f499d5a269a33073137296c8df83120140fd46420414f0ac4e0b9e"
+  },
+  "sourceMapSHA256": "2d1831a71c20566ef25395bb2aeaa03f456db42a605fd954502e1af035fd5752",
+  "sourceFilesChecked": 217,
+  "sourcesUnchangedDuringVerification": true,
+  "protectedProjectUnchanged": true,
+  "UI": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "retries": 0,
+    "cases": [
+      [
+        "GatewayReportReviewUITests",
+        "testExpiryClosesConfirmationAndRequiresFreshMaterial",
+        "passed",
+        "30.084"
+      ],
+      [
+        "GatewayReportReviewUITests",
+        "testHideRequiresMaterialAndSeparateCancelableConfirmation",
+        "passed",
+        "21.591"
+      ],
+      [
+        "GatewayReportReviewUITests",
+        "testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+        "passed",
+        "90.326"
+      ],
+      [
+        "GatewayReportReviewUITests",
+        "testMissingMessageAllowsOnlyDismissal",
+        "passed",
+        "17.810"
+      ]
+    ],
+    "seconds": 186.348,
+    "testBudgetsUnchanged": true,
+    "allFourteenOriginalMethodBodiesPreserved": true
+  },
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-4",
+  "toolchain": "Xcode 27.1\nBuild version 27A9275",
+  "simulator": "Echoes CI iOS26.4 reproduction",
+  "dedicatedOwnedBootShutdown": true,
+  "strictSwiftFormatPassed": true,
+  "logSHA256": "faf1f0425429677eec2b1dcd19a66d11f0b03636460eefeae76f0aca640ea13e",
+  "comparison": {
+    "baseline40a383e": {
+      "findQueries": 278,
+      "existsQueries": 80,
+      "dragGestures": 23
+    },
+    "candidate": {
+      "findQueries": 206,
+      "existsQueries": 17,
+      "dragGestures": 23
+    },
+    "scope": "One observation per version on the same local dedicated iOS26.4 simulator; not a hosted performance claim."
+  },
+  "implementation": "One public XCUIApplication.snapshot per material-scroll iteration; immutable snapshot children supply navigation, fixture, end marker, following actions, optional fixed confirmation actions and screen center. Fresh snapshot after ACK/layout; native gestures, tappability and all final assertions remain. Snapshot failure/missing viewport fails rather than retrying.",
+  "unchanged": "No production code, material30/90second lifetimes, gesture limits/velocity/hold, case budgets, workflow, driver, package or dependency changes. No manual font setting.",
+  "publicAPI": [
+    "https://developer.apple.com/documentation/xcuiautomation/xcuielementsnapshotproviding",
+    "https://developer.apple.com/documentation/xcuiautomation/xcuielementsnapshot"
+  ],
+  "noPhoneOrCloudServiceActivation": true,
+  "fullRemoteAcceptance": false
+}

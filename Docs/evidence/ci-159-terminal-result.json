@@ -1,0 +1,560 @@
+{
+  "runID": 47592968791,
+  "runNumber": 159,
+  "headSHA": "40a383e6e288285de0b677190ef6eb6eb2fb65bc",
+  "publicRunURL": "https://github.com/Alexxy360/Echoes/actions/runs/47592968791",
+  "workflowObservedAtUTC": "2026-12-06T10:44:30.886390+00:00",
+  "jobsObservedAtUTC": "2026-12-06T10:44:31.972583+00:00",
+  "rawLogsReadAtUTC": "2026-12-06T10:58:20Z",
+  "conclusion": "failure",
+  "fullRemoteRegressionAccepted": false,
+  "jobs": [
+    {
+      "id": 145903358520,
+      "name": "ios-unit",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-06T01:25:07Z",
+      "completed_at": "2026-12-06T01:29:36Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47592968791/job/145903358520"
+    },
+    {
+      "id": 145903358841,
+      "name": "backend",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-06T01:25:04Z",
+      "completed_at": "2026-12-06T01:26:52Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47592968791/job/145903358841"
+    },
+    {
+      "id": 145903358878,
+      "name": "ios-release",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-06T01:25:05Z",
+      "completed_at": "2026-12-06T01:33:19Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47592968791/job/145903358878"
+    },
+    {
+      "id": 145904593451,
+      "name": "iOS UI batch (1)",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-06T02:21:18Z",
+      "completed_at": "2026-12-06T03:24:08Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47592968791/job/145904593451"
+    },
+    {
+      "id": 145904593452,
+      "name": "iOS UI batch (0)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-06T01:29:39Z",
+      "completed_at": "2026-12-06T02:21:15Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47592968791/job/145904593452"
+    },
+    {
+      "id": 145935434802,
+      "name": "ios",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-06T03:24:10Z",
+      "completed_at": "2026-12-06T03:24:13Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47592968791/job/145935434802"
+    }
+  ],
+  "UI": {
+    "uniqueMethods": 106,
+    "passed": 105,
+    "failedOrTimedOut": 1,
+    "startLines": 106,
+    "duplicateStarts": [],
+    "source": "Authenticated GitHub raw UI logs read through browser DOM. Temporary signed URLs omitted.",
+    "UI0": {
+      "jobID": 145904593452,
+      "passed": 51,
+      "failed": 0,
+      "rawLogCharacters": 2909162,
+      "rawLogLines": 14035,
+      "XCTestSeconds": 2575.239,
+      "driverSeconds": 3061.1,
+      "sortedStartedMethodNamesFNV1a64": "fa117e60b89defe3"
+    },
+    "UI1": {
+      "jobID": 145904593451,
+      "passed": 54,
+      "failedOrTimedOut": 1,
+      "normalFailedTerminalLines": 0,
+      "missingNormalTerminalMethod": "GatewayReportReviewUITests/testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+      "rawLogCharacters": 3227092,
+      "rawLogLines": 17063,
+      "driverSeconds": 3741.2,
+      "sortedStartedMethodNamesFNV1a64": "6fbe186b18e28375",
+      "sortedNormalResultNamesFNV1a64": "f6b808ccd70f856f",
+      "AvatarReportReviewLongPassedSeconds": 109.374,
+      "environment": {
+        "Xcode": "26.6 (17F113)",
+        "macOS": "26.7.2",
+        "architecture": "arm64",
+        "simulator": "iPhone 17 Pro",
+        "runtime": "iOS 26.4"
+      }
+    },
+    "inventoryVerification": "FNV-1a64 over sorted Class/method names joined by newline, matched source batch inventory. Comparison aid, not a security digest. A missing normal result is counted as failure when timeout/assertion exists.",
+    "methodResults": [
+      {
+        "name": "EchoesUITests/testChatSendsDraftAndKeepsNewMessageVisible",
+        "result": "passed"
+      },
+      {
+        "name": "EchoesUITests/testLargeTextKeepsPrimaryNavigationUsable",
+        "result": "passed"
+      },
+      {
+        "name": "EchoesUITests/testOnboardingEntersPrivatelyAndSettingsOpen",
+        "result": "passed"
+      },
+      {
+        "name": "EchoesUITests/testSendErrorKeepsDraftAndShowsFeedbackInsideChat",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarEditorUITests/testApprovedImageExpiresInConfirmationAndRequiresNewExplicitPreview",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarEditorUITests/testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarEditorUITests/testBackgroundDropsApprovedPreviewAndReopenRequiresNewFetchAndDisplay",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarEditorUITests/testBackgroundDropsUnsentPreviewAndClosesItsDomain",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarEditorUITests/testClosingDraftDropsItsPreviewAndConsentOnReopen",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarEditorUITests/testConsentAndSubmitAreReachableWithLargestAccessibilityText",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarEditorUITests/testExistingApprovedPhotoNeedsCurrentPreviewAndSeparateConfirmationWithoutUpload",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarEditorUITests/testExistingApprovedPublicationConfirmationSupportsLargestAccessibilityText",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarEditorUITests/testExistingPendingPhotoCannotPreviewOrPublishWithoutUploadJournal",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarEditorUITests/testExpiredSelectionCanBeForgottenWithoutRetransmissionAndAllowsANewChoice",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarEditorUITests/testExpiredSelectionRemainsRecoverableAtLargestAccessibilityTextSize",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarEditorUITests/testLostPublicationReplyKeepsMetadataAndRecoversWithoutBlindPublishOrDiscard",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarEditorUITests/testLostReplyIsRecoveredAfterReopeningEditorWithoutRechoosingPhoto",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarEditorUITests/testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarEditorUITests/testPublishedOwnPhotoReloadsWithoutLocationOrAnUnsentDraft",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarEditorUITests/testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarEditorUITests/testSystemPhotoPickerCanBeCancelledWithoutUploadingOrClosingTheEditor",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarUITests/testAvatarAccountChangeAndBackgroundCloseOldPresentation",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarUITests/testAvatarCorruptFileNeverRendersAndExplicitRetryRecovers",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarUITests/testAvatarDelayedReplyCannotRestoreWithdrawnPhoto",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarUITests/testAvatarDenialShowsInitialAndExplicitRetry",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarUITests/testAvatarExpiryRequiresFreshReadBeforePixelsReturn",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarUITests/testAvatarProfileAndChatRenderTheProtectedPresentation",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarUITests/testAvatarProfileSupportsLargestTextAndBlocking",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayCommunityUITests/testAccountChangeClearsOldDraftAndStartsHidden",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayCommunityUITests/testBackgroundClosesChatAndErasesPresentationBeforeReturning",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayCommunityUITests/testLargeTextKeepsRecoveryActionsWithinScrollableContent",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayCommunityUITests/testLargestTextCanDismissChatKeyboardWithoutSendingOrLosingDraft",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayCommunityUITests/testLocalForgetNeedsConfirmationAndPreservesEditedDraft",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayCommunityUITests/testNativeChatSendsAndSettingsRouteToAppleDeletionFlow",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayCommunityUITests/testPendingRetryKeepsEditedNewDraft",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayDeletionUITests/testCompletedReceiptCanBeRemovedLocallyOnlyAfterItsOwnConfirmation",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayDeletionUITests/testConfirmActionSurvivesAlertDismissalAndReportsThePreviewAuthorizerFailure",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayDeletionUITests/testLargeTextCompletedReceiptKeepsItsNoticeReadableAndHasNoContinueAction",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayDeletionUITests/testPendingDeletionNeedsAnExplicitStepAndShowsManualAppleStateSeparately",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayDeletionUITests/testRecoveryShowsConfirmationAndNeverClaimsCompletionBeforeNewProof",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayDeletionUITests/testUnconfiguredNativeGatewayDoesNotOfferADeletionOrSignInFallback",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayProfileUITests/testConflictPreservesDraftAndOnlyExplicitSaveAfterReloadChangesSessionName",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayProfileUITests/testDelayedReadFromPreviousAccountCannotPopulateNewOnboarding",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayProfileUITests/testLargeTextKeepsRestoredNameAndConsentActionAccessible",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayProfileUITests/testLargestTextCanDismissOnboardingKeyboardWithoutChangingPrivateName",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayProfileUITests/testNewPrivateNameDoesNotImportLegacyAndSurvivesNewPresentation",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayProfileUITests/testOfflineReadRequiresExplicitRefreshAndNeverFallsBackToLegacyName",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayProfileUITests/testUnknownWriteRequiresReloadWithoutChangingActiveNameOrLosingDraft",
+        "result": "passed"
+      },
+      {
+        "name": "GatewaySettingsUITests/testNicknameKeyboardCanBeDismissedWithLargestAccessibilityText",
+        "result": "passed"
+      },
+      {
+        "name": "GatewaySettingsUITests/testPhotoSettingsRemainReachableWithLargestAccessibilityText",
+        "result": "passed"
+      },
+      {
+        "name": "PrivateSDKProbeUITests/testMissingSDKPermitStopsAutorunBeforeNativeSourcesAndOffersNoMutation",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportJournalStorageUITests/testAppKeychainPhotoReportCancellationSurvivesProcessTerminationThenRecoversFence",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportJournalStorageUITests/testAppKeychainPhotoReportRecoveryCapacityAndExactOwnerCleanup",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportJournalStorageUITests/testAppKeychainPhotoReportSurvivesProcessTerminationThenRecoversOriginalAttempt",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportReviewJournalStorageUITests/testAggregatePropagatesReportedPhotoStorageFailureAfterSyntheticCleanup",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportReviewJournalStorageUITests/testReportedPhotoModeratorAppKeychainTargetRecoveryRetirementAndExactOwnerCleanup",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportReviewUITests/testBackgroundDropsMaterialAndRequiresExplicitReopen",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportReviewUITests/testDamagedFrameNeverShowsReasonOrImageAndCannotCreateDecision",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportReviewUITests/testDismissAndAcknowledgementCloseOnlyResolvedReport",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportReviewUITests/testEmptyDeniedAndFailedReadNeverClaimMaterialOrSignOut",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportReviewUITests/testExpiryClosesConfirmationAndRequiresFreshMaterial",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportReviewUITests/testHideRequiresMaterialAndSeparateCancelableConfirmation",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportReviewUITests/testLateResponseCannotShowMaterialAfterNativeAccountChange",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportReviewUITests/testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportReviewUITests/testLostACKSurvivesRealProcessRestartAndRecoveryDoesNotResend",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportReviewUITests/testLostRetirementACKSurvivesProcessRestartAndReadOnlyRecovery",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportReviewUITests/testMissingPhotoAllowsOnlyDismissal",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportReviewUITests/testNotAppliedCannotBeAcknowledgedUntilExplicitCancelableServerClosure",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportReviewUITests/testPaginationReplacesPageAndPassesEmptyPageWithProgress",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportReviewUITests/testRetirementConfirmationAccessibilitySizeAndBackgroundCannotSend",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportReviewUITests/testSupersededDoesNotClaimSuccessAndCannotRestoreOldMaterial",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportUITests/testActualProfilePhotoRequiresReasonAndConfirmationBeforeOneSubmissionAndAck",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportUITests/testBackgroundRemovesPhotoReasonAndConfirmationFromOldDomain",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportUITests/testExpiredFormFetchesFreshConfirmationAndExpiredConfirmationKeepsReasonAndBack",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportUITests/testExpiredPhotoPreservesReasonAndExplicitFreshReadRequiresNewDisplayBeforeConfirmation",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportUITests/testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportUITests/testLostCancellationACKRestartsAsCancellingAndReadOnlyRecoveryConfirmsSameFence",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportUITests/testLostSubmissionACKRestartsAndRecoversFromSettingsWithoutNewPhotoOrSecondSubmission",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReportUITests/testUnknownResultStaysPendingUntilUserExplicitlyConfirmsCancellation",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReviewUITests/testApprovalRequiresRenderedImageAndExplicitConfirmation",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReviewUITests/testBackgroundDropsImageAndRestoresPendingIntentOnlyAfterExplicitReopen",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReviewUITests/testClosureConfirmationLargestTextAndBackgroundCannotDispatch",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReviewUITests/testEmptyAndDeniedStatesDoNotSignOutOrExposeImages",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReviewUITests/testExpiryClosesPendingConfirmationAndRequiresNewImage",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReviewUITests/testLargestTextKeepsImageDecisionAndOutcomeReachable",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReviewUITests/testLateInspectionCannotRestoreImageAfterSwitchingNativeAccount",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReviewUITests/testLostClosureReplySurvivesProcessRestartAndRecoveryNeverResends",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReviewUITests/testLostReplySurvivesRealProcessRestartAndRecoveryDoesNotResendDecision",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReviewUITests/testNotAppliedNeedsExplicitCancelableClosureBeforeAcknowledgementAndFreshInspection",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReviewUITests/testRejectionAndAcknowledgementClearOnlyTheResolvedIntent",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayAvatarReviewUITests/testSupersededDoesNotClaimHistoricalSuccessOrFailure",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayReportJournalStorageUITests/testAppKeychainReportDecisionRoundTripRecoveryAndExactOwnerCleanup",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayReportReviewUITests/testBackgroundDropsMaterialAndRequiresExplicitReopen",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayReportReviewUITests/testDismissAndAcknowledgementCloseOnlyResolvedReport",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayReportReviewUITests/testEmptyDeniedAndFailedReadNeverClaimMaterialOrSignOut",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayReportReviewUITests/testExpiryClosesConfirmationAndRequiresFreshMaterial",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayReportReviewUITests/testHideRequiresMaterialAndSeparateCancelableConfirmation",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayReportReviewUITests/testLateResponseCannotShowMaterialAfterNativeAccountChange",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayReportReviewUITests/testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+        "result": "timed_out"
+      },
+      {
+        "name": "GatewayReportReviewUITests/testLostACKSurvivesRealProcessRestartAndRecoveryDoesNotResend",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayReportReviewUITests/testLostRetirementACKSurvivesProcessRestartAndReadOnlyRecovery",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayReportReviewUITests/testMissingMessageAllowsOnlyDismissal",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayReportReviewUITests/testNotAppliedCannotBeAcknowledgedUntilExplicitCancelableServerClosure",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayReportReviewUITests/testPaginationReplacesPageAndPassesEmptyPageWithProgress",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayReportReviewUITests/testRetirementConfirmationAccessibilitySizeAndBackgroundCannotSend",
+        "result": "passed"
+      },
+      {
+        "name": "GatewayReportReviewUITests/testSupersededDoesNotClaimSuccessAndCannotRestoreOldMaterial",
+        "result": "passed"
+      }
+    ]
+  },
+  "failure": {
+    "method": "GatewayReportReviewUITests/testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+    "wholeCaseTimeoutSeconds": 180,
+    "timeoutLogLine": 15742,
+    "finalAssertionLogLine": 15888,
+    "finalElapsedSinceLaunchSeconds": 241,
+    "materialState": "report.review.expired; no confirmation, outcome or decision, count0/logouts0/closures0.",
+    "reasonAvailableAtTestSeconds": 19.0,
+    "preciseMaterialDragsAtTestSeconds": [
+      29.28,
+      43.17,
+      58.33,
+      103.42
+    ],
+    "slowAXIntervalsSeconds": [
+      {
+        "from": "end.exists at74.61",
+        "to": "end.frame query at97.96",
+        "seconds": 23.35
+      }
+    ],
+    "mainReadACKReached": false,
+    "interpretation": "Multiple separate remote AX queries consumed the live read interval before reaching the end. Final expiry is explicit; do not extend product TTL or infer a submitted decision. A single public snapshot per gesture is a pending helper improvement, not yet remote acceptance."
+  },
+  "backendUnitRelease": "Corresponding jobs and all listed steps succeeded. Counts for this run are not inferred without raw package/backend logs. Release is unsigned generic build, still ordinary Firebase runtime, not an archive, distribution or CloudKit cutover.",
+  "noManualWorkflowRerun": true,
+  "realCloudKitOrPhoneAcceptance": false,
+  "remainingAcceptance": "Own private ACK, ordinary-account A/B, hosted social/retention/runtime, client cutover and distribution remain open."
+}

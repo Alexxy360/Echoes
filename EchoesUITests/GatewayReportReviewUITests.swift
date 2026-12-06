@@ -57,6 +57,7 @@ import XCTest
         let top: CGFloat
         let bottom: CGFloat
         let targetFrame: CGRect?
+        var centerX: CGFloat? = nil
         func contains(_ frame: CGRect?, topInset: CGFloat = 0) -> Bool {
             guard let frame, frame.height > 0 else { return false }
             return frame.minY >= top + topInset && frame.maxY <= bottom
@@ -95,7 +96,7 @@ import XCTest
             return
         }
         let origin = app.coordinate(withNormalizedOffset: .zero)
-        let x = app.frame.width / 2
+        let x = observed.centerX ?? app.frame.width / 2
         let center = (top + bottom) / 2
         let delta = observed.targetFrame.map { abs($0.midY - center) }
         let distance = min(
@@ -150,24 +151,79 @@ import XCTest
         tap(app, "report.review.item.0")
         XCTAssertTrue(element(app, "report.review.reason").waitForExistence(timeout: 10))
     }
+    private struct MaterialObservation {
+        let scroll: ScrollObservation
+        let followingActionsVisible: Bool
+    }
+    private func observeMaterial(
+        _ app: XCUIApplication, confirmation: Bool
+    ) -> MaterialObservation? {
+        // A single public XCTest snapshot supplies all geometry for this gesture. Separate
+        // exists/frame queries can each rebuild the remote AX tree and outlive the read receipt.
+        let root: any XCUIElementSnapshot
+        do {
+            root = try app.snapshot()
+        } catch {
+            XCTFail("Cannot snapshot material screen: \(error)")
+            return nil
+        }
+        let prefix = confirmation ? "report.review.confirmation" : "report.review"
+        let title = confirmation ? "Potwierdzenie" : "Zgłoszenia"
+        let followingIDs =
+            confirmation
+            ? ["report.review.confirm", "report.review.confirmCancel"]
+            : [
+                "report.review.dismiss", "report.review.hide", "report.review.page",
+                "report.review.refresh",
+            ]
+        let wanted = Set(
+            followingIDs + [prefix + ".end", "report.review.fixture.count", "report.review.fixedActions"])
+        var frames: [String: CGRect] = [:]
+        var navigation: CGRect?
+        var pending: [any XCUIElementSnapshot] = [root]
+        while let value = pending.popLast() {
+            if navigation == nil, value.elementType == .navigationBar,
+                value.identifier == title || value.label == title
+            {
+                navigation = value.frame
+            }
+            if wanted.contains(value.identifier), frames[value.identifier] == nil {
+                frames[value.identifier] = value.frame
+            }
+            pending.append(contentsOf: value.children.reversed())
+        }
+        guard let navigation, let fixture = frames["report.review.fixture.count"] else {
+            XCTFail("Material viewport disappeared before reaching its end; " + failureState(app))
+            return nil
+        }
+        var bottom = fixture.minY - 8
+        if confirmation, let actions = frames["report.review.fixedActions"], actions.height > 0 {
+            bottom = min(bottom, actions.minY - 8)
+        }
+        let scroll = ScrollObservation(
+            top: navigation.maxY + 8, bottom: bottom, targetFrame: frames[prefix + ".end"],
+            centerX: root.frame.width / 2)
+        return .init(
+            scroll: scroll,
+            followingActionsVisible: followingIDs.contains { id in
+                guard let frame = frames[id] else { return false }
+                return frame.height > 0 && frame.maxY > scroll.top && frame.minY < scroll.bottom
+            })
+    }
     private func reachEnd(_ app: XCUIApplication, confirmation: Bool = false) {
         let prefix = confirmation ? "report.review.confirmation" : "report.review"
         let end = element(app, prefix + ".end")
         for _ in 0..<20 {
-            let navigation = app.navigationBars[confirmation ? "Potwierdzenie" : "Zgłoszenia"]
-            guard navigation.exists else {
-                XCTFail("Material screen disappeared before reaching its end; " + failureState(app))
-                return
-            }
-            var frame = end.exists ? end.frame : nil
-            var observed = observeScroll(
-                app, confirmation: confirmation, targetFrame: frame, navigation: navigation)
+            guard var material = observeMaterial(app, confirmation: confirmation) else { return }
+            var observed = material.scroll
+            var frame = observed.targetFrame
             if observed.contains(frame) {
                 if !confirmation { wait(app.buttons["report.review.dismiss"], "enabled == true") }
                 // ACK can change the status row's height. Check fresh geometry after that change.
-                frame = end.exists ? end.frame : nil
-                observed = observeScroll(
-                    app, confirmation: confirmation, targetFrame: frame, navigation: navigation)
+                guard let fresh = observeMaterial(app, confirmation: confirmation) else { return }
+                material = fresh
+                observed = fresh.scroll
+                frame = observed.targetFrame
                 if observed.contains(frame) { break }
             }
             let up: Bool
@@ -175,25 +231,14 @@ import XCTest
                 up = frame.midY > (observed.top + observed.bottom) / 2
             } else {
                 // Form can recycle the marker after an overshoot. Locate the following actions.
-                let followingIDs =
-                    confirmation
-                    ? ["report.review.confirm", "report.review.confirmCancel"]
-                    : [
-                        "report.review.dismiss", "report.review.hide", "report.review.page",
-                        "report.review.refresh",
-                    ]
-                up = !followingIDs.contains { id in
-                    let following = element(app, id)
-                    guard following.exists else { return false }
-                    let frame = following.frame
-                    return frame.height > 0 && frame.maxY > observed.top && frame.minY < observed.bottom
-                }
+                up = !material.followingActionsVisible
             }
             scroll(
                 app, up: up, confirmation: confirmation, toward: end, precise: true, observed: observed)
         }
-        let frame = end.exists ? end.frame : nil
-        let observed = observeScroll(app, confirmation: confirmation, targetFrame: frame)
+        guard let material = observeMaterial(app, confirmation: confirmation) else { return }
+        let observed = material.scroll
+        let frame = observed.targetFrame
         XCTAssertTrue(observed.contains(frame, topInset: -8), failureState(app))
         if !confirmation { wait(visible(app, "report.review.dismiss"), "enabled == true") }
     }
