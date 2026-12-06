@@ -1,0 +1,40 @@
+{
+  "stage": "R-05-native-account-A-identity-verified",
+  "observedAtUTC": "2026-12-06T13:54:27.869701+00:00",
+  "nativeCheckStartedAtUTC": "2026-12-06T13:43:36Z",
+  "codeHead": "e7d34aafeacf89624bb102dba1cb6fbbd8176ba4",
+  "sourceFilesChecked": 217,
+  "sourceMapSHA256": "2d1831a71c20566ef25395bb2aeaa03f456db42a605fd954502e1af035fd5752",
+  "runtime": "iOS 27.1 / 24A94232 / arm64 / iPhone Duo Simulator",
+  "container": "iCloud.mpvEcho.Echo",
+  "environment": "Development",
+  "userCompletedNativeAppleLogin": true,
+  "identityOnlyAppInstalledAndLaunched": true,
+  "userInterface": [
+    "Konto iCloud: Dostępne",
+    "Porównanie: Inne konto"
+  ],
+  "nativeReport": {
+    "mode": "account-identity-only",
+    "accountAvailable": true,
+    "accountMatchesServiceIdentity": false
+  },
+  "errorReported": false,
+  "rawReportSHA256": "8e23f67c8c0d6023508a3332c8a77014a6ebeeac716e070ea0e82014f34e312c",
+  "rawIdentityOrAppleCredentialsPublished": false,
+  "CloudKitIdentityMetadataRead": true,
+  "applicationRecordReadsOrWrites": 0,
+  "FirebaseOrGatewayInitialized": false,
+  "physicalPhoneAccountChanged": false,
+  "prior26_4SimulatorPreserved": true,
+  "accepted": "Native iCloud availability and identity distinct from operator for account A in this Development container.",
+  "notAccepted": [
+    "private-record write/read positive control",
+    "known-public-record ACL denial",
+    "gateway Sign in with Apple on ordinary account A",
+    "second ordinary account B",
+    "full A/B isolation",
+    "cause or repair of prior 26.1/26.4 AuthKit failure"
+  ],
+  "ProductionPaidServicesSecretsOrOtherUserDataChanged": false
+}

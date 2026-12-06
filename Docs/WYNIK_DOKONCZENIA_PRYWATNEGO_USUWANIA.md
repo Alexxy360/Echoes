@@ -1,0 +1,13 @@
+# Dokończenie prywatnego usuwania — wynik 6 grudnia 2026
+
+**Zaliczone dla istniejącego własnego konta testowego.** Użytkownik potwierdził „Usuwanie zakończone”, a ograniczony odczyt serwera potwierdził private ACK 1, stan removed, czas ukończenia oraz po 0 kont, sesji i credentials. [Dowód](evidence/private-deletion-resume-device-verification.json).
+
+Wznowiono wyłącznie zachowany bilet po instalacji Debug bez odinstalowania aplikacji. Implementacja usuwania z `9786ab6` nadal odpowiadała bieżącym źródłom tej funkcji; głowa repozytorium kodu `e7d34aa`. Nie tworzono konta, żądania usunięcia, logowania lub nowego dowodu Apple. Nie używano mapy, GPS, Muzyki, zdjęć ani czatu. Nie wykonano ręcznych lookup rekordów CloudKit ani odczytu pól profilu. Dwa z czterech dozwolonych zapytań SQL objęły tylko metadane tego własnego zadania. Pierwsze uchwyciło ACK 1 i jeszcze blocked; drugie potwierdziło końcowe removed i brak konta.
+
+Stałe okno rozpoczęło się o **12:53:34 CET**, z końcem **13:03:34** — 10 minut we wcześniej zatwierdzonym maksimum 20. Nie przedłużano go ani nie ponawiano aktywacji. Koniec konta zapisano o **13:00:33.218**. Niezależne zamykanie rozpoczęło się o13:00:34 i potwierdziło o **13:00:43.375**: 13 flag wyłączonych, 0 aktywnych sekretów, workers.dev i previews wyłączone. Aktywacja zużyła 12 wywołań konfiguracji i dwie kontrole bez sekretów; zamknięcie 11 wywołań. Jeden token tylko tego Workera usunięto o **13:07:17**, przed wygaśnięciem13:08; panel pokazał pustą listę.
+
+Przygotowanie naprawiono przed startem okna: utracone pliki w katalogu tymczasowym odbudowano z dokładnie tymi samymi czterema SHA, ujednolicono dokładność zegara gotowości do sekund i zachowano oryginalną zgodę po ręcznym otwarciu formularza przez użytkownika. Rzeczywiste okno skrócono przed jego jedynym zamrożeniem. Te kontrole nie były kolejnymi próbami aktywacji i nie przekazywały wtedy kluczy serwerowi. Trwałe prywatne archiwum zawiera dowody oraz dokładne pliki backendu, bez prywatnych kluczy i tokenu; wygenerowane lokalne kopie sekretów/tokenu usunięto po zamknięciu. Oryginalne klucze Apple pozostają w dotychczasowym chronionym magazynie poza Git.
+
+Pozostawiono zatwierdzone minimalne bariery usunięcia, checkpoint i lokalne potwierdzenie. Licznik erased_records=1 oznacza minimalną barierę, nie zachowaną treść. Historycznych kopii sekretów dostawcy nie usuwano. Apple credentials były już przetworzone wcześniej; ten wynik nie jest nową próbą Apple revoke.
+
+Nie zamyka to zwykłego A/B, terminowej retencji treści10min/2h, całej społeczności, przełączenia Firebase ani TestFlight. [Mapa pozostałych warunków](ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md). Dla nowego etapu pozostają potrzebne właściwe konta i oddzielny rzeczywisty wynik.

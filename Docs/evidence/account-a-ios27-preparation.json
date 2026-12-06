@@ -1,0 +1,38 @@
+{
+  "stage": "R-05-iOS27-native-account-A-preparation",
+  "observedAtUTC": "2026-12-06T12:22:57.779952+00:00",
+  "codeHead": "e7d34aafeacf89624bb102dba1cb6fbbd8176ba4",
+  "sourceFilesChecked": 217,
+  "sourceMapSHA256": "2d1831a71c20566ef25395bb2aeaa03f456db42a605fd954502e1af035fd5752",
+  "officialXcodeRuntime": {
+    "version": "27.1",
+    "build": "24A94232",
+    "architecture": "arm64",
+    "registeredAutomaticallyByDownloadCommand": true,
+    "onlyAdvertisedCompatibleDeviceType": "iPhoneDuo"
+  },
+  "dedicatedNewSimulatorCreated": true,
+  "old26_4SimulatorAndPhysicalPhonePreserved": true,
+  "firstBoot": {
+    "commandExitCode": 0,
+    "terminalMessage": "Data Migration Failed",
+    "exitCodeAloneDoesNotProveReadiness": true,
+    "subsequentUIEvidence": "Actual home screen, Settings and manualApple login form visible and responding through DeviceHub",
+    "newAppleLoginOutcomeNotYetVerified": true
+  },
+  "readOnlyIdentityApp": {
+    "prepared": true,
+    "installedOrLaunchedAtPreparation": false,
+    "coldLaunchIdentityOnlyBundledFlag": true,
+    "autoSDKReadDisabled": true,
+    "FirebaseAndGatewayInitializeInactive": true,
+    "existingPrivateOperatorComparisonHashBundledWithoutRawIdentity": true,
+    "simulatorMachOCloudKitDevelopmentEntitlementsAndSignatureVerified": true,
+    "appRecordRequestsAtPreparation": 0
+  },
+  "oneNewRuntimeLoginRequestedFromUser": true,
+  "ACLOrA_BAccepted": false,
+  "note": "A materially new diagnostic condition after26.1/26.4 failures, not proof of their cause or a fix. User entersApplecredentials/2FA only inAppleUI; no repeated same-condition attempt or account reset.",
+  "nativeLoginOutcomePendingAtPreparation": true,
+  "subsequentVerifiedResult": "account-a-ios27-identity-verification.json"
+}

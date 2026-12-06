@@ -1,5 +1,7 @@
 # Stan próby społecznościowej — 3 grudnia 2026
 
+**Aktualizacja6 grudnia:** [dokończenie zachowanego biletu jest przyjęte](WYNIK_DOKONCZENIA_PRYWATNEGO_USUWANIA.md): private ACK 1, removed i brak konta/sesji/credentials. Dalszy tekst zachowuje historyczny wynik3 grudnia; nie jest aktualną informacją o pozostającym koncie.
+
 Poranna próba została zakończona wcześniej, ponieważ użytkownik musiał wyłączyć Maca z baterią 7%. Nie zaliczamy pełnego scenariusza profilu, mapy, czatu, retencji ani usuwania niepustego konta. Baza kodu: `f5ed721`.
 
 ## Potwierdzone

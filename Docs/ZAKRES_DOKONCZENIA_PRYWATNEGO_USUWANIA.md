@@ -1,6 +1,6 @@
 # Dokończenie prywatnego etapu istniejącego konta testowego
 
-Stan: przygotowane 4 grudnia 2026, **bez nowej zgody i bez aktywacji**. Kod: `9786ab6`; [lokalna weryfikacja](evidence/deletion-automatic-continuation-verification.json), [nieaktywny podpisany szablon](evidence/private-deletion-resume-preparation.json).
+Stan: **wykonane6 grudnia 2026 po świeżej konkretnej zgodzie; dokończenie konta przyjęte, dostęp i token zamknięte**. [Wynik](WYNIK_DOKONCZENIA_PRYWATNEGO_USUWANIA.md). Poniższe kroki zachowują historyczny plan z4 grudnia; rzeczywiste jedyne okno było krótsze (10min w maksimum20min). Kod: `9786ab6`; [lokalna weryfikacja](evidence/deletion-automatic-continuation-verification.json), [nieaktywny podpisany szablon](evidence/private-deletion-resume-preparation.json).
 
 ## Cel i warunek wejścia
 

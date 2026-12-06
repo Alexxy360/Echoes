@@ -1,0 +1,103 @@
+{
+  "stage": "CI160-terminal-metadata-and-annotations",
+  "observedAtUTC": "2026-12-06T13:54:27.869701+00:00",
+  "runID": 47642935833,
+  "runNumber": 160,
+  "headSHA": "e7d34aafeacf89624bb102dba1cb6fbbd8176ba4",
+  "URL": "https://github.com/Alexxy360/Echoes/actions/runs/47642935833",
+  "runAttempt": 1,
+  "status": "completed",
+  "conclusion": "failure",
+  "fullRemoteAcceptance": false,
+  "jobs": [
+    {
+      "id": 146061220974,
+      "name": "ios-unit",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-06T11:16:41Z",
+      "completed_at": "2026-12-06T11:23:23Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47642935833/job/146061220974"
+    },
+    {
+      "id": 146061221179,
+      "name": "ios-release",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-06T11:16:43Z",
+      "completed_at": "2026-12-06T11:22:17Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47642935833/job/146061221179"
+    },
+    {
+      "id": 146061221276,
+      "name": "backend",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-06T11:16:41Z",
+      "completed_at": "2026-12-06T11:18:17Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47642935833/job/146061221276"
+    },
+    {
+      "id": 146063156847,
+      "name": "iOS UI batch (1)",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-06T12:28:59Z",
+      "completed_at": "2026-12-06T13:41:00Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47642935833/job/146063156847"
+    },
+    {
+      "id": 146063156892,
+      "name": "iOS UI batch (0)",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-06T11:23:26Z",
+      "completed_at": "2026-12-06T12:28:57Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47642935833/job/146063156892"
+    },
+    {
+      "id": 146103707350,
+      "name": "ios",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-06T13:41:02Z",
+      "completed_at": "2026-12-06T13:41:05Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47642935833/job/146103707350"
+    }
+  ],
+  "UI": {
+    "configuredMethods": 106,
+    "configuredGroups": [
+      51,
+      55
+    ],
+    "observedFailureAnnotations": [
+      {
+        "jobID": 146063156892,
+        "message": "-[EchoesUITests.GatewayAvatarEditorUITests testConsentAndSubmitAreReachableWithLargestAccessibilityText] : Failed to terminate mpvEcho.Echo:37689: Failed to terminate mpvEcho.Echo:0"
+      },
+      {
+        "jobID": 146063156847,
+        "message": "-[EchoesUITests.GatewayAvatarReportUITests testLostCancellationACKRestartsAsCancellingAndReadOnlyRecoveryConfirmsSameFence] : Failed to terminate mpvEcho.Echo:78689: Failed to terminate mpvEcho.Echo:0"
+      }
+    ],
+    "exactPassedFailedStartedCountsVerifiedFromFullLogs": false,
+    "countsNotInferredFromAnnotationCount": true,
+    "rootCauseEstablished": false,
+    "note": "Both failed jobs report an app termination error. Full logs are still needed to distinguish primary assertion/timeout from teardown symptoms. This receipt does not assert these are the only failures."
+  },
+  "toolchain": {
+    "Xcode": "26.6 / 17F113",
+    "macOS": "26.7.2",
+    "architecture": "arm64",
+    "simulator": "iPhone 17 Pro / iOS 26.4"
+  },
+  "rawProofSHA256": {
+    "echoes-ci160-resumed-20261206-terminal.json": "689ff3a5a713c437fdbdc35f9aea56719413c94af2ed139b97dbc47c28912e9b",
+    "echoes-ci160-ui0-annotations.json": "eaf608459b1251e3d6b29040fc165c066fbbe2f376f31aa222fbc5027d13f9e3",
+    "echoes-ci160-ui1-annotations.json": "79494c07fc12bf9915e1e12a99840ca2ec0677fcc263c8c38acbb9b58c0f10cb"
+  },
+  "workflowOrTestsRestarted": false,
+  "workflowOrSourceChanged": false,
+  "noNewIdenticalRegressionForDocumentation": true
+}

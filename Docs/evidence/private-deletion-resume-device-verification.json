@@ -1,0 +1,115 @@
+{
+  "stage": "R-07-existing-private-deletion-completed",
+  "observedAtUTC": "2026-12-06T12:22:57.779952+00:00",
+  "repositoryCodeHeadAtTrial": "e7d34aafeacf89624bb102dba1cb6fbbd8176ba4",
+  "deletionImplementationBuildCommit": "9786ab63e2061eaf7ce65502d979b84c058bbbec",
+  "deletionImplementationSourcesStillMatchedCurrentRepository": true,
+  "environment": "CloudKit Development / existing Cloudflare Workers Free",
+  "device": "iPhone15Pro, iOS27.2.1",
+  "scope": "One existing own account and retained deletion ticket. No new account, new login, new Apple proof or new deletion request.",
+  "approvedMaximumWindowSeconds": 1200,
+  "actualFixedWindowSeconds": 600,
+  "window": {
+    "startedAtUTC": "2026-12-06T11:53:34Z",
+    "deadlineUTC": "2026-12-06T12:03:34Z",
+    "independentClosureStartedAtUTC": "2026-12-06T12:00:34Z"
+  },
+  "userReported": "Usuwanie zakończone",
+  "result": {
+    "accounts": 0,
+    "sessions": 0,
+    "provider_credentials": 0,
+    "non_erased_records": 0,
+    "erased_records": 1,
+    "public_status": "deleted",
+    "private_ack": 1,
+    "apple_status": "retained-tokens-processed",
+    "local_status": "removed",
+    "tokens_processed": 1,
+    "completed_at": 1796558433218,
+    "completedAtUTC": "2026-12-06T12:00:33.218000+00:00"
+  },
+  "ownSQLQueriesUsed": 2,
+  "ownSQLQueryMaximum": 4,
+  "queriesReadOnlyBoundedToOwnAccount": true,
+  "CloudKitManualRecordLookups": 0,
+  "rawProfilesGPSMusicMessagesOrCredentialsPublished": false,
+  "runtimeLimits": {
+    "privateStepsMaximum": 8,
+    "statusPollsMaximum": 12,
+    "statusWaitSeconds": 10,
+    "actualStepOrPollCountsNotIndependentlyCaptured": true
+  },
+  "activation": {
+    "singleAttempt": true,
+    "configurationCalls": 12,
+    "keylessChecks": 2,
+    "exactReviewedBackendSHA256": {
+      "index.mjs": "3e5992a337d35c58ef85abd882e5efa12b04abf69b4416ec8676099568c44511",
+      "jpeg_decoder.wasm": "a7c4b12169817e779ff4af137981393ae924944e167ad1bd95747c9199162d3e",
+      "jpeg_encoder.wasm": "414534c47e59f8b0bd0d8b1a2cd325400611521b98315e02cb00a2a93d7bd448",
+      "THIRD_PARTY_NOTICES.txt": "7aa36e3027a47263e05a0a6b974be1c6a92c17675f6e68078bc049bcfb7b212f"
+    }
+  },
+  "closure": {
+    "service": "echoes-lifecycle-development",
+    "trialID": "e6acfe84-559e-4c15-b58e-1e1d4ab5b5b0",
+    "namespaceID": "bd06dae982424319823d1a2cad3f56b2",
+    "flagsOff": 13,
+    "activeSecretBindings": 0,
+    "workerURL": false,
+    "previewURL": false,
+    "confirmedAtUTC": "2026-12-06T12:00:43.375Z",
+    "historicalProviderCopiesRemoved": false,
+    "requests": 11
+  },
+  "temporaryDeploymentToken": {
+    "count": 1,
+    "scope": "Only echoes-lifecycle-development, Individual Workers Editor",
+    "configuredNotBeforeUTC": "2026-12-06T11:43:00Z",
+    "configuredExpiresAtUTC": "2026-12-06T12:08:00Z",
+    "revokedAtUTC": "2026-12-06T12:07:17.311Z",
+    "revokedAndEmptyAccountTokenListObserved": true
+  },
+  "disposableLocalSecretAndTokenCopiesRemoved": true,
+  "originalAppleKeysPreservedOutsideGit": true,
+  "historicalProviderSecretCopiesRemoved": false,
+  "minimumPrivateGuardPublicErasureFenceCheckpointAndLocalReceiptRetainedAsApproved": true,
+  "preparationIssues": {
+    "mandatoryUIEntryHandoffCompletedByUser": true,
+    "originalConcreteApprovalPreserved": true,
+    "freshSameScopeUserParticipationRecognizedBeforeFirstFrozenWindow": true,
+    "ephemeralBackendFilesMissingAndRebuilt": true,
+    "rebuiltFourFilesExactlyMatchedReviewedSHA256": true,
+    "readinessClockPrecisionMatchedToSeconds": true,
+    "windowReducedBeforeItsOnlyStart": true,
+    "activationRetriedOrWindowExtended": false
+  },
+  "proofSHA256": {
+    "sql-query-1-visible-result.json": "3be3f6a0f1b74591189b774e0b1516ce86b4dbcd0962661fe45de265400bd2da",
+    "sql-query-1-right-result.json": "6eb8c7c391a190d7eb1921bbe27134588e011b4a5f0de2ebe902435289cd8fbe",
+    "sql-query-2-left-result.json": "32bfb73e6c3cabdcc5b2fa73cf3f49a63f14b860b3148c2be06eaee376f81019",
+    "sql-query-2-right-result.json": "efd61e15fabf0d71982a56cfd43d976db7e1c7b156e6b749ededc183450738ab",
+    "closure-receipt.json": "c3902841e5791c5f8e9dcaeada68ee696a153773ff026d794cb0d38da07b5507",
+    "token-revocation-receipt.json": "39b6b27438c5b9c36eba727b85f78812a635b146b2bd1a56101d4bee8abcd711"
+  },
+  "privateRawEvidenceAndExactBackendAssetsArchivedDurablyOutsideGit": true,
+  "accepted": "Completion of this existing own deletion ticket, privateACK and account/session/provider removal, followed by verified shutdown/token revocation.",
+  "notAccepted": [
+    "ordinary-accountA/B isolation",
+    "timely10min/2h content retention",
+    "full social/GPS/Music/photo runtime",
+    "ReleaseCloudKit cutover",
+    "archive orTestFlight distribution"
+  ],
+  "productionFirebasePaidPlanOrOtherUserDataChanged": false,
+  "onlyDocumentationChangedInThisAcceptanceCommit": true,
+  "codeHeadCI": {
+    "runNumber": 160,
+    "URL": "https://github.com/Alexxy360/Echoes/actions/runs/47642935833",
+    "terminal": true,
+    "conclusion": "failure",
+    "fullRemoteAcceptance": false,
+    "receipt": "ci-160-terminal-result.json"
+  }
+}
