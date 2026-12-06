@@ -184,11 +184,158 @@ class CIIOSTests(unittest.TestCase):
                     "sys.stdout", output), patch.object(ci.subprocess, "run"), patch.object(
                     ci.subprocess, "check_output", return_value=json.dumps(devices)):
                 ci.run("ui", 6)
-            notices = [line for line in output.getvalue().splitlines() if line.startswith("::notice")]
+            notices = [line for line in output.getvalue().splitlines()
+                       if line.startswith("::notice title=iOS UI environment::")]
             self.assertEqual(len(notices), expected)
             if expected:
                 self.assertIn("%25", notices[0])
                 self.assertNotIn("test-iphone", notices[0])
+
+
+def result_fixture(**changes):
+    result = {"result": "Passed", "totalTestCount": 5, "passedTests": 5, "failedTests": 0,
+              "skippedTests": 0, "expectedFailures": 0, "testFailures": [],
+              "devicesAndConfigurations": [{"device": {"deviceId": "do-not-publish-this-device"}}]}
+    result.update(changes)
+    return result
+
+
+class CIResultTests(unittest.TestCase):
+    def test_results_require_actual_execution_without_failures_or_skips_to_claim_all_passed(self):
+        for changes, succeeded, expected in [({}, True, True), ({}, False, False),
+                ({"totalTestCount": 0, "passedTests": 0}, True, False),
+                ({"passedTests": 4, "skippedTests": 1}, True, False),
+                ({"passedTests": 4, "expectedFailures": 1}, True, False),
+                ({"result": "Failed", "passedTests": 4, "failedTests": 1}, False, False)]:
+            with self.subTest(changes=changes, succeeded=succeeded):
+                result = ci.normalized_test_results(result_fixture(**changes), succeeded)
+                self.assertEqual(result["allReportedTestsPassed"], expected)
+                self.assertEqual(result["xcodebuildSucceeded"], succeeded)
+                self.assertNotIn("do-not-publish-this-device", json.dumps(result))
+
+    def test_missing_invalid_or_negative_counts_and_unknown_schema_do_not_claim_results(self):
+        for changes in [{"totalTestCount": None}, {"passedTests": True}, {"failedTests": -1},
+                        {"result": "new-unsupported-state"}, {"testFailures": None},
+                        {"testFailures": ["not-an-object"]},
+                        {"testFailures": [{"testIdentifierString": "test", "failureText": 42}]}]:
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                ci.normalized_test_results(result_fixture(**changes), True)
+
+    def test_failure_report_has_bounded_entries_and_text_without_extra_fields(self):
+        failure = {"testIdentifierString": "T" * 1000, "failureText": "M" * 3000,
+                   "privateExtraField": "never-publish"}
+        result = ci.normalized_test_results(result_fixture(result="Failed", passedTests=0,
+            failedTests=5, testFailures=[failure] * 30), False)
+        self.assertEqual(len(result["failures"]), 20)
+        self.assertEqual(result["omittedFailureEntries"], 10)
+        self.assertEqual(len(result["failures"][0]["test"]), 512)
+        self.assertEqual(len(result["failures"][0]["message"]), 1500)
+        self.assertNotIn("never-publish", json.dumps(result))
+
+    def test_reader_only_uses_exact_existing_bundle_and_has_bounded_collection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bundle = Path(directory) / "current.xcresult"
+            (Path(directory) / "old-green.xcresult").mkdir()
+            with patch.object(ci.subprocess, "check_output") as read:
+                missing = ci.read_test_results(bundle, False)
+                self.assertFalse(missing["available"])
+                self.assertNotIn("passedTests", missing)
+                read.assert_not_called()
+            bundle.mkdir()
+            with patch.object(ci.subprocess, "check_output", return_value=json.dumps(result_fixture()).encode()) as read:
+                result = ci.read_test_results(bundle, True)
+                self.assertTrue(result["allReportedTestsPassed"])
+                self.assertEqual(read.call_args.args[0], ["xcrun", "xcresulttool", "get", "test-results",
+                    "summary", "--path", str(bundle), "--compact"])
+                self.assertEqual(read.call_args.kwargs["timeout"], 30)
+            link = Path(directory) / "linked.xcresult"
+            link.symlink_to(bundle, target_is_directory=True)
+            with patch.object(ci.subprocess, "check_output") as read:
+                self.assertFalse(ci.read_test_results(link, True)["available"])
+                read.assert_not_called()
+
+    def test_failed_or_malformed_summary_is_unavailable_without_a_fake_pass_count(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bundle = Path(directory)
+            for value in [b"not json", b"{}", b"x" * (2 * 1024 * 1024 + 1),
+                          ci.subprocess.TimeoutExpired("xcresulttool", 30),
+                          ci.subprocess.CalledProcessError(1, "xcresulttool"), OSError("missing tool")]:
+                kwargs = {"side_effect": value} if isinstance(value, Exception) else {"return_value": value}
+                with self.subTest(value=type(value).__name__), patch.object(ci.subprocess, "check_output", **kwargs):
+                    result = ci.read_test_results(bundle, True)
+                    self.assertFalse(result["available"])
+                    self.assertEqual(result["reason"], "result-summary-unreadable")
+                    self.assertNotIn("passedTests", result)
+                    self.assertNotIn("allReportedTestsPassed", result)
+
+    def test_annotations_and_markdown_cannot_execute_commands_from_failure_text(self):
+        malicious = "bad%\n::notice::injected\r</pre><script>unexpected</script>```"
+        data = result_fixture(result="Failed", passedTests=4, failedTests=1, testFailures=[
+            {"testIdentifierString": "Tests/testFailure()", "failureText": malicious}])
+        for module, expected in [("ci_ios", 0), ("__main__", 2)]:
+            with tempfile.TemporaryDirectory() as directory:
+                output = io.StringIO(); summary = Path(directory) / "summary.md"
+                with patch.object(ci, "__name__", module), patch.dict(ci.os.environ, {"GITHUB_ACTIONS": "true"}), patch(
+                        "sys.stdout", output), patch.object(ci, "read_test_results",
+                        return_value=ci.normalized_test_results(data, False)):
+                    result = ci.report_test_results(Path(directory), False, summary)
+                commands = [line for line in output.getvalue().splitlines() if line.startswith("::")]
+                self.assertEqual(len(commands), expected)
+                self.assertNotIn("::notice::injected", commands)
+                if expected:
+                    notice = json.loads(commands[0].split("::", 2)[2].replace("%0A", "\n").replace(
+                        "%0D", "\r").replace("%25", "%"))
+                    self.assertEqual(notice["firstFailures"][0]["test"], "Tests/testFailure()")
+                    self.assertEqual(notice["firstFailures"][0]["message"], malicious)
+                    self.assertIn("%25%0A::notice::injected%0D", commands[1])
+                    self.assertTrue(commands[1].startswith("::error title=iOS UI test failure::"))
+                content = summary.read_text()
+                self.assertNotIn("<script>", content)
+                self.assertEqual(content.count("</pre>"), 1)
+                self.assertFalse(result["allReportedTestsPassed"])
+
+    def test_each_invocation_gets_a_new_bundle_without_reading_previous_results(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            ui = root / "EchoesUITests"; ui.mkdir()
+            (ui / "All.swift").write_text("\n".join("class " + name + ": XCTestCase {}"
+                for group in ci.UI_SHARDS for name in group))
+            paths = []
+            for _ in range(2):
+                with patch.object(ci.subprocess, "run") as run, patch.object(
+                        ci.subprocess, "check_output", return_value=json.dumps(DEVICES)) as read:
+                    ci.run("ui", root=root, batch=0)
+                    command = run.call_args.args[0]
+                    paths.append(Path(command[command.index("-resultBundlePath") + 1]))
+                    read.assert_called_once()  # simulator inventory; no absent/old xcresult is read
+                paths[-1].mkdir()  # simulate an old completed bundle before the second invocation
+            self.assertNotEqual(paths[0], paths[1])
+            self.assertEqual(paths[0].parent, root / ".ci-deriveddata" / "Logs" / "Test")
+
+    def test_reporting_cannot_mask_the_original_xcodebuild_failure_or_retry_tests(self):
+        failure = ci.subprocess.CalledProcessError(65, ["xcodebuild", "test"])
+        for report_failure in [False, True]:
+            def execute(command, **kwargs):
+                if command[0] == "xcodebuild":
+                    bundle = Path(command[command.index("-resultBundlePath") + 1]); bundle.mkdir()
+                    raise failure
+            values = [json.dumps(DEVICES), b"malformed" if report_failure else json.dumps(
+                result_fixture(result="Failed", passedTests=3, failedTests=2)).encode()]
+            with self.subTest(report_failure=report_failure), tempfile.TemporaryDirectory() as directory, patch.object(
+                    ci.subprocess, "run", side_effect=execute) as run, patch.object(
+                    ci.subprocess, "check_output", side_effect=values), patch("sys.stdout", io.StringIO()):
+                # An unwritable report destination is independent of the test failure.
+                with self.assertRaises(ci.subprocess.CalledProcessError) as caught:
+                    ci.run("ui", summary_path=Path(directory))
+                self.assertIs(caught.exception, failure)
+                self.assertEqual(run.call_count, 2)
+
+    def test_report_write_error_does_not_change_successful_xcodebuild_outcome(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(
+                ci.subprocess, "run") as run, patch.object(ci.subprocess, "check_output",
+                return_value=json.dumps(DEVICES)), patch("sys.stdout", io.StringIO()):
+            ci.run("ui", summary_path=Path(directory))
+            self.assertEqual(run.call_count, 2)
 
 
 if __name__ == "__main__":

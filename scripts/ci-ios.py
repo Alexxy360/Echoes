@@ -6,6 +6,7 @@ import os
 import re
 import subprocess
 import time
+import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 # Whole classes keep their real process-restart/Keychain scenarios together.
@@ -27,6 +28,85 @@ UI_BATCHES = (
     tuple(name for group in UI_SHARDS[:3] for name in group),
     tuple(name for group in UI_SHARDS[3:] for name in group),
 )
+
+
+def annotation_text(text):
+    return text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
+def normalized_test_results(data, xcodebuild_succeeded):
+    """Publish only test counts/failures, never device identifiers or arbitrary bundle fields."""
+    keys = ("totalTestCount", "passedTests", "failedTests", "skippedTests", "expectedFailures")
+    if not isinstance(data, dict) or any(type(data.get(key)) is not int or data[key] < 0 for key in keys):
+        raise ValueError("Invalid xcresult counts.")
+    if data.get("result") not in ("Passed", "Failed", "Skipped", "Unknown"):
+        raise ValueError("Invalid xcresult result.")
+    failures = data.get("testFailures")
+    if not isinstance(failures, list) or any(not isinstance(item, dict) for item in failures):
+        raise ValueError("Invalid xcresult failures.")
+    result = {key: data[key] for key in keys}
+    result.update(available=True, result=data["result"], xcodebuildSucceeded=xcodebuild_succeeded)
+    result["allReportedTestsPassed"] = (xcodebuild_succeeded and data["result"] == "Passed" and
+        data["totalTestCount"] > 0 and data["passedTests"] == data["totalTestCount"] and
+        not any(data[key] for key in ("failedTests", "skippedTests", "expectedFailures")) and not failures)
+    result["failures"] = []
+    for item in failures[:20]:
+        identifier, message = item.get("testIdentifierString"), item.get("failureText")
+        if not isinstance(identifier, str) or not isinstance(message, str):
+            raise ValueError("Invalid xcresult failure text.")
+        result["failures"].append({"test": identifier[:512], "message": message[:1500]})
+    result["omittedFailureEntries"] = max(0, len(failures) - 20)
+    return result
+
+
+def read_test_results(bundle_path, xcodebuild_succeeded):
+    """Read only this invocation's explicit bundle, with no glob/latest-result fallback."""
+    if not bundle_path.is_dir() or bundle_path.is_symlink():
+        return {"available": False, "reason": "result-bundle-missing",
+                "xcodebuildSucceeded": xcodebuild_succeeded}
+    try:
+        output = subprocess.check_output([
+            "xcrun", "xcresulttool", "get", "test-results", "summary", "--path", str(bundle_path),
+            "--compact"], timeout=30, stderr=subprocess.PIPE)
+        if len(output) > 2 * 1024 * 1024:
+            raise ValueError("Oversized xcresult summary.")
+        return normalized_test_results(json.loads(output), xcodebuild_succeeded)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        # A build/runner failure may have no readable test summary. Do not invent a pass/count.
+        return {"available": False, "reason": "result-summary-unreadable",
+                "xcodebuildSucceeded": xcodebuild_succeeded}
+
+
+def report_test_results(bundle_path, xcodebuild_succeeded, summary_path=None):
+    """Reporting is best effort; its failure must never replace the actual build/test outcome."""
+    try:
+        result = read_test_results(bundle_path, xcodebuild_succeeded)
+        payload = json.dumps(result, ensure_ascii=True)
+        print("UI test results: " + payload, flush=True)
+        if __name__ == "__main__" and os.environ.get("GITHUB_ACTIONS") == "true":
+            notice = {key: value for key, value in result.items() if key != "failures"}
+            # Keep the first failures in a notice too: earlier Xcode matcher errors may
+            # exhaust GitHub's per-step error-annotation allowance before this report runs.
+            notice["firstFailures"] = [{"test": item["test"], "message": item["message"][:500]}
+                                       for item in result.get("failures", [])[:3]]
+            print("::notice title=iOS UI results::" + annotation_text(json.dumps(notice)), flush=True)
+            for failure in result.get("failures", []):
+                print("::error title=iOS UI test failure::" + annotation_text(
+                    failure["test"] + ": " + failure["message"]), flush=True)
+        if summary_path:
+            # JSON escaping keeps untrusted test output from injecting Markdown/HTML blocks.
+            with Path(summary_path).open("a") as summary:
+                summary.write("\n### iOS UI test results\n\n<pre>" +
+                              payload.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;") +
+                              "</pre>\n")
+        return result
+    except Exception:
+        try:
+            print("UI result reporting unavailable; original xcodebuild outcome is preserved.", flush=True)
+        except OSError:
+            pass
+        return {"available": False, "reason": "result-report-failed",
+                "xcodebuildSucceeded": xcodebuild_succeeded}
 
 
 def validate_shards(root=ROOT, shards=UI_SHARDS):
@@ -82,7 +162,7 @@ def run(mode="all", shard=None, root=ROOT, summary_path=None, batch=None):
         print("UI environment: " + environment, flush=True)
         if __name__ == "__main__" and os.environ.get("GITHUB_ACTIONS") == "true":
             # Public annotations remain readable when full logs/job summaries require sign-in.
-            message = environment.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            message = annotation_text(environment)
             print("::notice title=iOS UI environment::" + message, flush=True)
         if summary_path:
             try:
@@ -99,7 +179,13 @@ def run(mode="all", shard=None, root=ROOT, summary_path=None, batch=None):
         selected = [] if classes is None else ["-only-testing:EchoesUITests/" + name for name in classes]
         print("UI selection: " + (", ".join(classes) if classes is not None else "all"), flush=True)
         # Simulator Keychain requires app entitlements. Ad-hoc signing needs no Apple certificate/profile.
-        subprocess.run(base + ["CODE_SIGNING_ALLOWED=YES", "CODE_SIGN_IDENTITY=-",
+        # A unique, explicit path prevents a failed build from publishing an older green bundle.
+        result_parent = root / ".ci-deriveddata" / "Logs" / "Test"
+        result_parent.mkdir(parents=True, exist_ok=True)
+        result_bundle = result_parent / ("ui-" + uuid.uuid4().hex + ".xcresult")
+        succeeded = False
+        try:
+            subprocess.run(base + ["CODE_SIGNING_ALLOWED=YES", "CODE_SIGN_IDENTITY=-",
                               "-configuration", "Debug", "-destination",
                               "platform=iOS Simulator,id=" + device["udid"],
                               "-destination-timeout", "60", "-parallel-testing-enabled", "NO",
@@ -108,10 +194,14 @@ def run(mode="all", shard=None, root=ROOT, summary_path=None, batch=None):
                               # omit the separate system-wide sysdiagnose collection, which can
                               # block for minutes after every selected test has already finished.
                               "-collect-test-diagnostics", "never",
-                              # Ordinary cases keep 180s. Two explicit full AX editor
+                              # Ordinary cases keep 180s. Explicit long accessibility
                               # journeys request 240s in their XCTest setUp.
                               "-default-test-execution-time-allowance", "180",
-                              "-maximum-test-execution-time-allowance", "240"] + selected + ["test"], check=True)
+                              "-maximum-test-execution-time-allowance", "240",
+                              "-resultBundlePath", str(result_bundle)] + selected + ["test"], check=True)
+            succeeded = True
+        finally:
+            report_test_results(result_bundle, succeeded, summary_path)
 
 
 def main():

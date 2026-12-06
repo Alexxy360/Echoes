@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "stage": "R-10-ci-result-reporting",
+  "base": "6b6602126185dc37998bee59863a4669e9d0fd25",
+  "verifiedAtUTC": "2026-12-06T16:53:40.516770+00:00",
+  "sourceFreezeSHA256": "ad9ffd417d1ed9c01f9d0007e7e69da4d2e8048055ee644ed70af6ba78e8402a",
+  "sources": {
+    ".github/workflows/checks.yml": "eb16410d5aab755de6a6c4fe0a504784aca2397601afe8cce4e421a05adf51e7",
+    "scripts/ci-ios.py": "c982efc2d57fa0246fe5cff758ece04c9af333af88270182b78b487e9b86da32",
+    "scripts/test_ci_ios.py": "7eff196f9fffaf04c241876afaa57487c6662fd494cac8f4428e84e2dde38f1f"
+  },
+  "pythonTests": {
+    "tests": 23,
+    "failures": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "seconds": 0.131,
+    "sourceFreezeSHA256": "ad9ffd417d1ed9c01f9d0007e7e69da4d2e8048055ee644ed70af6ba78e8402a",
+    "logSHA256": "c0af43da12715b4a119bf66bb4e43e63fa07b58eb002c161dc0ffaae2b2cbeb7",
+    "actualSourcesUnchanged": true,
+    "UIBodiesUnchanged": true
+  },
+  "xcresultReadback": {
+    "observedAtUTC": "2026-12-06T16:52:08.683621+00:00",
+    "fixtures": [
+      {
+        "fixture": "attempt1-ui",
+        "total": 5,
+        "passed": 3,
+        "failed": 2,
+        "xcodebuildSucceeded": false,
+        "resultSHA256": "42bcc2e982e6799441f6b71bcd82d5ea55328d53010d00df63ed7f68749a6c12",
+        "annotationsSHA256": "e9837a75ebb708d6f7f3d382a5abfd6f1ff58545fc954cca8191627fd9bf47cb"
+      },
+      {
+        "fixture": "ui",
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "xcodebuildSucceeded": true,
+        "resultSHA256": "7292d98f5174992e8f2b865c376c7e8ff777deed2448b6024bc03aad348614db",
+        "annotationsSHA256": "f56e923a518f683fef4a9b2dea7fe9b3fc8cb793621d44fa26591b53dfa81d03"
+      }
+    ],
+    "sourceFreezeSHA256": "ad9ffd417d1ed9c01f9d0007e7e69da4d2e8048055ee644ed70af6ba78e8402a",
+    "newTestsExecuted": false,
+    "oldResultsUsedOnlyToVerifyReporter": true
+  },
+  "workflowValidation": {
+    "parsed": true,
+    "uiNeeds": [
+      "ios-unit",
+      "ios-release"
+    ],
+    "uiParallelism": 2,
+    "uiBatches": [
+      0,
+      1
+    ],
+    "macOSMaximumConcurrentJobs": 2,
+    "unchangedRunnerLabels": true,
+    "uiStillRunsAfterReleaseFailure": true,
+    "cancelledWorkflowStopsUI": true,
+    "timeoutMinutes": 120,
+    "failFast": false
+  },
+  "uiCoverage": {
+    "methods": 108,
+    "classes": 15,
+    "batchMethods": [
+      53,
+      55
+    ],
+    "originalSourcesUnchanged": true,
+    "retryAdded": false,
+    "defaultSeconds": 180,
+    "maximumSeconds": 240
+  },
+  "freshUITestsExecuted": 0,
+  "backendOrSwiftRerun": false,
+  "simulatorsBooted": false,
+  "newArtifactOrCacheService": false,
+  "cloudOrSecretsChanged": false,
+  "protectedProjectPreserved": true,
+  "remoteRunWithThisDriverAccepted": false,
+  "migrationComplete": false,
+  "limitations": [
+    "The xcresult readback verifies reporting using two existing owned artifacts; it is not a new UI run.",
+    "Job cancellation or a hard runner timeout may prevent Python finally/reporting from executing.",
+    "The bounded 30-second collection reports unavailable on missing/unsupported results and preserves the xcodebuild outcome.",
+    "Parallel jobs use the existing standard public-repository runners; actual provider capacity and speed remain to be observed."
+  ]
+}
