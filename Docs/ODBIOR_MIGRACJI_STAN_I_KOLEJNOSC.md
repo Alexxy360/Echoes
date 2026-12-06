@@ -14,6 +14,8 @@ To główna mapa aktualnych dowodów i kolejności prac, uzupełniająca [plan m
 
 [Przygotowano diagnostykę SDK zwykłego konta](TEST_IZOLACJI_ZWYKLEGO_KONTA.md): dodatnia kontrola prywatna, 48 jednoznacznych odmów na 12 typach, jednorazowy plan i ścisłe rozróżnianie permissionFailure od błędów kontenera/sieci/nieistniejącego rekordu. Lokalnie 899 raportowanych testów Swift / dwa sprzętowe pominięcia / zero błędów; generator grantów 5/5 na Node 22 i Node 24, Debug/Release bez podpisu i format poprawne. Narzędzia nie uruchomiono na koncie. Świeży schemat, serwerowy inwentarz/cleanup, konkretna zgoda, rzeczywiste A oraz B i pełne A/B pozostają wymagane. [Dowody](evidence/ordinary-account-acl-local-preparation.json).
 
+[Przygotowano także serwerowy inwentarz i conditional cleanup próby ACL](OBSLUGA_PROBY_ACL_DEVELOPMENT.md): prywatny trwały stan, jeden permit, 12typów/24wyliczone nazwy, sześć wywołań S2S w zwykłym przebiegu i do trzech dodatkowych na sprzątanie. SDK i serwer uzgadniają znacznik własności, a wspólny syntetyczny JSON jest sprawdzany w Node i Swift. Pełny backend1080/1080 na obuNode, pakietSwift900raportowanych /2sprzętowe pominięcia /0błędów, Debug/Release bez podpisu i format poprawne. Nie użyto rzeczywistego klucza ani konta; świeży schemat/zgoda, A/B i pozostałe bramki nadal otwarte. [Dowody](evidence/ordinary-account-acl-server-local-verification.json).
+
 ## Co jest potwierdzone
 
 | Obszar | Rzeczywisty dowód | Czego ten dowód nie obejmuje |

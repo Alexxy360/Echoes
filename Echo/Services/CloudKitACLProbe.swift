@@ -57,8 +57,7 @@
                 else { throw GatewayFailure.accountMismatch }
             }
             let control = PrivateProfileSDKProbe(plan: plan.privateControl)
-            let transport = NativeACLProbeTransport(
-                container: plan.privateControl.configuration.containerIdentifier)
+            let transport = NativeACLProbeTransport(plan: plan)
             let result = await CloudKitACLProbeExecutor().run(
                 plan: plan, transport: transport, authorize: authorize,
                 positiveControl: {
@@ -86,7 +85,13 @@
 
     @MainActor private final class NativeACLProbeTransport: CloudKitACLProbeTransport {
         private let database: CKDatabase
-        init(container: String) { database = CKContainer(identifier: container).publicCloudDatabase }
+        private let marker: Int
+        init(plan: CloudKitACLProbePlan) {
+            database =
+                CKContainer(identifier: plan.privateControl.configuration.containerIdentifier)
+                .publicCloudDatabase
+            marker = plan.schemaMarker
+        }
         func perform(_ operation: CloudKitACLProbeOperation, target: CloudKitACLProbePlan.Target) async
             -> CloudKitACLProbeOutcome
         {
@@ -98,7 +103,7 @@
                     _ = try await database.record(for: id)
                 case .create, .update:
                     let record = CKRecord(recordType: target.recordType, recordID: id)
-                    record["schemaVersion"] = (operation == .create ? 1 : 2) as NSNumber
+                    record["schemaVersion"] = (operation == .create ? marker : marker + 1) as NSNumber
                     let response = try await database.modifyRecords(
                         saving: [record], deleting: [],
                         savePolicy: operation == .create ? .ifServerRecordUnchanged : .changedKeys,

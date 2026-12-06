@@ -201,4 +201,19 @@
         }
         #expect(CloudKitACLProbeOutcome.classify(GatewayFailure.transport, recordID: id) != .permissionDenied)
     }
+    @Test func aclPlanAcceptsServerPreparedSyntheticFixtureAndMatchesItsOwnershipMarker() throws {
+        let file = try #require(
+            Bundle.module.url(
+                forResource: "acl-server-synthetic-plan", withExtension: "json", subdirectory: "Fixtures"))
+        let envelope = try #require(
+            JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
+        #expect(envelope["synthetic"] as? Bool == true)
+        let data = try JSONSerialization.data(withJSONObject: #require(envelope["devicePlan"]))
+        let plan = try CloudKitACLProbePlan(data: data, bundleIdentifier: "mpvEcho.Echo", now: aclNow)
+        #expect(plan.schemaMarker == (envelope["expectedSchemaMarker"] as? NSNumber)?.intValue)
+        #expect(plan.schemaMarker >= 3 && plan.schemaMarker < (1 << 48) + 3)
+        #expect(plan.targets.count == 12 && plan.privateControl.accountIDs.count == 2)
+        #expect(plan.runID == "91000000-0000-4000-8000-000000000001")
+        #expect(plan.expiresAt == aclNow.addingTimeInterval(1800))
+    }
 #endif

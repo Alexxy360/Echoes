@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "stage": "R-05-acl-server-preparation",
+  "base": "be8d146222cff40de8354d0fcb88d8bd0d598cc8",
+  "verifiedAtUTC": "2026-12-06T16:34:45.973846+00:00",
+  "sourceFreezeSHA256": "5a8d62615625eb31140d37aa6ffc561e6d59b54731597f9a060821a5033da6ae",
+  "sources": {
+    "Echo/Services/CloudKitACLProbe.swift": "1617cccec9dfe84156db29de969b1ffd3cf3f19b99cefbbfe6d20312f24b0a49",
+    "EchoesCloudKit/Sources/EchoesCloudKit/CloudKitACLProbePlan.swift": "c3e35f040186cc2db681dd085d879494500d86d590fa0bde98e3fce88fd55056",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/CloudKitACLProbeTests.swift": "b6dfd8a62965f0c426c6aae332d4010ef59b031078d55a281aeaddb323c2837b",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/Fixtures/acl-server-synthetic-plan.json": "9b61f925c6143acf825f7cf4e4d4b48417ac37d3a6e319b2474894ced9fc013f",
+    "gateway/scripts/acl-development-cli.mjs": "d802bf8db983083fc46fae3c1708633f04b6e26a2e57e37e4faec8859d215575",
+    "gateway/scripts/acl-development-plan.mjs": "f98168e2c3ba66e7246d0f964fcdb583f4146079e37fbf93a7ca0d013b976de3",
+    "gateway/scripts/acl-development-transport.mjs": "8d5305e2a423956651a522afd2123efbebbd773132f6244a53b8d6ffce3e95f0",
+    "gateway/test/acl-development-cli.test.mjs": "d999d6566042bfd4bc3115f78dd37697bc457193fdb923358f594c2f371d9433"
+  },
+  "verification": {
+    "node22-final": {
+      "phase": "node22-final",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 30.819,
+      "logSHA256": "fd496248ea6bae61b83d077563798a1426716df1e0cf23b8cc0ae6c54c4decec",
+      "sourceFreezeSHA256": "1d9f8fb2013304cc7ec78e7c1e47eaf5057f52d4b6e00e781202d8b448f46f90",
+      "sourcesUnchanged": true,
+      "protectedProjectUnchanged": true,
+      "counts": {
+        "tests": 1080,
+        "pass": 1080,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "node24-final": {
+      "phase": "node24-final",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 31.399,
+      "logSHA256": "470a3ebd3016607db6ed5e0c74c65fa1fb965b182025b82cbfa55d32a551d452",
+      "sourceFreezeSHA256": "1d9f8fb2013304cc7ec78e7c1e47eaf5057f52d4b6e00e781202d8b448f46f90",
+      "sourcesUnchanged": true,
+      "protectedProjectUnchanged": true,
+      "counts": {
+        "tests": 1080,
+        "pass": 1080,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "swift-final": {
+      "phase": "swift-final",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 67.166,
+      "logSHA256": "042a745d4cbadba8e02a8cb7edf5df4618a4b35041c79b89240af757ba947985",
+      "sourceFreezeSHA256": "1d9f8fb2013304cc7ec78e7c1e47eaf5057f52d4b6e00e781202d8b448f46f90",
+      "sourcesUnchanged": true,
+      "protectedProjectUnchanged": true,
+      "summaries": [
+        "􀙟  Test avatarDiskCachePhysicalFileProtectionIsComplete() skipped: \"Data Protection requires a physical iOS device; Simulator returned no attribute.\"",
+        "􀙟  Test avatarUploadJournalPhysicalFileProtectionIsComplete() skipped: \"FileProtection requires a physical iOS device; Simulator is not encryption evidence.\"",
+        "􁁛  Test run with 900 tests in 0 suites passed after 31.998 seconds."
+      ]
+    },
+    "format-final": {
+      "phase": "format-final",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 0.073,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceFreezeSHA256": "5a8d62615625eb31140d37aa6ffc561e6d59b54731597f9a060821a5033da6ae",
+      "sourcesUnchanged": true,
+      "protectedProjectUnchanged": true
+    },
+    "debug-final": {
+      "phase": "debug-final",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 10.397,
+      "logSHA256": "ccb2eb111849e30e7467d087ca294bf1c49cbe43f7e2a2f5b8512ed21d519872",
+      "sourceFreezeSHA256": "5a8d62615625eb31140d37aa6ffc561e6d59b54731597f9a060821a5033da6ae",
+      "sourcesUnchanged": true,
+      "protectedProjectUnchanged": true
+    },
+    "release-final": {
+      "phase": "release-final",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 28.554,
+      "logSHA256": "871f2a015cf8ab5bf42c0e4ca7de0bafa834cb7cd754d7fe42e34c8151169c0e",
+      "sourceFreezeSHA256": "5a8d62615625eb31140d37aa6ffc561e6d59b54731597f9a060821a5033da6ae",
+      "sourcesUnchanged": true,
+      "protectedProjectUnchanged": true
+    }
+  },
+  "nodeNewTests": 18,
+  "swiftNewMethods": 1,
+  "swiftReported": 900,
+  "swiftHardwareSkips": 2,
+  "swiftIssues": 0,
+  "unitSourcesUnchangedAfterConstructorCorrection": true,
+  "boundedIOCoreMatchesExistingTransport": true,
+  "normalS2SCalls": 6,
+  "fullWindowMaximumS2SCalls": 9,
+  "cleanupWindowMaximumS2SCalls": 3,
+  "publicTypes": 12,
+  "inventoryNames": 24,
+  "realCloudKitRequests": 0,
+  "actualKeysRead": 0,
+  "nativeAccountProbeInstalled": false,
+  "schemaImported": false,
+  "ordinaryABAccepted": false,
+  "completeMigrationAccepted": false,
+  "protectedProjectPreserved": true,
+  "UIUnchanged": 108,
+  "workflowUnchanged": true,
+  "limitations": [
+    "Fresh schema/approval and real ordinary-account execution are required.",
+    "All provider traffic here uses a synthetic signed protocol model; Native SDK adapter compiled only.",
+    "CI162 checks an earlier parent and has not completed; its partial failure is not attributed to this source."
+  ]
+}

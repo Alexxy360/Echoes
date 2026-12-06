@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "devicePlan": {
+    "version": 1,
+    "container": "iCloud.mpvEcho.Echo",
+    "environment": "development",
+    "runID": "91000000-0000-4000-8000-000000000001",
+    "serviceIdentitySHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "seedReceiptSHA256": "ba57bcba34d0d0a7141076440a6828df61d26211f52b1bf5f26d5af1a8f46004",
+    "schemaSHA256": "64a263225972b9b9bd2c1956a9d4b4101e53e3ddd12f4c8dfc587db50aa2ac06",
+    "privateAccountIDs": [
+      "91000000-0000-4000-8000-000000000002",
+      "91000000-0000-4000-8000-000000000003"
+    ],
+    "notBefore": 1800000000,
+    "expiresAt": 1800001800
+  },
+  "expectedSchemaMarker": 147752958210691
+}

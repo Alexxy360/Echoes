@@ -1,6 +1,7 @@
 #if DEBUG
     import Foundation
     import CloudKit
+    import CryptoKit
 
     /// Installed only in a bounded diagnostic bundle. No arbitrary record names, fields or databases.
     public struct CloudKitACLProbePlan: Sendable {
@@ -20,6 +21,9 @@
             public let recordType: String
             public let existingRecordName: String
             public let newRecordName: String
+        }
+        public var schemaMarker: Int {
+            SHA256.hash(data: Data(runID.utf8)).prefix(6).reduce(0) { ($0 << 8) | Int($1) } + 3
         }
         public var targets: [Target] {
             Self.recordTypes.map { type in
