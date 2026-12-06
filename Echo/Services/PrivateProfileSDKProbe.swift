@@ -47,6 +47,8 @@
                 configurationFailed = true
             }
         }
+        init(plan: PrivateProfileProbePlan) { self.plan = plan }
+
         var canRun: Bool { !attempted && !running && plan?.isActive() == true }
         private func directory() throws -> URL {
             let documents = try FileManager.default.url(

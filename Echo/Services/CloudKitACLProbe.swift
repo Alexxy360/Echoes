@@ -1,0 +1,117 @@
+#if DEBUG
+    import CloudKit
+    import CryptoKit
+    import EchoesCloudKit
+    import Foundation
+    import Observation
+
+    /// Diagnostic-only. Its fixed public inventory never overlaps application record names.
+    @MainActor @Observable final class CloudKitACLProbe {
+        private(set) var running = false
+        private(set) var attempted = false
+        private(set) var report: CloudKitACLProbeExecutor.Report?
+        private(set) var error: String?
+        private(set) var reportWriteFailed = false
+        private let plan: CloudKitACLProbePlan?
+        init() {
+            do {
+                guard let url = Bundle.main.url(forResource: "EchoesCloudKitACLProbe", withExtension: "json"),
+                    (try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 4097) <= 4096
+                else { throw GatewayFailure.configuration }
+                plan = try CloudKitACLProbePlan(
+                    data: Data(contentsOf: url), bundleIdentifier: Bundle.main.bundleIdentifier)
+            } catch {
+                plan = nil
+                self.error = "Brak aktywnego inwentarza testu."
+            }
+        }
+        var canRun: Bool { !attempted && !running && plan?.isActive() == true }
+        func run() async {
+            if plan?.isActive() == false {
+                error = "Okno próby wygasło."
+                return
+            }
+            guard canRun, let plan else { return }
+            attempted = true
+            running = true
+            defer { running = false }
+            let source = NativeCloudKitAccountSource(configuration: plan.privateControl.configuration)
+            let account = CloudKitAccountSession(source: source)
+            account.startMonitoring()
+            defer { account.stopMonitoring() }
+            await account.refresh()
+            guard account.state == .ready, let owner = account.userRecordName,
+                SHA256.hash(data: Data(owner.utf8)).map({ String(format: "%02x", $0) }).joined()
+                    != plan.serviceIdentitySHA256
+            else {
+                error = "Potrzebne jest zwykłe konto iCloud inne niż konto administratora."
+                return
+            }
+            let revision = account.identityRevision
+            let authorize: @MainActor () async throws -> Void = {
+                guard account.state == .ready, account.userRecordName == owner,
+                    account.identityRevision == revision,
+                    try await source.availability() == .available, try await source.userRecordName() == owner,
+                    account.state == .ready, account.userRecordName == owner,
+                    account.identityRevision == revision
+                else { throw GatewayFailure.accountMismatch }
+            }
+            let control = PrivateProfileSDKProbe(plan: plan.privateControl)
+            let transport = NativeACLProbeTransport(
+                container: plan.privateControl.configuration.containerIdentifier)
+            let result = await CloudKitACLProbeExecutor().run(
+                plan: plan, transport: transport, authorize: authorize,
+                positiveControl: {
+                    await control.run()
+                    guard let report = control.report else { return false }
+                    return report.accountAvailable && report.namespacesInitiallyAbsent
+                        && report.createdAndRestored
+                        && report.changeTagsPresent && report.staleWriteRejectedByServer
+                        && report.sameICloudNamespacesIsolated
+                        && report.deletionGuardEnforced && report.cleanedZoneCount == 2
+                        && report.cleanupVerified
+                        && report.failedStage == nil && report.error == nil && report.cleanupError == nil
+                })
+            report = result
+            do {
+                let directory = try FileManager.default.url(
+                    for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+                let file = directory.appendingPathComponent("cloudkit-acl-result.json")
+                try encoder.encode(result).write(to: file, options: [.atomic, .completeFileProtection])
+            } catch { reportWriteFailed = true }
+        }
+    }
+
+    @MainActor private final class NativeACLProbeTransport: CloudKitACLProbeTransport {
+        private let database: CKDatabase
+        init(container: String) { database = CKContainer(identifier: container).publicCloudDatabase }
+        func perform(_ operation: CloudKitACLProbeOperation, target: CloudKitACLProbePlan.Target) async
+            -> CloudKitACLProbeOutcome
+        {
+            let id = CKRecord.ID(
+                recordName: operation == .create ? target.newRecordName : target.existingRecordName)
+            do {
+                switch operation {
+                case .read:
+                    _ = try await database.record(for: id)
+                case .create, .update:
+                    let record = CKRecord(recordType: target.recordType, recordID: id)
+                    record["schemaVersion"] = (operation == .create ? 1 : 2) as NSNumber
+                    let response = try await database.modifyRecords(
+                        saving: [record], deleting: [],
+                        savePolicy: operation == .create ? .ifServerRecordUnchanged : .changedKeys,
+                        atomically: false)
+                    guard response.saveResults.count == 1, let value = response.saveResults[id] else {
+                        return .inconclusive(code: nil)
+                    }
+                    _ = try value.get()
+                case .delete:
+                    _ = try await database.deleteRecord(withID: id)
+                }
+                return .unexpectedlyAllowed
+            } catch { return .classify(error, recordID: id) }
+        }
+    }
+#endif

@@ -34,3 +34,9 @@ Przygotowano aktualny podpisany wariant wyłącznie do odczytu tożsamości, z n
 ## Przyjęty wynik natywny — 6 grudnia 2026
 
 Po potwierdzeniu przez użytkownika logowania zainstalowano i uruchomiono przygotowany wariant. Jedno naciśnięcie „Sprawdź konto” o 13:43:36 UTC dało „Konto iCloud: Dostępne” oraz „Porównanie: Inne konto”. Raport JSON z kontenera tej aplikacji potwierdził accountAvailable=true, accountMatchesServiceIdentity=false, tryb account-identity-only, właściwy kontener Development i brak błędu. Surowy identyfikator konta, porównawczy hash, e-mail i dane logowania pozostają poza Git. Nie inicjalizowano Firebase/bramki, nie czytano lub zapisywano profili ani innych rekordów aplikacji; nie zmieniono Apple ID telefonu. Sam dodatni wynik metadanych tożsamości nie jest kontrolą zapisu/odczytu prywatnego rekordu lub dowodem odmowy uprawnień publicznych. Nie wykonano logowania SIWA zwykłego A, testu B lub A/B. Nie powtarzamy zaliczonego odczytu tożsamości.
+
+## Przygotowanie właściwego testu SDK — 6 grudnia
+
+[Przygotowano diagnostykę SDK zwykłego konta](TEST_IZOLACJI_ZWYKLEGO_KONTA.md): dodatnia kontrola prywatna, 48 jednoznacznych odmów na 12 typach, jednorazowy plan i ścisłe rozróżnianie permissionFailure od błędów kontenera/sieci/nieistniejącego rekordu. Lokalnie 899 raportowanych testów Swift / dwa sprzętowe pominięcia / zero błędów; generator grantów 5/5 na Node 22 i Node 24, Debug/Release bez podpisu i format poprawne. Narzędzia nie uruchomiono na koncie. Świeży schemat, serwerowy inwentarz/cleanup, konkretna zgoda, rzeczywiste A oraz B i pełne A/B pozostają wymagane. [Dowody](evidence/ordinary-account-acl-local-preparation.json).
+
+Nie powtarzano zaliczonej diagnostyki tożsamości, nie zmieniono konta iCloud ani nie instalowano nowej wersji. Historyczny eksport zawiera trzy domyślne publiczne granty wymagające świeżego sprawdzenia; nie oznacza to upublicznienia rekordów przechowywanych przez aplikację w prywatnej bazie.

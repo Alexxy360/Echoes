@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "stage": "R-05-native-acl-preparation",
+  "base": "2344f56cae2886c9df22572e4d16e35497b085ab",
+  "verifiedAtUTC": "2026-12-06T15:57:51.541699+00:00",
+  "sourceFreezeSHA256": "4a496741ad7d1915f789cd2e1daa14d435dad9284dcd70ebaa00fdfc7a0b0514",
+  "sources": {
+    "Echo/EchoApp.swift": "080792bc691bc741334e7e42f7ec1a7722cd997b684692112e3ec4dcc395fe08",
+    "Echo/Services/CloudKitACLProbe.swift": "69c49e8d6311e8979aaa1d146a361e50892ca8288ebd4f9de143701260f43ad6",
+    "Echo/Services/PrivateProfileSDKProbe.swift": "848efcec6d14c76a76c385464635a611798ff84b561acc91c839e6d41c1b3cbd",
+    "Echo/Views/CloudKitACLProbeView.swift": "058b07084441a165c89f05e9656accabe03219e8a5c469cfef33f38d33ac2e3c",
+    "EchoesCloudKit/Sources/EchoesCloudKit/CloudKitACLProbePlan.swift": "110b9992a4fd345d8a7c0ce701a01b09635e466ece82cda2b1be2e145f0b22b6",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/CloudKitACLProbeTests.swift": "ac76267f40401e306d6cef394b994da7dbb2f9da06c202e30652e648fc66c2e4",
+    "gateway/scripts/prepare-private-public-acl.mjs": "a0c00175387a45b0826c01557e8e22f37c5a1f9df9b3c76d3734004967f060b7",
+    "gateway/test/private-public-acl.test.mjs": "24eb291d1dbda3186799d973f04da115cb2492bfa4e220f2cc6550f602ea068b"
+  },
+  "verification": {
+    "node22-focused": {
+      "phase": "node22-focused",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 0.275,
+      "logSHA256": "ff3d0abcdf9aee4195c8cb21ed4d07b36aa72d83a0bec26e57e6a1d738535afa",
+      "sourceFreezeSHA256": "805a8d86373f9171631d85bbd8c298a39bad4c46c5822d038c52c55d8955ea8e",
+      "sourcesUnchanged": true,
+      "protectedProjectUnchanged": true,
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "node24-focused": {
+      "phase": "node24-focused",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 0.158,
+      "logSHA256": "90b47168860db60e8686b2643c88c6c025b5d057a869218049af60996561ab70",
+      "sourceFreezeSHA256": "805a8d86373f9171631d85bbd8c298a39bad4c46c5822d038c52c55d8955ea8e",
+      "sourcesUnchanged": true,
+      "protectedProjectUnchanged": true,
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "format-final": {
+      "phase": "format-final",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 0.102,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceFreezeSHA256": "4a496741ad7d1915f789cd2e1daa14d435dad9284dcd70ebaa00fdfc7a0b0514",
+      "sourcesUnchanged": true,
+      "protectedProjectUnchanged": true
+    },
+    "swift-final": {
+      "phase": "swift-final",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 47.667,
+      "logSHA256": "26deac9bcb6d9a8d61d9fd2a1b9fae87032fe5f6d784faf0d608c12a9efc5b43",
+      "sourceFreezeSHA256": "805a8d86373f9171631d85bbd8c298a39bad4c46c5822d038c52c55d8955ea8e",
+      "sourcesUnchanged": true,
+      "protectedProjectUnchanged": true,
+      "summaries": [
+        "􀙟  Test avatarDiskCachePhysicalFileProtectionIsComplete() skipped: \"Data Protection requires a physical iOS device; Simulator returned no attribute.\"",
+        "􀙟  Test avatarUploadJournalPhysicalFileProtectionIsComplete() skipped: \"FileProtection requires a physical iOS device; Simulator is not encryption evidence.\"",
+        "􁁛  Test run with 899 tests in 0 suites passed after 32.793 seconds."
+      ]
+    },
+    "debug-final": {
+      "phase": "debug-final",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 11.824,
+      "logSHA256": "4506bd861d6b8b37e309fceaa22a9bb109624deaaded43751f108ee7904a155f",
+      "sourceFreezeSHA256": "4a496741ad7d1915f789cd2e1daa14d435dad9284dcd70ebaa00fdfc7a0b0514",
+      "sourcesUnchanged": true,
+      "protectedProjectUnchanged": true
+    },
+    "release-final": {
+      "phase": "release-final",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 30.166,
+      "logSHA256": "1082c6f66bf1527cc9273a708a7e2472c8354fdf19d7d45130de4c1b8cbe7855",
+      "sourceFreezeSHA256": "4a496741ad7d1915f789cd2e1daa14d435dad9284dcd70ebaa00fdfc7a0b0514",
+      "sourcesUnchanged": true,
+      "protectedProjectUnchanged": true
+    }
+  },
+  "moduleAndSchemaSourcesByteIdenticalAfterViewImportFix": true,
+  "swiftReported": 899,
+  "swiftHardwareSkips": 2,
+  "swiftIssues": 0,
+  "newSwiftMethods": 8,
+  "newSchemaGeneratorTests": 5,
+  "schemaSource": "gateway/schema/development-installed-20261121.ckdb",
+  "schemaSourceSHA256": "495cdbdc95308a0d88b6b0e2d73b8d3bae7f5988aad1acac24e13f3cf4d01543",
+  "schemaObservationIsFresh": false,
+  "publicTypesInSDKPlan": 12,
+  "logicalPublicSDKOperations": 48,
+  "realRecordCalls": 0,
+  "nativeAccountProbeInstalled": false,
+  "schemaImported": false,
+  "seedAndCleanupToolComplete": false,
+  "ordinaryABAccepted": false,
+  "goalComplete": false,
+  "userProjectPreserved": true,
+  "UIUnchanged": 108,
+  "limitations": [
+    "Fresh CloudKit session/schema comparison is pending user login.",
+    "Server seed/inventory/conditional cleanup and concrete approval must precede any live attempt.",
+    "Debug diagnostic compiled only; not executed on account A or B.",
+    "SDK private positive control and explicit permissionFailure must both pass; no acceptance from generic failures."
+  ]
+}

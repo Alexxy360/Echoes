@@ -14,6 +14,10 @@ struct EchoApp: App {
                 || ProcessInfo.processInfo.environment["ECHOES_CLOUDKIT_IDENTITY_CHECK"] == "1"
         }
 
+        private static var isCloudKitACLProbe: Bool {
+            Bundle.main.object(forInfoDictionaryKey: "EchoesCloudKitACLProbe") as? Bool == true
+        }
+
         private static var isDevelopmentGatewayTrial: Bool {
             Bundle.main.object(forInfoDictionaryKey: "EchoesGatewayAuthenticationTrial") as? Bool == true
                 || Bundle.main.object(forInfoDictionaryKey: "EchoesGatewayLifecycleTrial") as? Bool == true
@@ -26,6 +30,10 @@ struct EchoApp: App {
             // A locally signed diagnostic must stay read-only after launching from its icon,
             // even if another development flag or demo environment is still present.
             if Self.isCloudKitIdentityCheck {
+                _services = State(initialValue: AppServices.inactive())
+                return
+            }
+            if Self.isCloudKitACLProbe {
                 _services = State(initialValue: AppServices.inactive())
                 return
             }
@@ -60,6 +68,8 @@ struct EchoApp: App {
             #if DEBUG
                 if Self.isCloudKitIdentityCheck {
                     CloudKitIdentityCheckView()
+                } else if Self.isCloudKitACLProbe {
+                    CloudKitACLProbeView()
                 } else if ProcessInfo.processInfo.environment["ECHOES_GATEWAY_APPLICATION_UI_PREVIEW"] == "1"
                 {
                     GatewayAccountRootView()

@@ -16,6 +16,8 @@ Bieżące dowody, brakujące warunki i kolejność prac: [mapa odbioru](ODBIOR_M
 
 [Rozdzielono także backend i żądania aplikacji](SRODOWISKA_BRAMKI_I_KLIENTA.md): jawny tryb przyszłej aplikacji, osobny nazwany SQLite/checkpoint, trwałe powiązanie stanu oraz odrzucanie niezgodnego środowiska HTTP. Development zachowuje ograniczone okna i nazwy prób. Lokalnie 1057/1057 na Node 22 i Node 24, 891 raportowanych testów Swift / dwa sprzętowe pominięcia / zero błędów; Debug i Release bez podpisu oraz format poprawne. Nie wdrożono usług lub kluczy Production, nie przełączono zwykłego klienta i nie zaliczono A/B lub pełnego wydania. [Dowody](evidence/backend-environment-local-verification.json).
 
+[Przygotowano diagnostykę SDK zwykłego konta](TEST_IZOLACJI_ZWYKLEGO_KONTA.md): dodatnia kontrola prywatna, 48 jednoznacznych odmów na 12 typach, jednorazowy plan i ścisłe rozróżnianie permissionFailure od błędów kontenera/sieci/nieistniejącego rekordu. Lokalnie 899 raportowanych testów Swift / dwa sprzętowe pominięcia / zero błędów; generator grantów 5/5 na Node 22 i Node 24, Debug/Release bez podpisu i format poprawne. Narzędzia nie uruchomiono na koncie. Świeży schemat, serwerowy inwentarz/cleanup, konkretna zgoda, rzeczywiste A oraz B i pełne A/B pozostają wymagane. [Dowody](evidence/ordinary-account-acl-local-preparation.json).
+
 ## Cel i zakres
 
 Przenieść istniejącą mapę, obecność muzyczną i lokalny czat do architektury opartej o CloudKit. Zachować poprawki sesji, prywatnego startu, GPS, muzyki, szkicu i dostępności. Przygotować model do trwałych profili i zdjęć oraz dalszych funkcji społecznościowych. Konkretne nowe funkcje produktu wymagają osobnej specyfikacji; ten plan nie zakłada automatycznego dodania feedu, znajomych czy prywatnego komunikatora.
