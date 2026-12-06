@@ -683,3 +683,6 @@ Przygotowano [jeden świeży zakres A po zachowaniu błędów](ZAKRES_PROBY_A_PO
 
 
 6 grudnia — kandydat R-09 jest wypchnięty w osobnej gałęzi codex/cloudkit-cutover-candidate, commit1fc8f34, bez przeniesienia do głównej gałęzi. [Archiwum tego dokładnego kandydata](evidence/client-cutover-candidate-archive-verification.json) zbudowano lokalnie: poprawne arm64/iphoneos i dSYM, manifest prywatności obecny, brak Firebase/GPX/aktywnych konfiguracji w paczce. Bez podpisu, profilu dystrybucyjnego, eksportuIPA, przesłania doApple lub Production. Sam archive nie zalicza TestFlight ani otwartych funkcji/A-B/retencji. Pełne CI165(9dbde31) i166(1fc8f34) są odrębnymi nadal wymaganymi wynikami.
+
+
+6 grudnia — [podgląd integracji z zastanym projektem właściciela](evidence/client-cutover-user-project-integration-preview.json) jest zweryfikowany: rozwiązano8konfliktów tekstowych przez dokładną różnicę strukturalną SDK, zachowując pozostałe wartości/kolejność. Taki wariant przechodzi unsignedRelease i kontrolę paczki bez Firebase/aktywnych konfiguracji. Nie zastosowano propozycji do oryginalnego projektu SHA740d4860…; końcowe przełączenie nadal czeka na rzeczywisty odbiór wymaganych funkcji i A/B.
