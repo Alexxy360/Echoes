@@ -20,7 +20,9 @@ final class AppServices {
     let music = MusicService()
     private let preferences: UserDefaults?
     private let demo: Bool
-    let isGatewayDevelopment: Bool
+    let nativeEnvironment: CloudKitConfiguration.Environment?
+    var usesGateway: Bool { nativeEnvironment != nil }
+    var isGatewayDevelopment: Bool { nativeEnvironment == .development }
     private let isCurrent: @MainActor () -> Bool
     private let simulatedCoordinate: Coordinate?
     @ObservationIgnored private var hasPreparedProfile = false
@@ -37,7 +39,7 @@ final class AppServices {
         avatarPreviewSelection = nil
         self.preferences = preferences
         self.demo = demo
-        isGatewayDevelopment = false
+        nativeEnvironment = nil
         isCurrent = { true }
         simulatedCoordinate = demo ? PreviewCommunityClient.center : nil
         session = CommunitySession(client: client)
@@ -47,7 +49,9 @@ final class AppServices {
 
     /// Controlled native presentation: no Firebase fallback or shared legacy preferences.
     init(
-        nativeSession: CommunitySession, privateProfile: PrivateProfileStore? = nil,
+        nativeSession: CommunitySession,
+        nativeEnvironment: CloudKitConfiguration.Environment = .development,
+        privateProfile: PrivateProfileStore? = nil,
         avatars: GatewayCommunityAvatarBinding? = nil,
         avatarEditorHost: GatewayAvatarEditorHost? = nil,
         avatarReports: GatewayAvatarReportPresenter? = nil,
@@ -65,13 +69,13 @@ final class AppServices {
         demo = simulatedCoordinate != nil
         self.simulatedCoordinate = simulatedCoordinate
         self.isCurrent = isCurrent
-        isGatewayDevelopment = true
+        self.nativeEnvironment = nativeEnvironment
         savedName = ""
         hasAcceptedPrivacy = false
     }
 
     func invalidateNativePresentation() {
-        guard isGatewayDevelopment else { return }
+        guard usesGateway else { return }
         avatarReports?.invalidate(ownerID: reportOwnerID)
         avatars?.invalidate()
         activeAvatarEditor?.close()
@@ -200,7 +204,7 @@ final class AppServices {
     }
 
     func deleteOwnData() async {
-        guard isCurrent(), !isGatewayDevelopment else { return }
+        guard isCurrent(), !usesGateway else { return }
         if await session.deleteOwnData() {
             music.disable()
             location.pause()

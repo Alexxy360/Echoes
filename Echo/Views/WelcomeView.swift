@@ -7,6 +7,19 @@ struct WelcomeView: View {
     @State private var name = ""
     @State private var isEntering = false
     @FocusState private var nameFocused: Bool
+    private var accountDescription: String {
+        guard services.usesGateway else {
+            return
+                "Pseudonim nie jest publiczny, dopóki nie opublikujesz profilu lub wiadomości. Konto działa anonimowo — bez hasła."
+        }
+        let prefix = services.isGatewayDevelopment ? "Test CloudKit Development i Cloudflare. " : ""
+        guard services.privateProfile != nil else {
+            return prefix + "Pseudonim jest lokalny do zamknięcia mapy."
+        }
+        return prefix
+            + "Konto Echoes jest powiązane z Apple i iCloud. Pseudonim zapisujemy prywatnie w iCloud. Będzie widoczny dla innych po udostępnieniu profilu lub wysłaniu wiadomości."
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
@@ -45,14 +58,8 @@ struct WelcomeView: View {
                     (try? InputValidation.name(name)) == nil || isEntering || !services.canEnterProfile
                 )
                 .accessibilityIdentifier("onboarding.enter")
-                Text(
-                    services.isGatewayDevelopment
-                        ? (services.privateProfile != nil
-                            ? "Test CloudKit Development i Cloudflare. Konto Echoes jest powiązane z Apple i iCloud. Pseudonim zapisujemy prywatnie w iCloud. Będzie widoczny dla innych po udostępnieniu profilu lub wysłaniu wiadomości."
-                            : "Test CloudKit Development i Cloudflare. Pseudonim jest lokalny do zamknięcia mapy.")
-                        : "Pseudonim nie jest publiczny, dopóki nie opublikujesz profilu lub wiadomości. Konto działa anonimowo — bez hasła."
-                )
-                .font(.caption).foregroundStyle(.secondary)
+                Text(accountDescription)
+                    .font(.caption).foregroundStyle(.secondary)
             }
             .padding(24).frame(maxWidth: 560).frame(maxWidth: .infinity)
         }

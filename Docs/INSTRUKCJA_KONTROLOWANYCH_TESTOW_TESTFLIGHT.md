@@ -2,6 +2,9 @@
 
 Pierwszy przegląd: 28 listopada 2026, baza `6bbab1f`; aktualizacja bieżącego stanu: 6 grudnia. Dokument przygotowuje odbiór i przekazanie wersji testerom. **Nie potwierdza gotowości buildu i nie upoważnia do publikacji, promocji schematu lub przekazywania kluczy.**
 
+
+Aktualizacja klienta, 6 grudnia: [Wspólny ekran konta i logowania](evidence/account-root-local-verification.json) jest dostępny w Debug i Release, z zachowanym wejściem diagnostycznym i zakresem prób Development. Oddzielono oznaczenie testu od używania nowego backendu, aby bariery i usuwanie działały także dla Production. Zwykła prezentacja nie pokazuje identyfikatora testowego ani narzędzi moderacji. Dwa nowe testy oraz trzy istniejące standardowe scenariusze przeszły 5/5, bez skip/retry; Release poprawny i zrzuty obejrzane. Zachowano wszystkie 106 oryginalnych ciał testów, łącznie są 108 metod. Zwykły domyślny start pozostaje Firebase; backend wydania, podpisy, rzeczywiste bramki i końcowy cutover nadal wymagane.
+
 ## Stan wejściowy
 
 Zwykły `EchoApp` i Release nadal wybierają Firebase. Pełne składanie zależności `GatewayDevelopmentRuntime` jest objęte DEBUG. Klienci serwerowi i aktywacja bramki są obecnie ograniczone do Development; zmiana samej nazwy środowiska w plist nie tworzy wersji dystrybucyjnej. `Echo/Echo.entitlements` nie zawiera CloudKit. Lokalny preflight tego szablonu z Production zwrócił needs-configuration/exit2; nie badano w tej kontroli podpisanego archiwum ani profilu dystrybucyjnego.

@@ -28,6 +28,18 @@ Pierwsza kompilacja nowych testów wskazała dwa brakujące `try` w fixture; pop
 
 Następny etap: zwykły ekran/root logowania, konfiguracja backendu wydania i właściwe podpisy, następnie wymagany rzeczywisty odbiór przed końcowym odłączeniem Firebase. Nie publikowano Production lub TestFlight. Wyniki CI161 dotyczą wyłącznie poprzedniej wersji; nowego etapu nie przypisujemy do jej zdalnego statusu.
 
+## Wspólny ekran konta — 6 grudnia
+
+[Wspólny ekran konta i logowania](evidence/account-root-local-verification.json) jest dostępny w Debug i Release, z zachowanym wejściem diagnostycznym i zakresem prób Development. Oddzielono oznaczenie testu od używania nowego backendu, aby bariery i usuwanie działały także dla Production. Zwykła prezentacja nie pokazuje identyfikatora testowego ani narzędzi moderacji. Dwa nowe testy oraz trzy istniejące standardowe scenariusze przeszły 5/5, bez skip/retry; Release poprawny i zrzuty obejrzane. Zachowano wszystkie 106 oryginalnych ciał testów, łącznie są 108 metod. Zwykły domyślny start pozostaje Firebase; backend wydania, podpisy, rzeczywiste bramki i końcowy cutover nadal wymagane.
+
+`GatewayAccountRootView` jest wspólną nawigacją konta. Debug zachowuje `GatewayAuthCheckView` jako cienkie wejście diagnostyczne. Przygotowany zwykły root ma nazwę Echoes i czytelny brak konfiguracji, bez przejścia do starego klienta. Fabryka jest wybierana przez kompilację: Debug zachowuje ograniczoną konfigurację Development, Release czyta `GatewayApplicationConfiguration`. Flagi zakresu próby nadal ograniczają funkcje także przy zwykłym wyglądzie. Okno prezentacji Apple i widok usuwania są wspólne; syntetyczny tryb usuwania pozostaje tylko DEBUG. Linki moderatora są widoczne w interfejsie Development, a serwer nadal sam sprawdza uprawnienia. To nie odbiór produkcyjnej obsługi moderacji.
+
+`AppServices.nativeEnvironment` rozdziela używanie nowego backendu od bannera Development. `usesGateway` steruje unieważnianiem i drogą usuwania w obu środowiskach; `isGatewayDevelopment` pozostaje wyłącznie oznaczeniem testu. Runtime przekazuje własne zweryfikowane środowisko. Onboarding nie nazywa natywnego konta anonimowym Firebase, a ustawienia ujawniają dokładną pozycję u pośrednika przy odczycie okolicy także z ukrytym profilem. Wejście „Konto i usuwanie danych” jest nawigacją, bez roli destrukcyjnej; potwierdzenie usunięcia nadal odbywa się w ekranie usuwania.
+
+Pierwsza kompilacja wykazała brak widoku usuwania w Release; udostępniono go bez trybu syntetycznego. Pierwszy UI dał 3/5 przez złą kategorię AX w dwóch nowych sprawdzeniach. Hierarchia i zrzuty potwierdziły tekst, nie kontener; poprawiono zapytanie. Pełne pięć i Release przeszły, a po ostatecznym oddzieleniu menu jeszcze raz przyjęto ten sam pełny zakres na zamrożonych źródłach. Nie pominięto testów, nie usunięto asercji i nie zmieniono starych 106 ciał lub limitów. Nowy zakres to 108 metod, bez zmiany workflow.
+
+Domyślny `EchoApp` nadal wskazuje Firebase. Nowy ekran jest przygotowany i sprawdzony przez osobne wejście DEBUG bez aktywnej konfiguracji; nie podłączono produkcyjnych usług lub danych. Końcowy wybór nowego root i odłączenie SDK pozostają po niezbędnym rzeczywistym odbiorze.
+
 ## Stan w bazie audytu
 
 

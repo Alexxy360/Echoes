@@ -29,6 +29,10 @@ struct EchoApp: App {
                 _services = State(initialValue: AppServices.inactive())
                 return
             }
+            if ProcessInfo.processInfo.environment["ECHOES_GATEWAY_APPLICATION_UI_PREVIEW"] == "1" {
+                _services = State(initialValue: AppServices.inactive())
+                return
+            }
             if Self.isDevelopmentGatewayTrial
                 || ProcessInfo.processInfo.environment["ECHOES_PRIVATE_PROFILE_SDK_TEST"] == "1"
                 || ProcessInfo.processInfo.environment["ECHOES_AVATAR_REPORT_REVIEW_UI_PREVIEW"] != nil
@@ -56,6 +60,9 @@ struct EchoApp: App {
             #if DEBUG
                 if Self.isCloudKitIdentityCheck {
                     CloudKitIdentityCheckView()
+                } else if ProcessInfo.processInfo.environment["ECHOES_GATEWAY_APPLICATION_UI_PREVIEW"] == "1"
+                {
+                    GatewayAccountRootView()
                 } else if Self.isDevelopmentGatewayTrial {
                     GatewayAuthCheckView()
                 } else if ProcessInfo.processInfo.environment["ECHOES_PRIVATE_PROFILE_SDK_TEST"] == "1" {

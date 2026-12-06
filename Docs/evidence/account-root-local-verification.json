@@ -1,0 +1,141 @@
+{
+  "stage": "R-09-shared-account-root",
+  "observedAtUTC": "2026-12-06T14:50:02.701907+00:00",
+  "base": "3c031a8a9dbcbc5a024288de04945b34ac561570",
+  "sourceFilesChecked": 220,
+  "sourceMapSHA256": "0a5b6792a1231bdc00a724e115913c3b131db18e1f799a819b698787e54df986",
+  "changedSourceSHA256": {
+    "Echo/EchoApp.swift": "8077d2c933867553343427fdb32e61a9b28e67597c97a52020591faafffcab34",
+    "Echo/Services/AppServices.swift": "c230e219f3aecb88910cd44b2ddffc328e4d8098bbf989eaad4e33273a1e5f86",
+    "Echo/Services/GatewayDevelopmentRuntime.swift": "2df3e8f0ffa1268d840290b1994786693c9250fdd9c1988e25833665abfe8bc1",
+    "Echo/Views/GatewayAccountDeletionView.swift": "569bf91762e38ffae357fda5228c811072ab0c06a9129d3f6fe8d409291a2eb8",
+    "Echo/Views/GatewayAuthCheckView.swift": "c72a4f46175efafb4a622439da108158851796fd8c09a0afe26a365e0a32c6bc",
+    "Echo/Views/GatewayPresentationWindow.swift": "990800a0597e6a1f717426077019e996814f55c8c816ac31d80e8e06bd62b216",
+    "Echo/Views/SettingsView.swift": "68f4ae6a14255ac0b84c674f9a00d1ec28a10e7f5b99ac4e52ea4ca41eb267fa",
+    "Echo/Views/WelcomeView.swift": "cc53d513c4ac3df29e17fd92b1a018419c707a234c901e8bedccb610548052aa",
+    "EchoesUITests/EchoesUITests.swift": "c042c1e5025659708dd13da56b2cc0a5c6b0b2480eb225df55eb02a415f919f3"
+  },
+  "changes": [
+    "Shared account root, presentation window and deletion screen compile in Release; DEBUG keeps diagnostic wrapper and synthetic deletion previews.",
+    "Build-selected trusted runtime factory preserves Development capabilities regardless of presentation style; Release reads application configuration from its bundle.",
+    "Ordinary account presentation has Echoes heading, user-facing unavailable text, no diagnostic account ID or moderator-only menus.",
+    "AppServices distinguishes use of the gateway from the Development label; native invalidation and erasure routing remain active for either native environment.",
+    "Private-profile onboarding and settings use the native environment; privacy text discloses exact location at the intermediary even when hidden and approximate location in CloudKit.",
+    "Two DEBUG-only offline UI entry checks coexist with all 106 original test bodies. Ordinary default entry still uses Firebase pending critical acceptance."
+  ],
+  "UI": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "retries": 0,
+    "methods": {
+      "EchoesUITests": [
+        "testGatewayApplicationMissingConfigurationFailsClosedWithoutLegacyEntry",
+        "testDevelopmentAccountEntryKeepsItsInactiveTrialExplanation",
+        "testOnboardingEntersPrivatelyAndSettingsOpen",
+        "testChatSendsDraftAndKeepsNewMessageVisible"
+      ],
+      "GatewayCommunityUITests": [
+        "testNativeChatSendsAndSettingsRouteToAppleDeletionFlow"
+      ]
+    },
+    "cases": [
+      [
+        "EchoesUITests",
+        "testChatSendsDraftAndKeepsNewMessageVisible",
+        "passed",
+        "11.588"
+      ],
+      [
+        "EchoesUITests",
+        "testDevelopmentAccountEntryKeepsItsInactiveTrialExplanation",
+        "passed",
+        "4.765"
+      ],
+      [
+        "EchoesUITests",
+        "testGatewayApplicationMissingConfigurationFailsClosedWithoutLegacyEntry",
+        "passed",
+        "4.666"
+      ],
+      [
+        "EchoesUITests",
+        "testOnboardingEntersPrivatelyAndSettingsOpen",
+        "passed",
+        "11.565"
+      ],
+      [
+        "GatewayCommunityUITests",
+        "testNativeChatSendsAndSettingsRouteToAppleDeletionFlow",
+        "passed",
+        "24.823"
+      ]
+    ],
+    "standardTextOnly": true,
+    "wallSeconds": 85.048,
+    "logSHA256": "476af17422d2197623e6904ba5299de81eab64e9a1d20165d25209c7d6f95773",
+    "configuredMethods": 108,
+    "original106MethodBodiesPreserved": true,
+    "newMethods": [
+      [
+        "EchoesUITests.swift",
+        "testDevelopmentAccountEntryKeepsItsInactiveTrialExplanation"
+      ],
+      [
+        "EchoesUITests.swift",
+        "testGatewayApplicationMissingConfigurationFailsClosedWithoutLegacyEntry"
+      ]
+    ]
+  },
+  "release": {
+    "name": "release",
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 11.365,
+    "logSHA256": "6ae7290a64a40d9e9c4d94e0da1391ec55f4519f83e9fe5c801e79edc7d89faa"
+  },
+  "sourcesUnchangedDuringVerification": true,
+  "strictSwiftFormatFiles": 9,
+  "dedicatedSimulatorShutdown": true,
+  "developmentAndApplicationScreenshotsInspected": true,
+  "nativeSettingsScreenshotInspected": true,
+  "screenshotSHA256": {
+    "account-development-unconfigured": "7171f8600aa968efaefa3cf33b144e6a010d903d31b6f775ceedbb6351cf862a",
+    "account-application-unconfigured": "bef48dbf27afd794a7facc84011b35985967b573dff665f21e4e5a357c47233a",
+    "community-native-settings": "643bf627923a0230c2ebde106563994160403451a534bf0cad44287a67225f6f"
+  },
+  "preliminaryFindings": {
+    "firstReleaseSkeletonFoundDeletionViewWasDebugOnly": true,
+    "deletionViewNowSharedAndPreviewDebugOnly": true,
+    "firstUIResult": "3/5: new checks queried Other, actual status was StaticText/Image; required screen texts and navigation were present.",
+    "AXTypeConfirmedFromExportedHierarchy": true,
+    "queryCorrectedToStaticText": true,
+    "secondFullUI5AndReleasePassedBeforeFinalMenuSeparation": true,
+    "preparationStringAssertionStoppedBeforeMenuChange": true,
+    "finalSourceMenuSeparationAppliedThenAllFiveAndReleasePassed": true,
+    "noTestsSkippedOrAssertionsRemovedToPass": true
+  },
+  "unchangedSwiftPackageAcceptedInParent": {
+    "reportedTests": 886,
+    "hardwareSkipped": 2,
+    "failed": 0,
+    "rerunForThisUIChange": false
+  },
+  "workflowAndDriverChanged": false,
+  "protectedOwnerProjectChanged": false,
+  "ordinaryDefaultRootStillFirebase": true,
+  "backendStillDevelopmentOnly": true,
+  "noRealCloudKitOrAppleLoginInThisUIRun": true,
+  "noRealGPSMusicPhotosOrPhoneChanges": true,
+  "ProductionServicesKeysOrPaidPlansActivated": false,
+  "fullRemoteAcceptance": false,
+  "notAccepted": [
+    "live account root against services",
+    "ordinary A/B isolation",
+    "content retention",
+    "Production backend/entitlements",
+    "final Firebase cutover",
+    "moderation operations/contact",
+    "archive/TestFlight"
+  ]
+}

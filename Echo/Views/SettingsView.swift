@@ -45,8 +45,8 @@ struct SettingsView: View {
                             "Pseudonim zapisujemy prywatnie w iCloud. Inni widzą go w udostępnionym profilu i wysłanych wiadomościach."
                         ).font(.caption)
                         PrivateProfileStatusView(services: services, alwaysShowRefresh: true)
-                    } else if services.isGatewayDevelopment {
-                        Text("W tym teście pseudonim jest lokalny do zamknięcia mapy.").font(.caption)
+                    } else if services.usesGateway {
+                        Text("Pseudonim jest lokalny do zamknięcia mapy.").font(.caption)
                     }
                     Text("Nazwa nie jest unikalna. Widoczność włączasz osobno na mapie.").font(.caption)
                     Text("Używany pseudonim: " + services.session.name).font(.caption)
@@ -90,15 +90,21 @@ struct SettingsView: View {
                     Text(
                         "Dane okolicy odświeżają się podczas korzystania z aplikacji. Po przejściu w tło zatrzymujemy publikowanie i próbujemy ukryć profil; bez połączenia ostatni profil wygaśnie do 10 minut."
                     )
-                    if services.isGatewayDevelopment {
+                    if services.usesGateway {
                         Text(
-                            "GPS służy do wyszukiwania okolicy. Zapisywane pozycje są przybliżone. Wiadomości znikają z kanału po 2 godzinach. Proces fizycznego kasowania i retencji zgłoszeń jest jeszcze przygotowywany."
+                            "Dokładna pozycja trafia do pośrednika przy wyszukiwaniu okolicy, także gdy profil jest ukryty. Do CloudKit trafia przybliżona pozycja. Wiadomości znikają z kanału po 2 godzinach."
                         )
+                        if services.isGatewayDevelopment {
+                            Text(
+                                "Proces fizycznego kasowania i retencji zgłoszeń nadal wymaga odbioru w tym teście."
+                            )
+                            .font(.caption)
+                        }
                         Text(
-                            "Kontrolowany tryb używa CloudKit i pośrednika Cloudflare. Aplikacja nie korzysta z analityki ani reklam."
+                            "Dane są przetwarzane w CloudKit i przez pośrednika Cloudflare. Aplikacja nie korzysta z analityki ani reklam."
                         )
                         .accessibilityIdentifier("settings.native.privacy")
-                        Button("Konto i usuwanie danych", role: .destructive) {
+                        Button("Konto i usuwanie danych") {
                             openNativeAccount?()
                             dismiss()
                         }.disabled(openNativeAccount == nil).accessibilityIdentifier(

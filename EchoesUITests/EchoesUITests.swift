@@ -62,6 +62,42 @@ final class EchoesUITests: XCTestCase {
         attach(app, name: "map-large-text")
     }
 
+    func testGatewayApplicationMissingConfigurationFailsClosedWithoutLegacyEntry() {
+        let app = XCUIApplication()
+        app.launchEnvironment["ECHOES_GATEWAY_APPLICATION_UI_PREVIEW"] = "1"
+        app.launchEnvironment["ECHOES_DEMO_MODE"] = "1"
+        app.launch()
+        XCTAssertTrue(
+            app.staticTexts.matching(identifier: "gateway.auth.unconfigured").firstMatch.waitForExistence(
+                timeout: 10))
+        XCTAssertTrue(app.navigationBars["Echoes"].exists)
+        XCTAssertTrue(app.staticTexts["Logowanie jest niedostępne w tej wersji aplikacji."].exists)
+        XCTAssertFalse(app.buttons["gateway.auth.signIn"].exists)
+        XCTAssertFalse(app.buttons["Czat w okolicy"].exists)
+        XCTAssertFalse(
+            app.staticTexts[
+                "Ten test wymaga przygotowanej konfiguracji Development. Żadne dane logowania nie są teraz wysyłane."
+            ].exists)
+        attach(app, name: "account-application-unconfigured")
+    }
+
+    func testDevelopmentAccountEntryKeepsItsInactiveTrialExplanation() {
+        let app = XCUIApplication()
+        app.launchEnvironment["ECHOES_GATEWAY_AUTH_CHECK"] = "1"
+        app.launch()
+        XCTAssertTrue(
+            app.staticTexts.matching(identifier: "gateway.auth.unconfigured").firstMatch.waitForExistence(
+                timeout: 10))
+        XCTAssertTrue(app.navigationBars["Logowanie — Development"].exists)
+        XCTAssertTrue(
+            app.staticTexts[
+                "Ten test wymaga przygotowanej konfiguracji Development. Żadne dane logowania nie są teraz wysyłane."
+            ].exists)
+        XCTAssertFalse(app.buttons["gateway.auth.signIn"].exists)
+        XCTAssertFalse(app.buttons["Czat w okolicy"].exists)
+        attach(app, name: "account-development-unconfigured")
+    }
+
     private func attach(_ app: XCUIApplication, name: String) {
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = name

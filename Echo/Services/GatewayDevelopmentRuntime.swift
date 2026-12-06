@@ -123,6 +123,7 @@ import UIKit
         }
         let services = AppServices(
             nativeSession: presentation.domain.session,
+            nativeEnvironment: configuration.environment,
             privateProfile: profile, avatars: avatarBinding, avatarEditorHost: avatarEditor,
             avatarReports: avatarReports,
             isCurrent: current)
