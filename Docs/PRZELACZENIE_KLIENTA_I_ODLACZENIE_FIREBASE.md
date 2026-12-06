@@ -88,3 +88,13 @@ Backend Node, reguły, indeksy, konfiguracja TTL i stare Firebase pozostają oso
 6. Udokumentowany punkt powrotu klienta i zachowanie dawnych danych. Cofnięcie klienta nie cofa schematu CloudKit ani skutków operacji serwerowych. Końcowy kontakt, moderacja i opisy prywatności nadal wymagają R-08.
 
 Inwentarz nie wymagał nowej kompilacji lub testów, ponieważ nie zmieniono implementacji. Obecny CI149 dotyczy osobno zmienionej puli maszyn; nie jest testem tego przyszłego przełączenia.
+
+
+## Kandydat klienta — 6 grudnia
+
+W oddzielnej gałęzi `codex/cloudkit-cutover-candidate` przygotowano wykonanie części klienckiej: zwykły Root, usunięty adapter i trzy produkty Firebase wraz z pinami, usunięta inicjalizacja/App Check, wykluczona stara konfiguracja Google, szablon CloudKit Production dla Release i zachowane demo Debug. Nie zastosowano tego na gałęzi migracji. Backend/reguły/CLI oraz ich CI pozostają do końcowego wycofania po odbiorze.
+
+[Wyniki lokalne](evidence/client-cutover-candidate-local-verification.json): czysty unsigned Release oraz końcowe5/5UI; pełny CI i rzeczywisty docelowy przepływ niezaliczone. Wymagania R-09 powyżej nie ulegają zmianie. Samo przygotowanie kodu nie jest zgodą na Production/TestFlight ani usuwanie starych danych. Punkt powrotu klienta b04c0e1.
+
+
+Końcowy zakres kandydata zachowuje jawne ECHOES_GATEWAY_AUTH_CHECK również przy fladze pełnej próby społecznościowej; zwykły start prowadzi do wspólnego Root. Przeniesiono identyczną poprawkę wszystkich błędów atomic CloudKit z9dbde31. Końcowy unsignedRelease i5wybranychUI bez retry są poprawne. Błąd potwierdzenia moderatora zCI164 nie wystąpił; jego przyczyna nadal nieustalona. Nowe zrzuty zwykłego wejścia, potwierdzenia moderatora i wyniku superseded obejrzano; nie uruchamiano manualnej największej czcionki. Nie włączono backendu, konfiguracji docelowej ani Production. Ten kandydat nadal nie zastępuje wymaganego R-05/R-06/R-07/R-08.

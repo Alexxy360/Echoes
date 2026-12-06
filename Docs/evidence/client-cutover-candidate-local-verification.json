@@ -1,0 +1,143 @@
+{
+  "preparedAtUTC": "2026-12-06T21:26:53.377838+00:00",
+  "status": "isolated-client-cutover-candidate",
+  "baseCommit": "9dbde31878354452004df2b6e89088f79c17ac85",
+  "branch": "codex/cloudkit-cutover-candidate",
+  "appliedToFoundationBranch": false,
+  "sourceFreezeSHA256": "7b14b0dd64873df99e0295d1d2d323834ee83357ddcd2b3323e6c9ad71593929",
+  "sourceUnchangedThroughoutVerification": true,
+  "release": {
+    "releaseBuildSucceeded": true,
+    "sourceTargets": [
+      "Echoes",
+      "EchoesCloudKit",
+      "EchoesCloudKit-product",
+      "EchoesCore",
+      "EchoesCore-product"
+    ],
+    "linkedFirebaseSymbolsFound": false,
+    "symbolTableInspected": true,
+    "forbiddenBundleResources": [],
+    "appBytes": 12803717,
+    "binarySHA256": "f37a1d9bc572c9361ec5160baa84d6d5f2eed0bcb9837b662bfe83be97f2e46d",
+    "remotePackagePinsFilePresent": false,
+    "releaseEntitlementsTemplate": {
+      "com.apple.developer.applesignin": [
+        "Default"
+      ],
+      "com.apple.developer.icloud-container-identifiers": [
+        "iCloud.mpvEcho.Echo"
+      ],
+      "com.apple.developer.icloud-services": [
+        "CloudKit"
+      ],
+      "com.apple.developer.icloud-container-environment": "Production"
+    },
+    "signedReleaseVerified": false,
+    "installed": false,
+    "cloudAccess": false
+  },
+  "ui": {
+    "result": "Passed",
+    "totalTestCount": 5,
+    "passedTests": 5,
+    "failedTests": 0,
+    "skippedTests": 0,
+    "testFailures": []
+  },
+  "uiTests": [
+    "testOrdinaryLaunchWithoutConfigurationShowsAccountUnavailable",
+    "testGatewayApplicationMissingConfigurationFailsClosedWithoutLegacyEntry",
+    "testOnboardingEntersPrivatelyAndSettingsOpen",
+    "testChatSendsDraftAndKeepsNewMessageVisible",
+    "testSupersededDoesNotClaimHistoricalSuccessOrFailure"
+  ],
+  "allFourStandardSizeScreenshotsInspected": true,
+  "original108MethodBodiesUnchanged": true,
+  "totalMethods": 109,
+  "ciToolingTests": {
+    "passed": 23,
+    "failed": 0
+  },
+  "initialVerificationIssues": [
+    "xcresulttool needed sandbox escalation for its TestReport cache; no test rerun",
+    "Xcode graph includes local EchoesCore-product and EchoesCloudKit-product targets; expected list corrected",
+    "CI tooling tests initially blocked by worktree write permission; 23 passed with authorized write access"
+  ],
+  "notAccepted": [
+    "real A/B permissions",
+    "real full gateway flow on this candidate",
+    "real retention",
+    "signed Release and actual Production entitlements",
+    "legacy backend retirement",
+    "full remote CI",
+    "TestFlight readiness"
+  ],
+  "cloudChanges": false,
+  "firebaseServerDataChanges": false,
+  "physicalPhoneChanges": false,
+  "previousFourTestVerification": {
+    "preparedAtUTC": "2026-12-06T19:55:17.035195+00:00",
+    "sourceFreezeSHA256": "85d7f93a600d0291aa4996fc292855c511ee7d50125a693d773c4aecc40ad1ea",
+    "release": {
+      "releaseBuildSucceeded": true,
+      "sourceTargets": [
+        "Echoes",
+        "EchoesCloudKit",
+        "EchoesCloudKit-product",
+        "EchoesCore",
+        "EchoesCore-product"
+      ],
+      "linkedFirebaseSymbolsFound": false,
+      "symbolTableInspected": true,
+      "forbiddenBundleResources": [],
+      "appBytes": 12802333,
+      "binarySHA256": "087b74821a87943a290b6f3329427e29c33d3e4707da9bcbd50c836558f3bcf9",
+      "remotePackagePinsFilePresent": false,
+      "releaseEntitlementsTemplate": {
+        "com.apple.developer.applesignin": [
+          "Default"
+        ],
+        "com.apple.developer.icloud-container-identifiers": [
+          "iCloud.mpvEcho.Echo"
+        ],
+        "com.apple.developer.icloud-services": [
+          "CloudKit"
+        ],
+        "com.apple.developer.icloud-container-environment": "Production"
+      },
+      "signedReleaseVerified": false,
+      "installed": false,
+      "cloudAccess": false
+    },
+    "ui": {
+      "result": "Passed",
+      "totalTestCount": 4,
+      "passedTests": 4,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "testFailures": []
+    },
+    "uiTests": [
+      "testOrdinaryLaunchWithoutConfigurationShowsAccountUnavailable",
+      "testGatewayApplicationMissingConfigurationFailsClosedWithoutLegacyEntry",
+      "testOnboardingEntersPrivatelyAndSettingsOpen",
+      "testChatSendsDraftAndKeepsNewMessageVisible",
+      "testSupersededDoesNotClaimHistoricalSuccessOrFailure"
+    ],
+    "allFourStandardSizeScreenshotsInspected": true
+  },
+  "finalUICommandExitCode": 0,
+  "finalUIRetry": false,
+  "newScreenshotsInspected": [
+    "ordinary-account-unconfigured",
+    "moderator-confirm-approval",
+    "moderator-superseded-warning"
+  ],
+  "explicitDebugOperatorRoutePreserved": true,
+  "verifiedCloudKitErrorFixCopiedFrom": "9dbde31878354452004df2b6e89088f79c17ac85",
+  "priorCI164FailureReproducedLocally": false,
+  "priorCI164CauseEstablished": false,
+  "initialPreparationBaseCommit": "b04c0e1217acb6d1daca7bd559186e5da4e7bee5",
+  "rebasedSourcesMatchFinalVerification": true
+}

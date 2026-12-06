@@ -111,10 +111,10 @@ struct SettingsView: View {
                             "settings.native.account")
                     } else {
                         Text(
-                            "GPS jest używany do wyszukiwania okolicy. Zapisywane pozycje profili i wiadomości są przybliżone. Wiadomości wygasają po 2 godzinach, a zgłoszenia są przechowywane do 30 dni. Fizyczne kasowanie działa asynchronicznie."
+                            "Tryb demonstracyjny korzysta z przykładowych danych w aplikacji."
                         )
                         Text(
-                            "Dane są przetwarzane w Firebase/Google Cloud. Aplikacja nie korzysta z analityki ani reklam."
+                            "Dane demonstracyjne nie są wysyłane do serwera."
                         )
                         Button("Usuń moje dane i konto", role: .destructive) { confirmDeletion = true }
                             .disabled(deleting)

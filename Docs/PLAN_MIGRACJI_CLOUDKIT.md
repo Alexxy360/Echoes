@@ -1,5 +1,7 @@
 # Plan migracji Echoes do CloudKit
 
+> Ta oddzielna gałąź zawiera przygotowanego kandydata R-09: zwykły klient używa Root CloudKit i nie linkuje Firebase. Zmiana nie została zastosowana na codex/foundation-hardening. Dotychczasowe historyczne opisy Firebase poniżej dotyczą tej bazy; rzeczywiste bramki odbioru nadal obowiązują.
+
 Aktualizacja: 6 grudnia 2026. **Migracja w toku; zwykła aplikacja i Release nadal korzystają z Firebase.** Docelowa architektura to prywatny profil CloudKit oraz chronione funkcje społecznościowe przez Cloudflare Workers Free. Model Individual zaakceptowany przez właściciela: jego konto ma prawa administratora, zwykłe konta mają korzystać z bramki. Nowy przepływ jest dostępny w kontrolowanym Debug; nie wykonano przełączenia zwykłego klienta ani promocji CloudKit Production.
 
 Bieżące dowody, brakujące warunki i kolejność prac: [mapa odbioru](ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md). Logowanie i dobowy cykl własnego pustego konta przyjęto. [Dokończenie zachowanego biletu z6 grudnia](WYNIK_DOKONCZENIA_PRYWATNEGO_USUWANIA.md) zaliczone: private ACK 1, removed, brak konta/sesji/credentials; usługa wyłączona, sekrety odłączone, token unieważniony. Pełna społeczność, retencja treści, zwykłe konta A/B i wydanie pozostają otwarte.
@@ -680,3 +682,8 @@ Zatwierdzony schemat zaimportowany w Development; kontrolny eksport dokładnie z
 Lokalna regresja wykazała utratę błędów składowych przez natywny adapter zapisu. Adapter zachowuje teraz wszystkie błędy rekordów w `CKError.partialFailure`; zachowano atomic=true i ifServerRecordUnchanged. Diagnostyka rozdziela etap zapisu nowej wersji od sprawdzenia konfliktu i nie zastępuje bieżącego błędu dawnym śladem. Nie ustalono utraconych kodów rzeczywistej odpowiedzi Apple; poprawka lokalna nie zalicza rzeczywistego A/B. Nowy test chmurowy wymaga świeżego konkretnego zakresu. B nadal ma tylko potwierdzone logowanie w przeglądarce.
 
 Przygotowano [jeden świeży zakres A po zachowaniu błędów](ZAKRES_PROBY_A_PO_ZACHOWANIU_BLEDOW.md): nowy inwentarz7100502c…,0żądań, bez aktywnego okna. Poprawiony nieaktywny pakiet uruchamia się i odrzuca autorun bez planu. Oczekuje na konkretną zgodę; bez automatycznego ponowienia.
+
+
+### R-09 — 6 grudnia, sprawdzony lokalnie kandydat przełączenia klienta
+
+W oddzielnym worktree/gałęzi `codex/cloudkit-cutover-candidate` usunięto SDK/adapter/inicjalizację Firebase z iOS, przełączono zwykły start na wspólny Root oraz przygotowano szablon uprawnień CloudKit Production. Bez podpisu lub aktywacji usług; zwykły start bez konfiguracji pozostaje zamknięty. [Dowody](evidence/client-cutover-candidate-local-verification.json): Debug, końcowe5/5standardowe UI, czysty unsigned Release bez targetów/symboli/zasobów Firebase, 23/23 kontrole CI; zachowane 108 wcześniejszych ciał metod i jeden nowy test. Pozostałe moduły/backend bez zmian i bez ponownego testowania. Stary backend/CI Firebase pozostaje do późniejszego wycofania. Kandydat nie zostaje przeniesiony do gałęzi migracji przed rzeczywistym odbiorem kluczowych funkcji i A/B. Nie zamyka R-09/R-10, wymaga pełnego CI i prawdziwego przepływu; punkt powrotu b04c0e1, stare dane zachowane.
