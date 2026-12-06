@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-06",
+  "sourceBase": "3f4f7378df89bb5f2cd5d814c620b6f011f78749",
+  "modifiedSources": {
+    "EchoesCloudKit/Sources/EchoesCloudKit/PrivateZoneTransport.swift": "8bb39168c59c6fb357cf570c78bd97d3247c2ca35369aa93dd9e75013ec15bd0",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/PrivateZoneModificationTests.swift": "354040fe199f82e677e117e2100aaa2bf4381695ebd7807ef2282dd4f6e38394",
+    "Echo/Services/PrivateProfileSDKProbe.swift": "631d177ecab8e6c2faf702c7647bc8cff872ec015f0d79ddd86512049ea2c7d6",
+    "Echo/Views/CloudKitACLProbeView.swift": "8741d2f1b00216ef025b2369857d6de9c3da53147e87c81ebd6aeb99076a756e"
+  },
+  "regressionBeforeFix": {
+    "selected": 4,
+    "passed": 2,
+    "failed": 2,
+    "issues": 4,
+    "logSHA256": "fd104b859ea89e65d9ad0e88b7583c38fedb4dad9f16cebd84575613f5731f26"
+  },
+  "afterFixSelected": {
+    "selected": 7,
+    "passed": 7,
+    "failed": 0
+  },
+  "finalCloudKitModule": {
+    "reportedTests": 904,
+    "hardwareSkipped": 2,
+    "issues": 0,
+    "exitCode": 0,
+    "seconds": 32.038,
+    "logSHA256": "952a6ca7bfd867859510ed2d9700a08f2f66ebbe99b499ab7fce7d6e8e22bcdd"
+  },
+  "debugSimulatorBuild": {
+    "succeeded": true,
+    "logSHA256": "61dcd70edb81d7c19809aaf51adfa8b8314955de47d46fa06a537e24fb8bd567"
+  },
+  "unsignedReleaseBuild": {
+    "succeeded": true,
+    "logSHA256": "4a61ea8d41acef19dafc0d7cd40dc6f1334535394f96abca4308c788d5659a95"
+  },
+  "formatVerified": true,
+  "atomicSaveAndCASUnchanged": true,
+  "nativeCloudRetryPerformed": false,
+  "doesNotEstablishLostLiveSiblingErrorCodes": true,
+  "aclABAccepted": false,
+  "cloudOrSecretsChangedByLocalFix": false
+}

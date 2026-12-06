@@ -160,10 +160,11 @@
                     throw SDKProbeFailure.unexpected
                 }
                 result.changeTagsPresent = true
-                stage = "server-conflict"
+                stage = "update-before-conflict"
                 guard await restored.save(displayName: "SDK changed " + plan.runID.prefix(8)) else {
                     throw SDKProbeFailure.unexpected
                 }
+                stage = "server-conflict"
                 let stale = try PrivateProfileRecordCodec.encode(
                     .init(displayName: "SDK stale"), updating: original, scope: scopes[0])
                 do {
@@ -214,7 +215,9 @@
             } catch {
                 result.failedStage = stage
                 result.error = "Diagnostyka nie potwierdziła etapu: " + stage
-                result.codes += errorCodes(trace.lastError ?? error)
+                let directCodes = errorCodes(error)
+                result.codes +=
+                    directCodes.isEmpty ? trace.lastError.map { errorCodes($0) } ?? [] : directCodes
             }
             // Cleanup only exact namespaces confirmed absent before this one claimed attempt.
             for (index, scope) in scopes.enumerated() where mayClean[index] {
@@ -264,18 +267,21 @@
         private(set) var lastError: (any Error)?
         init(base: any PrivateProfileDatabase) { self.base = base }
         func fetchProfile(scope: PrivateAccountScope) async throws -> CKRecord? {
+            lastError = nil
             do { return try await base.fetchProfile(scope: scope) } catch {
                 lastError = error
                 throw error
             }
         }
         func saveProfile(_ record: CKRecord, scope: PrivateAccountScope) async throws -> CKRecord {
+            lastError = nil
             do { return try await base.saveProfile(record, scope: scope) } catch {
                 lastError = error
                 throw error
             }
         }
         func deleteProfile(scope: PrivateAccountScope) async throws {
+            lastError = nil
             do { try await base.deleteProfile(scope: scope) } catch {
                 lastError = error
                 throw error

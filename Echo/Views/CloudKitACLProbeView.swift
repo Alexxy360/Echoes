@@ -36,6 +36,11 @@
                     if probe.reportWriteFailed { Text("Nie udało się zapisać lokalnego wyniku.") }
                 }
                 .navigationTitle("Uprawnienia — Development")
+                .task {
+                    if ProcessInfo.processInfo.environment["ECHOES_CLOUDKIT_ACL_AUTORUN"] == "1" {
+                        await probe.run()
+                    }
+                }
             }
         }
     }

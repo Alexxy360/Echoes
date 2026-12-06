@@ -1,6 +1,6 @@
 # Dokończenie jednej próby SDK konta A po poprawieniu pakietu
 
-6 grudnia 2026. **Przygotowane; dodatkowe operacje CloudKit nie zostały rozpoczęte.**
+6 grudnia 2026. **Próba wykonana i zamknięta; ACL niezaliczone.** [Wynik SDK i potwierdzone sprzątanie](evidence/ordinary-account-acl-a-sdk-result-20261206.json). Poniżej zachowano zatwierdzony zakres historyczny.
 
 Poprzednia próba utworzyła i odczytała 12 własnych syntetycznych rekordów, ale SDK nie wystartowało z powodu lokalnego błędu uruchomienia pakietu. Wszystkie rekordy usunięto i potwierdzono nieobecność 24 nazw; zużyto łącznie 6 wywołań batch. Prywatne strefy i 48 operacji SDK nie zostały wykonane. [Wynik](evidence/ordinary-account-acl-development-attempt-20261206.json).
 

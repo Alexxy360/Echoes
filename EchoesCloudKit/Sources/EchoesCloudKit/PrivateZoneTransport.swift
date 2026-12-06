@@ -90,14 +90,36 @@ public struct PrivateZonePage: Sendable {
             saving: saving, deleting: deleting,
             savePolicy: .ifServerRecordUnchanged, atomically: true)
         try await verify(scope)
-        guard Set(results.saveResults.keys) == Set(saving.map(\.recordID)),
-            Set(results.deleteResults.keys) == Set(deleting)
+        return try Self.resolveModificationResults(
+            saving: saving.map(\.recordID), deleting: deleting,
+            saveResults: results.saveResults, deleteResults: results.deleteResults)
+    }
+
+    /// Keep every item failure: an atomic batch can report both a conflict and aborted siblings.
+    /// Throwing the first dictionary value can hide the actual cause behind batchRequestFailed.
+    static func resolveModificationResults(
+        saving: [CKRecord.ID], deleting: [CKRecord.ID],
+        saveResults: [CKRecord.ID: Result<CKRecord, any Error>],
+        deleteResults: [CKRecord.ID: Result<Void, any Error>]
+    ) throws -> [CKRecord.ID: CKRecord] {
+        guard Set(saveResults.keys) == Set(saving), Set(deleteResults.keys) == Set(deleting)
         else {
             throw CloudKitFailure.partialFailure
         }
         var saved: [CKRecord.ID: CKRecord] = [:]
-        for (id, result) in results.saveResults { saved[id] = try result.get() }
-        for result in results.deleteResults.values { try result.get() }
+        var failures: [CKRecord.ID: any Error] = [:]
+        for (id, result) in saveResults {
+            switch result {
+            case .success(let record): saved[id] = record
+            case .failure(let error): failures[id] = error
+            }
+        }
+        for (id, result) in deleteResults {
+            if case .failure(let error) = result { failures[id] = error }
+        }
+        guard failures.isEmpty else {
+            throw CKError(.partialFailure, userInfo: [CKPartialErrorsByItemIDKey: failures])
+        }
         return saved
     }
     public func changes(scope: PrivateAccountScope, token: Data?) async throws -> PrivateZonePage {

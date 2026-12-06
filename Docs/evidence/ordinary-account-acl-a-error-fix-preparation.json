@@ -1,0 +1,37 @@
+{
+  "inventorySHA256": "7100502cff5468f65d363abf8b977745318754c3ec05fa2007b134c7b97157ea",
+  "networkRequests": 0,
+  "windowActivated": false,
+  "approved": false,
+  "schemaSHA256": "64a263225972b9b9bd2c1956a9d4b4101e53e3ddd12f4c8dfc587db50aa2ac06",
+  "artifact": {
+    "atUTC": "2026-12-06T21:19:00.202733+00:00",
+    "simulatedEntitlements": {
+      "application-identifier": "22YC9RAP4P.mpvEcho.Echo",
+      "com.apple.developer.applesignin": [
+        "Default"
+      ],
+      "com.apple.developer.icloud-container-environment": "Development",
+      "com.apple.developer.icloud-container-identifiers": [
+        "iCloud.mpvEcho.Echo"
+      ],
+      "com.apple.developer.icloud-services": [
+        "CloudKit"
+      ]
+    },
+    "simulatedEntitlementsSHA256": "780a564af1005d32e42dbed874e030e7ec7bf3ee0cdfaad9fbaf4ca22b53cc1e",
+    "systemCodeSignatureEntitlements": {},
+    "launchSucceeded": true,
+    "activeSDKPlan": false,
+    "autorunWithoutPlanLeavesClaimAndReportUnchanged": true,
+    "sdkRetried": false,
+    "cloudRecordIO": 0,
+    "binarySHA256": "9823d8ebc1e05c43e30c80417eb17c95f9eded9f21ab1fa57d4b637a89551664",
+    "sourceHashes": {
+      "Echo/Services/PrivateProfileSDKProbe.swift": "631d177ecab8e6c2faf702c7647bc8cff872ec015f0d79ddd86512049ea2c7d6",
+      "Echo/Views/CloudKitACLProbeView.swift": "8741d2f1b00216ef025b2369857d6de9c3da53147e87c81ebd6aeb99076a756e",
+      "EchoesCloudKit/Sources/EchoesCloudKit/PrivateZoneTransport.swift": "8bb39168c59c6fb357cf570c78bd97d3247c2ca35369aa93dd9e75013ec15bd0"
+    }
+  },
+  "isNotACLAcceptance": true
+}
