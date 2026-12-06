@@ -36,11 +36,17 @@ public struct GatewayDevelopmentActivation: Sendable {
 /// Also gates each provider call made by a late task/cleanup. The UI host alone cannot enforce this.
 public struct ActivatedGatewayAuthenticationAPI: GatewayAuthenticationAPI {
     private let api: any GatewayAuthenticationAPI
-    private let activation: GatewayDevelopmentActivation
+    private let activation: GatewayRuntimeActivation
     private let now: @Sendable () -> Date
     public var origin: String { api.origin }
     public init(
         api: any GatewayAuthenticationAPI, activation: GatewayDevelopmentActivation,
+        now: @escaping @Sendable () -> Date = { Date() }
+    ) throws {
+        try self.init(api: api, activation: .development(activation), now: now)
+    }
+    public init(
+        api: any GatewayAuthenticationAPI, activation: GatewayRuntimeActivation,
         now: @escaping @Sendable () -> Date = { Date() }
     ) throws {
         guard api.origin == activation.configuration.origin.absoluteString else {
@@ -92,11 +98,17 @@ public struct ActivatedGatewayAuthenticationAPI: GatewayAuthenticationAPI {
 /// Deletion uses a separate capability and remains bounded by the same trusted Development origin/window.
 public struct ActivatedGatewayAccountDeletionAPI: GatewayAccountDeletionAPI {
     private let api: any GatewayAccountDeletionAPI
-    private let activation: GatewayDevelopmentActivation
+    private let activation: GatewayRuntimeActivation
     private let now: @Sendable () -> Date
     public var origin: String { api.origin }
     public init(
         api: any GatewayAccountDeletionAPI, activation: GatewayDevelopmentActivation,
+        now: @escaping @Sendable () -> Date = { Date() }
+    ) throws {
+        try self.init(api: api, activation: .development(activation), now: now)
+    }
+    public init(
+        api: any GatewayAccountDeletionAPI, activation: GatewayRuntimeActivation,
         now: @escaping @Sendable () -> Date = { Date() }
     ) throws {
         guard api.origin == activation.configuration.origin.absoluteString else {

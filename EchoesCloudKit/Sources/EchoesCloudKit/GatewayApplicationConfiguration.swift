@@ -26,3 +26,37 @@ public struct GatewayApplicationConfiguration: Sendable {
             containerIdentifier: "iCloud.mpvEcho.Echo", environment: .production)
     }
 }
+
+/// Distinct trusted entry points share composition without removing the Development deadline.
+/// Application lifetime is independent of test windows; token/provider permissions still apply.
+public enum GatewayRuntimeActivation: Sendable {
+    case development(GatewayDevelopmentActivation)
+    case application(GatewayApplicationConfiguration)
+
+    public var configuration: GatewayConfiguration {
+        switch self {
+        case .development(let value): value.configuration
+        case .application(let value): value.gateway
+        }
+    }
+    public var cloudKit: CloudKitConfiguration {
+        switch self {
+        case .development(let value): value.cloudKit
+        case .application(let value): value.cloudKit
+        }
+    }
+    public func isActive(at date: Date = Date()) -> Bool {
+        switch self {
+        case .development(let value): value.isActive(at: date)
+        case .application: true
+        }
+    }
+
+    /// Native CloudKit selects its database environment from the signed app, not an HTTP value.
+    /// Build tooling must additionally verify the effective entitlements before distribution.
+    public func validateBuildConfiguration(isDebug: Bool) throws {
+        guard cloudKit.environment == (isDebug ? .development : .production) else {
+            throw GatewayFailure.configuration
+        }
+    }
+}

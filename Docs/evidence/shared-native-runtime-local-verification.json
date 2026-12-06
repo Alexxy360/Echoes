@@ -1,0 +1,85 @@
+{
+  "stage": "R-09-shared-native-runtime",
+  "base": "d8b7e385901cde141138dfeedbaf35ae0dfde599",
+  "observedAtUTC": "2026-12-06T14:21:26.031911+00:00",
+  "sourceFilesChecked": 220,
+  "sourceMapSHA256": "77d3be41dbf47aaf4bf592d5419d87c4ac70044d6ad86fc3f88f0ee66443307a",
+  "changedSourceSHA256": {
+    "Echo/Services/GatewayDevelopmentRuntime.swift": "2a0c8ea28c3a4dfb2728285f5938e808235ae565d04eddb5156a5c8694e9ac37",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayApplicationConfiguration.swift": "c90f03b72184a03de3b24eed6e7917ba0d864ae732b001354d4d2c53465539fe",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayCommunityAPI.swift": "def60dc1e22a2eecaf8f1426f56c7b0f10c1592c3c1f1100115ff1c2b485a32f",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayDevelopmentActivation.swift": "c0fcb90cce7629fb63aedee21e34de0494a486e7dedf259dc641a40cf67679b3",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayRuntimeActivationTests.swift": "1f1961a75fc18e35aabe5f67066484f044125ea754e571658b068acc84d5d24b"
+  },
+  "sharedNativeRuntime": "GatewayApplicationRuntime compiles in Debug and Release. The DEBUG alias preserves the existing GatewayDevelopmentRuntime entry.",
+  "entryPoints": {
+    "Development": "Existing bundled activation validates before native identity sources; original expiry and rollback checks remain unchanged.",
+    "Application": "Explicit GatewayApplicationConfiguration; no bundled configuration is enabled or selected by the ordinary app yet."
+  },
+  "APIAdapters": "Authentication, deletion and community accept the shared typed policy; existing Development overloads delegate without altering provider methods.",
+  "Swift": {
+    "reportedTests": 886,
+    "failed": 0,
+    "hardwareSkipped": 2,
+    "newTests": [
+      "sharedRuntimeUsesDistinctTrustedDevelopmentAndApplicationPolicies",
+      "sharedRuntimeDevelopmentExpiryRejectsAllProviderMethodsBeforeDispatch",
+      "sharedRuntimeRejectsMixedBuildModesBeforeNativeComposition",
+      "sharedRuntimeBothTrustedPoliciesForwardAllProviderMethodsWithoutChangingErrors",
+      "sharedRuntimePinsOriginForAuthenticationDeletionAndCommunity",
+      "sharedRuntimeDevelopmentStillDiscardsCommunityResponseAfterWindowCloses"
+    ],
+    "wallSeconds": 44.113,
+    "logSHA256": "70cdad7da5e67b4279192e1c912859d833740d190740864ab77ae8c8d1e3e58d"
+  },
+  "nativeBuildModeGuardBeforeIdentitySources": true,
+  "effectiveSignedEntitlementsStillRequireDistributionVerification": true,
+  "newTestCoverage": [
+    "Development requires DEBUG and Application requires non-DEBUG before native sources are constructed.",
+    "Distinct Development/Production configurations and app lifetime independent of trial deadlines.",
+    "All 13 provider operations denied after Development expiry without dispatch.",
+    "All 13 operations dispatch for both valid policies and preserve provider errors.",
+    "All three adapters reject a foreign origin before dispatch.",
+    "Community response arriving after Development expiry remains discarded."
+  ],
+  "nativeIOSBuilds": [
+    {
+      "configuration": "Release",
+      "exitCode": 0,
+      "seconds": 35.453,
+      "buildSucceeded": true,
+      "logSHA256": "347bb91ea9b39d63fa020af17b86ff10b6c371625cebe84b0002deb90ea8e092"
+    },
+    {
+      "configuration": "Debug",
+      "exitCode": 0,
+      "seconds": 11.312,
+      "buildSucceeded": true,
+      "logSHA256": "547ba97fa019388c048026dff609d69a89affbb208c1d9656e5de0d94f7c3e78"
+    }
+  ],
+  "structuralChecks": {
+    "strictFormatFiles": 5,
+    "originalDevelopmentActivationStructByteIdentical": true,
+    "nativeCompositionBodyIdenticalIgnoringFormattingAfterValidatedEntry": true,
+    "UIFilesUnchanged": true,
+    "buildModeGuardBeforeNativeSources": true
+  },
+  "sourcesUnchangedDuringVerification": true,
+  "ordinaryRootStillFirebase": true,
+  "authenticationScreenStillDebugOnly": true,
+  "serverStillDevelopmentOnly": true,
+  "unchangedUI106MethodsAndWorkflow": true,
+  "UIWasNotRerunForThisCompositionChange": true,
+  "realNetworkOrSDKAcceptance": false,
+  "ProductionOrPaidServicesActivated": false,
+  "secretsTransferredOrPhysicalPhoneChanged": false,
+  "signedDistributionOrTestFlightAccepted": false,
+  "fullRemoteAcceptance": false,
+  "currentCIForParentOnly": {
+    "number": 161,
+    "head": "d8b7e385901cde141138dfeedbaf35ae0dfde599",
+    "URL": "https://github.com/Alexxy360/Echoes/actions/runs/47659116084",
+    "notAcceptanceOfThisNewRuntime": true
+  }
+}

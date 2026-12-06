@@ -18,6 +18,16 @@ Po audycie usunięto domyślnego klienta i wewnętrzną fabrykę Firebase z `App
 
 Pierwsza kompilacja nowych testów wskazała dwa brakujące `try` w fixture; poprawiono je przed pełnym zaliczonym przebiegiem. Nie zmieniono istniejącego aktywatora prób, ich dat, backendu, workflow, 106 metod UI ani projektu właściciela. Nie ponawiano testów UI lub niezmienionego backendu. Następny etap: wspólny runtime/start aplikacji, z zachowaniem ograniczeń Development oraz osobną konfiguracją backendu wydania; dopiero po wymaganym odbiorze końcowy R-09.
 
+## Wspólny runtime — 6 grudnia
+
+[Wspólny runtime natywny](evidence/shared-native-runtime-local-verification.json) kompiluje się w Debug i Release. Osobne typowane wejścia zachowują ograniczoną próbę Development i przyjmują konfigurację przyszłej aplikacji. Pierwotna definicja aktywacji Development jest bajtowo zachowana; wspólne adaptery nadal odrzucają wywołania i spóźnione odpowiedzi po terminie. 886 raportowanych testów / dwa sprzętowe pominięcia / zero błędów; sześć nowych testów, obie kompilacje i format poprawne. Zwykły Root nadal korzysta z Firebase, ekran logowania pozostaje DEBUG, serwer Development; tryb kompilacji odrzuca mieszanie środowisk przed utworzeniem źródeł natywnych; przełączenie klienta i odbiór wydania pozostają otwarte. CI161 sprawdza poprzedni `d8b7e38`, więc nie jest odbiorem nowego runtime.
+
+`GatewayApplicationRuntime` obejmuje dotychczasową kompozycję sesji, profilu prywatnego, społeczności, zdjęć, zgłoszeń i usuwania. Debug zachowuje alias `GatewayDevelopmentRuntime` oraz dotychczasowy konstruktor czytający wyłącznie konfigurację Development z paczki. Konstruktor aplikacji przyjmuje już zweryfikowany `GatewayApplicationConfiguration`. Oba delegują do jednej kompozycji; po zweryfikowaniu wejścia ciało konstruowania usług jest zgodne z poprzednim po odjęciu formatowania. Nie wykonano zamiany środowiska przez tekst z żądania, link lub launch env.
+
+`GatewayRuntimeActivation` rozdziela czas życia obu trybów. Wydanie nie dziedziczy tygodniowego limitu próby; nadal obowiązują sesje, uprawnienia dostawców i kontrola konta. Trzy adaptery aktywacji przyjmują tę politykę, z zachowaniem dawnych przeciążeń Development. Sześć nowych testów sprawdza 13 operacji przed/po terminie, oba tryby, origin i spóźnioną odpowiedź społeczności. Nie jest to rzeczywista próba nowego kodu na usługach.
+
+Następny etap: zwykły ekran/root logowania, konfiguracja backendu wydania i właściwe podpisy, następnie wymagany rzeczywisty odbiór przed końcowym odłączeniem Firebase. Nie publikowano Production lub TestFlight. Wyniki CI161 dotyczą wyłącznie poprzedniej wersji; nowego etapu nie przypisujemy do jej zdalnego statusu.
+
 ## Stan w bazie audytu
 
 

@@ -495,11 +495,17 @@ public struct GatewayCommunityHTTPClient: GatewayCommunityAPI {
 
 public struct ActivatedGatewayCommunityAPI: GatewayCommunityAPI {
     private let api: any GatewayCommunityAPI
-    private let activation: GatewayDevelopmentActivation
+    private let activation: GatewayRuntimeActivation
     private let now: @Sendable () -> Date
     public var origin: String { api.origin }
     public init(
         api: any GatewayCommunityAPI, activation: GatewayDevelopmentActivation,
+        now: @escaping @Sendable () -> Date = { Date() }
+    ) throws {
+        try self.init(api: api, activation: .development(activation), now: now)
+    }
+    public init(
+        api: any GatewayCommunityAPI, activation: GatewayRuntimeActivation,
         now: @escaping @Sendable () -> Date = { Date() }
     ) throws {
         guard api.origin == activation.configuration.origin.absoluteString else {
