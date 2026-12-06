@@ -2236,3 +2236,12 @@ W chwili przygotowania CI162 wcześniejszego 2e6e80b nadal ma drugą grupę w to
 ## R-05-acl-active-config-ignore — 2026-12-06 — lokalny plan SDK poza Git
 
 Dodano dokładne wykluczenie `Echo/Resources/EchoesCloudKitACLProbe.json` w `.gitignore`, zgodnie z istniejącą zasadą dla krótkotrwałego planu prywatnego profilu. Ten plik będzie zawierał wyłącznie konkretny aktywny inwentarz/okno próby i ma pozostać lokalny. Nie utworzono go ani nie aktywowano SDK. `git check-ignore --no-index` potwierdził wykluczenie tej ścieżki oraz zachowanie syntetycznego fixture pakietu w Git. Brak zmiany runtime, testów aplikacji, usług lub danych; nie powtarzano niezmienionych kompilacji/testów.
+
+
+## R-10-ci162-terminal — 2026-12-06 — wynik obu grup przed pushem etapów
+
+CI162/run47663817399 dla2e6e80b zakończony: backend, pakiety i unsigned Release success; UI0/UI1 i zbiorczy ios failure. Pierwsza grupa trwała58min59s, druga64min25s; nie był to120-minutowy limit zadania. Adnotacje wskazują terminate w testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize, brak oczekiwanego zamknięcia po tle w GatewayAvatarReview oraz timeout oczekiwania w testBackgroundDropsMaterialAndRequiresExplicitReopen. Pełny log/liczniki nadal niedostępne bez sesji; nie zakładamy105/108 lub jednej wspólnej przyczyny. Nie anulowano/ponowiono workflow. Obserwator60567 zakończony i wynik odebrany.
+
+[Dowód](evidence/ci-162-terminal-result.json). Mapa odbioru i bieżący stan CI zaktualizowane; historyczne częściowe obserwacje pozostają oznaczone swoim czasem. Odczyt lokalnym cktool również odmówił: brak management tokenu; niczego nie eksportowano, nie generowano nowych poświadczeń i nie zmieniono chmury. Apple takeover nadal czeka na powrót właściciela.
+
+Po tym terminalnym stanie przygotowano jeden zwykły push pięciu spójnych lokalnych etapów: środowiska/backend, natywna diagnostyka ACL, serwerowy inwentarz/cleanup, raport wyników/równoległe grupy i wykluczenie aktywnego planu SDK. Ten wpis nie używa skip-ci, ponieważ push zawiera również nowe źródła i wymaga pełnej regresji dokładnego nowego SHA. Znane błędy wcześniejszego UI nie są uznane za naprawione przez kolektor lub etapy konfiguracji. Następna praca nad kodem: sprawdzić dwie wskazane ścieżki tła w zwykłym rozmiarze i ustalić, czy problem jest w cyklu sceny lub synchronizacji testu; zachować wszystkie asercje i brak retry.

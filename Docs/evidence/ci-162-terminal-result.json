@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "runID": 47663817399,
+  "runNumber": 162,
+  "headSHA": "2e6e80b9858aa17cb2e96ed5d76dcea91e70c528",
+  "workflowObservedAtUTC": "2026-12-06T17:07:07.080829+00:00",
+  "jobsObservedAtUTC": "2026-12-06T17:07:07.881046+00:00",
+  "publicURL": "https://github.com/Alexxy360/Echoes/actions/runs/47663817399",
+  "workflowConclusion": "failure",
+  "allRequiredJobsPassed": false,
+  "jobs": [
+    {
+      "id": 146127448031,
+      "name": "ios-unit",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-06T14:57:23Z",
+      "completed_at": "2026-12-06T15:03:17Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47663817399/job/146127448031",
+      "labels": [
+        "macos-26-intel"
+      ]
+    },
+    {
+      "id": 146127448183,
+      "name": "backend",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-06T14:57:21Z",
+      "completed_at": "2026-12-06T14:59:02Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47663817399/job/146127448183",
+      "labels": [
+        "ubuntu-latest"
+      ]
+    },
+    {
+      "id": 146127448192,
+      "name": "ios-release",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-06T14:57:22Z",
+      "completed_at": "2026-12-06T15:05:31Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47663817399/job/146127448192",
+      "labels": [
+        "macos-26-intel"
+      ]
+    },
+    {
+      "id": 146129346098,
+      "name": "iOS UI batch (1)",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-06T16:02:20Z",
+      "completed_at": "2026-12-06T17:06:45Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47663817399/job/146129346098",
+      "labels": [
+        "macos-26"
+      ]
+    },
+    {
+      "id": 146129346128,
+      "name": "iOS UI batch (0)",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-06T15:03:19Z",
+      "completed_at": "2026-12-06T16:02:18Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47663817399/job/146129346128",
+      "labels": [
+        "macos-26"
+      ]
+    },
+    {
+      "id": 146169345139,
+      "name": "ios",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-06T17:06:47Z",
+      "completed_at": "2026-12-06T17:06:50Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47663817399/job/146169345139",
+      "labels": [
+        "ubuntu-latest"
+      ]
+    }
+  ],
+  "ui0Annotations": [
+    {
+      "path": ".github",
+      "start_line": 13956,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "Process completed with exit code 1."
+    },
+    {
+      "path": ".github",
+      "start_line": 11263,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "EchoesUITests.GatewayAvatarEditorUITests testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize"
+    },
+    {
+      "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+      "start_line": 44,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "-[EchoesUITests.GatewayAvatarEditorUITests testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize] : Failed to terminate mpvEcho.Echo:67792: Failed to terminate mpvEcho.Echo:0"
+    },
+    {
+      "path": ".github",
+      "start_line": 6,
+      "annotation_level": "notice",
+      "title": "iOS UI environment",
+      "message": "{\"simulator\": \"iPhone 17 Pro\", \"runtime\": \"com.apple.CoreSimulator.SimRuntime.iOS-26-4\", \"shard\": null, \"batch\": 0}"
+    },
+    {
+      "path": ".github",
+      "start_line": 14,
+      "annotation_level": "notice",
+      "title": "iOS toolchain",
+      "message": "{\"xcode\": \"Xcode 26.6\\nBuild version 17F113\", \"macOS\": \"26.7.2\", \"architecture\": \"arm64\"}"
+    },
+    {
+      "path": ".github",
+      "start_line": 1,
+      "annotation_level": "notice",
+      "title": "",
+      "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+    }
+  ],
+  "ui1Annotations": [
+    {
+      "path": ".github",
+      "start_line": 16424,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "Process completed with exit code 1."
+    },
+    {
+      "path": ".github",
+      "start_line": 14661,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "EchoesUITests.GatewayReportReviewUITests testBackgroundDropsMaterialAndRequiresExplicitReopen"
+    },
+    {
+      "path": "EchoesUITests/GatewayReportReviewUITests.swift",
+      "start_line": 45,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "-[EchoesUITests.GatewayReportReviewUITests testBackgroundDropsMaterialAndRequiresExplicitReopen] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=32s; report.review.unknown=absent; report.review.outcome=absent; report.review.expired=absent; report.review.closed=absent; report.review.error=absent; report.review.busy=absent; report.review.confirmationContent=absent; report.review.confirm=absent; report.review.retire=absent; report.review.fixture.count={enabled:true,frame:(0.0, 809.6666666666666, 402.0, 64.33333333333337),value:Zamkni\u0119cia: 0,label:Decyzje: 0 \u2022 Wylogowania: 0}"
+    },
+    {
+      "path": ".github",
+      "start_line": 12661,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "EchoesUITests.GatewayAvatarReviewUITests testBackgroundDropsImageAndRestoresPendingIntentOnlyAfterExplicitReopen"
+    },
+    {
+      "path": "EchoesUITests/GatewayAvatarReviewUITests.swift",
+      "start_line": 284,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "-[EchoesUITests.GatewayAvatarReviewUITests testBackgroundDropsImageAndRestoresPendingIntentOnlyAfterExplicitReopen] : XCTAssertTrue failed"
+    },
+    {
+      "path": ".github",
+      "start_line": 6,
+      "annotation_level": "notice",
+      "title": "iOS UI environment",
+      "message": "{\"simulator\": \"iPhone 17 Pro\", \"runtime\": \"com.apple.CoreSimulator.SimRuntime.iOS-26-4\", \"shard\": null, \"batch\": 1}"
+    },
+    {
+      "path": ".github",
+      "start_line": 14,
+      "annotation_level": "notice",
+      "title": "iOS toolchain",
+      "message": "{\"xcode\": \"Xcode 26.6\\nBuild version 17F113\", \"macOS\": \"26.7.2\", \"architecture\": \"arm64\"}"
+    },
+    {
+      "path": ".github",
+      "start_line": 1,
+      "annotation_level": "notice",
+      "title": "",
+      "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+    }
+  ],
+  "fullUILogRead": false,
+  "unauthenticatedLogDownloadHTTPStatus": 403,
+  "actualUIExecutionCounts": null,
+  "plannedSourceUIMethods": 108,
+  "knownNamedFailedMethods": 3,
+  "rootCauseVerified": false,
+  "rerunRequested": false,
+  "cancelRequested": false,
+  "localSuccessDoesNotOverrideRemoteFailure": true,
+  "latestPreparedReporterAcceptedLocallyOnly": true
+}
