@@ -113,6 +113,15 @@ final class EchoesUITests: XCTestCase {
         XCTAssertTrue(draft.waitForExistence(timeout: 5))
         draft.tap()
         draft.typeText("Zachowaj szkic po błędzie")
+        // Establish the complete input before testing whether a failed send preserves it.
+        let completeDraft = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value == %@", "Zachowaj szkic po błędzie"), object: draft)
+        guard XCTWaiter.wait(for: [completeDraft], timeout: 5) == .completed else {
+            XCTFail(
+                "Draft entry did not finish before Send; actual value: \(String(describing: draft.value))")
+            attach(app, name: "chat-incomplete-input-before-send")
+            return
+        }
         app.buttons["chat.send"].tap()
         XCTAssertTrue(
             app.staticTexts["Usługa jest chwilowo niedostępna. Spróbuj ponownie później."].waitForExistence(

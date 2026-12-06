@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "runID": 47677426535,
+  "runNumber": 163,
+  "headSHA": "9f38101150fd4fab90a1c4b7606436c02255b20e",
+  "workflowObservedAtUTC": "2026-12-06T18:31:33.529520+00:00",
+  "jobsObservedAtUTC": "2026-12-06T18:31:34.170816+00:00",
+  "publicURL": "https://github.com/Alexxy360/Echoes/actions/runs/47677426535",
+  "workflowConclusion": "failure",
+  "allRequiredJobsPassed": false,
+  "jobs": [
+    {
+      "id": 146170371165,
+      "name": "backend",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-06T17:09:56Z",
+      "completed_at": "2026-12-06T17:11:43Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47677426535/job/146170371165",
+      "labels": [
+        "ubuntu-latest"
+      ]
+    },
+    {
+      "id": 146170371459,
+      "name": "ios-release",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-06T17:10:05Z",
+      "completed_at": "2026-12-06T17:22:36Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47677426535/job/146170371459",
+      "labels": [
+        "macos-26-intel"
+      ]
+    },
+    {
+      "id": 146170371536,
+      "name": "ios-unit",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-06T17:09:59Z",
+      "completed_at": "2026-12-06T17:15:16Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47677426535/job/146170371536",
+      "labels": [
+        "macos-26-intel"
+      ]
+    },
+    {
+      "id": 146174545978,
+      "name": "iOS UI batch (0)",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-06T17:22:38Z",
+      "completed_at": "2026-12-06T18:20:48Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47677426535/job/146174545978",
+      "labels": [
+        "macos-26"
+      ]
+    },
+    {
+      "id": 146174545979,
+      "name": "iOS UI batch (1)",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-06T17:22:37Z",
+      "completed_at": "2026-12-06T18:31:02Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47677426535/job/146174545979",
+      "labels": [
+        "macos-26"
+      ]
+    },
+    {
+      "id": 146196752208,
+      "name": "ios",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-06T18:31:04Z",
+      "completed_at": "2026-12-06T18:31:06Z",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47677426535/job/146196752208",
+      "labels": [
+        "ubuntu-latest"
+      ]
+    }
+  ],
+  "UIResults": [
+    {
+      "totalTestCount": 53,
+      "passedTests": 52,
+      "failedTests": 1,
+      "skippedTests": 0,
+      "expectedFailures": 0,
+      "available": true,
+      "result": "Failed",
+      "xcodebuildSucceeded": false,
+      "allReportedTestsPassed": false,
+      "omittedFailureEntries": 0,
+      "firstFailures": [
+        {
+          "test": "EchoesUITests/testSendErrorKeepsDraftAndShowsFeedbackInsideChat()",
+          "message": "XCTAssertEqual failed: (\"Optional(\"Zach\")\") is not equal to (\"Optional(\"Zachowaj szkic po b\u0142\u0119dzie\")\")"
+        }
+      ]
+    },
+    {
+      "totalTestCount": 55,
+      "passedTests": 54,
+      "failedTests": 1,
+      "skippedTests": 0,
+      "expectedFailures": 0,
+      "available": true,
+      "result": "Failed",
+      "xcodebuildSucceeded": false,
+      "allReportedTestsPassed": false,
+      "omittedFailureEntries": 0,
+      "firstFailures": [
+        {
+          "test": "GatewayAvatarReviewUITests/testLostClosureReplySurvivesProcessRestartAndRecoveryNeverResends()",
+          "message": "XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=122s; avatar.review.previewNotice={enabled:true,frame:(16.0, 151.0, 370.0, 52.0),value:,label:Podgl\u0105d testowy \u2022 dane syntetyczne}; avatar.review.busy=absent; avatar.review.closed=absent; avatar.review.expired=absent; avatar.review.error=absent; avatar.review.image=absent; avatar.review.item.0=absent; avatar.review.approve=absent; avatar.review.reject=absent; avatar.review"
+        }
+      ]
+    }
+  ],
+  "actualUITotal": 108,
+  "actualUIPassed": 106,
+  "actualUIFailed": 2,
+  "actualUISkipped": 0,
+  "resultSource": "Actual xcresult report emitted by CI driver and retrieved from public check annotations",
+  "omittedFailureEntries": 0,
+  "UIAnnotations": [
+    [
+      {
+        "path": ".github",
+        "start_line": 14114,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "Process completed with exit code 1."
+      },
+      {
+        "path": ".github",
+        "start_line": 14091,
+        "annotation_level": "failure",
+        "title": "iOS UI test failure",
+        "message": "EchoesUITests/testSendErrorKeepsDraftAndShowsFeedbackInsideChat(): XCTAssertEqual failed: (\"Optional(\"Zach\")\") is not equal to (\"Optional(\"Zachowaj szkic po b\u0142\u0119dzie\")\")"
+      },
+      {
+        "path": ".github",
+        "start_line": 14090,
+        "annotation_level": "notice",
+        "title": "iOS UI results",
+        "message": "{\"totalTestCount\": 53, \"passedTests\": 52, \"failedTests\": 1, \"skippedTests\": 0, \"expectedFailures\": 0, \"available\": true, \"result\": \"Failed\", \"xcodebuildSucceeded\": false, \"allReportedTestsPassed\": false, \"omittedFailureEntries\": 0, \"firstFailures\": [{\"test\": \"EchoesUITests/testSendErrorKeepsDraftAndShowsFeedbackInsideChat()\", \"message\": \"XCTAssertEqual failed: (\\\"Optional(\\\"Zach\\\")\\\") is not equal to (\\\"Optional(\\\"Zachowaj szkic po b\\u0142\\u0119dzie\\\")\\\")\"}]}"
+      },
+      {
+        "path": ".github",
+        "start_line": 8097,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "EchoesUITests.EchoesUITests testSendErrorKeepsDraftAndShowsFeedbackInsideChat"
+      },
+      {
+        "path": "EchoesUITests/EchoesUITests.swift",
+        "start_line": 120,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "-[EchoesUITests.EchoesUITests testSendErrorKeepsDraftAndShowsFeedbackInsideChat] : XCTAssertEqual failed: (\"Optional(\"Zach\")\") is not equal to (\"Optional(\"Zachowaj szkic po b\u0142\u0119dzie\")\")"
+      },
+      {
+        "path": ".github",
+        "start_line": 6,
+        "annotation_level": "notice",
+        "title": "iOS UI environment",
+        "message": "{\"simulator\": \"iPhone 17 Pro\", \"runtime\": \"com.apple.CoreSimulator.SimRuntime.iOS-26-4\", \"shard\": null, \"batch\": 0}"
+      },
+      {
+        "path": ".github",
+        "start_line": 14,
+        "annotation_level": "notice",
+        "title": "iOS toolchain",
+        "message": "{\"xcode\": \"Xcode 26.6\\nBuild version 17F113\", \"macOS\": \"26.7.2\", \"architecture\": \"arm64\"}"
+      },
+      {
+        "path": ".github",
+        "start_line": 1,
+        "annotation_level": "notice",
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+      }
+    ],
+    [
+      {
+        "path": ".github",
+        "start_line": 16501,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "Process completed with exit code 1."
+      },
+      {
+        "path": ".github",
+        "start_line": 16478,
+        "annotation_level": "failure",
+        "title": "iOS UI test failure",
+        "message": "GatewayAvatarReviewUITests/testLostClosureReplySurvivesProcessRestartAndRecoveryNeverResends(): XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=122s; avatar.review.previewNotice={enabled:true,frame:(16.0, 151.0, 370.0, 52.0),value:,label:Podgl\u0105d testowy \u2022 dane syntetyczne}; avatar.review.busy=absent; avatar.review.closed=absent; avatar.review.expired=absent; avatar.review.error=absent; avatar.review.image=absent; avatar.review.item.0=absent; avatar.review.approve=absent; avatar.review.reject=absent; avatar.review.outcome={enabled:true,frame:(16.0, 364.0, 370.0, 72.33333333333331),value:,label:Ta pr\u00f3ba zosta\u0142a zamkni\u0119ta. Nie cofa to wcze\u015bniej zapisanych zmian.}; avatar.review.fixture.count={enabled:true,frame:(0.0, 809.6666666666666, 402.0, 64.33333333333337),value:Zamkni\u0119cia: 1,label:Decyzje: 1 \u2022 Wylogowania: 0}"
+      },
+      {
+        "path": ".github",
+        "start_line": 16477,
+        "annotation_level": "notice",
+        "title": "iOS UI results",
+        "message": "{\"totalTestCount\": 55, \"passedTests\": 54, \"failedTests\": 1, \"skippedTests\": 0, \"expectedFailures\": 0, \"available\": true, \"result\": \"Failed\", \"xcodebuildSucceeded\": false, \"allReportedTestsPassed\": false, \"omittedFailureEntries\": 0, \"firstFailures\": [{\"test\": \"GatewayAvatarReviewUITests/testLostClosureReplySurvivesProcessRestartAndRecoveryNeverResends()\", \"message\": \"XCTAssertEqual failed: (\\\"XCTWaiterResult(rawValue: 2)\\\") is not equal to (\\\"XCTWaiterResult(rawValue: 1)\\\") - elapsedSinceLaunch=122s; avatar.review.previewNotice={enabled:true,frame:(16.0, 151.0, 370.0, 52.0),value:,label:Podgl\\u0105d testowy \\u2022 dane syntetyczne}; avatar.review.busy=absent; avatar.review.closed=absent; avatar.review.expired=absent; avatar.review.error=absent; avatar.review.image=absent; avatar.review.item.0=absent; avatar.review.approve=absent; avatar.review.reject=absent; avatar.review\"}]}"
+      },
+      {
+        "path": ".github",
+        "start_line": 13934,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "EchoesUITests.GatewayAvatarReviewUITests testLostClosureReplySurvivesProcessRestartAndRecoveryNeverResends"
+      },
+      {
+        "path": "EchoesUITests/GatewayAvatarReviewUITests.swift",
+        "start_line": 79,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "-[EchoesUITests.GatewayAvatarReviewUITests testLostClosureReplySurvivesProcessRestartAndRecoveryNeverResends] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=122s; avatar.review.previewNotice={enabled:true,frame:(16.0, 151.0, 370.0, 52.0),value:,label:Podgl\u0105d testowy \u2022 dane syntetyczne}; avatar.review.busy=absent; avatar.review.closed=absent; avatar.review.expired=absent; avatar.review.error=absent; avatar.review.image=absent; avatar.review.item.0=absent; avatar.review.approve=absent; avatar.review.reject=absent; avatar.review.outcome={enabled:true,frame:(16.0, 364.0, 370.0, 72.33333333333331),value:,label:Ta pr\u00f3ba zosta\u0142a zamkni\u0119ta. Nie cofa to wcze\u015bniej zapisanych zmian.}; avatar.review.fixture.count={enabled:true,frame:(0.0, 809.6666666666666, 402.0, 64.33333333333337),value:Zamkni\u0119cia: 1,label:Decyzje: 1 \u2022 Wylogowania: 0}"
+      },
+      {
+        "path": ".github",
+        "start_line": 6,
+        "annotation_level": "notice",
+        "title": "iOS UI environment",
+        "message": "{\"simulator\": \"iPhone 17 Pro\", \"runtime\": \"com.apple.CoreSimulator.SimRuntime.iOS-26-4\", \"shard\": null, \"batch\": 1}"
+      },
+      {
+        "path": ".github",
+        "start_line": 14,
+        "annotation_level": "notice",
+        "title": "iOS toolchain",
+        "message": "{\"xcode\": \"Xcode 26.6\\nBuild version 17F113\", \"macOS\": \"26.7.2\", \"architecture\": \"arm64\"}"
+      },
+      {
+        "path": ".github",
+        "start_line": 1,
+        "annotation_level": "notice",
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+      }
+    ]
+  ],
+  "fullUITestActivitiesRead": false,
+  "rootCausesVerified": false,
+  "workflowRerunRequested": false,
+  "workflowCancelRequested": false
+}

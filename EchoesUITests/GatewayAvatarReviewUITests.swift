@@ -71,12 +71,18 @@ import XCTest
         XCTFail("Element is not reachable: " + id)
         return target
     }
-    private func wait(_ value: XCUIElement, _ predicate: String, timeout: TimeInterval = 12) {
+    private func wait(
+        _ value: XCUIElement, _ predicate: String, timeout: TimeInterval = 12,
+        file: StaticString = #filePath, line: UInt = #line
+    ) {
         let expected = XCTNSPredicateExpectation(predicate: NSPredicate(format: predicate), object: value)
         let result = XCTWaiter.wait(for: [expected], timeout: timeout)
         let context =
-            result == .completed ? "" : currentApplication.map(failureState) ?? "No current application"
-        XCTAssertEqual(result, .completed, context)
+            result == .completed
+            ? ""
+            : "Predicate: \(predicate); "
+                + (currentApplication.map(failureState) ?? "No current application")
+        XCTAssertEqual(result, .completed, context, file: file, line: line)
     }
     private func failureState(_ app: XCUIApplication) -> String {
         UIFailureContext.describe(

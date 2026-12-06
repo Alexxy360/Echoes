@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "stage": "R-10-ci163-input-precondition",
+  "base": "9f38101150fd4fab90a1c4b7606436c02255b20e",
+  "verifiedAtUTC": "2026-12-06T18:41:08.002665+00:00",
+  "sourceHashes": {
+    "EchoesUITests/EchoesUITests.swift": "3ce44f49ad8de9810000da705591b0c3ffbe2f8e8d08765e6878482f561f5823",
+    "EchoesUITests/GatewayAvatarReviewUITests.swift": "ed23fa7b239a96ffb17a9d45718738d4baaeea14f755e51a826a0dd23a3a6d26"
+  },
+  "applicationAndPackageSourcesUnchanged": true,
+  "unchangedOriginalDraftAttempt": {
+    "observedAtUTC": "2026-12-06T18:29:06.334756+00:00",
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 37.782,
+    "sourcesUnchanged": true,
+    "largestTextTestSelected": false,
+    "accountASimulatorUntouched": true,
+    "logSHA256": "cd4654e4822d051865936dc499f8a9f65dd5373933adea3db9fe62a5e5fcfbc4"
+  },
+  "draftPair": {
+    "observedAtUTC": "2026-12-06T18:31:17.679870+00:00",
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 36.747,
+    "sourceFreezeSHA256": "370f10269f883782e8c81be68a8725198a95c10fac31c6883f1332ff574c2420",
+    "sourcesUnchanged": true,
+    "largestTextTestSelected": false,
+    "accountASimulatorUntouched": true,
+    "logSHA256": "15293fa4b69b638950e04bc814fee60d63518c6809a7364f04fede9241134447",
+    "totalTests": 2,
+    "passedTests": 2,
+    "failedTests": 0,
+    "skippedTests": 0
+  },
+  "retirementDiagnostic": {
+    "observedAtUTC": "2026-12-06T18:38:16.786201+00:00",
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 59.222,
+    "sourceFreezeSHA256": "2619478a631d984c926593c2eae6ac88bc79353c7c7aaaf4f42b1e268ff07648",
+    "sourcesUnchanged": true,
+    "testMethodBodyUnchanged": true,
+    "waitDurationUnchanged": 12,
+    "largestTextTestSelected": false,
+    "accountASimulatorUntouched": true,
+    "logSHA256": "0b098e2da8420f77a20cc8b771906e08b3a72ab67ab7bc780a5a3ba37fd5d420",
+    "totalTests": 1,
+    "passedTests": 1,
+    "failedTests": 0,
+    "skippedTests": 0
+  },
+  "sourceScopes": "Draft pair uses its frozen EchoesUITests.swift and unchanged app sources. The later retirement run adds only failure diagnostics in GatewayAvatarReviewUITests.swift; draft file/app sources remain identical. Two distinct accepted invocations, not one full run of3.",
+  "originalDraftFailureReproducedLocally": false,
+  "retirementRootCauseReproducedLocally": false,
+  "newInputPrecondition": "One typing action, then up to5s for the complete original value before Send; incomplete setup fails without Send or retyping. Original post-error checks remain.",
+  "retirementChange": "Diagnostic predicate and caller file/line only; same12s waiter and identical method body.",
+  "UIInventory": {
+    "methods": 108,
+    "classes": 15,
+    "batchMethods": [
+      53,
+      55
+    ],
+    "defaultSeconds": 180,
+    "maximumSeconds": 240,
+    "retryAdded": false,
+    "skipAdded": false
+  },
+  "strictFormatPassed": true,
+  "backendOrSwiftOrReleaseRepeated": false,
+  "ownedSimulatorShutdown": true,
+  "accountASimulatorUntouched": true,
+  "physicalPhoneUsed": false,
+  "cloudOrSecretsChanged": false,
+  "protectedProjectPreserved": true,
+  "newFullRemoteCIPassed": false,
+  "fullMigrationAccepted": false
+}
