@@ -16,11 +16,11 @@ export async function exportAvatarExpiryNativeFixture() {
   try {
     const initial = await capture("pending", "upload"), transfers = f.transfers.length;
     assert.equal(initial.status, "pending-review"); assert.equal(transfers, 4);
-    f.advance(7 * 86400000); await f.relogin(); f.env.GATEWAY_EXPIRES_AT = new Date(f.clock() + 6 * 86400000).toISOString();
+    f.advance(7 * 86400000); await f.relogin(); f.env.GATEWAY_EXPIRES_AT = new Date(f.clock() + 6 * 86400000).toISOString(); f.restartRuntime();
     assert.equal((await capture("expired", "status")).status, "expired");
     assert.equal((await capture("recovered", "recover", { requestID: initial.requestID })).status, "expired");
     await f.registry.backfillRetention(); f.advance(86400000); await f.relogin();
-    f.env.GATEWAY_EXPIRES_AT = new Date(f.clock() + 6 * 86400000).toISOString();
+    f.env.GATEWAY_EXPIRES_AT = new Date(f.clock() + 6 * 86400000).toISOString(); f.restartRuntime();
     const processor = new CloudKitPublicRetentionProcessor({ registry: f.registry, client: f.client, checkpoint: f.checkpoint, clock: f.clock, isEnabled: () => true });
     assert.equal((await processor.step()).processed, 1); await tick();
     assert.equal((await capture("expiredAfterFence", "status")).status, "expired");

@@ -190,7 +190,7 @@ test("a terminal HTTP expiry is durable and a rolled-back clock cannot revive th
   const f = await avatarUploadHTTPFixture({ runtime: true });
   try {
     const first = await (await f.call("upload")).json(); f.advance(lifetime); await f.relogin();
-    f.env.GATEWAY_EXPIRES_AT = new Date(f.clock() + 6 * day).toISOString();
+    f.env.GATEWAY_EXPIRES_AT = new Date(f.clock() + 6 * day).toISOString(); f.restartRuntime();
     const response = await f.call("status"), expired = await response.json();
     assert.equal(response.status, 200); assert.equal(expired.status, "expired");
     assert.equal(f.db.prepare("SELECT expired_at FROM avatar_profiles_v1").get().expired_at, f.clock());

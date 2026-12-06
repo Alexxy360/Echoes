@@ -73,7 +73,7 @@ export class ReportProofAuthority extends DurableObject {
         get() { return { fetch: req => handleAuthorityRequest(req, { runtime, env, objectID, clock }) }; } };
       const call = async (action, body, token = p.token) => {
         const req = new Request("https://synthetic-reports.invalid/v1/moderation/reports/" + action, { method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: "Bearer " + token, "CF-Connecting-IP": "192.0.2.17" }, body: JSON.stringify(body) });
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + token, "CF-Connecting-IP": "192.0.2.17", "X-Echoes-Environment": "development" }, body: JSON.stringify(body) });
         Object.defineProperty(req, "cf", { value: { colo: "WAW" } });
         const response = await forwardGatewayRequest(req, env, { clock }); return { status: response.status, body: await response.json(), headers: response.headers };
       };

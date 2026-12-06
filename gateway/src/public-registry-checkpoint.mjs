@@ -5,8 +5,8 @@ export const checkpointRecordType = "EchoesRegistryCheckpointV1";
 /** Trusted operator isolation only; never selected by HTTP input or runtime recovery. */
 export function validCheckpointRecordName(value) {
   return value === checkpointRecordName || typeof value === "string" &&
-    value.startsWith("community-registry-checkpoint-trial-v1-") &&
-    publicUUID.test(value.slice("community-registry-checkpoint-trial-v1-".length));
+    ["community-registry-checkpoint-trial-v1-", "community-registry-checkpoint-production-v1-"].some(prefix =>
+      value.startsWith(prefix) && publicUUID.test(value.slice(prefix.length)));
 }
 export function validCheckpoint(value) {
   return plain(value) && Object.keys(value).sort().join("|") === "anchorID|parentAnchorID|registeredCount|registryID|schemaVersion" &&

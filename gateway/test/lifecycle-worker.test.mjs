@@ -18,7 +18,7 @@ for (const isolated of [false, true]) test("actual lifecycle wrapper " + (isolat
       assert.deepEqual(previousState, { tables: ["prior_trial_sentinel"], sentinel: "previous-closed-trial" });
     }
     const health = await fetch(worker.origin + "/health"); assert.equal(health.status, isolated ? 200 : 503);
-    const challenge = await fetch(worker.origin + "/v1/auth/challenge", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ purpose: "login" }) });
+    const challenge = await fetch(worker.origin + "/v1/auth/challenge", { method: "POST", headers: { "Content-Type": "application/json", "X-Echoes-Environment": "development" }, body: JSON.stringify({ purpose: "login" }) });
     const body = await challenge.json();
     assert.equal(challenge.status, 503);
     // The production handler verifies its actual CloudKit checkpoint before issuing a challenge.

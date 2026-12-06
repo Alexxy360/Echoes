@@ -1,3 +1,4 @@
+import { bindGatewayDeployment } from "../../src/gateway-deployment-storage.mjs";
 import { DurableObject } from "cloudflare:workers";
 import { randomBytes, randomUUID, createHash, createPublicKey, verify } from "node:crypto";
 import { Buffer } from "node:buffer";
@@ -44,6 +45,7 @@ export class RetentionProofAuthority extends DurableObject {
       const initialRegistry = new PublicRecordRegistry(storage, { clock });
       new CommunityState(storage, { clock }); new AvatarPolicyState(storage, { registry: initialRegistry, clock });
       const limits = new GatewayLimits(storage, { clock }); new GatewayMaintenance(storage, { clock, limits, deletions });
+      if (path === "/maintenance-start") bindGatewayDeployment(storage, p.env);
       const allowed = new Set(storage.sql.exec("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").toArray().map(r => r.name));
       let rowCount = 0;
       storage.transactionSync(() => {

@@ -34,7 +34,7 @@ export async function avatarOwnerPreviewFixture({ runtime = false, ...settings }
   const request = (changes = {}, options = {}) => {
     const raw = options.rawBody ?? JSON.stringify(body(changes));
     return new Request("https://echoes-authority.internal" + avatarOwnerPreviewPath, { method: options.method ?? "POST",
-      headers: { "Content-Type": "application/json", Authorization: "Bearer " + (options.token ?? f.signedIn.sessionToken), ...options.headers }, body: raw,
+      headers: { "X-Echoes-Environment": "development", "Content-Type": "application/json", Authorization: "Bearer " + (options.token ?? f.signedIn.sessionToken), ...options.headers }, body: raw,
       ...(raw instanceof ReadableStream ? { duplex: "half" } : {}), ...(options.signal ? { signal: options.signal } : {}) });
   };
   return { ...f, current, preview, dependencies: deps, authority, forwarded, body, request,

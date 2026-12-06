@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { CloudKitDevelopmentSigner } from "./cloudkit-request.mjs";
+import { CloudKitPublicSigner } from "./cloudkit-request.mjs";
 import { PublicRecordError, plain, publicRecordName, publicRecordTypes, publicUUID } from "./public-record-schema.mjs";
 import { avatarReceipt } from "./avatar-receipt-vault.mjs";
 import { normalizeHTTPSAssetAuthority } from "./cloudkit-asset-url.mjs";
@@ -21,7 +21,7 @@ export class CloudKitAvatarAssets {
   #signer; #fetch; #registry; #checkpoint; #enabled; #clock; #timeout; #hosts; #vault; #handles = new WeakMap();
   constructor({ container, environment, keyID, privateKeyPEM, registry, checkpoint, receiptVault,
     verifiedUploadHosts = [], fetchImplementation = fetch, isEnabled, clock = Date.now, timeoutMilliseconds = 8000 } = {}) {
-    if (container !== "iCloud.mpvEcho.Echo" || environment !== "development" ||
+    if (container !== "iCloud.mpvEcho.Echo" || !["development", "production"].includes(environment) ||
         typeof registry?.claimAvatarTransfer !== "function" || typeof registry.assertAvatarTransferCurrent !== "function" ||
         typeof registry.acknowledgeAvatarTransfer !== "function" || typeof registry.avatarReceipt !== "function" ||
         typeof receiptVault?.seal !== "function" || typeof receiptVault.open !== "function" || typeof checkpoint?.verify !== "function" ||
@@ -31,7 +31,7 @@ export class CloudKitAvatarAssets {
         new Set(verifiedUploadHosts).size !== verifiedUploadHosts.length || verifiedUploadHosts.some(host =>
           typeof host !== "string" || host.length > 253 || !/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(host) ||
           !appleDomains.some(domain => host.endsWith("." + domain)))) throw new PublicRecordError("PUBLIC_INPUT");
-    try { this.#signer = new CloudKitDevelopmentSigner({ container, environment, keyID, privateKeyPEM }); }
+    try { this.#signer = new CloudKitPublicSigner({ container, environment, keyID, privateKeyPEM }); }
     catch { throw new PublicRecordError(); }
     this.#registry = registry; this.#checkpoint = checkpoint; this.#fetch = fetchImplementation;
     this.#enabled = isEnabled; this.#clock = clock; this.#timeout = timeoutMilliseconds;

@@ -278,6 +278,7 @@ public struct GatewayAvatarMutationHTTPClient: GatewayAvatarMutationAPI {
         var request = URLRequest(
             url: configuration.origin.appendingPathComponent("/v1/community/avatar/" + operation.action),
             cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 30)
+        configuration.bindEnvironment(to: &request)
         request.httpMethod = "POST"
         request.httpBody = wire.body
         request.setValue(

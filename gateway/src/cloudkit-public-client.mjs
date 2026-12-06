@@ -1,4 +1,4 @@
-import { CloudKitDevelopmentSigner } from "./cloudkit-request.mjs";
+import { CloudKitPublicSigner } from "./cloudkit-request.mjs";
 import { PublicRecordError, plain, publicRecordName, publicRecordTypes, validTag } from "./public-record-schema.mjs";
 import { checkpointRecordName, checkpointRecordType, checkpointFields, validCheckpointRecordName } from "./public-registry-checkpoint.mjs";
 import { approximateLocation, communityCoordinate, communityPolicy } from "./community-domain.mjs";
@@ -12,10 +12,10 @@ export class CloudKitPublicClient {
   #signer; #fetch; #enabled; #clock; #timeout; #checkpointName; #pending = new Set(); #unsafeDrain = false;
   constructor({ container, environment, keyID, privateKeyPEM, fetchImplementation = fetch,
     isEnabled, clock = Date.now, timeoutMilliseconds = 8000, checkpointName = checkpointRecordName } = {}) {
-    if (container !== "iCloud.mpvEcho.Echo" || environment !== "development" || typeof fetchImplementation !== "function" ||
+    if (container !== "iCloud.mpvEcho.Echo" || !["development", "production"].includes(environment) || typeof fetchImplementation !== "function" ||
         typeof isEnabled !== "function" || typeof clock !== "function" || !Number.isInteger(timeoutMilliseconds) ||
         timeoutMilliseconds < 1 || timeoutMilliseconds > 8000 || !validCheckpointRecordName(checkpointName)) throw new PublicRecordError();
-    try { this.#signer = new CloudKitDevelopmentSigner({ container, environment, keyID, privateKeyPEM }); }
+    try { this.#signer = new CloudKitPublicSigner({ container, environment, keyID, privateKeyPEM }); }
     catch { throw new PublicRecordError(); }
     this.#fetch = fetchImplementation; this.#enabled = isEnabled; this.#clock = clock; this.#timeout = timeoutMilliseconds;
     this.#checkpointName = checkpointName;

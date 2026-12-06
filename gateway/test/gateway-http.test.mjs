@@ -11,12 +11,12 @@ import { fixture, hash, start, syntheticCode } from "./support/authentication-fi
 import { PublicCloudKitModel, syntheticPublicKeyConfiguration, publicClient, profileInput } from "./support/public-record-fixture.mjs";
 import { sqliteSnapshot, restoreSQLite } from "./support/sqlite-snapshot.mjs";
 
-function setup({ deletionEnabled = true, ...options } = {}) {
+function setup({ deletionEnabled = true, trialID, ...options } = {}) {
   const refresh = randomBytes(32).toString("base64url"), renewal = randomBytes(32).toString("base64url");
   const f = fixture({ ...options, renewalProofs: new RenewalProofs({ activeKeyID: "v1", keys: { v1: renewal } }),
     credentialVault: new RefreshCredentialVault({ activeKeyID: "v1", keys: { v1: refresh } }) });
   const key = generateKeyPairSync("ec", { namedCurve: "prime256v1" }).privateKey.export({ type: "pkcs8", format: "pem" });
-  const env = { GATEWAY_ENABLED: "1", GATEWAY_ENVIRONMENT: "development", ACCOUNT_DELETION_ENABLED: deletionEnabled ? "1" : "0",
+  const env = { ...(trialID ? { GATEWAY_TRIAL_ID: trialID } : {}), GATEWAY_ENABLED: "1", GATEWAY_ENVIRONMENT: "development", ACCOUNT_DELETION_ENABLED: deletionEnabled ? "1" : "0",
     GATEWAY_EXPIRES_AT: new Date(start + 6 * 86400000).toISOString(), CLOUDKIT_CONTAINER: "iCloud.mpvEcho.Echo", CLOUDKIT_ENVIRONMENT: "development",
     APPLE_SIGNIN_KEY_ID: "TESTKEY123", APPLE_SIGNIN_PRIVATE_KEY: key, REFRESH_ACTIVE_KEY_ID: "v1", RENEWAL_ACTIVE_KEY_ID: "v1",
     REFRESH_KEYS_JSON: JSON.stringify({ v1: refresh }), RENEWAL_KEYS_JSON: JSON.stringify({ v1: renewal }),
@@ -46,7 +46,7 @@ function setup({ deletionEnabled = true, ...options } = {}) {
   const dependencies = { clock: f.clock, fetchImplementation, ...(deletionEnabled ? { erasePublicDataBatch } : {}) };
   const runtime = createGatewayRuntime(f.storage, env, dependencies);
   function request(path, body = {}, token, extra = {}) {
-    const headers = new Headers({ "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}), ...extra.headers });
+    const headers = new Headers({ "X-Echoes-Environment": "development", "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}), ...extra.headers });
     return new Request("https://echoes-authority.internal" + path, { method: extra.method ?? "POST", headers,
       ...((extra.method ?? "POST") !== "GET" ? { body: extra.rawBody ?? JSON.stringify(body) } : {}) });
   }
@@ -416,7 +416,7 @@ test("public edge strips spoofed budget/forwarding headers, hashes platform IP a
       } };
     } };
     const edge = () => { const request = new Request("https://gateway.invalid/v1/auth/challenge", { method: "POST",
-      headers: { "Content-Type": "application/json", "CF-Connecting-IP": "192.0.2.17", "X-Echoes-Request-Budget": "a".repeat(64),
+      headers: { "Content-Type": "application/json", "CF-Connecting-IP": "192.0.2.17", "X-Echoes-Environment": "development", "X-Echoes-Request-Budget": "a".repeat(64),
         "X-Forwarded-For": "198.51.100.1", Cookie: "PRIVATE-COOKIE" }, body: '{"purpose":"login"}' });
       Object.defineProperty(request, "cf", { value: { colo: "WAW" } }); return request; };
     const response = await forwardGatewayRequest(edge(), f.env, { clock: f.clock }); assert.equal(response.status, 200);
@@ -523,9 +523,8 @@ test("maintenance scheduling failure prevents capability rotation and keeps the 
 
 test("trusted trial UUID routes to its own authority and client selectors cannot choose another instance", async () => {
   for (const trialID of [randomUUID(), randomUUID()]) {
-    const f = setup(), names = []; let seen;
+    const f = setup({ trialID }), names = []; let seen;
     try {
-      f.env.GATEWAY_TRIAL_ID = trialID;
       const runtime = createGatewayRuntime(f.storage, f.env, f.dependencies);
       const expected = gatewayAuthorityName(f.env);
       f.env.COMMUNITY_AUTHORITY = { idFromName(name) { names.push(name); return "id:" + name; }, get(id) {

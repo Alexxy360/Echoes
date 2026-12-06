@@ -22,6 +22,10 @@ public struct GatewayConfiguration: Equatable, Sendable {
         self.environment = environment
     }
 
+    func bindEnvironment(to request: inout URLRequest) {
+        request.setValue(environment.rawValue.lowercased(), forHTTPHeaderField: "X-Echoes-Environment")
+    }
+
     func accepts(_ cloudKit: CloudKitConfiguration) -> Bool {
         cloudKit.containerIdentifier == "iCloud.mpvEcho.Echo" && cloudKit.environment == environment
     }
@@ -192,6 +196,7 @@ public struct GatewayHTTPClient: GatewayAuthenticationAPI {
     {
         guard token == nil || token!.value.utf8.count <= 512 else { throw GatewayFailure.invalidInput }
         var request = URLRequest(url: configuration.origin.appendingPathComponent(path))
+        configuration.bindEnvironment(to: &request)
         request.httpMethod = "POST"
         request.setValue("application/json; charset=utf-8", forHTTPHeaderField: "Content-Type")
         request.setValue("application/json", forHTTPHeaderField: "Accept")

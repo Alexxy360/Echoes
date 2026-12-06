@@ -21,7 +21,7 @@ export async function avatarHTTPFixture({ runtime = false, ...settings } = {}) {
     runtimeDownloads++;
     const bytes = f.uploadedBytes.get(new URL(request.url).pathname.slice("/private/".length));
     if (!bytes) throw new Error("Synthetic asset missing");
-    return new Response(bytes.slice(), { headers: { "Content-Type": "image/jpeg", "Content-Length": String(bytes.length) } });
+    return new Response(bytes.slice(), { headers: { "X-Echoes-Environment": "development", "Content-Type": "image/jpeg", "Content-Length": String(bytes.length) } });
   };
   f.storage.getAlarm = async () => null; f.storage.setAlarm = async () => {}; f.storage.deleteAlarm = async () => {};
   const dependencies = {
@@ -44,7 +44,7 @@ export async function avatarHTTPFixture({ runtime = false, ...settings } = {}) {
     get(object) { if (object !== id) throw new Error("Wrong object"); return { fetch: request => handleAuthorityRequest(request, { runtime: authority, env, objectID: id, clock: f.clock }) }; } };
   const body = (changes = {}) => ({ ownerID: f.signedIn.accountID, versionID: f.photo.versionID, variant: "thumbnail", coordinate: f.coordinate, ...changes });
   const request = (changes = {}, options = {}) => {
-    const headers = { "Content-Type": "application/json", Authorization: "Bearer " + (options.token ?? f.viewer.sessionToken), ...options.headers };
+    const headers = { "X-Echoes-Environment": "development", "Content-Type": "application/json", Authorization: "Bearer " + (options.token ?? f.viewer.sessionToken), ...options.headers };
     return new Request("https://echoes-authority.internal" + avatarReadPath, { method: "POST", headers,
       body: options.rawBody ?? JSON.stringify(body(changes)), ...(options.signal ? { signal: options.signal } : {}),
       ...(options.rawBody instanceof ReadableStream ? { duplex: "half" } : {}) });

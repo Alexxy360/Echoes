@@ -296,9 +296,11 @@ public final class NativeGatewayAvatarReportReviewTransport: GatewayAvatarReport
             request.httpBodyStream == nil,
             names == [
                 "authorization", "content-type", "content-length", "accept", "accept-encoding",
-                "cache-control",
+                "cache-control", "x-echoes-environment",
             ],
             auth.hasPrefix("Bearer "), reportReviewToken(String(auth.dropFirst(7))),
+            request.value(forHTTPHeaderField: "X-Echoes-Environment")
+                == configuration.environment.rawValue.lowercased(),
             request.value(forHTTPHeaderField: "Content-Type") == "application/json; charset=utf-8",
             request.value(forHTTPHeaderField: "Accept") == operation.acceptType,
             request.value(forHTTPHeaderField: "Accept-Encoding") == "identity",

@@ -58,7 +58,7 @@ test("rejects wrong algorithms and redacts invalid secret material", () => {
   const otherEC = generateKeyPairSync("ec", { namedCurve: "secp384r1" }).privateKey.export({ type: "pkcs8", format: "pem" });
   for (const privateKeyPEM of [rsa, otherEC, "-----BEGIN PRIVATE KEY-----\nSYNTHETIC-INVALID-SECRET", "", undefined]) {
     assert.throws(() => new CloudKitDevelopmentSigner({ ...configuration, privateKeyPEM }), (error) => {
-      assert.equal(error.message, "CloudKit Development gateway is not configured.");
+      assert.equal(error.message, "CloudKit public gateway is not configured.");
       assert.equal(error.cause, undefined);
       assert.equal(error.message.includes("SYNTHETIC-INVALID-SECRET"), false);
       return true;

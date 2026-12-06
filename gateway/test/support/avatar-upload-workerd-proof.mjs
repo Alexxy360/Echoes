@@ -91,7 +91,7 @@ export async function avatarUploadWorkerdProof(request, storage) {
   } };
   const invoke = async (action, value = {}) => {
     const req = new Request("https://synthetic-upload.invalid/v1/community/avatar/" + action, { method: "POST", signal: request.signal,
-      headers: { "Content-Type": action === "upload" ? "image/jpeg" : "application/json", Authorization: "Bearer " + p.token, "CF-Connecting-IP": "192.0.2.17",
+      headers: { "Content-Type": action === "upload" ? "image/jpeg" : "application/json", Authorization: "Bearer " + p.token, "CF-Connecting-IP": "192.0.2.17", "X-Echoes-Environment": "development",
         ...(action === "upload" ? { [avatarIntentHeader]: JSON.stringify(value) } : {}) },
       body: action === "upload" ? Buffer.from(p.source, "base64") : JSON.stringify(value) });
     Object.defineProperty(req, "cf", { value: { colo: "WAW" } });
@@ -105,7 +105,7 @@ export async function avatarUploadWorkerdProof(request, storage) {
   if (p.review === true) {
     const operatorCall = async (action, value, expectedStatus = 200) => {
       const req = new Request("https://synthetic-upload.invalid/v1/moderation/avatar/" + action, { method: "POST", signal: request.signal,
-        headers: { "Content-Type": "application/json", Authorization: "Bearer " + p.token, "CF-Connecting-IP": "192.0.2.17" }, body: JSON.stringify(value) });
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + p.token, "CF-Connecting-IP": "192.0.2.17", "X-Echoes-Environment": "development" }, body: JSON.stringify(value) });
       Object.defineProperty(req, "cf", { value: { colo: "WAW" } });
       const response = await forwardGatewayRequest(req, env, { clock });
       if (response.status !== expectedStatus) throw new Error("Synthetic review status: " + (await response.json()).error);
@@ -150,7 +150,7 @@ export async function avatarUploadWorkerdProof(request, storage) {
       env.AVATAR_REVIEW_ENABLED = "0"; env.AVATAR_REVIEWER_IDS_JSON = "[]"; env.AVATAR_UPLOAD_ENABLED = "0";
       const selection = { requestID: observed.requestID, versionID: observed.versionID, generation: observed.generation, reviewRevision: observed.reviewRevision };
       const req = new Request("https://synthetic-upload.invalid/v1/community/avatar/preview", { method: "POST", signal: request.signal,
-        headers: { "Content-Type": "application/json", Authorization: "Bearer " + p.token, "CF-Connecting-IP": "192.0.2.17" }, body: JSON.stringify(selection) });
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + p.token, "CF-Connecting-IP": "192.0.2.17", "X-Echoes-Environment": "development" }, body: JSON.stringify(selection) });
       Object.defineProperty(req, "cf", { value: { colo: "WAW" } });
       const response = await forwardGatewayRequest(req, env, { clock });
       if (response.status !== 200) throw new Error("Synthetic owner preview: " + (await response.json()).error);

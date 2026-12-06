@@ -82,13 +82,13 @@ test("an upload permit cannot be serialized into another client, forged, or used
   } finally { f.close(); }
 });
 
-test("unverified hosts, non-Development and bad configuration fail before a transfer", async () => {
+test("unverified hosts, unknown environment and bad configuration fail before a transfer", async () => {
   const f = await fixture();
   try {
     for (const changes of [{ verifiedUploadHosts: [] }, { verifiedUploadHosts: ["*.icloud-content.com"] },
       { verifiedUploadHosts: ["localhost"] }, { verifiedUploadHosts: ["127.0.0.1"] }, { verifiedUploadHosts: ["icloud-content.com.evil.invalid"] },
       { verifiedUploadHosts: [host, host] }, { verifiedUploadHosts: ["SYNTHETIC.icloud-content.com"] },
-      { environment: "production" }, { container: "iCloud.other" }, { timeoutMilliseconds: 8001 }]) assert.throws(() => f.client(changes), publicCode("PUBLIC_INPUT"));
+      { environment: "staging" }, { container: "iCloud.other" }, { timeoutMilliseconds: 8001 }]) assert.throws(() => f.client(changes), publicCode("PUBLIC_INPUT"));
     assert.equal(f.calls.length, 0); assert.equal(f.db.prepare("SELECT COUNT(*) AS n FROM avatar_asset_transfers_v1").get().n, 0);
   } finally { f.close(); }
 });

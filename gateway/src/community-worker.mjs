@@ -25,7 +25,7 @@ export class CommunityAuthority extends DurableObject {
   async alarm() {
     if (!isGatewayAuthorityObject(this.env, this.ctx.id)) return;
     try {
-      const maintenance = this.#runtime?.maintenance ?? createGatewayLocalMaintenance(this.ctx.storage);
+      const maintenance = this.#runtime?.maintenance ?? createGatewayLocalMaintenance(this.ctx.storage, { env: this.env });
       const processor = activeGatewayConfiguration(this.env) ? this.#runtime?.processor : undefined;
       await maintenance.alarm({ processor });
     } catch { throw new Error("Gateway maintenance is unavailable."); }

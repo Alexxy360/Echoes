@@ -104,6 +104,7 @@ private func photoReportRequest(_ origin: URL, operation: GatewayAvatarReportOpe
     throws -> URLRequest
 {
     var request = URLRequest(url: origin.appendingPathComponent(operation.path))
+    request.setValue("development", forHTTPHeaderField: "X-Echoes-Environment")
     request.httpMethod = "POST"
     request.httpBody = try operation.wire()
     for (key, value) in [
@@ -338,4 +339,31 @@ private func photoReportRequest(_ origin: URL, operation: GatewayAvatarReportOpe
         ProcessInfo.processInfo.systemUptime - start >= 14
             && ProcessInfo.processInfo.systemUptime - start < 19)
     #expect(PhotoReportURLProtocol.plan.count(origin) == 1)
+}
+
+@Test func gatewayAvatarReportTransportTestsEnforceBothEnvironmentsBeforeDispatch() async throws {
+    let f = try PhotoReportWireFixture()
+    let operation: GatewayAvatarReportOperation = .submit(f.submission)
+    for environment in [CloudKitConfiguration.Environment.development, .production] {
+        let origin = PhotoReportURLProtocol.plan.install(.init(response: f.cases["submit"]!))
+        defer { PhotoReportURLProtocol.plan.remove(origin) }
+        let transport = try NativeGatewayAvatarReportTransport(
+            configuration: .init(origin: origin, environment: environment),
+            protocolClasses: [PhotoReportURLProtocol.self])
+        for value in [
+            nil, "unknown", environment == .development ? "production" : "development",
+            "development, production",
+        ] as [String?] {
+            var request = try photoReportRequest(origin, operation: operation, token: f.token)
+            request.setValue(value, forHTTPHeaderField: "X-Echoes-Environment")
+            await #expect(throws: GatewayAvatarReportFailure.invalidInput) {
+                try await transport.send(request, operation: operation)
+            }
+        }
+        #expect(PhotoReportURLProtocol.plan.count(origin) == 0)
+        var valid = try photoReportRequest(origin, operation: operation, token: f.token)
+        valid.setValue(environment.rawValue.lowercased(), forHTTPHeaderField: "X-Echoes-Environment")
+        #expect(try await transport.send(valid, operation: operation).status == 200)
+        #expect(PhotoReportURLProtocol.plan.count(origin) == 1)
+    }
 }

@@ -40,6 +40,12 @@ Pierwsza kompilacja wykazała brak widoku usuwania w Release; udostępniono go b
 
 Domyślny `EchoApp` nadal wskazuje Firebase. Nowy ekran jest przygotowany i sprawdzony przez osobne wejście DEBUG bez aktywnej konfiguracji; nie podłączono produkcyjnych usług lub danych. Końcowy wybór nowego root i odłączenie SDK pozostają po niezbędnym rzeczywistym odbiorze.
 
+## Przygotowane środowiska serwera — 6 grudnia
+
+[Rozdzielono także backend i żądania aplikacji](SRODOWISKA_BRAMKI_I_KLIENTA.md): jawny tryb przyszłej aplikacji, osobny nazwany SQLite/checkpoint, trwałe powiązanie stanu oraz odrzucanie niezgodnego środowiska HTTP. Development zachowuje ograniczone okna i nazwy prób. Lokalnie 1057/1057 na Node 22 i Node 24, 891 raportowanych testów Swift / dwa sprzętowe pominięcia / zero błędów; Debug i Release bez podpisu oraz format poprawne. Nie wdrożono usług lub kluczy Production, nie przełączono zwykłego klienta i nie zaliczono A/B lub pełnego wydania. [Dowody](evidence/backend-environment-local-verification.json).
+
+Nowy nagłówek wymaga zgodnej wersji aplikacji i serwera w następnej próbie Development. Nie ma obejścia dla starego klienta. Bieżące konfiguracje wdrożeniowe pozostają nieaktywne i nie wskazują Production. Rzeczywista rola/klucz Production, podpisane archiwum, zwykłe konta i końcowy cutover pozostają do odbioru.
+
 ## Stan w bazie audytu
 
 

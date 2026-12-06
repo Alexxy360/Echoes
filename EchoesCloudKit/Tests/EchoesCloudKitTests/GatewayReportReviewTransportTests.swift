@@ -102,6 +102,7 @@ private func reportNative(
 }
 private func reportRequest(_ origin: URL) throws -> URLRequest {
     var request = URLRequest(url: origin.appendingPathComponent("/v1/moderation/reports/queue"))
+    request.setValue("development", forHTTPHeaderField: "X-Echoes-Environment")
     request.httpMethod = "POST"
     request.httpBody = try GatewayReportReviewOperation.queue(after: nil).wire()
     for (name, value) in [
@@ -343,4 +344,31 @@ private func reportRequest(_ origin: URL) throws -> URLRequest {
     let wallElapsed = Date().timeIntervalSince(wallStart)
     #expect(max(elapsed, wallElapsed) >= 14 && elapsed >= 0 && elapsed < 19)
     #expect(ReportURLProtocol.plan.count(origin) == 1)
+}
+
+@Test func gatewayReportReviewTransportTestsEnforceBothEnvironmentsBeforeDispatch() async throws {
+    let f = try ReportWireFixture()
+    let operation: GatewayReportReviewOperation = .queue(after: nil)
+    for environment in [CloudKitConfiguration.Environment.development, .production] {
+        let origin = ReportURLProtocol.plan.install(.init(response: f.queue))
+        defer { ReportURLProtocol.plan.remove(origin) }
+        let transport = try NativeGatewayReportReviewTransport(
+            configuration: .init(origin: origin, environment: environment),
+            protocolClasses: [ReportURLProtocol.self])
+        for value in [
+            nil, "unknown", environment == .development ? "production" : "development",
+            "development, production",
+        ] as [String?] {
+            var request = try reportRequest(origin)
+            request.setValue(value, forHTTPHeaderField: "X-Echoes-Environment")
+            await #expect(throws: GatewayReportReviewFailure.invalidInput) {
+                try await transport.send(request, operation: operation)
+            }
+        }
+        #expect(ReportURLProtocol.plan.count(origin) == 0)
+        var valid = try reportRequest(origin)
+        valid.setValue(environment.rawValue.lowercased(), forHTTPHeaderField: "X-Echoes-Environment")
+        #expect(try await transport.send(valid, operation: operation).status == 200)
+        #expect(ReportURLProtocol.plan.count(origin) == 1)
+    }
 }

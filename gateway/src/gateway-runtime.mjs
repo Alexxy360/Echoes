@@ -1,3 +1,5 @@
+import { gatewayDeployment, gatewayEnvironmentHeader, matchesGatewayEnvironment, sameGatewayDeployment } from "./gateway-deployment.mjs";
+import { bindGatewayDeployment } from "./gateway-deployment-storage.mjs";
 import { AvatarReportReviewCoordinator } from "./avatar-report-review-coordinator.mjs";
 import { AvatarReportReviewState, AvatarReportReviewError } from "./avatar-report-review-state.mjs";
 import { avatarReportReviewers, avatarReportReviewPaths, avatarReportReviewHeaders, avatarReportReviewInput, avatarReportReviewReadInput, avatarReportReviewAdmission, avatarReportReviewDeadline, avatarReportReviewEdgeResponse } from "./avatar-report-review-http.mjs";
@@ -58,10 +60,10 @@ export function isGatewayAuthorityObject(env, objectID) {
   catch { return false; }
 }
 export function activeGatewayConfiguration(env, now = Date.now()) {
-  let checkpointName, scopedAuthorityName;
-  try { checkpointName = gatewayCheckpointName(env); scopedAuthorityName = gatewayAuthorityName(env); } catch { return null; }
-  if (!Number.isSafeInteger(now) || now < 0 || env.GATEWAY_ENABLED !== "1" || env.GATEWAY_ENVIRONMENT !== "development" ||
-      env.CLOUDKIT_CONTAINER !== "iCloud.mpvEcho.Echo" || env.CLOUDKIT_ENVIRONMENT !== "development" ||
+  let checkpointName, scopedAuthorityName, deployment;
+  try { deployment = gatewayDeployment(env); checkpointName = gatewayCheckpointName(env); scopedAuthorityName = gatewayAuthorityName(env); } catch { return null; }
+  if (!Number.isSafeInteger(now) || now < 0 || env.GATEWAY_ENABLED !== "1" || env.GATEWAY_ENVIRONMENT !== deployment.environment ||
+      env.CLOUDKIT_CONTAINER !== "iCloud.mpvEcho.Echo" || env.CLOUDKIT_ENVIRONMENT !== deployment.environment ||
       !["0", "1"].includes(env.ACCOUNT_DELETION_ENABLED) ||
       !["0", "1"].includes(env.PUBLIC_RECORDS_ENABLED ?? "0") ||
       !["0", "1"].includes(env.PUBLIC_RETENTION_ENABLED ?? "0") ||
@@ -85,11 +87,15 @@ export function activeGatewayConfiguration(env, now = Date.now()) {
       env.AVATAR_READ_ENABLED === "1" && env.COMMUNITY_ENABLED !== "1" ||
       env.COMMUNITY_ENABLED === "1" && env.PUBLIC_RECORDS_ENABLED !== "1" ||
       env.PUBLIC_RECORDS_ENABLED === "1" && env.ACCOUNT_DELETION_ENABLED !== "1" ||
-      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(env.GATEWAY_EXPIRES_AT ?? "")) return null;
-  const deadline = Date.parse(env.GATEWAY_EXPIRES_AT);
-  if (!Number.isSafeInteger(deadline) || deadline <= now || deadline > now + 7 * 86400000) return null;
-  const canonical = new Date(deadline).toISOString();
-  if (env.GATEWAY_EXPIRES_AT !== canonical && env.GATEWAY_EXPIRES_AT !== canonical.replace(".000Z", "Z")) return null;
+      deployment.mode === "application" && env.PUBLIC_RECORDS_ENABLED !== "1") return null;
+  let deadline = null;
+  if (deployment.mode === "development") {
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(env.GATEWAY_EXPIRES_AT ?? "")) return null;
+    deadline = Date.parse(env.GATEWAY_EXPIRES_AT);
+    if (!Number.isSafeInteger(deadline) || deadline <= now || deadline > now + 7 * 86400000) return null;
+    const canonical = new Date(deadline).toISOString();
+    if (env.GATEWAY_EXPIRES_AT !== canonical && env.GATEWAY_EXPIRES_AT !== canonical.replace(".000Z", "Z")) return null;
+  }
   let hosts = Object.freeze([]), uploadHosts = Object.freeze([]), reviewers, reportOperators, avatarReportOperators;
   try {
     reviewers = avatarReviewers(env.AVATAR_REVIEWER_IDS_JSON);
@@ -101,7 +107,7 @@ export function activeGatewayConfiguration(env, now = Date.now()) {
     if (env.AVATAR_READ_ENABLED === "1" || env.AVATAR_REVIEW_ENABLED === "1" || env.AVATAR_OWNER_PREVIEW_ENABLED === "1" || env.AVATAR_REPORT_REVIEW_ENABLED === "1") hosts = avatarDownloadHosts(env.AVATAR_DOWNLOAD_HOSTS_JSON);
     if (env.AVATAR_UPLOAD_ENABLED === "1") uploadHosts = avatarDownloadHosts(env.AVATAR_UPLOAD_HOSTS_JSON);
   } catch { return null; }
-  return Object.freeze({ deadline, checkpointName, authorityName: scopedAuthorityName, avatarReportReviewEnabled: env.AVATAR_REPORT_REVIEW_ENABLED === "1", avatarReportReviewers: avatarReportOperators, avatarReportCancelEnabled: env.AVATAR_REPORT_CANCEL_ENABLED === "1", avatarReportEnabled: env.AVATAR_REPORT_ENABLED === "1", reportReviewEnabled: env.REPORT_REVIEW_ENABLED === "1", reportReviewers: reportOperators, avatarOwnerPreviewEnabled: env.AVATAR_OWNER_PREVIEW_ENABLED === "1", avatarReviewEnabled: env.AVATAR_REVIEW_ENABLED === "1", avatarReviewers: reviewers, avatarReadEnabled: env.AVATAR_READ_ENABLED === "1", avatarDownloadHosts: hosts,
+  return Object.freeze({ mode: deployment.mode, environment: deployment.environment, deadline, checkpointName, authorityName: scopedAuthorityName, avatarReportReviewEnabled: env.AVATAR_REPORT_REVIEW_ENABLED === "1", avatarReportReviewers: avatarReportOperators, avatarReportCancelEnabled: env.AVATAR_REPORT_CANCEL_ENABLED === "1", avatarReportEnabled: env.AVATAR_REPORT_ENABLED === "1", reportReviewEnabled: env.REPORT_REVIEW_ENABLED === "1", reportReviewers: reportOperators, avatarOwnerPreviewEnabled: env.AVATAR_OWNER_PREVIEW_ENABLED === "1", avatarReviewEnabled: env.AVATAR_REVIEW_ENABLED === "1", avatarReviewers: reviewers, avatarReadEnabled: env.AVATAR_READ_ENABLED === "1", avatarDownloadHosts: hosts,
     avatarUploadEnabled: env.AVATAR_UPLOAD_ENABLED === "1", avatarUploadHosts: uploadHosts, deletionEnabled: env.ACCOUNT_DELETION_ENABLED === "1",
     publicRecordsEnabled: env.PUBLIC_RECORDS_ENABLED === "1", retentionEnabled: env.PUBLIC_RETENTION_ENABLED === "1", communityEnabled: env.COMMUNITY_ENABLED === "1" });
 }
@@ -116,14 +122,14 @@ function hasRegistryCheckpoint(storage) {
     storage.sql.exec("SELECT singleton FROM public_registry_checkpoint_v1 WHERE singleton=1").toArray().length > 0;
 }
 
-/** Concrete composition for the Development target. No fake Apple exchange, key or data-erasure fallback. */
+/** Concrete composition for an explicitly configured deployment. No fake Apple exchange, key or data-erasure fallback. */
 export function createGatewayRuntime(storage, env, { clock = Date.now, fetchImplementation = (request, options) => fetch(request, options), erasePublicDataBatch, avatarNormalizerFactory } = {}) {
   try {
     const config = activeGatewayConfiguration(env, clock());
     if (!config || (config.deletionEnabled && !config.publicRecordsEnabled && typeof erasePublicDataBatch !== "function")) throw new Error();
     const currentConfiguration = () => {
       const active = activeGatewayConfiguration(env, clock());
-      return active?.checkpointName === config.checkpointName ? active : null;
+      return sameGatewayDeployment(active, config) ? active : null;
     };
     if (!config.publicRecordsEnabled && hasRegistryCheckpoint(storage)) throw new Error();
     if (config.publicRecordsEnabled && createPublicKey(env.CLOUDKIT_PRIVATE_KEY).export({ type: "spki", format: "der" })
@@ -149,6 +155,7 @@ export function createGatewayRuntime(storage, env, { clock = Date.now, fetchImpl
     };
     const apple = new AppleOAuthClient({ clientSecret, fetchImplementation: providerFetch });
     const verifier = new AppleIdentityTokenVerifier({ keySource: new ApplePublicKeySource({ clock, fetchImplementation: providerFetch }), clock });
+    bindGatewayDeployment(storage, env);
     const authentication = new AuthenticationState(storage, { clock, renewalProofs });
     let publicRecords, community, communityState, avatarReader, avatarPublication, avatarWithdrawal, avatarReview, avatarOwnerPreview, reportReview, avatarReports, avatarReportReview;
     let publicClient, retentionState, retentionProcessor;
@@ -159,7 +166,7 @@ export function createGatewayRuntime(storage, env, { clock = Date.now, fetchImpl
     };
     const isAvatarOwnerPreviewEnabled = () => {
       const active = currentConfiguration();
-      return active?.checkpointName === config.checkpointName && active.avatarOwnerPreviewEnabled === true && active.avatarDownloadHosts.join() === config.avatarDownloadHosts.join();
+      return sameGatewayDeployment(active, config) && active.avatarOwnerPreviewEnabled === true && active.avatarDownloadHosts.join() === config.avatarDownloadHosts.join();
     };
     const isAvatarUploadEnabled = () => {
       const active = currentConfiguration();
@@ -167,7 +174,7 @@ export function createGatewayRuntime(storage, env, { clock = Date.now, fetchImpl
     };
     const isAvatarReviewEnabled = () => {
       const active = currentConfiguration();
-      return active?.checkpointName === config.checkpointName && active.avatarReviewEnabled === true && active.avatarDownloadHosts.join() === config.avatarDownloadHosts.join()
+      return sameGatewayDeployment(active, config) && active.avatarReviewEnabled === true && active.avatarDownloadHosts.join() === config.avatarDownloadHosts.join()
         && active.avatarReviewers.join() === config.avatarReviewers.join();
     };
     const isAvatarReviewer = id => {
@@ -178,7 +185,7 @@ export function createGatewayRuntime(storage, env, { clock = Date.now, fetchImpl
     const isAvatarReportEnabled = () => currentConfiguration()?.avatarReportEnabled === true;
     const isReportReviewEnabled = () => {
       const active = currentConfiguration();
-      return active?.checkpointName === config.checkpointName && active.reportReviewEnabled === true && active.reportReviewers.join() === config.reportReviewers.join();
+      return sameGatewayDeployment(active, config) && active.reportReviewEnabled === true && active.reportReviewers.join() === config.reportReviewers.join();
     };
     const isReportReviewer = id => {
       if (!isReportReviewEnabled() || !config.reportReviewers.includes(id)) return false;
@@ -186,7 +193,7 @@ export function createGatewayRuntime(storage, env, { clock = Date.now, fetchImpl
     };
     const isAvatarReportReviewEnabled = () => {
       const active = currentConfiguration();
-      return active?.checkpointName === config.checkpointName && active.avatarReportReviewEnabled === true && active.avatarReportReviewers.join() === config.avatarReportReviewers.join() && active.avatarDownloadHosts.join() === config.avatarDownloadHosts.join();
+      return sameGatewayDeployment(active, config) && active.avatarReportReviewEnabled === true && active.avatarReportReviewers.join() === config.avatarReportReviewers.join() && active.avatarDownloadHosts.join() === config.avatarDownloadHosts.join();
     };
     const isAvatarReportReviewer = id => {
       if (!isAvatarReportReviewEnabled() || !config.avatarReportReviewers.includes(id)) return false;
@@ -300,17 +307,20 @@ export function createGatewayRuntime(storage, env, { clock = Date.now, fetchImpl
 }
 
 /** Local retention remains callable after activation expires or provider secrets have been removed. */
-export function createGatewayLocalMaintenance(storage, { clock = Date.now } = {}) {
+export function createGatewayLocalMaintenance(storage, { clock = Date.now, env } = {}) {
+  if (env !== undefined) bindGatewayDeployment(storage, env, { initialize: gatewayDeployment(env).mode === "development" });
   const limits = new GatewayLimits(storage, { clock }), deletions = new AccountDeletionState(storage, { clock });
   return new GatewayMaintenance(storage, { clock, limits, deletions });
 }
 
 export function handleAuthorityRequest(request, { runtime, env, objectID, clock = Date.now } = {}) {
   try {
-    if (!activeGatewayConfiguration(env, clock()) || !runtime ||
+    const config = activeGatewayConfiguration(env, clock());
+    if (!config || !runtime ||
         !isGatewayAuthorityObject(env, objectID) ||
         new URL(request.url).hostname !== "echoes-authority.internal" ||
         !/^[a-f0-9]{64}$/.test(request.headers.get("X-Echoes-Request-Budget") ?? "")) throw new Error();
+    if (!matchesGatewayEnvironment(request, config)) return gatewayJSON({ error: "ENVIRONMENT_MISMATCH" }, 409);
     return runtime.handle(request, request.headers.get("X-Echoes-Request-Budget"));
   } catch { return gatewayJSON({ error: "GATEWAY_DISABLED" }, 503); }
 }
@@ -322,7 +332,7 @@ async function forwardReportReview(request, env, config, path, clock) {
   const admission = claimReportReviewEdge(), deadline = reportReviewDeadline(request.signal, 15000);
   let forwarded, response;
   const enabled = () => { const active = activeGatewayConfiguration(env, clock());
-    return active?.checkpointName === config.checkpointName && active.reportReviewEnabled === true && active.reportReviewers.join() === config.reportReviewers.join(); };
+    return sameGatewayDeployment(active, config) && active.reportReviewEnabled === true && active.reportReviewers.join() === config.reportReviewers.join(); };
   const check = () => { deadline.check(); if (!enabled()) throw new CommunityReportReviewError(); };
   try {
     const action = reportReviewPaths.get(path), headers = reportReviewHeaders(request);
@@ -332,7 +342,7 @@ async function forwardReportReview(request, env, config, path, clock) {
     const body = new TextEncoder().encode(JSON.stringify(input));
     forwarded = new Request("https://echoes-authority.internal" + path, { method: "POST", redirect: "manual", signal: deadline.signal,
       headers: { "Content-Type": "application/json", "Content-Length": String(body.byteLength), Authorization: "Bearer " + headers.accessToken,
-        "X-Echoes-Request-Budget": budget }, body });
+        "X-Echoes-Request-Budget": budget, [gatewayEnvironmentHeader]: config.environment }, body });
     const id = env.COMMUNITY_AUTHORITY.idFromName(config.authorityName);
     response = await admission.run(deadline, () => env.COMMUNITY_AUTHORITY.get(id).fetch(forwarded)); check();
     const result = await admission.run(deadline, () => reportReviewEdgeResponse(response, action, input, deadline, admission, clock));
@@ -348,7 +358,7 @@ async function forwardAvatarReportReview(request, env, config, path, clock) {
   const admission = claimAvatarReportReviewEdge(), deadline = avatarReportReviewDeadline(request.signal, 15000);
   let forwarded, response;
   const enabled = () => { const active = activeGatewayConfiguration(env, clock());
-    return active?.checkpointName === config.checkpointName && active.avatarReportReviewEnabled === true && active.avatarReportReviewers.join() === config.avatarReportReviewers.join() && active.avatarDownloadHosts.join() === config.avatarDownloadHosts.join(); };
+    return sameGatewayDeployment(active, config) && active.avatarReportReviewEnabled === true && active.avatarReportReviewers.join() === config.avatarReportReviewers.join() && active.avatarDownloadHosts.join() === config.avatarDownloadHosts.join(); };
   const check = () => { deadline.check(); if (!enabled()) throw new AvatarReportReviewError(); };
   try {
     const action = avatarReportReviewPaths.get(path), headers = avatarReportReviewHeaders(request);
@@ -358,7 +368,7 @@ async function forwardAvatarReportReview(request, env, config, path, clock) {
     const body = new TextEncoder().encode(JSON.stringify(input));
     forwarded = new Request("https://echoes-authority.internal" + path, { method: "POST", redirect: "manual", signal: deadline.signal,
       headers: { "Content-Type": "application/json", "Content-Length": String(body.byteLength), Authorization: "Bearer " + headers.accessToken,
-        "X-Echoes-Request-Budget": budget }, body });
+        "X-Echoes-Request-Budget": budget, [gatewayEnvironmentHeader]: config.environment }, body });
     const id = env.COMMUNITY_AUTHORITY.idFromName(config.authorityName);
     response = await admission.run(deadline, () => env.COMMUNITY_AUTHORITY.get(id).fetch(forwarded)); check();
     const result = await admission.run(deadline, () => avatarReportReviewEdgeResponse(response, action, input, deadline, admission, clock));
@@ -375,7 +385,7 @@ async function forwardAvatarReport(request, env, config, path, clock) {
   let admission, deadline, forwarded, response;
   const check = () => {
     deadline.check(); const active = activeGatewayConfiguration(env, clock());
-    if (active?.checkpointName !== config.checkpointName || active.avatarReportEnabled !== true || action === "cancel" && active.avatarReportCancelEnabled !== true || action === "submit" && (active.avatarReadEnabled !== true || active.avatarDownloadHosts.join() !== config.avatarDownloadHosts.join())) throw new AvatarReportError();
+    if (!sameGatewayDeployment(active, config) || active.avatarReportEnabled !== true || action === "cancel" && active.avatarReportCancelEnabled !== true || action === "submit" && (active.avatarReadEnabled !== true || active.avatarDownloadHosts.join() !== config.avatarDownloadHosts.join())) throw new AvatarReportError();
   };
   try {
     admission = claimPhotoReportEdge(); deadline = avatarReportDeadline(request.signal, 15000);
@@ -386,7 +396,7 @@ async function forwardAvatarReport(request, env, config, path, clock) {
     const body = new TextEncoder().encode(JSON.stringify(input));
     forwarded = new Request("https://echoes-authority.internal" + path, { method: "POST", redirect: "manual", signal: deadline.signal,
       headers: { "Content-Type": "application/json", "Content-Length": String(body.byteLength), Authorization: "Bearer " + headers.accessToken,
-        "X-Echoes-Request-Budget": budget }, body });
+        "X-Echoes-Request-Budget": budget, [gatewayEnvironmentHeader]: config.environment }, body });
     const id = env.COMMUNITY_AUTHORITY.idFromName(config.authorityName);
     response = await admission.run(deadline, () => env.COMMUNITY_AUTHORITY.get(id).fetch(forwarded)); check();
     const result = await admission.run(deadline, () => avatarReportEdgeResponse(response, action, input, deadline, admission));
@@ -404,9 +414,10 @@ export async function forwardGatewayRequest(request, env, { clock = Date.now } =
   let avatarDeadline, mutationDeadline, mutationAdmission, reviewDeadline, reviewAdmission, reviewAction, reviewRequest, previewDeadline, previewAdmission, previewBytes, previewSelection, previewRequest, isPreview = false;
   try {
     const { path } = inspectGatewayRequest(request);
-    if (path === "/health") return gatewayJSON({ status: "ok", mode: "development-gateway" });
+    if (path === "/health") return gatewayJSON({ status: "ok", mode: env.GATEWAY_MODE === "application" ? "application-gateway" : "development-gateway" });
     const config = activeGatewayConfiguration(env, clock());
     if (!config) return gatewayJSON({ error: "GATEWAY_DISABLED" }, 503);
+    if (!matchesGatewayEnvironment(request, config)) return gatewayJSON({ error: "ENVIRONMENT_MISMATCH" }, 409);
     if (avatarReportPaths.has(path)) return await forwardAvatarReport(request, env, config, path, clock);
     if (avatarReportReviewPaths.has(path)) return await forwardAvatarReportReview(request, env, config, path, clock);
     if (reportReviewPaths.has(path)) return await forwardReportReview(request, env, config, path, clock);
@@ -448,6 +459,7 @@ export async function forwardGatewayRequest(request, env, { clock = Date.now } =
     }
     if (mutation === "upload") headers.set(avatarIntentHeader, request.headers.get(avatarIntentHeader));
     headers.set("X-Echoes-Request-Budget", budget);
+    headers.set(gatewayEnvironmentHeader, config.environment);
     const forwarded = new Request("https://echoes-authority.internal" + path, {
       method: request.method, headers, body: preview ? previewBytes : request.body, redirect: "manual", duplex: "half",
       ...(avatar || mutation || reviewAction || preview ? { signal: avatarDeadline?.signal ?? mutationDeadline?.signal ?? reviewDeadline?.signal ?? previewDeadline.signal } : {}),
@@ -456,17 +468,17 @@ export async function forwardGatewayRequest(request, env, { clock = Date.now } =
     if (preview) previewRequest = forwarded;
     const id = env.COMMUNITY_AUTHORITY.idFromName(config.authorityName);
     const fetchAuthority = () => {
-      if (activeGatewayConfiguration(env, clock())?.checkpointName !== config.checkpointName) throw new Error();
+      if (!sameGatewayDeployment(activeGatewayConfiguration(env, clock()), config)) throw new Error();
       return env.COMMUNITY_AUTHORITY.get(id).fetch(forwarded);
     };
     const response = preview ? await previewAdmission.run(previewDeadline, fetchAuthority) : reviewAction ? await reviewAdmission.run(reviewDeadline, fetchAuthority) : mutation ? await mutationAdmission.run(mutationDeadline, fetchAuthority) : avatar ? await avatarDeadline.run(fetchAuthority) : await fetchAuthority();
-    if (activeGatewayConfiguration(env, clock())?.checkpointName !== config.checkpointName) {
+    if (!sameGatewayDeployment(activeGatewayConfiguration(env, clock()), config)) {
       void response?.body?.cancel().catch(() => {});
       return gatewayJSON({ error: "GATEWAY_DISABLED" }, 503);
     }
     if (preview) {
       const enabled = () => { const active = activeGatewayConfiguration(env, clock());
-        return active?.checkpointName === config.checkpointName && active.avatarOwnerPreviewEnabled === true && active.avatarDownloadHosts.join() === config.avatarDownloadHosts.join(); };
+        return sameGatewayDeployment(active, config) && active.avatarOwnerPreviewEnabled === true && active.avatarDownloadHosts.join() === config.avatarDownloadHosts.join(); };
       if (!enabled()) { void response?.body?.cancel().catch(() => {}); return gatewayJSON({ error: "FEATURE_DISABLED" }, 503); }
       const result = await previewAdmission.run(previewDeadline, () => avatarOwnerPreviewEdgeResponse(response, previewDeadline, { selection: previewSelection }));
       if (!enabled()) { void result.body?.cancel().catch(() => {}); return gatewayJSON({ error: "FEATURE_DISABLED" }, 503); }
@@ -475,7 +487,7 @@ export async function forwardGatewayRequest(request, env, { clock = Date.now } =
     if (reviewAction) {
       const enabled = () => {
         const active = activeGatewayConfiguration(env, clock());
-        return active?.checkpointName === config.checkpointName && active.avatarReviewEnabled === true && active.avatarDownloadHosts.join() === config.avatarDownloadHosts.join()
+        return sameGatewayDeployment(active, config) && active.avatarReviewEnabled === true && active.avatarDownloadHosts.join() === config.avatarDownloadHosts.join()
           && active.avatarReviewers.join() === config.avatarReviewers.join();
       };
       if (!enabled()) { void response?.body?.cancel().catch(() => {}); return gatewayJSON({ error: "FEATURE_DISABLED" }, 503); }
@@ -486,7 +498,7 @@ export async function forwardGatewayRequest(request, env, { clock = Date.now } =
     if (mutation) {
       const enabled = () => {
         const current = activeGatewayConfiguration(env, clock());
-        if (current?.checkpointName !== config.checkpointName) return false;
+        if (!sameGatewayDeployment(current, config)) return false;
         return current?.avatarUploadEnabled && current.avatarUploadHosts.join() === config.avatarUploadHosts.join() ||
           withdrawal && current?.avatarReadEnabled && current.avatarDownloadHosts.join() === config.avatarDownloadHosts.join() ||
           withdrawal && current?.avatarOwnerPreviewEnabled && current.avatarDownloadHosts.join() === config.avatarDownloadHosts.join() ||
@@ -500,7 +512,7 @@ export async function forwardGatewayRequest(request, env, { clock = Date.now } =
     }
     if (avatar) {
       const active = activeGatewayConfiguration(env, clock());
-      if (active?.checkpointName !== config.checkpointName || !active.avatarReadEnabled || active.avatarDownloadHosts.join() !== config.avatarDownloadHosts.join()) {
+      if (!sameGatewayDeployment(active, config) || !active.avatarReadEnabled || active.avatarDownloadHosts.join() !== config.avatarDownloadHosts.join()) {
         void response?.body?.cancel().catch(() => {}); return gatewayJSON({ error: "FEATURE_DISABLED" }, 503);
       }
       {

@@ -10,6 +10,8 @@ Aktualizacja: 6 grudnia 2026. **Migracja nie jest zakończona.** Zwykła aplikac
 
 To główna mapa aktualnych dowodów i kolejności prac, uzupełniająca [plan migracji](PLAN_MIGRACJI_CLOUDKIT.md). R-05/R-06/R-07/R-08/R-09/R-10 oraz pozostały odbiór R-02/R-03 są nadal otwarte.
 
+[Rozdzielono także backend i żądania aplikacji](SRODOWISKA_BRAMKI_I_KLIENTA.md): jawny tryb przyszłej aplikacji, osobny nazwany SQLite/checkpoint, trwałe powiązanie stanu oraz odrzucanie niezgodnego środowiska HTTP. Development zachowuje ograniczone okna i nazwy prób. Lokalnie 1057/1057 na Node 22 i Node 24, 891 raportowanych testów Swift / dwa sprzętowe pominięcia / zero błędów; Debug i Release bez podpisu oraz format poprawne. Nie wdrożono usług lub kluczy Production, nie przełączono zwykłego klienta i nie zaliczono A/B lub pełnego wydania. [Dowody](evidence/backend-environment-local-verification.json).
+
 ## Co jest potwierdzone
 
 | Obszar | Rzeczywisty dowód | Czego ten dowód nie obejmuje |

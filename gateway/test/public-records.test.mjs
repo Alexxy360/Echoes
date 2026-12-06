@@ -308,8 +308,8 @@ test("parent cancellation and disabled runtime stop the transport without waitin
   await assert.rejects(() => disabled.lookup([name]), publicCode("PUBLIC_UNAVAILABLE")); assert.equal(calls, 0);
 });
 
-test("only controlled Development/public records and create/replace operations are permitted", async () => {
-  assert.throws(() => publicClient(async () => {}, { environment: "production" }), publicCode("PUBLIC_UNAVAILABLE"));
+test("only explicitly selected public environments, controlled records and create/replace operations are permitted", async () => {
+  assert.throws(() => publicClient(async () => {}, { environment: "staging" }), publicCode("PUBLIC_UNAVAILABLE"));
   assert.throws(() => publicClient(async () => {}, { container: "iCloud.other.app" }), publicCode("PUBLIC_UNAVAILABLE"));
   const name = recordIdentity(randomUUID(), "profile", "singleton").recordName;
   const client = publicClient(async () => { throw new Error("must not fetch"); });

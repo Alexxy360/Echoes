@@ -65,7 +65,7 @@ export async function avatarReportWorkerdProof(request, storage) {
   } };
   const call = async (action, body, token = p.accessToken) => {
     const req = new Request("https://synthetic-photo-report.invalid/v1/community/avatar/report" + (action === "submit" ? "" : "/" + action), { method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: "Bearer " + token, "CF-Connecting-IP": "192.0.2.17" }, body: JSON.stringify(body), signal: request.signal });
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + token, "CF-Connecting-IP": "192.0.2.17", "X-Echoes-Environment": "development" }, body: JSON.stringify(body), signal: request.signal });
     Object.defineProperty(req, "cf", { value: { colo: "WAW" } });
     const response = await forwardGatewayRequest(req, env, { clock });
     if (response.headers.get("Cache-Control") !== "no-store" || response.headers.get("X-Content-Type-Options") !== "nosniff") throw Error("Unsafe response");

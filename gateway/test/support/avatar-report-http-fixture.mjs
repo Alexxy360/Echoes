@@ -39,7 +39,7 @@ export async function photoReportHTTPFixture(t, { runtime = false, settings = {}
   const request = (action, changes = {}, options = {}) => {
     const raw = options.rawBody ?? JSON.stringify(body(action, changes));
     return new Request("https://echoes-authority.internal/v1/community/avatar/report" + (action === "submit" ? "" : "/" + action), { method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: "Bearer " + (options.token ?? f.viewer.sessionToken), ...options.headers }, body: raw,
+      headers: { "X-Echoes-Environment": "development", "Content-Type": "application/json", Authorization: "Bearer " + (options.token ?? f.viewer.sessionToken), ...options.headers }, body: raw,
       ...(raw instanceof ReadableStream ? { duplex: "half" } : {}), ...(options.signal ? { signal: options.signal } : {}) });
   };
   return { ...f, env, deps, limits, authority, runtimeOptions, forwarded, body, request,

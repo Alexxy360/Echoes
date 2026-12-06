@@ -5,17 +5,17 @@ const operations = new Set(["records/lookup", "records/query", "records/modify",
 const maximumBodyBytes = 64 * 1024;
 
 export class GatewayConfigurationError extends Error {
-  constructor() { super("CloudKit Development gateway is not configured."); }
+  constructor() { super("CloudKit public gateway is not configured."); }
 }
 
 /** Server-only primitive. Never expose it as an HTTP signing endpoint or generic proxy. */
-export class CloudKitDevelopmentSigner {
+export class CloudKitPublicSigner {
   #keyPEM;
   #keyID;
   #path;
 
   constructor({ container, environment, keyID, privateKeyPEM } = {}) {
-    if (environment !== "development" ||
+    if (!["development", "production"].includes(environment) ||
         typeof container !== "string" ||
         !/^iCloud\.[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*$/.test(container) ||
         typeof keyID !== "string" || !/^[A-Za-z0-9_-]{1,128}$/.test(keyID) ||
@@ -34,7 +34,7 @@ export class CloudKitDevelopmentSigner {
       this.#keyPEM = privateKeyPEM;
     } catch { throw new GatewayConfigurationError(); }
     this.#keyID = keyID;
-    this.#path = `/database/1/${container}/development/public/`;
+    this.#path = `/database/1/${container}/${environment}/public/`;
   }
 
   /** Input comes from trusted service logic after authentication/authorization, never raw client JSON. */
@@ -78,5 +78,13 @@ export class CloudKitDevelopmentSigner {
       },
       body,
     });
+  }
+}
+
+/** Legacy diagnostic/probe entry remains strictly Development-only. */
+export class CloudKitDevelopmentSigner extends CloudKitPublicSigner {
+  constructor(configuration = {}) {
+    if (configuration.environment !== "development") throw new GatewayConfigurationError();
+    super(configuration);
   }
 }

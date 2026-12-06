@@ -18,7 +18,7 @@ export async function avatarReportReviewHTTPWorkerdProof(p, storage, provider, a
   } };
   const call = async (action, body, token = p.operatorToken) => {
     const req = new Request("https://synthetic-photo-report-review.invalid/v1/moderation/avatar-reports/" + action, { method: "POST", headers: {
-      "Content-Type": "application/json", Authorization: "Bearer " + token, "CF-Connecting-IP": "192.0.2.17" }, body: JSON.stringify(body) });
+      "Content-Type": "application/json", Authorization: "Bearer " + token, "CF-Connecting-IP": "192.0.2.17", "X-Echoes-Environment": "development" }, body: JSON.stringify(body) });
     Object.defineProperty(req, "cf", { value: { colo: "WAW" } }); return forwardGatewayRequest(req, env, { clock });
   };
   const foreign = await call("queue", { after: null }, p.foreignToken); await foreign.body?.cancel();

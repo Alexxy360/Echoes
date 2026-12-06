@@ -238,6 +238,7 @@ public struct GatewayCommunityHTTPClient: GatewayCommunityAPI {
         else { throw GatewayCommunityFailure.invalidInput }
         if Task.isCancelled { throw GatewayFailure.cancelled }
         var request = URLRequest(url: configuration.origin.appendingPathComponent(operation.path))
+        configuration.bindEnvironment(to: &request)
         request.httpMethod = "POST"
         request.httpBody = try operation.encodedBody()
         request.setValue("application/json; charset=utf-8", forHTTPHeaderField: "Content-Type")

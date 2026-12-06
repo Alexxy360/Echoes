@@ -91,7 +91,7 @@ export async function avatarReadWorkerdProof(request, storage, { http = false } 
         get(object) { if (object !== id) throw new Error("Wrong synthetic object"); return { fetch: req => handleAuthorityRequest(req, { runtime, env, objectID: id, clock }) }; } };
       const { accessToken, ...selection } = p.input; delete selection.signal;
       const incoming = new Request("https://synthetic-avatar-edge.invalid/v1/community/avatar/read", { method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: "Bearer " + accessToken, "CF-Connecting-IP": "192.0.2.17" }, body: JSON.stringify(selection), signal: request.signal });
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + accessToken, "CF-Connecting-IP": "192.0.2.17", "X-Echoes-Environment": "development" }, body: JSON.stringify(selection), signal: request.signal });
       // Explicit platform metadata model: the actual Cloudflare edge is not contacted.
       Object.defineProperty(incoming, "cf", { value: { colo: "WAW" } });
       const response = await forwardGatewayRequest(incoming, env, { clock });

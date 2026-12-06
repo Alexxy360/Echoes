@@ -51,7 +51,7 @@ export async function avatarUploadHTTPFixture({ runtime = false, readEnabled = f
       const result = await f.coordinator[name](input); prepared = true; return result;
     }])), isAvatarUploadEnabled: () => feature, isEnabled: () => enabled, scheduleMaintenance: async () => {}, ...settings };
   const runtimeOptions = { clock: f.clock, fetchImplementation: provider, avatarNormalizerFactory: isEnabled => new AvatarNormalizer({ ...modules, isEnabled }) };
-  const direct = createGatewayHTTPHandler(dependencies), authority = runtime ? createGatewayRuntime(f.storage, env, runtimeOptions) : { handle: direct };
+  const direct = createGatewayHTTPHandler(dependencies); let authority = runtime ? createGatewayRuntime(f.storage, env, runtimeOptions) : { handle: direct };
   const objectID = { toString: () => "synthetic-avatar-upload-authority" };
   env.COMMUNITY_AUTHORITY = { idFromName(name) { assert.equal(name, authorityName); return objectID; }, get(value) {
     assert.equal(value, objectID); return { fetch(request) { forwarded.push(request); return handleAuthorityRequest(request, { runtime: authority, env, objectID, clock: f.clock }); } };
@@ -65,13 +65,14 @@ export async function avatarUploadHTTPFixture({ runtime = false, readEnabled = f
   };
   const request = (action, changes = {}, options = {}) => {
     const value = body(action, changes), upload = action === "upload";
-    const headers = { "Content-Type": upload ? "image/jpeg" : "application/json", Authorization: "Bearer " + (options.token ?? f.signedIn.sessionToken),
+    const headers = { "X-Echoes-Environment": "development", "Content-Type": upload ? "image/jpeg" : "application/json", Authorization: "Bearer " + (options.token ?? f.signedIn.sessionToken),
       ...(upload ? { [avatarIntentHeader]: JSON.stringify(value) } : {}), ...options.headers };
     const raw = options.rawBody ?? (upload ? f.sourceBytes.slice() : JSON.stringify(value));
     return new Request("https://echoes-authority.internal/v1/community/avatar/" + action, { method: "POST", headers, body: raw,
       ...(raw instanceof ReadableStream ? { duplex: "half" } : {}), ...(options.signal ? { signal: options.signal } : {}) });
   };
-  return { ...f, env, limits, dependencies, authority, runtimeOptions, provider, transfers, forwarded, body, request,
+  return { ...f, env, limits, dependencies, get authority() { return authority; }, runtimeOptions, provider, transfers, forwarded, body, request,
+    restartRuntime() { if (!runtime) throw new Error("Runtime fixture required"); authority = createGatewayRuntime(f.storage, env, runtimeOptions); },
     call(action, changes = {}, options = {}) { prepared = false; return authority.handle(request(action, changes, options), options.budget ?? "a".repeat(64)); },
     edge(action, changes = {}, options = {}) { const r = request(action, changes, { ...options, headers: { "CF-Connecting-IP": "192.0.2.17", ...options.headers } });
       Object.defineProperty(r, "cf", { value: { colo: "WAW" } }); return forwardGatewayRequest(r, env, { clock: f.clock }); },

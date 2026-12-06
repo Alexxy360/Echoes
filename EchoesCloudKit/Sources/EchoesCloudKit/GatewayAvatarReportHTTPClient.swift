@@ -78,6 +78,7 @@ public struct GatewayAvatarReportHTTPClient: GatewayAvatarReportAPI {
         var request = URLRequest(
             url: configuration.origin.appendingPathComponent(operation.path),
             cachePolicy: .reloadIgnoringLocalCacheData)
+        configuration.bindEnvironment(to: &request)
         request.httpMethod = "POST"
         request.httpBody = try operation.wire()
         for (key, value) in [

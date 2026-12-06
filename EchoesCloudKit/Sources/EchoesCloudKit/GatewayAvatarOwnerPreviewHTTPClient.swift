@@ -56,6 +56,7 @@ public struct GatewayAvatarOwnerPreviewHTTPClient: GatewayAvatarOwnerPreviewAPI 
         var request = URLRequest(
             url: configuration.origin.appendingPathComponent("/v1/community/avatar/preview"),
             cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
+        configuration.bindEnvironment(to: &request)
         request.httpMethod = "POST"
         request.httpBody = try query.wire()
         for (key, value) in [

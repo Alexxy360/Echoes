@@ -245,6 +245,7 @@ public struct GatewayAvatarHTTPClient: GatewayAvatarReadAPI {
         var request = URLRequest(
             url: configuration.origin.appendingPathComponent("/v1/community/avatar/read"),
             cachePolicy: .reloadIgnoringLocalCacheData)
+        configuration.bindEnvironment(to: &request)
         request.httpMethod = "POST"
         request.httpBody = try query.encodedBody()
         request.setValue("application/json; charset=utf-8", forHTTPHeaderField: "Content-Type")

@@ -100,7 +100,7 @@ test("owner can still withdraw while only moderation is enabled and old inspecti
   try {
     const image = await f.edge("inspect"), body = decide(image); await image.arrayBuffer();
     const request = new Request("https://echoes.test.invalid/v1/community/avatar/clear", { method: "POST", headers: { "Content-Type": "application/json",
-      Authorization: "Bearer " + f.signedIn.sessionToken, "CF-Connecting-IP": "192.0.2.17" }, body: JSON.stringify({ requestID: randomUUID(), expectedGeneration: f.pending.generation }) });
+      Authorization: "Bearer " + f.signedIn.sessionToken, "CF-Connecting-IP": "192.0.2.17", "X-Echoes-Environment": "development" }, body: JSON.stringify({ requestID: randomUUID(), expectedGeneration: f.pending.generation }) });
     Object.defineProperty(request, "cf", { value: { colo: "WAW" } });
     assert.equal((await json(await forwardGatewayRequest(request, f.env, { clock: f.clock }))).status, "none");
     await json(await f.edge("decide", body), 409);

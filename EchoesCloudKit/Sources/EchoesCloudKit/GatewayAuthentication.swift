@@ -39,6 +39,7 @@ public enum GatewayErrorCode: String, Codable, Sendable {
     case issueLimited = "ISSUE_LIMITED"
     case unavailable = "UNAVAILABLE"
     case disabled = "GATEWAY_DISABLED"
+    case environmentMismatch = "ENVIRONMENT_MISMATCH"
     case featureDisabled = "FEATURE_DISABLED"
     case other
 }
@@ -58,6 +59,7 @@ public enum GatewayFailure: Error, Equatable, Sendable, LocalizedError {
         case .operationInProgress: "Poczekaj na zakończenie bieżącej operacji."
         case .superseded, .accountMismatch: "Konto lub stan logowania zmieniły się. Zaloguj się ponownie."
         case .cancelled: "Logowanie anulowane."
+        case .server(.environmentMismatch, _, _): "Wersja aplikacji nie pasuje do skonfigurowanej usługi."
         case .server(.sessionLimited, _, _):
             "Osiągnięto limit sesji. Potwierdź przez Apple wylogowanie poprzednich sesji, aby odzyskać dostęp."
         case .server(.accountDisabled, _, _): "To konto zostało zablokowane."

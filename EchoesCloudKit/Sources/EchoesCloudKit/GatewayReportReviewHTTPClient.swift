@@ -244,6 +244,7 @@ public struct GatewayReportReviewHTTPClient: GatewayReportReviewAPI {
         var request = URLRequest(
             url: configuration.origin.appendingPathComponent("/v1/moderation/reports/" + operation.action),
             cachePolicy: .reloadIgnoringLocalCacheData)
+        configuration.bindEnvironment(to: &request)
         request.httpMethod = "POST"
         request.httpBody = try operation.wire()
         for (name, value) in [

@@ -25,12 +25,12 @@ export function publicClient(fetchImplementation, options = {}) {
 export class PublicCloudKitModel {
   records = new Map(); requests = []; sequence = 0;
   controls = new Map(); checkpointRequests = [];
-  constructor({ checkpointName = checkpointRecordName } = {}) { this.checkpointName = checkpointName; }
+  constructor({ checkpointName = checkpointRecordName, environment = "development" } = {}) { this.checkpointName = checkpointName; this.environment = environment; }
   before; after; beforeCheckpoint; afterCheckpoint;
   async fetch(request, options) {
     const url = new URL(request.url), raw = await request.text(), body = JSON.parse(raw);
     assert.equal(url.origin, "https://api.apple-cloudkit.com");
-    assert.match(url.pathname, /^\/database\/1\/iCloud\.mpvEcho\.Echo\/development\/public\/records\/(lookup|modify|query)$/);
+    assert.ok(["lookup", "modify", "query"].some(operation => url.pathname === `/database/1/iCloud.mpvEcho.Echo/${this.environment}/public/records/${operation}`));
     assert.equal(request.method, "POST"); assert.equal(request.redirect, "manual");
     const timestamp = request.headers.get("X-Apple-CloudKit-Request-ISO8601Date");
     const signature = request.headers.get("X-Apple-CloudKit-Request-SignatureV1");
@@ -88,10 +88,10 @@ export class PublicCloudKitModel {
     return await (control ? this.afterCheckpoint?.({ ...call, response }) : this.after?.({ ...call, response })) ?? response;
   }
 }
-export async function publicFixture({ bootstrap = true, checkpointName = checkpointRecordName, ...options } = {}) {
-  const f = fixture(options), model = new PublicCloudKitModel({ checkpointName });
+export async function publicFixture({ bootstrap = true, checkpointName = checkpointRecordName, environment = "development", ...options } = {}) {
+  const f = fixture(options), model = new PublicCloudKitModel({ checkpointName, environment });
   const registry = new PublicRecordRegistry(f.storage, { clock: f.clock });
-  const client = publicClient((...args) => model.fetch(...args), { clock: f.clock, checkpointName });
+  const client = publicClient((...args) => model.fetch(...args), { clock: f.clock, checkpointName, environment });
   const checkpoint = new PublicRegistryCheckpoint({ registry, client });
   const repository = new CloudKitPublicRepository({ registry, client, checkpoint, authentication: f.state, clock: f.clock });
   const deletions = new AccountDeletionState(f.storage, { clock: f.clock });

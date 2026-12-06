@@ -14,7 +14,7 @@ const pair = generateKeyPairSync("rsa", { modulusLength: 2048 });
 const publicKey = { ...pair.publicKey.export({ format: "jwk" }), kid: "synthetic-login-key", alg: "RS256", use: "sig" };
 export const syntheticCode = "SYNTHETIC-PRIVATE-CODE";
 export const syntheticRefresh = "SYNTHETIC-PRIVATE-REFRESH";
-export function fixture({ path = ":memory:", syncHook = async () => {}, sqlHook = () => {}, credentialVault, renewalProofs } = {}) {
+export function fixture({ path = ":memory:", syncHook = async () => {}, sqlHook = () => {}, credentialVault, renewalProofs, beforeInitialize = () => {} } = {}) {
   const db = new DatabaseSync(path); let now = start; let syncCount = 0;
   const storage = {
     sql: { exec(sql, ...bindings) {
@@ -27,6 +27,7 @@ export function fixture({ path = ":memory:", syncHook = async () => {}, sqlHook 
     },
     async sync() { await syncHook(++syncCount); },
   };
+  beforeInitialize(storage);
   const clock = () => now;
   const proofs = renewalProofs ?? new RenewalProofs({ activeKeyID: "test", keys: { test: randomBytes(32).toString("base64url") } });
   const state = new AuthenticationState(storage, { clock, renewalProofs: proofs });

@@ -229,6 +229,7 @@ public struct GatewayAvatarReportReviewHTTPClient: GatewayAvatarReportReviewAPI 
             url: configuration.origin.appendingPathComponent(
                 "/v1/moderation/avatar-reports/" + operation.action),
             cachePolicy: .reloadIgnoringLocalCacheData)
+        configuration.bindEnvironment(to: &request)
         request.httpMethod = "POST"
         request.httpBody = try operation.wire()
         for (name, value) in [
