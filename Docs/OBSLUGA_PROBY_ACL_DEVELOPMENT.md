@@ -43,3 +43,10 @@ Transport jest przypięty do API Apple Development/public, ogranicza JSON do64Ki
 3. Dopiero po zgodzie potwierdzić gotowość symulatora A, tożsamość inną niż operator i efektywne entitlements Development; zamrozić okno, wygenerować permit i wykonać seed.
 4. Zbudować i zainstalować zgodną diagnostykę z przygotowanym plikiem, uruchomić jeden test SDK, odebrać jego raport i wyłączyć aplikację przed finish. Nie zmieniać konta na Macu lub fizycznym iPhonie.
 5. Wykonać finish, zapisać rzeczywiste wyniki i potwierdzić cleanup; przy błędzie nie generować automatycznie nowego inwentarza lub okna. KontoB oraz pełne A/B przez bramkę nadal są osobnymi wymaganymi etapami.
+
+
+## Weryfikacja pakietu symulatora przed seed — 6 grudnia
+
+Pierwszy rzeczywisty seed i cleanup przeszły, lecz diagnostyka nie wystartowała. Przed kolejnym seed wymagany jest potwierdzony start nieaktywnego pakietu. Dla tej konfiguracji build Xcode z CODE_SIGNING_ALLOWED=YES/CODE_SIGN_IDENTITY=- tworzy sekcję Mach-O `__TEXT,__entitlements` z application-identifier22YC9RAP4P.mpvEcho.Echo, CloudKit Development i właściwym kontenerem. Systemowy podpis hosta ma pusty słownik uprawnień. Nie zastępować tej konstrukcji ręcznym wpisaniem uprawnień iOS do podpisu hosta; sam codesign --verify nie potwierdza prawidłowego środowiska lub uruchamialności symulatora. [Rzeczywista kontrola](evidence/ordinary-account-acl-simulator-packaging-verification.json).
+
+Sterownik musi zachować etap, exit code/stdout/stderr każdego lokalnego polecenia, sprawdzić świeżą dostępność konta przed oknem i zatrzymać aplikację przed serwerowym finish/cleanup. Błąd startu po seed nie upoważnia do ponownego seed lub przekroczenia zatwierdzonego limitu. Po sprzątaniu odłączyć plan z faktycznie zainstalowanej aplikacji.

@@ -1,0 +1,68 @@
+{
+  "recordedAtUTC": "2026-12-06T20:42:17.485461+00:00",
+  "runID": 47687024683,
+  "runNumber": 164,
+  "headSHA": "bd57f26272c02496db0b41d72fb4518fbfc467f6",
+  "url": "https://github.com/Alexxy360/Echoes/actions/runs/47687024683",
+  "conclusion": "failure",
+  "components": {
+    "ios-release": "success",
+    "backend": "success",
+    "ios-unit": "success",
+    "iOS UI batch (0)": "success",
+    "iOS UI batch (1)": "failure",
+    "ios": "failure"
+  },
+  "uiGroups": [
+    {
+      "group": 0,
+      "totalTestCount": 53,
+      "passedTests": 53,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "expectedFailures": 0,
+      "available": true,
+      "result": "Passed",
+      "xcodebuildSucceeded": true,
+      "allReportedTestsPassed": true,
+      "omittedFailureEntries": 0,
+      "firstFailures": []
+    },
+    {
+      "group": 1,
+      "totalTestCount": 55,
+      "passedTests": 54,
+      "failedTests": 1,
+      "skippedTests": 0,
+      "expectedFailures": 0,
+      "available": true,
+      "result": "Failed",
+      "xcodebuildSucceeded": false,
+      "allReportedTestsPassed": false,
+      "omittedFailureEntries": 0,
+      "firstFailures": [
+        {
+          "test": "GatewayAvatarReviewUITests/testSupersededDoesNotClaimHistoricalSuccessOrFailure()",
+          "message": "XCTAssertTrue failed"
+        }
+      ]
+    }
+  ],
+  "uiTotal": {
+    "executed": 108,
+    "passed": 107,
+    "failed": 1,
+    "skipped": 0
+  },
+  "remainingFailure": {
+    "test": "GatewayAvatarReviewUITests/testSupersededDoesNotClaimHistoricalSuccessOrFailure()",
+    "file": "EchoesUITests/GatewayAvatarReviewUITests.swift",
+    "line": 108,
+    "message": "XCTAssertTrue failed"
+  },
+  "causeConfirmed": false,
+  "workflowRetried": false,
+  "workflowCanceled": false,
+  "observerTerminalCollected": true,
+  "candidateCutoverCovered": false
+}

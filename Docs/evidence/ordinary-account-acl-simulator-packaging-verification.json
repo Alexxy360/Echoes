@@ -1,0 +1,31 @@
+{
+  "atUTC": "2026-12-06T20:30:00.676189+00:00",
+  "simulatedEntitlements": {
+    "application-identifier": "22YC9RAP4P.mpvEcho.Echo",
+    "com.apple.developer.applesignin": [
+      "Default"
+    ],
+    "com.apple.developer.icloud-container-environment": "Development",
+    "com.apple.developer.icloud-container-identifiers": [
+      "iCloud.mpvEcho.Echo"
+    ],
+    "com.apple.developer.icloud-services": [
+      "CloudKit"
+    ]
+  },
+  "simulatedEntitlementsSHA256": "780a564af1005d32e42dbed874e030e7ec7bf3ee0cdfaad9fbaf4ca22b53cc1e",
+  "systemCodeSignatureEntitlements": {},
+  "launchSucceeded": true,
+  "activeSDKPlan": false,
+  "sdkRetried": false,
+  "cloudRecordIO": 0,
+  "binarySHA256": "48e8d499152d37ca0728ff6744868ec8d3efee1c3ada999defb64831c606e807",
+  "preparationNote": "The first verification expected XML for a signature with no entitlements blob. Re-signed with the same explicit empty entitlements as Xcode; simulated Development entitlements remain in the Mach-O section.",
+  "sourceBase": "b04c0e1",
+  "oldArtifactMissingSimulatedEntitlementsSection": true,
+  "oldArtifactIncorrectlyAddedNativeCodeSigningEntitlements": true,
+  "newBuildUsedXcodeSimulatorSigning": true,
+  "sourceCodeChanged": false,
+  "newCloudAttemptApproved": false,
+  "newCloudAttemptStarted": false
+}

@@ -1,0 +1,66 @@
+{
+  "recordedAtUTC": "2026-12-06T20:38:28.328923+00:00",
+  "status": "server-seed-and-cleanup-accepted-native-sdk-not-executed",
+  "schemaImport": {
+    "recordedAtUTC": "2026-12-06T20:10:24.695016+00:00",
+    "team": "22YC9RAP4P",
+    "container": "iCloud.mpvEcho.Echo",
+    "environment": "DEVELOPMENT",
+    "validationPassed": true,
+    "importSuccessMessage": "The schema was successfully imported.",
+    "freshExportMatchesApprovedProposal": true,
+    "freshExportNormalizedSHA256": "64a263225972b9b9bd2c1956a9d4b4101e53e3ddd12f4c8dfc587db50aa2ac06",
+    "captureMethod": "Fresh visible Export Schema text after completed load; SHA-256 over ASCII/LF with one final LF; hash implementation checked against empty/abc vectors. Local stored copy equals that digest.",
+    "bytes": 9449,
+    "recordTypes": 14,
+    "roles": 2,
+    "validationAttempts": 1,
+    "importAttempts": 1,
+    "dataOperations": 0,
+    "sdkWindowActivated": false
+  },
+  "inventorySHA256": "8af5957fbb5dd9c20408f310153434bb3ea72081cbc6aba2fc00d970e95f2a0a",
+  "serverSeedRecordsCreatedAndRead": 12,
+  "serverBatchCalls": 6,
+  "postCleanupAbsentNames": 24,
+  "nativeLogicalOperations": 0,
+  "privateSyntheticZonesCreated": 0,
+  "installedDiagnostic": true,
+  "launchFailed": true,
+  "launchErrors": [
+    {
+      "domain": "RBSRequestErrorDomain",
+      "code": 5
+    },
+    {
+      "domain": "NSPOSIXErrorDomain",
+      "code": 163
+    }
+  ],
+  "rawLaunchErrorNotCapturedByFirstDriver": true,
+  "cleanup": {
+    "aclAccepted": false,
+    "status": "cleanup_verified",
+    "planSHA256": "8af5957fbb5dd9c20408f310153434bb3ea72081cbc6aba2fc00d970e95f2a0a",
+    "networkRequests": 3,
+    "cleanupVerified": true,
+    "completedAtUTC": "2026-12-06T20:15:34.801112+00:00",
+    "windowExpiresAtUTC": "2026-12-06T20:45:21.053000+00:00",
+    "installedDiagnostic": true,
+    "applicationStopped": true,
+    "noAutomaticRetry": true
+  },
+  "disarmed": {
+    "atUTC": "2026-12-06T20:20:59.572693+00:00",
+    "installedInactive": true,
+    "activePlanInInstalledApp": false,
+    "sdkRetried": false,
+    "cloudAccess": false,
+    "allLocalCommandResultsCaptured": true
+  },
+  "ordinaryAccountAOrBACLAccepted": false,
+  "automaticCloudRetry": false,
+  "ProductionChanged": false,
+  "CloudflareUsed": false,
+  "otherUserDataAccessed": false
+}
