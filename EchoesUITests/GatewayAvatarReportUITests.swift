@@ -113,7 +113,8 @@ import XCTest
             let frame = current.frames[id]
             lastDetail = "ramka=\(String(describing: frame)); obszar=\(visible)"
             if let frame, frame.height > 0, frame.minY >= visible.minY,
-                frame.maxY <= visible.maxY, element.isHittable
+                frame.maxY <= visible.maxY,
+                id == "avatar.report.photo" || element.isHittable
             {
                 return element
             }
@@ -124,7 +125,10 @@ import XCTest
             let order =
                 confirmation
                 ? ["avatar.report.confirmation.expired", "avatar.report.confirmation.reason"]
-                : ["avatar.report.refresh", "avatar.report.reason", "avatar.report.next"]
+                : [
+                    "avatar.report.displayStatus", "avatar.report.photo", "avatar.report.expired",
+                    "avatar.report.refresh", "avatar.report.reason", "avatar.report.next",
+                ]
             let overshot = order.drop(while: { $0 != id }).dropFirst().contains { followingID in
                 current.frames[followingID]?.intersects(visible) == true
             }
@@ -194,8 +198,11 @@ import XCTest
         try waitForDisplayedPhoto(app)
     }
     private func waitForDisplayedPhoto(_ app: XCUIApplication) throws {
+        // Refresh can replace the expiry paragraph with an image above the current
+        // scroll position. Materialize that Form row and show its pixels before ACK.
+        let photo = reveal(app, "avatar.report.photo")
         XCTAssertTrue(
-            item(app, "avatar.report.photo").waitForExistence(timeout: 12),
+            photo.waitForExistence(timeout: 12),
             String(app.debugDescription.prefix(6500)))
         let displayed = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "label == %@", "Zdjęcie zostało wyświetlone."),

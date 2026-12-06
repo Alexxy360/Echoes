@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "baseCandidateCommit": "1fc8f34b2fe0dc7c7ec3479338d7634240f3fd73",
+  "mainCorrectionCommit": "28e6bf3160c5667c3c49aa1f854f590a03837e55",
+  "files": [
+    "Echo/Views/AvatarEditorSelectionSection.swift",
+    "EchoesUITests/GatewayAvatarEditorUITests.swift",
+    "EchoesUITests/GatewayAvatarReportUITests.swift",
+    "EchoesUITests/EchoesUITests.swift"
+  ],
+  "sourceSHA256": {
+    "Echo/Views/AvatarEditorSelectionSection.swift": "8640ff51aea0b808ba72540a5dd597a3ea585b32b8dec1ee8dc2d586b5b4f2a7",
+    "EchoesUITests/GatewayAvatarEditorUITests.swift": "3b5e39bc3ee5aa78fad9ac6099b00f0092f830743576ef766d5e230d76c1e9ff",
+    "EchoesUITests/GatewayAvatarReportUITests.swift": "718b6bb4296f907ff50267850a3069812968cf364bc797d64a24292738710d5e",
+    "EchoesUITests/EchoesUITests.swift": "209cccc4b7d1bae445bb3d3ebae4cdfe663437621a5ff8407ba3b98ed6fa4198"
+  },
+  "unsignedRelease": {
+    "phase": "release",
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 11.695,
+    "sourceHashesUnchanged": true
+  },
+  "UI": {
+    "summary": {
+      "totalTestCount": 5,
+      "passedTests": 5,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "expectedFailures": 0
+    },
+    "cases": [
+      {
+        "class": "EchoesUITests",
+        "method": "testOrdinaryLaunchWithoutConfigurationShowsAccountUnavailable",
+        "result": "passed",
+        "seconds": 4.296
+      },
+      {
+        "class": "EchoesUITests",
+        "method": "testSendErrorKeepsDraftAndShowsFeedbackInsideChat",
+        "result": "passed",
+        "seconds": 12.976
+      },
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testApprovedPhotoStillRequiresPublishAndClearRequiresConfirmation",
+        "result": "passed",
+        "seconds": 52.696
+      },
+      {
+        "class": "GatewayAvatarEditorUITests",
+        "method": "testSelectionRequiresExplicitConsentAndDoesNotAutomaticallyPublish",
+        "result": "passed",
+        "seconds": 27.551
+      },
+      {
+        "class": "GatewayAvatarReportUITests",
+        "method": "testLargestAccessibilityTextCanReachExplicitConfirmationAndCloseWithoutSubmitting",
+        "result": "passed",
+        "seconds": 105.62
+      }
+    ],
+    "result": {
+      "phase": "ui",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 209.456,
+      "sourceHashesUnchanged": true
+    },
+    "retries": 0
+  },
+  "releaseArtifact": {
+    "releaseBinarySHA256": "d6dd7df01e5c698b03354a324ec3d416480a5d633705ddd6a1b28d36f54c95f6",
+    "firebaseUndefinedSymbolMatches": [],
+    "activeConfigurationGPXEntitlementResources": [],
+    "signed": false,
+    "uploaded": false,
+    "sourceCodeChangedOnlyNativeToggle": true,
+    "allSymbolsRead": true,
+    "allSymbolLines": 37485,
+    "firebaseVendorSymbolPattern": "FirebaseAuth|FirebaseCore|FirebaseFunctions|FirebaseAppCheck|FIRApp|FIRAuth|GoogleDataTransport|AppCheckCore|firebase::",
+    "firebaseVendorSymbolMatches": [],
+    "configurationLikeResources": []
+  },
+  "UIExistingMethods": 109,
+  "projectAndFirebaseRemovalUnchanged": true,
+  "nativeConfigurationGuardsUnchanged": true,
+  "newCloudKitCloudflareActivation": false,
+  "ordinaryPhysicalPhoneTouched": false,
+  "mainBranchClientNotCutOver": true,
+  "limitations": [
+    "Five selected local scenarios are not full109-method acceptance.",
+    "CI166 remains a failed historical run; a new full candidate CI is required.",
+    "No signed archive, distribution profile, TestFlight upload, Production, real A/B or retention acceptance."
+  ]
+}
