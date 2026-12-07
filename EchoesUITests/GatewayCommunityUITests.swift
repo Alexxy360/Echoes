@@ -12,7 +12,11 @@ import XCTest
         }
         app.launch()
         XCTAssertTrue(element(app, "community.preview.banner").waitForExistence(timeout: 10))
-        XCTAssertTrue(app.buttons["Czat w okolicy"].waitForExistence(timeout: 10))
+        let openChat = app.buttons["Czat w okolicy"]
+        XCTAssertTrue(openChat.waitForExistence(timeout: 10))
+        let ready = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "isEnabled == true AND isHittable == true"), object: openChat)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 10), .completed)
         return app
     }
     private func element(_ app: XCUIApplication, _ id: String) -> XCUIElement {

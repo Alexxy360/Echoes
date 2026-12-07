@@ -1,3 +1,4 @@
+import EchoesCloudKit
 import EchoesCore
 import MapKit
 import SwiftUI
@@ -103,11 +104,22 @@ struct ContentView: View {
             }
         }
         .overlay {
-            if !services.hasAcceptedPrivacy {
+            if services.entryState == .loading {
+                GatewayStartupView(identifier: "profile.loading")
+            } else if services.entryState == .profileUnavailable {
+                ContentUnavailableView {
+                    Label("Nie udało się wczytać profilu", systemImage: "wifi.exclamationmark")
+                } description: {
+                    Text(services.privateProfile?.errorMessage ?? "Sprawdź połączenie i spróbuj ponownie.")
+                        .accessibilityIdentifier("profile.error")
+                } actions: {
+                    Button("Spróbuj ponownie") { Task { await services.prepareProfile(force: true) } }
+                        .buttonStyle(.borderedProminent).accessibilityIdentifier("profile.refresh")
+                }.background(Color.meddleNavy)
+            } else if services.entryState == .needsConsent {
                 WelcomeView(services: services)
             } else if services.session.phase == .connecting {
-                ProgressView("Łączenie z okolicą…").padding(24).background(
-                    .regularMaterial, in: RoundedRectangle(cornerRadius: 20))
+                GatewayStartupView()
             } else if services.session.phase == .failed {
                 ContentUnavailableView {
                     Label("Brak połączenia", systemImage: "wifi.exclamationmark")

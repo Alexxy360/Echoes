@@ -104,7 +104,7 @@ import XCTest
         let app = application("profile-offline", legacy: true)
         let error = element(app, "profile.error")
         XCTAssertTrue(error.waitForExistence(timeout: 10))
-        XCTAssertFalse(app.buttons["onboarding.enter"].isEnabled)
+        XCTAssertFalse(app.buttons["onboarding.enter"].exists)
         XCTAssertFalse(app.buttons["Ustawienia"].isEnabled)
         let refresh = app.buttons["profile.refresh"]
         reveal(app, refresh)
@@ -119,6 +119,31 @@ import XCTest
         enter.tap()
         XCTAssertTrue(app.staticTexts["Twój profil jest ukryty."].waitForExistence(timeout: 10))
     }
+    func testAcceptedRulesNeverAppearWhileSavedProfileIsStillLoading() {
+        let app = application("profile-accepted-delayed")
+        XCTAssertTrue(element(app, "profile.loading").waitForExistence(timeout: 10))
+        XCTAssertFalse(element(app, "onboarding.enter").exists)
+        XCTAssertFalse(element(app, "onboarding.name").exists)
+        attach(app, "accepted-profile-loading-without-consent-flash")
+        app.buttons["community.preview.actions"].tap()
+        app.buttons["Zakończ opóźniony odczyt"].tap()
+        XCTAssertTrue(app.staticTexts["Twój profil jest ukryty."].waitForExistence(timeout: 10))
+        XCTAssertFalse(element(app, "onboarding.enter").exists)
+        XCTAssertEqual(settings(app).value as? String, "Zapisany pseudonim")
+    }
+
+    func testAcceptedRulesNeverReappearOnProfileReadFailureOrRetry() {
+        let app = application("profile-accepted-offline")
+        XCTAssertTrue(element(app, "profile.error").waitForExistence(timeout: 10))
+        XCTAssertFalse(element(app, "onboarding.enter").exists)
+        XCTAssertFalse(element(app, "onboarding.name").exists)
+        attach(app, "accepted-profile-offline-without-consent")
+        app.buttons["profile.refresh"].tap()
+        XCTAssertTrue(app.staticTexts["Twój profil jest ukryty."].waitForExistence(timeout: 10))
+        XCTAssertFalse(element(app, "onboarding.enter").exists)
+        XCTAssertEqual(settings(app).value as? String, "Zapisany pseudonim")
+    }
+
     func testConflictPreservesDraftAndOnlyExplicitSaveAfterReloadChangesSessionName() {
         let app = application("profile-conflict")
         let field = settings(app)

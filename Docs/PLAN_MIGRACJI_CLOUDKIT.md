@@ -1,6 +1,6 @@
 # Plan migracji Echoes do CloudKit
 
-**Aktualny etap UI-01 (7 grudnia):** [poprawka sesji i onboardingu](evidence/ui-onboarding-session-fix-20261207.json) jest zainstalowana na iPhonie. Zasady są zapamiętywane dla konta, a zapisany nick nie jest ponownie wybierany. Ręczny powrót z panelu iOS oczekuje obserwacji po odblokowaniu telefonu. To zmienia wejście do zwykłej aplikacji; wcześniejsze przekazanie 01a6162 opisuje poprzednią wersję.
+**Aktualny etap UI-02 (7 grudnia):** [uporządkowany start](evidence/ui-startup-consent-privacy-20261207.json) jest zainstalowany i uruchomiony na iPhonie. Zasady nie są ekranem ładowania, a zwykłe wejście nie używa formularza diagnostycznego. Zachowano potrzebną weryfikację sesji i osłonę podglądu wyłącznie w tle. Ręczny powrót z panelu iOS oczekuje obserwacji; wcześniejsze przekazania UI-01/01a6162 opisują poprzednie wersje.
 
 Aktualizacja: **7 grudnia 2026**. **Rdzeń aplikacji działa już na CloudKit Development przez stały Cloudflare Workers Free. SDK Firebase usunięto z klienta.** Właściciel na fizycznym iPhonie potwierdził logowanie, trwały pseudonim, mapę, obecność, czat i zachowanie sesji oraz wiadomości po restarcie. Aktualny podpisany Debug 01a6162 jest zainstalowany; po ostatniej aktualizacji właściciel potwierdził mapę. [Przekazanie działającej wersji](evidence/ordinary-iphone-update-01a6162-20261207.json).
 

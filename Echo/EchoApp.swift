@@ -37,7 +37,7 @@ struct EchoApp: App {
                 _services = State(initialValue: AppServices.inactive())
                 return
             }
-            if ProcessInfo.processInfo.environment["ECHOES_GATEWAY_APPLICATION_UI_PREVIEW"] == "1" {
+            if ProcessInfo.processInfo.environment["ECHOES_GATEWAY_APPLICATION_UI_PREVIEW"] != nil {
                 _services = State(initialValue: AppServices.inactive())
                 return
             }
@@ -71,9 +71,14 @@ struct EchoApp: App {
                     CloudKitACLProbeView()
                 } else if Self.isCloudKitACLOwnerControlPreview {
                     CloudKitACLOwnerControlView()
-                } else if ProcessInfo.processInfo.environment["ECHOES_GATEWAY_APPLICATION_UI_PREVIEW"] == "1"
+                } else if let entryPreview = ProcessInfo.processInfo.environment[
+                    "ECHOES_GATEWAY_APPLICATION_UI_PREVIEW"]
                 {
-                    GatewayAccountRootView()
+                    if entryPreview == "1" {
+                        GatewayAccountRootView()
+                    } else {
+                        GatewayEntryPreviewView(mode: entryPreview)
+                    }
                 } else if Self.isDevelopmentGatewayTrial {
                     if Bundle.main.object(forInfoDictionaryKey: "EchoesGatewayAuthenticationTrial") as? Bool
                         == true

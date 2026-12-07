@@ -18,6 +18,38 @@ final class EchoesUITests: XCTestCase {
         return app
     }
 
+    func testOrdinarySignInShowsWelcomeInsteadOfTechnicalAccountSections() {
+        let app = XCUIApplication()
+        app.launchEnvironment["ECHOES_GATEWAY_APPLICATION_UI_PREVIEW"] = "sign-in"
+        app.launch()
+        // UIViewRepresentable exposes this identifier on its accessibility container.
+        let signIn = app.descendants(matching: .any).matching(identifier: "gateway.auth.signIn").firstMatch
+        XCTAssertTrue(signIn.waitForExistence(timeout: 10))
+        XCTAssertTrue(signIn.isHittable)
+        XCTAssertTrue(app.staticTexts["Usłysz swoją okolicę"].exists)
+        XCTAssertFalse(app.staticTexts["Logowanie Apple"].exists)
+        XCTAssertFalse(app.staticTexts["Okolica"].exists)
+        XCTAssertFalse(app.staticTexts["Konto"].exists)
+        XCTAssertFalse(app.buttons["gateway.auth.community"].exists)
+        XCTAssertTrue(app.buttons["gateway.auth.deletion"].exists)
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "ordinary-sign-in-welcome"
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
+    func testStartupDoesNotSpeculativelyDisplayLoginOrConsent() {
+        let app = XCUIApplication()
+        app.launchEnvironment["ECHOES_GATEWAY_APPLICATION_UI_PREVIEW"] = "loading"
+        app.launch()
+        XCTAssertTrue(app.descendants(matching: .any)["gateway.entry.loading"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["gateway.auth.signIn"].exists)
+        XCTAssertFalse(app.buttons["onboarding.enter"].exists)
+        XCTAssertFalse(app.staticTexts["Logowanie Apple"].exists)
+        XCTAssertFalse(app.staticTexts["Okolica"].exists)
+        XCTAssertFalse(app.staticTexts["Konto"].exists)
+    }
+
     func testOnboardingEntersPrivatelyAndSettingsOpen() {
         let app = application(onboarding: true)
         let enter = app.buttons["onboarding.enter"]

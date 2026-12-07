@@ -7,6 +7,7 @@ import SwiftUI
 @MainActor
 @Observable
 final class AppServices {
+    enum EntryState { case loading, profileUnavailable, needsConsent, ready }
     let session: CommunitySession
     let privateProfile: PrivateProfileStore?
     let avatars: GatewayCommunityAvatarBinding?
@@ -28,6 +29,7 @@ final class AppServices {
     private let isCurrent: @MainActor () -> Bool
     private let simulatedCoordinate: Coordinate?
     @ObservationIgnored private var hasPreparedProfile = false
+    private(set) var isPreparingProfile = false
     private(set) var hasAcceptedPrivacy: Bool
     private(set) var savedName: String
 
@@ -89,6 +91,7 @@ final class AppServices {
         activeAvatarEditor?.close()
         activeAvatarEditor = nil
         hasPreparedProfile = true
+        isPreparingProfile = false
         privateProfile?.clearCache()
         isUpdatingName = false
         location.reset()
@@ -100,6 +103,12 @@ final class AppServices {
     var canEnterProfile: Bool {
         isCurrent() && !isUpdatingName && (privateProfile?.didLoad ?? true)
             && !(privateProfile?.isBusy ?? false)
+    }
+    var entryState: EntryState {
+        if hasAcceptedPrivacy { return .ready }
+        guard let privateProfile else { return .needsConsent }
+        if !hasPreparedProfile || isPreparingProfile { return .loading }
+        return privateProfile.didLoad ? .needsConsent : .profileUnavailable
     }
     var canReportAvatar: Bool { isCurrent() && avatarReports != nil }
     func openAvatarReport(photo: GatewayAvatarReportPhoto? = nil) throws -> GatewayAvatarReportSession {
@@ -118,6 +127,8 @@ final class AppServices {
         guard isCurrent(), let privateProfile, !Task.isCancelled else { return }
         guard force || !hasPreparedProfile else { return }
         hasPreparedProfile = true
+        isPreparingProfile = true
+        defer { isPreparingProfile = false }
         await privateProfile.load()
         guard isCurrent(), !Task.isCancelled, privateProfile.didLoad, !hasAcceptedPrivacy else { return }
         savedName = privateProfile.profile?.displayName ?? ""

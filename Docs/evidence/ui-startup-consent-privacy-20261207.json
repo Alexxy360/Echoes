@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-07",
+  "changeID": "UI-02",
+  "baseCommit": "48ff6bc71af465a532a7d262d6ecca15286747d6",
+  "changes": [
+    "No privacy cover during transient inactive scene; synchronous per-window cover only on actual background notification, removed before foreground.",
+    "Entry states distinguish profile loading, read failure, required consent, and accepted profile. Consent is never used as a loading placeholder.",
+    "Ordinary startup shows a neutral preparation state or a simple native Apple welcome, without the technical Login/Area/Account form. Session management remains reachable in Settings.",
+    "Existing rules receipt version and account scope unchanged; no reset of accepted rules or nickname."
+  ],
+  "retainedSafeguards": [
+    "Native Apple/iCloud and gateway session validation.",
+    "First acceptance for a new account/device or new rules version.",
+    "Sign-out and account deletion controls.",
+    "Privacy for app-switcher snapshots."
+  ],
+  "verification": {
+    "debugSimulator": "build-succeeded",
+    "debugDeviceSigned": "build-succeeded",
+    "releaseUnsigned": "build-succeeded",
+    "initialUI": {
+      "passedTests": 10,
+      "failedTests": 2,
+      "skippedTests": 0,
+      "totalTestCount": 12
+    },
+    "focusedUI": {
+      "passedTests": 2,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "totalTestCount": 2
+    },
+    "uniqueScenariosPassedAcrossStages": 12,
+    "singleCleanTwelveTestRun": false,
+    "normalFont": true,
+    "liveBackendDuringUI": false,
+    "syntheticOnly": true,
+    "providerAuthChecksChanged": false,
+    "screenshotsInspected": [
+      "ordinary-sign-in-welcome",
+      "accepted-profile-loading-without-consent-flash"
+    ]
+  },
+  "testTriage": {
+    "signIn": "The identifier is on a UIKit Other container with a native Apple Button child, as confirmed by the exported accessibility tree. Locator corrected without a product change.",
+    "chat": "Initial tap did not open the sheet. Test now requires the existing control to be enabled and hittable before tapping; focused send/settings/deletion-route test passed. The initial result is retained; no chat product logic changed."
+  },
+  "iphone": {
+    "bundleID": "mpvEcho.Echo",
+    "team": "22YC9RAP4P",
+    "environment": "Development",
+    "signatureVerified": true,
+    "existingSigningAssetsOnly": true,
+    "ordinaryApplication": true,
+    "binarySHA256": "10bb0220d0f0ac958c2b1e0785d638a8c23dd6614456c554026b0658f0811370",
+    "installed": true,
+    "noUninstall": true,
+    "launch": "success"
+  },
+  "sourceSHA256": {
+    "Echo/ContentView.swift": "6ada4414dd52d5dfc8db0ccbe710f50d80f8bc4822286b951610eb47b5caf367",
+    "Echo/EchoApp.swift": "c061e15d084ea942c196ae62a29e92c687bf47cd093527e326d67cd51bfde4a1",
+    "Echo/Services/AppServices.swift": "ec5f359837cdc70d70547f4f01d972cb6e8e0fe9db6152da54384849d4bdb9dd",
+    "Echo/Services/CommunityPreviewFixture.swift": "222a01a3d7552052373d91c4610885ff37e085f3ab9b6556579b04048d9b298c",
+    "Echo/Views/GatewayAuthCheckView.swift": "640917cf0cdb9948ad8c066530ed3536007187bc760634d7580481346805a4a6",
+    "Echo/Views/GatewayPresentationWindow.swift": "b487f5e4b9419734efed91e0f239f33c98eae0cdc908f629bfb133a177bfb3ca",
+    "EchoesUITests/EchoesUITests.swift": "591c80164bd14f772740a1be5801937ea0c2fa5dfc5a1fb06d30fc682bd057d8",
+    "EchoesUITests/GatewayCommunityUITests.swift": "7f3e89d05ff826d3a1c4751fcdd6e580ca0cc75b1b6a7e9a7d302abd4e5eefac",
+    "EchoesUITests/GatewayProfileUITests.swift": "08640a2bfa105ed6f638a487bb1f5655bc02a0a04f78255b195a3bb583e03e0b"
+  },
+  "limitations": [
+    "Physical iPhone Control Center/Notification Center return has not been manually observed; launch and installation succeeded.",
+    "No claim that network/authentication latency was removed or measured. Required checks remain; redundant intermediate forms were removed.",
+    "This is a Development UI update, not a TestFlight/Production acceptance or a new ordinary account A/B test."
+  ],
+  "appleBackgroundSnapshotGuidance": "https://developer.apple.com/documentation/uikit/preparing-your-ui-to-run-in-the-background",
+  "externalServiceChanges": false,
+  "newKeysPermissionsOrFees": false
+}

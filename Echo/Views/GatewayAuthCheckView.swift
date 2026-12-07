@@ -56,9 +56,13 @@ struct GatewayAccountRootView: View {
                 if configurationFailed {
                     GatewayAuthUnavailableView(isDevelopment: isDevelopmentInterface)
                 } else if let runtime {
-                    accountForm(runtime)
+                    if isDevelopmentInterface || isLifecycleTrial {
+                        accountForm(runtime)
+                    } else {
+                        ordinaryEntry(runtime)
+                    }
                 } else {
-                    ProgressView("Przygotowanie…")
+                    GatewayStartupView()
                 }
             }
             .navigationTitle(isDevelopmentInterface ? "Logowanie — Development" : "Echoes")
@@ -101,11 +105,34 @@ struct GatewayAccountRootView: View {
                 }
             }
         }
+        .preferredColorScheme(isDevelopmentInterface ? nil : .dark)
+        .tint(.meddleCoral)
         .background(GatewayWindowReader(anchor: anchor).frame(width: 0, height: 0))
-        .overlay {
-            if scenePhase != .active {
-                Color(.systemBackground).overlay { Text("Echoes").font(.title.bold()) }.ignoresSafeArea()
+        .confirmationDialog(
+            confirmation?.title ?? "",
+            isPresented: Binding(
+                get: { confirmation != nil },
+                set: { if !$0 { confirmation = nil } }), titleVisibility: .visible,
+            presenting: confirmation
+        ) { action in
+            Button(action.button, role: .destructive) {
+                Task {
+                    guard let host = runtime?.authentication else { return }
+                    switch action {
+                    case .logoutAll(let expectedAccountID):
+                        guard host.accountID == expectedAccountID, host.phase == .ready else {
+                            return
+                        }
+                        await host.signOut(allDevices: true)
+                    case .reset: await host.resetSessions()
+                    }
+                }
             }
+        } message: { action in
+            Text(action.message)
+        }
+        .onChange(of: runtime?.authentication.canResetSessions) { _, canReset in
+            if canReset != true, confirmation == .reset { confirmation = nil }
         }
         .task {
             await prepare()
@@ -205,12 +232,43 @@ struct GatewayAccountRootView: View {
         }
     }
 
+    @ViewBuilder private func ordinaryEntry(_ runtime: GatewayApplicationRuntime) -> some View {
+        let host = runtime.authentication
+        switch host.phase {
+        case .suspended, .checking, .signingOut, .resettingSessions:
+            GatewayStartupView()
+        case .ready:
+            if let presentationError {
+                ContentUnavailableView {
+                    Label("Nie udało się otworzyć okolicy", systemImage: "wifi.exclamationmark")
+                } description: {
+                    Text(presentationError).accessibilityIdentifier("gateway.auth.error")
+                } actions: {
+                    Button("Spróbuj ponownie") { Task { await openCommunity(runtime) } }
+                        .buttonStyle(.borderedProminent).accessibilityIdentifier("gateway.auth.community")
+                }
+            } else {
+                GatewayStartupView()
+            }
+        case .signedOut, .unavailable, .signingIn:
+            GatewaySignInWelcomeView(
+                anchor: anchor, isBusy: host.isBusy, errorMessage: host.errorMessage,
+                canResetSessions: host.canResetSessions,
+                resetCompleted: host.resetCompleted, logoutUnconfirmed: host.logoutUnconfirmed,
+                signIn: { Task { await host.signIn() } },
+                retry: { Task { await host.activate() } },
+                reset: { confirmation = .reset },
+                openDeletion: { path = [.deletion] })
+        }
+    }
+
     @ViewBuilder private func accountForm(_ runtime: GatewayApplicationRuntime) -> some View {
         let host = runtime.authentication
         Form {
-            Section("Logowanie Apple") {
-                Text(trialDescription)
-                    .font(.caption).foregroundStyle(.secondary)
+            Section(isDevelopmentInterface ? "Logowanie Apple" : "Sesja") {
+                if isDevelopmentInterface {
+                    Text(trialDescription).font(.caption).foregroundStyle(.secondary)
+                }
                 if host.phase == .ready {
                     Label("Zalogowano", systemImage: "checkmark.circle")
                         .accessibilityIdentifier("gateway.auth.ready")
@@ -246,7 +304,7 @@ struct GatewayAccountRootView: View {
                     }
                 }
             }
-            if !isLifecycleTrial, isDevelopmentInterface || (path.isEmpty && presentationError != nil) {
+            if !isLifecycleTrial, isDevelopmentInterface {
                 Section(isDevelopmentInterface ? "Okolica — Development" : "Okolica") {
                     Button("Otwórz mapę i czat") {
                         Task { await openCommunity(runtime) }
@@ -289,31 +347,6 @@ struct GatewayAccountRootView: View {
                         .accessibilityIdentifier("gateway.auth.resetCompleted")
                 }
             }
-        }
-        .confirmationDialog(
-            confirmation?.title ?? "",
-            isPresented: Binding(
-                get: { confirmation != nil },
-                set: { if !$0 { confirmation = nil } }), titleVisibility: .visible,
-            presenting: confirmation
-        ) { action in
-            Button(action.button, role: .destructive) {
-                Task {
-                    switch action {
-                    case .logoutAll(let expectedAccountID):
-                        guard host.accountID == expectedAccountID, host.phase == .ready else {
-                            return
-                        }
-                        await host.signOut(allDevices: true)
-                    case .reset: await host.resetSessions()
-                    }
-                }
-            }
-        } message: { action in
-            Text(action.message)
-        }
-        .onChange(of: host.canResetSessions) { _, canReset in
-            if !canReset, confirmation == .reset { confirmation = nil }
         }
     }
 
@@ -377,6 +410,68 @@ struct GatewayAccountRootView: View {
     }
 }
 
+/// A single neutral transition; never renders consent or account controls speculatively.
+struct GatewayStartupView: View {
+    var identifier = "gateway.entry.loading"
+    var body: some View {
+        ProgressView("Otwieranie Echoes…")
+            .tint(.meddleTeal).foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color.meddleNavy).accessibilityIdentifier(identifier)
+    }
+}
+
+struct GatewaySignInWelcomeView: View {
+    let anchor: GatewayPresentationWindow
+    var isBusy = false
+    var errorMessage: String? = nil
+    var canResetSessions = false
+    var resetCompleted = false
+    var logoutUnconfirmed = false
+    let signIn: @MainActor @Sendable () -> Void
+    let retry: () -> Void
+    let reset: () -> Void
+    let openDeletion: () -> Void
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 24) {
+                Spacer(minLength: 48)
+                Label("ECHOES", systemImage: "waveform")
+                    .font(.largeTitle.bold().monospaced()).foregroundStyle(Color.meddleTeal)
+                Text("Usłysz swoją okolicę").font(.title2.bold())
+                Text("Poznaj osoby w pobliżu, odkrywaj muzykę i dołącz do rozmowy.")
+                    .foregroundStyle(.secondary)
+                GatewayAppleSignInControl(anchor: anchor, enabled: !isBusy, action: signIn)
+                    .frame(height: 52).accessibilityIdentifier("gateway.auth.signIn")
+                if isBusy { ProgressView("Logowanie…") }
+                if let errorMessage {
+                    Text(errorMessage).foregroundStyle(Color.meddleCoral)
+                        .accessibilityIdentifier("gateway.auth.error")
+                    Button("Spróbuj ponownie", action: retry).disabled(isBusy)
+                }
+                if canResetSessions {
+                    Button("Wyloguj poprzednie sesje", role: .destructive, action: reset)
+                        .disabled(isBusy).accessibilityIdentifier("gateway.auth.resetSessions")
+                }
+                if resetCompleted {
+                    Text("Poprzednie sesje wylogowane. Zaloguj się ponownie.")
+                        .accessibilityIdentifier("gateway.auth.resetCompleted")
+                }
+                if logoutUnconfirmed {
+                    Text("Wylogowano lokalnie. Serwer nie potwierdził unieważnienia sesji.")
+                }
+                Text("Twój profil jest domyślnie ukryty. Widoczność włączasz samodzielnie na mapie.")
+                    .font(.footnote).foregroundStyle(.secondary)
+                Button("Konto i usuwanie danych", action: openDeletion)
+                    .font(.footnote).accessibilityIdentifier("gateway.auth.deletion")
+                Spacer(minLength: 24)
+            }.padding(24).frame(maxWidth: 480).frame(maxWidth: .infinity)
+        }.frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color.meddleNavy).preferredColorScheme(.dark).tint(.meddleCoral)
+    }
+}
+
 private struct GatewayAuthUnavailableView: View {
     let isDevelopment: Bool
     var body: some View {
@@ -431,6 +526,29 @@ private final class WindowTrackingAppleControl: UIView {
 }
 
 #if DEBUG
+    /// Reuses ordinary entry components without constructing a runtime or opening Apple auth.
+    struct GatewayEntryPreviewView: View {
+        let mode: String
+        @State private var anchor = GatewayPresentationWindow()
+        var body: some View {
+            NavigationStack {
+                if mode == "loading" {
+                    GatewayStartupView()
+                } else if mode == "sign-in" {
+                    GatewaySignInWelcomeView(
+                        anchor: anchor, signIn: {}, retry: {}, reset: {}, openDeletion: {})
+                } else {
+                    ContentUnavailableView("Nieznany podgląd", systemImage: "exclamationmark.triangle")
+                }
+            }
+            .background(GatewayWindowReader(anchor: anchor).frame(width: 0, height: 0))
+            .safeAreaInset(edge: .bottom) {
+                Text("Podgląd UI • bez logowania i backendu").font(.caption)
+                    .frame(maxWidth: .infinity).padding(6).background(.yellow.opacity(0.2))
+            }
+        }
+    }
+
     struct GatewayAuthCheckView: View {
         var body: some View { GatewayAccountRootView(development: true) }
     }

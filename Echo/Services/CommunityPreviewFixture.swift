@@ -29,6 +29,7 @@
                 [
                     "happy", "pending", "profile-onboarding", "profile-offline", "profile-conflict",
                     "profile-unknown", "profile-delayed", "profile-empty",
+                    "profile-accepted-delayed", "profile-accepted-offline",
                     "avatar-report", "avatar-report-lost", "avatar-report-cancel-lost",
                     "avatar-report-unknown",
                     "avatars", "avatars-denied", "avatars-corrupt", "avatars-delayed",
@@ -68,18 +69,22 @@
                 avatarAPI = nil
                 avatarHost = ownerPhotos?.avatars
             }
-            if ["profile-onboarding", "profile-offline", "profile-delayed"].contains(mode) {
+            if [
+                "profile-onboarding", "profile-offline", "profile-delayed",
+                "profile-accepted-delayed", "profile-accepted-offline",
+            ].contains(mode) {
                 let scope = try PrivateAccountScope(
                     configuration: profileConfiguration,
                     accountID: CommunityPreviewAPI.ownerA, cloudKitRecordName: cloud.name)
                 profileDatabase.seed(scope, name: "Zapisany pseudonim")
+                if mode.hasPrefix("profile-accepted-") { onboarding.acceptRules(for: scope) }
                 let other = try PrivateAccountScope(
                     configuration: profileConfiguration,
                     accountID: CommunityPreviewAPI.ownerB, cloudKitRecordName: "synthetic-cloud-B")
                 profileDatabase.seed(other, name: "Pseudonim konta B")
             }
-            profileDatabase.failRead = mode == "profile-offline"
-            profileDatabase.holdRead = mode == "profile-delayed"
+            profileDatabase.failRead = ["profile-offline", "profile-accepted-offline"].contains(mode)
+            profileDatabase.holdRead = ["profile-delayed", "profile-accepted-delayed"].contains(mode)
             host = GatewayCommunityHost(
                 api: api, configuration: try .init(origin: URL(string: api.origin)!),
                 cloudKit: try .init(containerIdentifier: "iCloud.mpvEcho.Echo", environment: .development),
@@ -119,7 +124,10 @@
                 services = current
                 await current.prepareProfile()
                 guard gate() else { return }
-                if ["profile-onboarding", "profile-offline", "profile-delayed", "profile-empty"].contains(
+                if [
+                    "profile-onboarding", "profile-offline", "profile-delayed", "profile-empty",
+                    "profile-accepted-delayed", "profile-accepted-offline",
+                ].contains(
                     mode)
                 {
                     return
