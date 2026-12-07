@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "observedAtUTC": "2026-12-07T12:35:35.948Z",
+  "sourceCommit": "a1c1ee9a2de8b4d4e6d5932f4ce77f95cb6dcf09",
+  "service": "echoes-lifecycle-development",
+  "mode": "application",
+  "cloudKitEnvironment": "development",
+  "newModule": {
+    "bytes": 783054,
+    "sha256": "5fd763187b833f3abb256ea606601a077a0cf650dbe51b3b25b4321392e7f431",
+    "readBackVerified": true
+  },
+  "oldModuleSHA256": "745ec2b29b1e972d997ffa8a6c31ef48c3482ed1f0529f6ed92f2626efe45d8f",
+  "cloudflareScriptIDFromAPI": "echoes-lifecycle-development",
+  "cloudflareUploadDeploymentIDFromAPI": "f5b3a18b388747848978e9502cba437e",
+  "cloudflareVersionUUID": "not returned by this response; scriptID is not labeled as a versionUUID",
+  "runtime": {
+    "settingsPreserved": true,
+    "namespaceAndAuthorityUnchanged": true,
+    "existingFiveSecretBindingsRetained": true,
+    "existingRuntimeSecretValuesLoadedOrTransferred": false,
+    "routeEnabled": true,
+    "previewURLsEnabled": false,
+    "photosAndOperatorFlagsRemainDisabled": true,
+    "dataReset": false,
+    "productionChanged": false,
+    "paidPlanActivated": false
+  },
+  "configurationRequests": 9,
+  "uploads": 1,
+  "rollbacks": 0,
+  "checks": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/v1/auth/challenge",
+      "status": 200
+    }
+  ],
+  "temporaryToken": {
+    "count": 1,
+    "permission": "Individual Workers Editor",
+    "onlyService": "echoes-lifecycle-development",
+    "maximumMinutes": 30,
+    "dashboardRevocationConfirmed": true,
+    "localCopyRemoved": true
+  },
+  "initialRead": {
+    "outcome": "stopped before upload",
+    "reason": "multipart text field instead of File attachment",
+    "configurationRequests": 4
+  },
+  "technicalCorrection": {
+    "oneAdditionalSourceRead": true,
+    "actualCloudflareStringPartParsedLocally": true,
+    "sameApprovedModuleUnchanged": true,
+    "totalBudgetPreserved": true
+  },
+  "localBackendTests": {
+    "passed": 1120,
+    "failed": 0,
+    "skipped": 0
+  },
+  "CI174": {
+    "backend": "success",
+    "release": "success",
+    "unit": "timed out20min before tests",
+    "fullRunPassed": false
+  },
+  "gatewayAB": {
+    "approved": true,
+    "twoAppsInstalled": true,
+    "baselineCounts": {
+      "total": 1,
+      "owner": 1,
+      "enabled": 1
+    },
+    "status": "A native Apple account verification completed by user; application Apple sign-in confirmation pending; no A/B result claimed"
+  }
+}

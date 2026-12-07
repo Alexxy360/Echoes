@@ -52,5 +52,10 @@
     "failed": 0,
     "skipped": 0
   },
-  "iOSSourcesChangedByBudgetFix": false
+  "iOSSourcesChangedByBudgetFix": false,
+  "laterJobAnnotation": {
+    "source": "https://github.com/Alexxy360/Echoes/actions/runs/47813230721/job/146608737586",
+    "message": "The job has exceeded the maximum execution time of 20m0s",
+    "underlyingBuildStallCauseStillUnestablished": true
+  }
 }

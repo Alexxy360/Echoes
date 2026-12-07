@@ -1,6 +1,6 @@
 # Budżety zwykłej aplikacji na Workers Free
 
-7 grudnia 2026. **Poprawka przygotowana lokalnie, jeszcze niewdrożona.** [Weryfikacja](evidence/application-admission-local-verification-20261207.json).
+7 grudnia 2026. **Poprawka wdrożona w istniejącej bramce Development.** [Weryfikacja](evidence/application-admission-local-verification-20261207.json).
 
 ## Wykryty problem
 
@@ -38,3 +38,12 @@ PITR obejmuje całą bazę SQLite; dokumentacja opisuje do 30 dni historii i bra
 Nowy `index.mjs`: 783054 B, SHA256 `5fd763187b833f3abb256ea606601a077a0cf650dbe51b3b25b4321392e7f431`. Dwa Wasm i metadata z bundlera są bajtowo identyczne z wcześniej wdrożonym pakietem. Różnica kodu dotyczy wyłącznie powyższych profili i ich wyboru przez Runtime.
 
 Docelowo aktualizujemy sam kod istniejącego `echoes-lifecycle-development` na Free. Zachować istniejące pięć sekretów, wszystkie zmienne, authority/namespace/checkpoint, ustawienia routingu i wyłączone zdjęcia. Nie wgrywać nieaktywnych metadata bundlera jako aktywnej konfiguracji. Nie resetować liczników, kont, sesji ani bazy; bez zmian Apple/Production. Edytor panelu działa i ma istniejący kod; aktualizacja bez nowego tokenu jest preferowana, jeżeli daje się zweryfikować pełny plik przed Deploy. Ewentualny nowy klucz wdrożeniowy jest odrębną operacją.
+
+
+## Rzeczywiste wdrożenie
+
+[Odbiór wdrożenia](evidence/application-admission-deployment-result-20261207.json): pełny kod pobrany po uploadzie odpowiada wskazanemu SHA. Zachowano ustawienia i pięć istniejących sekretów bez pobierania lub przekazywania ich wartości. Trasa jest aktywna, preview URL wyłączone, namespace/authority/checkpoint i dane zachowane. Zdjęcia i narzędzia operatora nadal wyłączone. GET /health i POST /v1/auth/challenge dały 200 / protocol 1. Workers Free, bez zmian Production lub opłat.
+
+Użyto jednego tokenu na najwyżej 30 minut, wyłącznie tej usługi. Następnie potwierdzono jego unieważnienie w panelu i usunięto lokalny plik. Łącznie 9 żądań konfiguracyjnych, 1 upload / 0 rollback oraz 2 kontrole aplikacji. Pierwsze 4 żądania zakończyły się przed uploadem: Cloudflare zwrócił główny moduł jako multipartowy tekst bez filename. Jednym dodatkowym odczytem potwierdzono pełny stary SHA; parser przyjmuje teraz tekst i File, co zweryfikowano lokalnie również na rzeczywistej odpowiedzi. Kontynuacja nie powtarzała sprawdzonych operacji i zachowała wspólny limit. Artefakt modułu pozostał identyczny.
+
+Wartość id odpowiedzi upload jest nazwą skryptu, a nie UUID wersji; dowód rozróżnia te pola. Test normalnej aplikacji A/B uruchomiono po wdrożeniu. Bazowy odczyt potwierdził 1 dotychczasowe konto. Użytkownik zakończył weryfikację istniejącego konta Apple w Ustawieniach A; teraz potwierdza logowanie Apple w samej aplikacji. Pełny wynik A/B nie jest jeszcze przyjęty.
