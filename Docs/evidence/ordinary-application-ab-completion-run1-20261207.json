@@ -1,0 +1,50 @@
+{
+  "atUTC": "2026-12-07T14:44:26.257196+00:00",
+  "approvedScope": "Docs/ZAKRES_DOKONCZENIA_TESTOW_APLIKACJI_A_B.md",
+  "runNumber": 1,
+  "result": "failed_native_Apple_credential_state",
+  "binarySHA256": "0dc26a47a2dcbbd1371becfd5510f5816abf253c2c3c349d30c266713da720cd",
+  "nativeAuthorization": {
+    "requestedByAgent": 1,
+    "returnedCredentialOutcomesObserved": 2,
+    "earlierCancelErrorObserved": true,
+    "conservativelyCountedAttempts": 3,
+    "errorAfterEachReturnedCredential": "AKAuthenticationError -7084",
+    "automaticAgentRetry": false,
+    "additionalObservedOutcomesWereNotRequested": true,
+    "perRunLimitSatisfied": false
+  },
+  "SQL": {
+    "reads": 2,
+    "baseline": {
+      "total": 1,
+      "owner": 1,
+      "enabled": 1
+    },
+    "after": {
+      "total": 1,
+      "owner": 1,
+      "enabled": 1
+    }
+  },
+  "newAccounts": 0,
+  "profileWrites": 0,
+  "messages": 0,
+  "blocks": 0,
+  "reports": 0,
+  "AStopped": true,
+  "BLaunched": false,
+  "ownerPhoneOrAccountChanged": false,
+  "authPolicyChanged": false,
+  "runtimeChanged": false,
+  "developmentServiceAndExistingSecretsRetained": true,
+  "accepted": false,
+  "nextRunRequires": "concrete locally checked technical correction; same run cannot be retried",
+  "keyboard": {
+    "DeviceHubCaptureKeyboard": "on",
+    "verifiedFromAccessibilityToggle": true,
+    "typingInApplePasswordFormTested": false
+  },
+  "rawLogsRetainedPrivately": true,
+  "productionOrPaidServicesChanged": false
+}

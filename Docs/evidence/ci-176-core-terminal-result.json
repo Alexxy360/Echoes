@@ -1,0 +1,57 @@
+{
+  "atUTC": "2026-12-07T14:50:37.657148+00:00",
+  "runID": 47839970805,
+  "runNumber": 176,
+  "head": "b66331cffe5a8e163afc06ec9ba6255bb4770d41",
+  "status": "completed",
+  "conclusion": "failure",
+  "duration": "31m14s",
+  "jobs": {
+    "backend": {
+      "id": 146700734803,
+      "conclusion": "failure",
+      "duration": "1m10s",
+      "gatewayTestsPassed": 1119,
+      "gatewayTestsFailed": 1,
+      "cause": "Missing expected exception in community-full-query.test.mjs:216; fixed-seed reproduction and correction recorded separately"
+    },
+    "ios-unit": {
+      "id": 146700734825,
+      "conclusion": "success",
+      "duration": "7m7s"
+    },
+    "ios-release": {
+      "id": 146700734224,
+      "conclusion": "success",
+      "duration": "7m33s"
+    },
+    "ios-ui": {
+      "id": 146706027830,
+      "conclusion": "success",
+      "duration": "23m27s",
+      "total": 31,
+      "passed": 31,
+      "failed": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "xcodebuildSucceeded": true,
+      "environment": {
+        "simulator": "iPhone 17 Pro",
+        "runtime": "iOS26.4",
+        "xcode": "26.6 (17F113)",
+        "architecture": "arm64"
+      }
+    },
+    "ios": {
+      "id": 146722405522,
+      "conclusion": "success",
+      "duration": "3s"
+    }
+  },
+  "reruns": 0,
+  "cancelled": false,
+  "allJobsTerminalBeforeNextPush": true,
+  "noTimeoutOrAssertionsChangedDuringRun": true,
+  "newGatewayTestCorrectionCommit": "dbd04e9196071a06224f26a46054c465eb2d143a",
+  "fullWorkflowAccepted": false
+}

@@ -1,0 +1,23 @@
+{
+  "atUTC": "2026-12-07T14:47:03.635308+00:00",
+  "binarySHA256": "c2ff09c78959a44bfba47f6495ee65ec848bed19d6054d042ab5d8f81a624060",
+  "actualTeam": "22YC9RAP4P",
+  "actualEntitlements": {},
+  "identity": "existing Apple Development certificate",
+  "gatewayConfigurationUnchanged": true,
+  "authPolicyChanged": false,
+  "inactiveUIObserved": [
+    "Logowanie nieaktywne",
+    "Logowanie jest niedostępne w tej wersji aplikacji."
+  ],
+  "separateCISimulatorStopped": true,
+  "AppleAttempts": 0,
+  "newProfilesOrCertificates": false,
+  "hostedDeploymentChanged": false,
+  "causeOf7084Resolved": false,
+  "purpose": "local packaging preflight; not accepted as authentication fix",
+  "XcodeExplicitIdentityIgnoredForSimulator": true,
+  "actualCertificateSigningAppliedLocallyAfterCopy": true,
+  "ordinaryABRun2": "prepared and launched, Apple result pending",
+  "noNewCertificatesProfilesRolesKeysOrSecrets": true
+}

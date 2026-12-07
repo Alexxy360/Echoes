@@ -2,6 +2,8 @@
 
 7 grudnia 2026. **Przygotowany zakres; nie rozpoczyna nowej próby.** Dotychczasowe dwa zakresy są zamknięte: pierwszy wykazał błąd natywnej kontroli Apple -7084 przed serwerem, drugi wariant podpisu nie uruchomił się. A/B nie jest odebrane. Poprzednie pakiety przywrócono bez logowania lub usuwania danych.
 
+Aktualizacja7grudnia: zakres został **osobno zatwierdzony** odpowiedzią „Tak, zatwierdzam i mogę teraz”. [Przebieg1 zamknięty](evidence/ordinary-application-ab-completion-run1-20261207.json), ostrożny licznik Apple3z6,0treści. Przebieg2 po [lokalnej kontroli rzeczywistego certyfikatu](evidence/simulator-certificate-preflight-20261207.json) ma wynik Apple oczekujący; nie jest odbiorem. Szczegółowe trwałe liczniki pozostają lokalnie poza Git. Dalsze granice poniżej pozostają obowiązujące.
+
 ## Gotowy pierwszy pakiet
 
 Standardowy pakiet Xcode z Team ID tylko w sekcji symulatora, bez ręcznego dodawania uprawnień do podpisu ad hoc. Źródła 01a6162, SHA wykonywalnego `0dc26a47a2dcbbd1371becfd5510f5816abf253c2c3c349d30c266713da720cd`; podpis deep/strict poprawny. Osobna nieaktywna kopia tego kodu uruchomiła proces na symulatorze CI po wyłączeniu konfiguracji bramki, przed Runtime. To sprawdzenie startu, nie dowód rozwiązania -7084. Aktywny pakiet nie był uruchamiany na A/B. Natywna kontrola Apple pozostaje wymagana.
