@@ -1,7 +1,7 @@
 import { fullQueryPurpose, verifyCommunityFullQueryPlan, communityFullQueryPayload } from "./community-full-query-plan.mjs";
 import { randomUUID } from "node:crypto";
 import { plain, publicUUID, digest, recordIdentity, normalizePublicInput, inputHash, liveFields } from "../src/public-record-schema.mjs";
-import { communityPolicy } from "../src/community-domain.mjs";
+import { communityPolicy, distanceMeters } from "../src/community-domain.mjs";
 
 import { queryCanonical } from "./community-query-canonical.mjs";
 export { queryCanonical };
@@ -78,11 +78,23 @@ export function communityQueryPayload(plan, kind, marker = null) {
 
 /** Strict page accumulator: no unexpected ID/field, duplicate, order drift, cycle or unbounded empty pages. */
 export class CommunityQueryPages {
-  #plan; #kind; #names = []; #markers = new Set(); #pages = 0; #done = false;
+  #plan; #kind; #names = []; #markers = new Set(); #pages = 0; #done = false; #allowedOrder;
   constructor(prepared, kind) {
     this.#plan = verifyCommunityQueryPlan(prepared?.plan, prepared?.sha256).plan;
     if (!["presence", "message"].includes(kind)) throw new Error("Invalid query kind.");
     this.#kind = kind;
+    // Apple's location index has >=10km resolution (CKQuery documentation).
+    // The full diagnostic has one explicitly known 3.6km boundary fixture per kind.
+    // It may be returned by the broad index; the mandatory 3km application filter
+    // is a separate boundary. No foreign, far, expired or inactive ID is optional.
+    const required = new Set(this.#plan.expected[kind]);
+    const key = kind === "presence" ? "updatedAt" : "createdAt";
+    this.#allowedOrder = this.#plan.records.filter(row => row.kind === kind && (required.has(row.recordName) ||
+      this.#plan.schemaVersion === 2 && row.scenario === "near-outside" &&
+        distanceMeters(this.#plan.query.center, row.initial.location.value) > this.#plan.query.radius &&
+        distanceMeters(this.#plan.query.center, row.initial.location.value) <= 10000))
+      .sort((a,b) => b.initial[key].value - a.initial[key].value || (a.recordName < b.recordName ? 1 : a.recordName > b.recordName ? -1 : 0))
+      .map(row => row.recordName);
   }
   accept(body) {
     const fail = () => { throw new Error("Incomplete or invalid synthetic query result."); };
@@ -99,11 +111,14 @@ export class CommunityQueryPages {
       names.push(row.recordName);
     }
     const expected = this.#plan.expected[this.#kind];
-    if (names.length > expected.length || names.some((name, index) => name !== expected[index])) fail();
+    if (new Set(names).size !== names.length || names.length > this.#allowedOrder.length ||
+        names.some((name,index) => this.#allowedOrder.indexOf(name) < 0 || index > 0 && this.#allowedOrder.indexOf(name) <= this.#allowedOrder.indexOf(names[index - 1]))) fail();
+    const required = names.filter(name => expected.includes(name));
+    if (required.some((name,index) => name !== expected[index])) fail();
     const marker = body.continuationMarker ?? null;
     if (marker !== null && (typeof marker !== "string" || !marker.length || marker.length > 8192 ||
         this.#markers.has(marker) || this.#pages >= this.#plan.query.maximumPagesPerKind)) fail();
-    if (marker === null && (names.length !== expected.length || this.#pages < 2)) fail();
+    if (marker === null && (required.length !== expected.length || this.#pages < 2)) fail();
     this.#names = names;
     if (marker === null) this.#done = true; else this.#markers.add(marker);
     return { marker, complete: this.#done, pages: this.#pages, recordNames: [...names] };

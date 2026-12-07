@@ -157,7 +157,8 @@ test("full CLI prepares and inspects without key/network; explicit signed synthe
   const permit = permitFor(expanded), permitPath = join(prepared.directory, "permit.json"), keyPath = join(prepared.directory, "synthetic-unregistered-key.pem");
   await publishProtocolPrivateJSON(permitPath, permit); await writeFile(keyPath, pem, { mode: 0o600 });
   const model = new CommunityQueryModel();
-  const options = { env: { ECHOES_ALLOW_COMMUNITY_QUERY_DEV: "1" }, clock: () => expanded.plan.seed.startedAt,
+  let barriers = 0;
+  const options = { waitForQueryIndexes: async () => { barriers++; assert.equal(requests, 4); }, env: { ECHOES_ALLOW_COMMUNITY_QUERY_DEV: "1" }, clock: () => expanded.plan.seed.startedAt,
     fetchImplementation: async (request, requestOptions) => {
       requests++; const payload = await request.json(), operation = new URL(request.url).pathname.split("/").slice(-2).join("/");
       return Response.json(await model.request(operation, payload, requestOptions));
@@ -166,5 +167,53 @@ test("full CLI prepares and inspects without key/network; explicit signed synthe
   const result = await communityQueryCommand(args, options);
   assert.equal(result.protocolSucceeded, true, JSON.stringify({ errorCode: result.errorCode, callsTotal: result.callsTotal, cleanup: result.cleanupSucceeded }));
   assert.equal(result.cleanupSucceeded, true); assert.equal(requests, 11);
+  assert.equal(barriers, 1);
   await assert.rejects(communityQueryCommand(args, options), code("CLI_RECOVERY")); assert.equal(requests, 11);
+});
+
+test("full query index barrier runs once after all seeds are verified and before the first query", async t => {
+ const f=await queryFixture(t,makeCommunityFullQueryPlan());let barrier=0,settled=false;
+ f.model.before=call=>{if(call.operation==="records/query")assert.equal(settled,true);};
+ const result=await f.run({waitForQueryIndexes:async({expiresAt})=>{
+  barrier++;assert.equal(f.model.records.size,80);assert.equal(f.model.calls.length,4);
+  assert.equal(f.model.calls.at(-1).operation,"records/lookup");assert.ok(expiresAt>f.clock());
+  await Promise.resolve();settled=true;
+ }});
+ assert.equal(result.protocolSucceeded,true);assert.equal(result.cleanupSucceeded,true);assert.equal(barrier,1);
+ assert.equal(f.model.calls.length,11);assert.equal(f.model.calls.filter(v=>v.operation==="records/query").length,4);
+});
+test("expiry or revocation during the full-query barrier prevents any query without retry",async t=>{
+ for(const fault of ["expiry","revocation"]){
+  const f=await queryFixture(t,makeCommunityFullQueryPlan());let authorized=true;
+  const result=await f.run({isAuthorized:()=>authorized,waitForQueryIndexes:async()=>{
+   if(fault==="expiry")f.advance(60001);else authorized=false;
+  }});
+  assert.equal(result.protocolSucceeded,false);assert.equal(result.cleanupSucceeded,false);
+  assert.equal(f.model.calls.filter(v=>v.operation==="records/query").length,0);
+  assert.equal(result.errorCode,fault==="expiry"?"PROTOCOL_WINDOW":"PROTOCOL_DENIED");
+ }
+});
+
+test("legacy v1 never invokes the optional full-query index barrier",async t=>{
+ const f=await queryFixture(t);let barriers=0;
+ const result=await f.run({waitForQueryIndexes:async()=>{barriers++;throw new Error("must not run");}});
+ assert.equal(result.protocolSucceeded,true);assert.equal(result.cleanupSucceeded,true);assert.equal(barriers,0);
+});
+
+test("coarse Apple location candidates may contain only the known outer boundary in exact sort order",()=>{
+ const prepared=makeCommunityFullQueryPlan(),{plan}=prepared;
+ for(const kind of ["presence","message"]){
+  const key=kind==="presence"?"updatedAt":"createdAt";
+  const allowed=plan.records.filter(r=>r.kind===kind&&(plan.expected[kind].includes(r.recordName)||r.scenario==="near-outside"))
+   .sort((a,b)=>b.initial[key].value-a.initial[key].value||(a.recordName<b.recordName?1:a.recordName>b.recordName?-1:0));
+  const first={records:allowed.slice(0,25).map(r=>row(plan,r.recordName)),continuationMarker:"coarse-next"};
+  const last={records:allowed.slice(25).map(r=>row(plan,r.recordName))};
+  const pages=new CommunityQueryPages(prepared,kind);assert.equal(pages.accept(first).complete,false);const final=pages.accept(last);assert.equal(final.complete,true);assert.equal(final.recordNames.length,35);
+  for(const scenario of ["far","expired","expiry-exact","erased",kind==="presence"?"inactive":"future"]){
+   const bad=structuredClone(first);bad.records[0]=row(plan,plan.records.find(r=>r.kind===kind&&r.scenario===scenario).recordName);
+   assert.throws(()=>new CommunityQueryPages(prepared,kind).accept(bad));
+  }
+  const missing=new CommunityQueryPages(prepared,kind);missing.accept(first);assert.throws(()=>missing.accept({...last,records:last.records.slice(1)}));
+  const duplicate=new CommunityQueryPages(prepared,kind);duplicate.accept(first);assert.throws(()=>duplicate.accept({...last,records:[first.records[0],...last.records]}));
+ }
 });

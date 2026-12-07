@@ -2452,3 +2452,17 @@ Po zakończeniu bezpośredniego SDK A/B przygotowano offline dwa nowe determinis
 ## R-10-CI171 — 2026-12-07 — zielona działająca konfiguracja rdzenia
 
 [CI171](evidence/ci-171-core-terminal-result.json), dokładny a08d30e, zakończony success: backend, moduły, unsignedRelease, UI rdzenia i check końcowy. Przebiegu nie anulowano ani nie ponawiano. To odbiór źródłowego Debug Development i oddzielnego nieaktywnego Info.plist CI; nie przypisujemy go późniejszym poprawkom narzędzia SDK A/B. Zakończenie umożliwia zwykły push przygotowanych etapów bez przerywania testów. Rzeczywiste SDK A/B już przyjęte osobno; pełne query czeka na własny zatwierdzony odbiór, a rzeczywista retencja wiadomości na swój termin.
+
+
+## R-02-coarse-index — 2026-12-07 — konkretna przyczyna niezaliczonego query
+
+Po jednej zgodzie wykonano podstawowy i zapasowy zestaw pełnego query. Oba zatrzymały się na pierwszej stronie i pozostają niezaliczone;160własnych rekordów w pełni usunięto,16batchłącznie,0pending. Pierwszej odpowiedzi nie zachowano, więc nie przypisujemy jej przyczyny. Dla zapasowego dodano jednorazową barierę indeksów przed query (30s w operatorze, z kontrolą zakresu/czasu po oczekiwaniu) i lokalny zapis minimalnej odpowiedzi. Callback nie ponawia query, nie zmienia predykatów/strony ani v1; testy wygaśnięcia i cofnięcia uprawnień odcinają następne żądanie.
+
+[Zachowana rzeczywista odpowiedź](evidence/full-query-coarse-index-investigation-20261207.json): HTTP200,25własnych ID i wyłącznie ownerKey, poprawny kursor obecny. W prawidłowym miejscu sortowania Apple uwzględniło znany punkt3596m przy NEAR3500m. To błędne założenie testu o precyzji odcięcia, nie dowód błędu sortowania lub obejścia bramki. Oficjalny CKQuery opisuje rozdzielczość indeksów lokalizacji co najmniej10km. Nie zaliczono starej odpowiedzi wstecz ani nie uznano samego oczekiwania za naprawę.
+
+Poprawiony accumulator v2 wymaga nadal wszystkich34obowiązkowych wyników i pełnej kolejności/kontynuacji, dopuszczając tylko wskazany własny near-outside poniżej10km jako opcjonalnego kandydata. Dalekie, wygasłe, nieaktywne, erased, obce ID i brak obowiązkowego wyniku nadal odrzucane. V1, bajty generatorów i ich stare hashe bez zmian. Nowy test rzeczywistego CommunityCoordinator potwierdza, że z kandydatów2999/3001/3400/3596m mapa i czat oddają tylko2999m; kod produktu nie zmienił się.28/28lokalnych testów query/polityki poprawnych.
+
+Przygotowano offline jeden nowy inwentarz80i [świeży konkretny zakres](ZAKRES_QUERY_ZGRUBNEGO_INDEKSU_DEVELOPMENT.md),0żądań, bez zgody/okna. Wykorzystanych160rekordów nie odtwarza się ani nie ponawia ich query. Nowe dane wymagają tej zgody. R-02full nadal otwarte. Duża zgrubność indeksu może zwiększać liczbę kandydatów i koszt/budżet stron przy gęstych danych; pomiar Free/pojemności nadal wymagany. Nie rozszerzono dostępu lub promienia aplikacji, nie aktywowano zdjęć i nie ruszono obecnego konta właściciela, usług lub Production.
+
+
+Końcowa lokalna regresja po korekcie narzędzia query:1113/1113backend,0skip/fail, w tym rzeczywisty lokalny workerd/SQLite i nowe testy indeksu/polityki. Kod aplikacji Swift i produkcyjne gateway/src pozostają bajtowo bez zmian wobec obserwowanego CI172. Uaktualniono instrukcję TestFlight, usuwając nieaktualne twierdzenia o głównym kliencie Firebase, wyłączonym Development i niezalogowanym B. Bieżące dowody nie oznaczają aktywacji Production lub gotowości podpisanego archiwum. Nowy zakres jednego80rekordowego inwentarza pozostaje nieuruchomiony przed zgodą.

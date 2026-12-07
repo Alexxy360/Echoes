@@ -1,0 +1,53 @@
+{
+  "atUTC": "2026-12-07T10:32:43.678192+00:00",
+  "sourceBase": "fe3a402833758095bd4617fbfcf02bc67edced96",
+  "firstProtocolAccepted": false,
+  "secondProtocolAccepted": false,
+  "all160RecordsCleaned": true,
+  "totalS2SBatches": 16,
+  "pendingIO": false,
+  "pendingRecords": 0,
+  "firstFailureCauseNotCaptured": true,
+  "secondResponse": {
+    "HTTP": 200,
+    "bodySHA256": "0da7651db0d859e938bba7b55ec4d12e0f9538a543e1584c5f92b2404ff7f6cb",
+    "recordCount": 25,
+    "allIDsOwned": true,
+    "allFieldNamesOwnerKeyOnly": true,
+    "hasContinuation": true,
+    "unexpectedScenario": "known-near-outside",
+    "actualDistanceMeters": 3595.955227456086,
+    "requestedNEARRadiusMeters": 3500
+  },
+  "indexWaitMilliseconds": 30000,
+  "appleSource": "https://developer.apple.com/documentation/cloudkit/ckquery?language=objc",
+  "documentedIndexResolutionAtLeastMeters": 10000,
+  "productionRadiusMeters": 3000,
+  "productionRuntimeChanged": false,
+  "revisedCriterion": {
+    "requiredResultsPerKind": 34,
+    "optionalOwnNearOutsidePerKind": 1,
+    "unknownOrFarOrExpiredIDsStillRejected": true,
+    "sortDuplicateAndCursorGuardsRetained": true,
+    "fullLiveQueryAccepted": false
+  },
+  "localVerification": {
+    "focusedTestsPassed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "productionCoordinatorExactRadiusTest": true,
+    "fullBackendPassed": 1113,
+    "fullBackendFailed": 0,
+    "fullBackendSkipped": 0,
+    "nodeVersion": "v24.22.3"
+  },
+  "freshPreparedInventorySHA256": "a30856a46ca616bb503ed0c039a310c032dae243b6830cbf69e21b65dc54b62d",
+  "freshInventoryNetworkRequests": 0,
+  "reviewedSources": {
+    "gateway/scripts/community-query-plan.mjs": "73cf8d695b0202ef437c9e73371907527c11e2b26c7aa5174b4b9fffeb935628",
+    "gateway/scripts/community-query-runner.mjs": "49b7b30310622a665b02684d0a9359bcfc8bb50c1ac49076b97cd719e787041b",
+    "gateway/scripts/community-query-cli.mjs": "b1988b57e8ceb2369dbdea876a3a8f3a0e21de2f793b907c83f6da6d86b0fb0a",
+    "gateway/test/community-full-query.test.mjs": "c2033a743826381729241e092eb8c5d765879743eab81e637b322bb2ec54dd26",
+    "gateway/test/community-coarse-location-policy.test.mjs": "4ff4956ee24045951ecabcaa42cab3fd55ffe4df7374f191a568225e8710c9da"
+  }
+}

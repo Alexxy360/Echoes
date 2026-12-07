@@ -48,10 +48,10 @@ function validState(state, plan) {
 
 /** Twelve-record query engine. Restarts are cleanup-only; a failed query is never retried. */
 export async function runCommunityQuery({ journal, transport, window, isAuthorized = () => false, clock = Date.now,
-  monotonic = () => performance.now(), signal, callMilliseconds = 8000 } = {}) {
+  monotonic = () => performance.now(), signal, callMilliseconds = 8000, waitForQueryIndexes = async () => {} } = {}) {
   if (typeof journal?.snapshot !== "function" || typeof journal.write !== "function" || typeof journal.beginRun !== "function" || typeof journal.endRun !== "function" || typeof transport?.request !== "function" ||
       typeof transport.waitForPendingOperations !== "function" || !isCommunityProtocolWindow(window) || typeof isAuthorized !== "function" ||
-      typeof clock !== "function" || typeof monotonic !== "function" || !Number.isInteger(callMilliseconds) || callMilliseconds < 1 || callMilliseconds > 8000) fail("PROTOCOL_SCOPE");
+      typeof clock !== "function" || typeof monotonic !== "function" || typeof waitForQueryIndexes !== "function" || !Number.isInteger(callMilliseconds) || callMilliseconds < 1 || callMilliseconds > 8000) fail("PROTOCOL_SCOPE");
   const snapshot = journal.snapshot(), { plan, sha256 } = snapshot;
   try { verifyCommunityQueryPlan(plan, sha256); } catch { fail("JOURNAL_SCOPE"); }
   let state = snapshot.state, storageFailed = false, drainFailed = false, drainVerified = false;
@@ -141,6 +141,13 @@ export async function runCommunityQuery({ journal, transport, window, isAuthoriz
     const initial = await lookup(plan.records, "initial_read_pending");
     for (const [index, item] of plan.records.entries()) if (!sameRecord(initial.get(item.recordName), item, item.initial) || initial.get(item.recordName).recordChangeTag !== state.records[index].tag) fail("PROTOCOL_RESPONSE");
     state.queryEvidence = {};
+    // The local full-query diagnostic may wait for asynchronous Apple indexes once,
+    // after exact seed verification, before any query. This never retries a query.
+    if (plan.schemaVersion === 2) {
+      permit();
+      await waitForQueryIndexes({ signal, expiresAt: window.expiresAt });
+      permit();
+    }
     for (const kind of ["presence", "message"]) {
       const pages = new CommunityQueryPages({ plan, sha256 }, kind);
       let marker = null;

@@ -56,7 +56,7 @@ function inventory(directory, snapshot) {
 
 /** No arguments activate a service. Only run/cleanup with explicit opt-in and a private bound permit can reach HTTP. */
 export async function communityQueryCommand(args, { env = process.env, clock = Date.now, monotonic = () => performance.now(),
-  fetchImplementation = fetch, signal, onActivation = () => {} } = {}) {
+  fetchImplementation = fetch, signal, onActivation = () => {}, waitForQueryIndexes = async () => {} } = {}) {
   let journal, report, engineEntered = false, watcher, removeAbort;
   try {
     if (!Array.isArray(args) || args.some(value => typeof value !== "string")) fail("CLI_USAGE");
@@ -107,7 +107,7 @@ export async function communityQueryCommand(args, { env = process.env, clock = D
     onActivation({ ...permit.window });
     const transport = new CommunityQueryTransport({ prepared, signer, fetchImplementation, clock, isEnabled: authorized });
     engineEntered = true;
-    report = await runCommunityQuery({ journal, transport, window: permit.window, isAuthorized: authorized, clock, monotonic, signal: controller.signal });
+    report = await runCommunityQuery({ journal, transport, window: permit.window, isAuthorized: authorized, clock, monotonic, signal: controller.signal, waitForQueryIndexes });
     const accepted = report.storageHealthy && report.cleanupSucceeded && !report.pendingIO && report.pendingRecordNames.length === 0 &&
       report.skippedExistingRecordNames.length === 0 && (command === "cleanup" || report.protocolSucceeded);
     const result = { schemaVersion: 1, exitCode: accepted ? 0 : 3, status: accepted ? command === "cleanup" ? "cleanup_verified" : "protocol_verified" : "incomplete",
