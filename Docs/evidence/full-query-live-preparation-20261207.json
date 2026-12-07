@@ -1,0 +1,20 @@
+{
+  "atUTC": "2026-12-07T10:11:34.981473+00:00",
+  "sourceBase": "73cde74116780ea8601339ad0817b3bb3ffbdae8",
+  "codeUnchangedFromFullQueryVerification": true,
+  "inventories": [
+    {
+      "sha256": "29255b823884a4edbb70f3ba16fb108995b7c6f6c08ef2290fba92406246339d",
+      "records": 80
+    },
+    {
+      "sha256": "cb8b15953e8ffae2207d53bb5f66950b7524970fb442ef763c5b0decd2daead8",
+      "records": 80
+    }
+  ],
+  "networkRequests": 0,
+  "windowActivated": false,
+  "approved": false,
+  "nativeABAcceptedPrerequisite": true,
+  "liveFullQueryAccepted": false
+}
