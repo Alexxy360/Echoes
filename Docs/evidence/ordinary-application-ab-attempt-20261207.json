@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "observedAtUTC": "2026-12-07T13:04:07.797592+00:00",
+  "scope": "Docs/ZAKRES_PRZEPLYWU_APLIKACJI_A_B_DEVELOPMENT.md",
+  "applicationExecutableSHA256": "58151ed8e062a92669f47525a27965fcdd029d5921f03fdb07fafd6a75291547",
+  "gatewayBudgetUpdateAlreadyVerified": true,
+  "startedAtUTC": "2026-12-07T12:40:12.106344+00:00",
+  "closedAtUTC": "2026-12-07T13:03:04.875551+00:00",
+  "originalDeadlineUTC": "2026-12-07T13:40:12.106344+00:00",
+  "status": "not accepted; stopped before test content",
+  "A": {
+    "nativeICloudVerificationCompletedByUser": true,
+    "appleSheetCompletionReportedByUser": true,
+    "OSAuthorizationCredentialSuccessAtLocal": "2026-12-07 13:53:27.143962+0100",
+    "OSSubsequentCredentialStateError": {
+      "domain": "AKAuthenticationError",
+      "code": -7084,
+      "atLocal": "2026-12-07 13:53:27.155933+0100"
+    },
+    "ordinaryUISignedOut": true,
+    "mapDisabled": true,
+    "noGatewayAccountCreationObserved": true,
+    "rootCauseNotEstablished": true
+  },
+  "B": {
+    "installed": true,
+    "ordinaryApplicationLaunched": false,
+    "gatewaySignInNotPerformed": true
+  },
+  "accountGuards": [
+    {
+      "phase": "baseline",
+      "total": 1,
+      "owner": 1,
+      "enabled": 1
+    },
+    {
+      "phase": "afterA",
+      "total": 1,
+      "owner": 1,
+      "enabled": 1
+    }
+  ],
+  "SQLQueriesUsed": 2,
+  "SQLQueriesMaximum": 3,
+  "testContentWrites": {
+    "nicknames": 0,
+    "presence": 0,
+    "messages": 0,
+    "blocks": 0,
+    "reports": 0
+  },
+  "automaticAppleRetry": false,
+  "testAccountsDeleted": false,
+  "ownerAccountStillPresent": true,
+  "ordinaryAppsStopped": true,
+  "persistentGatewayAndExistingSecretsRemainActive": true,
+  "cloudKitProductionChanged": false,
+  "paidPlanActivated": false,
+  "notAccepted": [
+    "gateway A/B interaction",
+    "blocking/reporting in ordinary A/B",
+    "live gateway3km boundary"
+  ],
+  "privateRawOSMessagesCommitted": false,
+  "externalReferences": {
+    "credentialStateAPI": "https://developer.apple.com/documentation/authenticationservices/asauthorizationappleidprovider/getcredentialstate(foruserid:completion:)",
+    "similarHistoricalSimulatorReportNotProofOfThisCause": "https://stackoverflow.com/questions/61952355/sign-in-with-apple-asauthorizationappleidprovider-already-signed-in-but-notfou/61954585"
+  }
+}

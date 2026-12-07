@@ -47,10 +47,12 @@ jobs:
       - name: Record iOS toolchain
         run: |
           xcodebuild -version
+          xcrun --find swift
+          swift --version
           uname -m
           sw_vers -productVersion
       - name: Build EchoesCore tests
-        run: swift build --package-path EchoesCore --build-tests
+        run: swift build --verbose --package-path EchoesCore --build-tests
       - name: Run EchoesCore tests
         run: swift test --package-path EchoesCore --skip-build
       - run: swift test --package-path EchoesCloudKit

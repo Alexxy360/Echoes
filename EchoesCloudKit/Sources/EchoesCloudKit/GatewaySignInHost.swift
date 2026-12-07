@@ -72,6 +72,7 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
         startMonitoring()
         // Apple sheets may make a scene inactive and active again. Do not cancel the user's own sheet.
         guard !isBusy else { return }
+        let previousError = errorMessage
         let operation = fence(to: .checking, erase: false)
         errorMessage = nil
         do {
@@ -80,6 +81,9 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
             guard let saved = try await session.storedIdentity() else {
                 try check(operation)
                 phase = .signedOut
+                // A foreground refresh cannot resolve a failed interactive sign-in without a
+                // saved session. Keep its explanation until a new explicit sign-in or recovery.
+                errorMessage = previousError
                 return
             }
             try await checkApple(saved.appleUserID, operation: operation)

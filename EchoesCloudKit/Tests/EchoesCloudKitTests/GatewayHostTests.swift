@@ -287,6 +287,36 @@ private actor HostAPI: GatewayAuthenticationAPI {
     f.host.stop()
 }
 
+@Test @MainActor func firstNativeCredentialFailureStaysVisibleUntilExplicitSuccessfulSignIn() async throws {
+    let f = HostFixture()
+    await f.host.activate()
+    f.apple.unavailable = true
+    await f.host.signIn()
+    #expect(f.host.phase == .unavailable)
+    let failure = try #require(f.host.errorMessage)
+    #expect(await f.api.logins == 0)
+    #expect(f.host.authenticatedIdentity == nil)
+
+    // Returning from Apple's sheet or checking again must not erase the only explanation.
+    f.host.suspend()
+    await f.host.activate()
+    #expect(f.host.phase == .signedOut)
+    #expect(f.host.errorMessage == failure)
+    await f.host.activate()
+    #expect(f.host.errorMessage == failure)
+    #expect(f.authorizer.requests == 1)
+    #expect(await f.api.logins == 0)
+    await #expect(throws: GatewayFailure.signInRequired) { try await f.host.accessToken() }
+
+    f.apple.unavailable = false
+    await f.host.signIn()
+    #expect(f.host.phase == .ready)
+    #expect(f.host.errorMessage == nil)
+    #expect(f.authorizer.requests == 2)
+    #expect(await f.api.logins == 1)
+    f.host.stop()
+}
+
 @Test @MainActor func cloudAccountChangingInsideAppleSheetCannotBeBoundToTheOldAttempt() async throws {
     let f = HostFixture()
     await f.host.activate()

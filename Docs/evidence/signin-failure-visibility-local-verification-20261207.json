@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "observedAtUTC": "2026-12-07T13:04:07.798298+00:00",
+  "problem": "Foreground activation without a stored session cleared the explanation of a failed interactive sign-in",
+  "fix": "Retain previous error when activation finds no stored identity; a new explicit sign-in still clears it and successful authentication removes it",
+  "securityUnchanged": [
+    "native Apple credential state required",
+    "no automatic sign-in or retry",
+    "no gateway code exchange after failed credential check",
+    "no session or domain access granted on failure"
+  ],
+  "regressionBeforeFix": {
+    "testsRun": 1,
+    "testsFailed": 1,
+    "failedExpectations": 2,
+    "reason": "errorMessage became nil on both foreground and explicit activation"
+  },
+  "afterFix": {
+    "swiftTestingReported": 926,
+    "executedPassed": 924,
+    "skippedHardwareTests": 2,
+    "failed": 0,
+    "durationSeconds": 31.963,
+    "newRegressionPassed": true,
+    "ciBoundaryTests": 26,
+    "swiftFormatLint": "passed",
+    "workflowYAML": "valid",
+    "releaseBuild": {
+      "result": "BUILD SUCCEEDED",
+      "unsigned": true,
+      "durationSeconds": 28.4,
+      "archiveOrUploadPerformed": false
+    }
+  },
+  "CI174Diagnostics": {
+    "rootCauseNotEstablished": true,
+    "visibleBuildLog": [
+      "swift build --package-path EchoesCore --build-tests",
+      "shell: /bin/bash -e {0}"
+    ],
+    "rawLogBlob": "BlobNotFound",
+    "xcode": "26.6 (17F113)",
+    "architecture": "x86_64",
+    "macOS": "26.6.1",
+    "newWorkflowDiagnostics": [
+      "xcrun --find swift",
+      "swift --version",
+      "swift build --verbose"
+    ],
+    "iosUnitTimeoutMinutesUnchanged": 20,
+    "retryAdded": false,
+    "testsRemoved": false
+  },
+  "gatewayDeployedAgain": false,
+  "externalSecretsTransferred": false,
+  "ordinaryABAccepted": false,
+  "sourceParentCommit": "1ba508b75d27aacdba9eb18069017d06b2a6c4ca",
+  "sourceFilesSHA256": {
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewaySignInHost.swift": "fc72b6b1a881c52cfefb9c4d1b521d1c18d543d9c0bcb6d1d24d9cac82935f4e",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayHostTests.swift": "c5779444638b8e08acda09258600bb3ea2ef1d20d4fc80617c0278cbca29f8a5",
+    ".github/workflows/checks.yml": "c15940496fa675c2226cbf413e3b2fe7d3956d77e7a6edba07e5235e6b740da4"
+  }
+}
