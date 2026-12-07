@@ -9,6 +9,7 @@ import { aclRecordTypes, aclScope, aclSchemaMarker, makeACLPlan, verifyACLPlan, 
 import { preparePrivatePublicACL } from "../scripts/prepare-private-public-acl.mjs";
 import { CloudKitDevelopmentSigner } from "../src/cloudkit-request.mjs";
 import { ACLDevelopmentTransport } from "../scripts/acl-development-transport.mjs";
+import { aclObservationDevicePlan, aclNativeObservationsComplete, aclObservationServerWitness, aclObservationReceipt, aclObservationPairAccepted } from "../scripts/acl-observation-plan.mjs";
 const schema = preparePrivatePublicACL(await readFile(new URL("../schema/development-installed-20261121.ckdb", import.meta.url), "utf8")).schema;
 const code = value => error => error?.code === value;
 const digest = value => createHash("sha256").update(value).digest("hex");
@@ -23,7 +24,7 @@ async function fixture(t) {
       window: { id: randomUUID(), issuedAt: now, expiresAt: now + 60000, mode: "full" }, keyID: "synthetic-acl-key", publicKeySHA256: digest(pair.publicKey.export({ type: "spki", format: "der" })), serviceIdentitySHA256: "a".repeat(64), identityModel: "individual-owner-administrator-v1" },
     async save() { await writeFile(f.permitPath, JSON.stringify(f.permit), { mode: 0o600 }); },
     async freshCleanup() { f.permit.window = { id: randomUUID(), issuedAt: now, expiresAt: now + 60000, mode: "cleanup" }; await f.save(); },
-    args(command) { return [command,prepared.directory,prepared.planSHA256,f.permitPath,f.keyPath,...(command === "finish" ? [f.reportPath] : [])]; },
+    args(command) { return [command,prepared.directory,prepared.planSHA256,f.permitPath,f.keyPath,...(["finish", "observe"].includes(command) ? [f.reportPath] : [])]; },
     async run(command) { return aclDevelopmentCommand(f.args(command), f.options); },
     async receipt() { return JSON.parse(await readFile(join(prepared.directory,"seed-receipt.json"),"utf8")); },
     async native(overrides={}) { const receipt=await f.receipt(); const value={runID:inventory.plan.runID,seedReceiptSHA256:aclSeedReceiptHash(receipt),schemaSHA256:inventory.plan.schemaSHA256,positiveControlPassed:true,
@@ -121,4 +122,69 @@ test("server device plan and ownership marker match the shared native synthetic 
  const fixture=JSON.parse(await readFile(new URL("../../EchoesCloudKit/Tests/EchoesCloudKitTests/Fixtures/acl-server-synthetic-plan.json",import.meta.url),"utf8"));
  assert.deepEqual(fixture,{synthetic:true,devicePlan:aclDevicePlan(prepared,receipt,"a".repeat(64)),expectedSchemaMarker:aclSchemaMarker(prepared.plan)});
  for(const change of [p=>p.scope.environment="production",p=>p.recordTypes.push("Users"),p=>p.privateAccountIDs[0]=p.privateAccountIDs[1],p=>p.extra=true]){const bad=structuredClone(prepared);change(bad.plan);bad.sha256=digest(JSON.stringify(bad.plan));assert.throws(()=>verifyACLPlan(bad),code("ACL_PLAN"));}
+});
+
+async function observationEnvelope(f, participant = "A", expected = "b".repeat(64)) {
+ const receipt = await f.receipt();
+ const devicePlan = aclObservationDevicePlan(f.inventory, receipt, f.permit.serviceIdentitySHA256, participant, expected);
+ const nativeReport = { version:2, runID:devicePlan.runID, participant, accountIdentitySHA256:expected,
+  seedReceiptSHA256:devicePlan.seedReceiptSHA256, schemaSHA256:devicePlan.schemaSHA256,
+  ownPublicSystemControlPassed:true, privateControlPassed:true, observationsCompleted:true,
+  operations:aclRecordTypes.flatMap(recordType=>["read","create","update","delete"].map(operation=>({recordType,operation,
+   outcome:operation==="create"?{disposition:"permissionDenied",rootCode:2,itemCode:10}:{disposition:"notDisclosed",rootCode:11}}))) };
+ const envelope={devicePlan,nativeReport}; await writeFile(f.reportPath,JSON.stringify(envelope),{mode:0o600});return envelope;
+}
+function witnessRows(f) {
+ return f.prepared.targets.flatMap(t=>[structuredClone(f.records.get(t.existingRecordName)),
+  f.records.has(t.newRecordName)?structuredClone(f.records.get(t.newRecordName)):{recordName:t.newRecordName,serverErrorCode:"NOT_FOUND"}]);
+}
+test("observation v2 combines two distinct native accounts, unchanged server witnesses and exact cleanup in eight calls",async t=>{
+ const f=await fixture(t); await f.run("seed"); const receipt=await f.receipt();
+ const a=await observationEnvelope(f);assert.equal(aclNativeObservationsComplete(a,f.inventory,receipt,f.permit.serviceIdentitySHA256),true);
+ const observedA=await f.run("observe");assert.equal(observedA.observationAccepted,true);assert.equal(observedA.networkRequests,1);assert.equal(f.records.size,12);
+ await assert.rejects(f.run("observe"));assert.equal(f.calls.length,4);
+ const b=await observationEnvelope(f,"B","c".repeat(64));const observedB=await f.run("observe");assert.equal(observedB.observationAccepted,true);assert.equal(f.calls.length,5);
+ const cleanup=await f.run("cleanup"); assert.equal(cleanup.aclAccepted,false);assert.equal(cleanup.cleanupVerified,true);assert.equal(f.calls.length,8);
+ const aReceipt=JSON.parse(await readFile(join(f.prepared.directory,"observation-A.json"),"utf8"));
+ const bReceipt=JSON.parse(await readFile(join(f.prepared.directory,"observation-B.json"),"utf8"));
+ assert.equal(aclObservationPairAccepted(aReceipt,bReceipt,cleanup,f.inventory,receipt),true);
+ for(const bad of [{...cleanup,checkedAbsentNames:Array.from({length:24},(_,i)=>"foreign-"+i)},{...cleanup,skippedExistingNames:["collision"]},{...cleanup,cleanupVerified:false}])assert.equal(aclObservationPairAccepted(aReceipt,bReceipt,bad,f.inventory,receipt),false);
+ assert.equal(aclObservationPairAccepted(aReceipt,{...bReceipt,accountIdentitySHA256:aReceipt.accountIdentitySHA256},cleanup,f.inventory,receipt),false);
+ assert.equal(f.records.size,0); assert.notEqual(a.nativeReport.accountIdentitySHA256,b.nativeReport.accountIdentitySHA256);
+});
+test("v2 retains raw codes and refuses invented denial, wrong identity, altered plans and malformed reports before network",async t=>{
+ const f=await fixture(t);await f.run("seed");const receipt=await f.receipt(),good=await observationEnvelope(f);
+ for(const change of [e=>e.nativeReport.operations[0].outcome={disposition:"permissionDenied",rootCode:11},
+  e=>e.nativeReport.operations[0].outcome={disposition:"notDisclosed",rootCode:2,itemCode:10},
+  e=>e.nativeReport.accountIdentitySHA256="c".repeat(64),e=>e.devicePlan.expectedAccountSHA256=f.permit.serviceIdentitySHA256,
+  e=>e.devicePlan.environment="production",e=>e.nativeReport.operations[0].extra=true,e=>e.nativeReport.operations.reverse()]){
+  const bad=structuredClone(good);change(bad);await writeFile(f.reportPath,JSON.stringify(bad),{mode:0o600});await assert.rejects(f.run("observe"));
+ }
+ assert.equal(f.calls.length,3);
+ for(const key of ["ownPublicSystemControlPassed","privateControlPassed","observationsCompleted"]){const bad=structuredClone(good);bad.nativeReport[key]=false;assert.equal(aclNativeObservationsComplete(bad,f.inventory,receipt,f.permit.serviceIdentitySHA256),false);}
+ const ambiguous=structuredClone(good);ambiguous.nativeReport.operations[1].outcome={disposition:"notDisclosed",rootCode:11};assert.equal(aclNativeObservationsComplete(ambiguous,f.inventory,receipt,f.permit.serviceIdentitySHA256),false);
+});
+test("v2 hidden records require current server presence, matching tags and marker, and absence of attempted creates",async t=>{
+ const f=await fixture(t);await f.run("seed");const receipt=await f.receipt(),envelope=await observationEnvelope(f),good=witnessRows(f);
+ assert.equal(aclObservationServerWitness(good,f.inventory,receipt),true);
+ for(const change of [r=>r[0]={recordName:r[0].recordName,serverErrorCode:"NOT_FOUND"},r=>r[0].recordChangeTag="different",r=>r[0].fields.schemaVersion.value++,r=>r[0].fields.extra={value:"foreign"},
+  r=>r[1]={...structuredClone(r[0]),recordName:r[1].recordName}]){
+  const bad=structuredClone(good);change(bad);assert.equal(aclObservationReceipt(envelope,bad,f.inventory,receipt,f.permit.serviceIdentitySHA256).observationAccepted,false);
+ }
+ assert.throws(()=>aclObservationServerWitness(good.slice(1),f.inventory,receipt));
+ const duplicate=structuredClone(good);duplicate[0]=duplicate[1];assert.throws(()=>aclObservationServerWitness(duplicate,f.inventory,receipt));
+});
+test("v2 B cannot run first or reuse A identity; an accepted native report alone cannot pass changed server state",async t=>{
+ const f=await fixture(t);await f.run("seed");await observationEnvelope(f,"B","c".repeat(64));await assert.rejects(f.run("observe"),code("ACL_OBSERVATION_PAIR"));assert.equal(f.calls.length,3);
+ await observationEnvelope(f);assert.equal((await f.run("observe")).observationAccepted,true);
+ await observationEnvelope(f,"B","b".repeat(64));await assert.rejects(f.run("observe"),code("ACL_OBSERVATION_PAIR"));assert.equal(f.calls.length,4);
+ await observationEnvelope(f,"B","c".repeat(64));f.records.get(f.prepared.targets[0].existingRecordName).recordChangeTag="changed";
+ assert.equal((await f.run("observe")).observationAccepted,false);assert.equal(f.records.size,12);assert.equal((await f.run("cleanup")).cleanupVerified,true);
+});
+test("v2 allowed access stays a failure, blocks B and permits conditional removal of only disposable data",async t=>{
+ const f=await fixture(t);await f.run("seed");const envelope=await observationEnvelope(f);envelope.nativeReport.observationsCompleted=false;
+ envelope.nativeReport.failure="public-access-allowed";envelope.nativeReport.operations=envelope.nativeReport.operations.slice(0,1);envelope.nativeReport.operations[0].outcome={disposition:"unexpectedlyAllowed"};
+ await writeFile(f.reportPath,JSON.stringify(envelope),{mode:0o600});assert.equal((await f.run("observe")).observationAccepted,false);
+ await observationEnvelope(f,"B","c".repeat(64));await assert.rejects(f.run("observe"),code("ACL_OBSERVATION_PAIR"));assert.equal(f.calls.length,4);
+ assert.equal((await f.run("cleanup")).cleanupVerified,true);assert.equal(f.records.size,0);
 });

@@ -4,7 +4,11 @@
 
     struct CloudKitACLProbeView: View {
         var body: some View {
-            if Bundle.main.object(forInfoDictionaryKey: "EchoesCloudKitACLOwnerControl") as? Bool == true {
+            if Bundle.main.object(forInfoDictionaryKey: "EchoesCloudKitACLObservation") as? Bool == true {
+                CloudKitACLObservationView()
+            } else if Bundle.main.object(forInfoDictionaryKey: "EchoesCloudKitACLOwnerControl") as? Bool
+                == true
+            {
                 CloudKitACLOwnerControlView()
             } else {
                 CloudKitOrdinaryACLProbeView()

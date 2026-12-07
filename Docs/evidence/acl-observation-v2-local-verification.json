@@ -1,0 +1,46 @@
+{
+  "observedAtUTC": "2026-12-07T09:53:16.019266+00:00",
+  "sourceBase": "a08d30ef2c6dd8bae3b15981f8d076477b1c401c",
+  "files": {
+    "EchoesCloudKit/Sources/EchoesCloudKit/CloudKitACLObservation.swift": "1264898dd424d1cf66686daf5bdfb03745c3e2f6d4456054e130156f058074d0",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/CloudKitACLObservationTests.swift": "a9b49edf012efcaee852a6d442a07950d04bb9dab9b1a86650c0b1c452aafefd",
+    "Echo/Services/CloudKitACLObservation.swift": "8d360f36b1e39e7dad9128d0bd1a2b306e778a677cf293fb8d6abb67d15e7cee",
+    "Echo/Services/CloudKitACLProbe.swift": "26d15eae386576a3cbb3ed49c2e42a9ee1ec61b254a748836bd1914553990425",
+    "Echo/Views/CloudKitACLObservationView.swift": "aea13c2432990596c9c3db4d8beb73841505612159c9d8457ca4072a512d9790",
+    "Echo/Views/CloudKitACLProbeView.swift": "7d7c82a918c617191fae30c52154267fd4c8a86110d99acad6a131fc14a5c8b1",
+    "gateway/scripts/acl-development-cli.mjs": "084e6c80c7e99af835b7882d12a304665d05479b01d9f9e8dd6fe003879c8b99",
+    "gateway/scripts/acl-observation-plan.mjs": "2953d9d2237b4adb2f6a832c965f17505ac588bda30a9507afd8a30e59353890",
+    "gateway/test/acl-development-cli.test.mjs": "3ad0ddb226ecbbf7dd8aa2842f90400573f42f16f1035194917c3ddd21848753"
+  },
+  "SwiftFocused": {
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0,
+    "newTests": 6
+  },
+  "nodeCLI": {
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0,
+    "newTests": 5
+  },
+  "simulatorDebugBuild": {
+    "final": "success",
+    "architectures": [
+      "arm64",
+      "x86_64"
+    ],
+    "initialMissingViewImportFixed": true,
+    "unsignedBundleNotUsedForCloudKit": true,
+    "adHocEmbeddedDevelopmentEntitlementsVerified": true
+  },
+  "nativeV1ClassificationUnchanged": true,
+  "nativeV2AloneDoesNotAcceptIsolation": true,
+  "requiresUnchangedServerWitnessForEachAccount": true,
+  "requiresDistinctAccountsAndExactCleanup": true,
+  "newCloudKitRequests": 0,
+  "newCloudflareOperations": 0,
+  "newSimulatorInstallOrLaunch": false,
+  "liveABAccepted": false,
+  "photosRemainDeferred": true
+}

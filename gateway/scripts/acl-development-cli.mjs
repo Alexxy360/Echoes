@@ -10,6 +10,7 @@ import { readProtocolPrivateFile, ensureProtocolParent, publishProtocolPrivateJS
 import { makeACLPlan, verifyACLPlan, aclScope, aclTargets, exact, isHash, isACLWindow, aclDevicePlan, verifyACLSeedReceipt,
   aclNativeReportAccepted, aclSeedReceiptHash, aclSchemaMarker, ACLDevelopmentError, deny } from "./acl-development-plan.mjs";
 import { ACLDevelopmentTransport } from "./acl-development-transport.mjs";
+import { aclNativeObservationsComplete, aclObservationReceipt } from "./acl-observation-plan.mjs";
 
 const parse = file => { try { return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(file.bytes)); } catch { deny("ACL_FILE"); } };
 async function exists(path) { try { await lstat(path); return true; } catch (e) { if (e.code === "ENOENT") return false; throw e; } }
@@ -58,7 +59,7 @@ export async function aclDevelopmentCommand(args, { env = process.env, clock = D
       await publishProtocolPrivateJSON(join(root, "inventory.json"), prepared);
       return { status: "prepared", directory: root, planSHA256: prepared.sha256, scope: prepared.plan.scope, targets: aclTargets(prepared.plan), networkRequests: 0, windowActivated: false };
     }
-    if (!(command === "inspect" && args.length === 3 || command === "seed" && args.length === 5 || command === "finish" && args.length === 6 || command === "cleanup" && args.length === 5) || !isHash(expectedSHA)) deny("ACL_USAGE");
+    if (!(command === "inspect" && args.length === 3 || command === "seed" && args.length === 5 || ["finish", "observe"].includes(command) && args.length === 6 || command === "cleanup" && args.length === 5) || !isHash(expectedSHA)) deny("ACL_USAGE");
     if (command !== "inspect" && env.ECHOES_ALLOW_ORDINARY_ACL_DEVELOPMENT !== "1") deny("ACL_DISABLED");
     await ensureProtocolParent(directory);
     readProtocolPrivateFile(join(directory, "lease.sqlite"), 65536);
@@ -69,12 +70,19 @@ export async function aclDevelopmentCommand(args, { env = process.env, clock = D
     const targets = aclTargets(prepared.plan), all = targets.flatMap(t => [{ ...t, recordName: t.existingRecordName, seed: true, marker: aclSchemaMarker(prepared.plan) }, { ...t, recordName: t.newRecordName, seed: false, marker: aclSchemaMarker(prepared.plan) }]);
     if (command === "inspect") return { status: "inspected", planSHA256: expectedSHA, scope: prepared.plan.scope, seedAttempted: await exists(join(directory, "seed-attempt.json")), seedConfirmed: await exists(join(directory, "seed-receipt.json")), networkRequests: 0, windowActivated: false };
     const permitFile = readProtocolPrivateFile(permitPath, 8192), permit = permitFor(parse(permitFile), prepared, command, clock());
-    const actionName = command === "cleanup" ? "cleanup-attempt-" + permit.window.id + ".json" : command + "-attempt.json";
-    requireProtocolFileAbsent(join(directory, actionName));
     if (command !== "seed" && !await exists(join(directory, "seed-attempt.json"))) deny("ACL_STATE");
-    const seedReceipt = command === "finish" ? verifyACLSeedReceipt(parse(readProtocolPrivateFile(join(directory, "seed-receipt.json"), 16384)), prepared) : null;
+    const seedReceipt = ["finish", "observe"].includes(command) ? verifyACLSeedReceipt(parse(readProtocolPrivateFile(join(directory, "seed-receipt.json"), 16384)), prepared) : null;
     if (seedReceipt && (JSON.stringify(seedReceipt.window) !== JSON.stringify(permit.window) || seedReceipt.permitSHA256 !== permitFile.sha256 || seedReceipt.keyID !== permit.keyID || seedReceipt.publicKeySHA256 !== permit.publicKeySHA256)) deny("ACL_PERMIT");
-    const nativeAccepted = command === "finish" ? aclNativeReportAccepted(parse(readProtocolPrivateFile(sdkPath, 65536)), prepared, seedReceipt) : false;
+    const observation = command === "observe" ? parse(readProtocolPrivateFile(sdkPath, 65536)) : null;
+    const nativeAccepted = command === "finish" ? aclNativeReportAccepted(parse(readProtocolPrivateFile(sdkPath, 65536)), prepared, seedReceipt) :
+      command === "observe" ? aclNativeObservationsComplete(observation, prepared, seedReceipt, permit.serviceIdentitySHA256) : false;
+    const participant = observation?.devicePlan.participant;
+    if (participant === "B") {
+      const a = await readOptional(directory, "observation-A.json");
+      if (!a || a.observationAccepted !== true || a.planSHA256 !== expectedSHA || a.seedReceiptSHA256 !== aclSeedReceiptHash(seedReceipt) || a.accountIdentitySHA256 === observation.devicePlan.expectedAccountSHA256) deny("ACL_OBSERVATION_PAIR");
+    }
+    const actionName = command === "cleanup" ? "cleanup-attempt-" + permit.window.id + ".json" : command === "observe" ? "observe-" + participant + "-attempt.json" : command + "-attempt.json";
+    requireProtocolFileAbsent(join(directory, actionName));
     const keyFile = readProtocolPrivateFile(keyPath, 8192); let signer;
     try {
       const pem = new TextDecoder("utf-8", { fatal: true }).decode(keyFile.bytes), key = createPrivateKey(pem);
@@ -129,7 +137,7 @@ export async function aclDevelopmentCommand(args, { env = process.env, clock = D
     }
     const preflight = await readOptional(directory, "preflight-absent.json"), issued = await readOptional(directory, "create-issued.json"), outcome = await readOptional(directory, "create-results.json"), sdk = await readOptional(directory, "sdk-enabled.json");
     if (!preflight || !issued) {
-      if (preflight || issued || sdk || command === "finish") deny("ACL_STATE");
+      if (preflight || issued || sdk || ["finish", "observe"].includes(command)) deny("ACL_STATE");
       return { status: "no_create_issued", networkRequests: 0, aclAccepted: false, cleanupVerified: true };
     }
     if (!exact(preflight, ["planSHA256", "names"]) || preflight.planSHA256 !== expectedSHA || JSON.stringify(preflight.names) !== JSON.stringify(all.map(t => t.recordName)) ||
@@ -138,8 +146,15 @@ export async function aclDevelopmentCommand(args, { env = process.env, clock = D
         sdk && (!exact(sdk, ["planSHA256", "seedReceiptSHA256"]) || sdk.planSHA256 !== expectedSHA || !isHash(sdk.seedReceiptSHA256))) deny("ACL_STATE");
     if (sdk) { const saved = verifyACLSeedReceipt(parse(readProtocolPrivateFile(join(directory, "seed-receipt.json"), 16384)), prepared); if (sdk.seedReceiptSHA256 !== aclSeedReceiptHash(saved)) deny("ACL_STATE"); }
     const blocked = outcome?.blockedNames ?? [], eligible = all.filter(t => (t.seed || sdk !== null) && !blocked.includes(t.recordName));
+    if (command === "observe" && (!sdk || eligible.length !== 24 || blocked.length !== 0)) deny("ACL_STATE");
     if (!eligible.length) return { status: "cleanup_verified", planSHA256: expectedSHA, networkRequests: 0, aclAccepted: false, cleanupVerified: true, checkedAbsentNames: [], skippedExistingNames: blocked };
     const current = await lookup(eligible);
+    if (command === "observe") {
+      const result = aclObservationReceipt(observation, current, prepared, seedReceipt, permit.serviceIdentitySHA256);
+      await transport.waitForPendingOperations(); check();
+      await publishProtocolPrivateJSON(join(directory, "observation-" + participant + ".json"), result);
+      return { status: "observed", ...result, networkRequests: calls };
+    }
     const unchanged = command === "finish" && current.every((r,i) => eligible[i].seed ? ownRecord(r, eligible[i]) && r.recordChangeTag === seedReceipt.seeds.find(s => s.recordName === r.recordName)?.recordChangeTag : absent(r));
     if (current.some((r,i) => !absent(r) && !ownRecord(r, eligible[i], [eligible[i].marker, eligible[i].marker + 1]))) deny("ACL_FOREIGN_RECORD");
     await publishProtocolPrivateJSON(join(directory, "post-" + command + "-" + permit.window.id + ".json"), { planSHA256: expectedSHA, nativeAccepted, unchanged, presentNames: current.filter(r => !absent(r)).map(r => r.recordName), skippedExistingNames: blocked });
@@ -169,7 +184,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const result = await aclDevelopmentCommand(process.argv.slice(2), { signal: controller.signal, onActivation(window) {
       watchdog = setTimeout(() => { process.stderr.write('{"status":"incomplete","errorCode":"ACL_DRAIN_DEADLINE"}\n'); process.exit(3); }, Math.max(0, window.expiresAt - Date.now()) + 8000);
     } });
-    process.stdout.write(JSON.stringify(result) + "\n"); process.exit(process.argv[2] === "finish" && !result.aclAccepted ? 3 : 0);
+    process.stdout.write(JSON.stringify(result) + "\n"); process.exit(process.argv[2] === "finish" && !result.aclAccepted || process.argv[2] === "observe" && !result.observationAccepted ? 3 : 0);
   } catch (error) {
     process.stderr.write(JSON.stringify({ status: error.networkMayHaveStarted ? "incomplete" : "refused", errorCode: error.code ?? "ACL_CONFIGURATION" }) + "\n"); process.exit(error.networkMayHaveStarted ? 3 : 2);
   } finally { clearTimeout(watchdog); process.off("SIGINT", abort); process.off("SIGTERM", abort); }

@@ -83,7 +83,10 @@
         }
     }
 
-    @MainActor private final class NativeACLProbeTransport: CloudKitACLProbeTransport {
+    @MainActor
+    final class NativeACLProbeTransport: CloudKitACLProbeTransport,
+        CloudKitACLObservationTransport
+    {
         private let database: CKDatabase
         private let marker: Int
         init(plan: CloudKitACLProbePlan) {
@@ -95,8 +98,30 @@
         func perform(_ operation: CloudKitACLProbeOperation, target: CloudKitACLProbePlan.Target) async
             -> CloudKitACLProbeOutcome
         {
-            let id = CKRecord.ID(
-                recordName: operation == .create ? target.newRecordName : target.existingRecordName)
+            switch await result(operation, target: target) {
+            case .success: return .unexpectedlyAllowed
+            case .failure(let error):
+                let id = recordID(operation, target: target)
+                return .classify(error, recordID: id)
+            }
+        }
+        func observe(_ operation: CloudKitACLProbeOperation, target: CloudKitACLProbePlan.Target) async
+            -> CloudKitACLObservationOutcome
+        {
+            switch await result(operation, target: target) {
+            case .success: return .unexpectedlyAllowed
+            case .failure(let error): return .classify(error, recordID: recordID(operation, target: target))
+            }
+        }
+        private func recordID(_ operation: CloudKitACLProbeOperation, target: CloudKitACLProbePlan.Target)
+            -> CKRecord.ID
+        {
+            CKRecord.ID(recordName: operation == .create ? target.newRecordName : target.existingRecordName)
+        }
+        private func result(_ operation: CloudKitACLProbeOperation, target: CloudKitACLProbePlan.Target) async
+            -> Result<Void, any Error>
+        {
+            let id = recordID(operation, target: target)
             do {
                 switch operation {
                 case .read:
@@ -109,14 +134,14 @@
                         savePolicy: operation == .create ? .ifServerRecordUnchanged : .changedKeys,
                         atomically: false)
                     guard response.saveResults.count == 1, let value = response.saveResults[id] else {
-                        return .inconclusive(code: nil)
+                        return .failure(GatewayFailure.configuration)
                     }
                     _ = try value.get()
                 case .delete:
                     _ = try await database.deleteRecord(withID: id)
                 }
-                return .unexpectedlyAllowed
-            } catch { return .classify(error, recordID: id) }
+                return .success(())
+            } catch { return .failure(error) }
         }
     }
 #endif
