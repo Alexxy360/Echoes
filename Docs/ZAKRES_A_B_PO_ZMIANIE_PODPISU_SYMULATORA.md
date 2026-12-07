@@ -21,3 +21,8 @@ Poprzedni pakiet Xcode miał pusty zbiór uprawnień podpisu ad hoc, a dane Clou
 7. Bez zdjęć, Muzyki, panelu operatora lub moderacji. Na końcu ukryć obecność i zatrzymać obie aplikacje. Kont testowych, pseudonimów i zgłoszenia nie usuwać automatycznie; obecność/wiadomości podlegają przyjętej retencji 10 minut / 2 godziny. Nie powtarzać wcześniejszych odebranych prób SDK, pełnego query lub czekania na TTL. Konto właściciela i stała usługa pozostają aktywne.
 
 Bez opłat, nowych kluczy, zmiany ról, CloudKit Production, zmian Firebase, cudzych danych lub publikacji aplikacji. To świeża zgoda na jeden ograniczony przebieg po zamkniętym wyniku; niewykorzystany czas lub limity nie przechodzą na kolejną próbę. Surowe logi lub identyfikatory kont pozostają poza Git. Jeśli zmiana pakowania nie rozwiąże kontroli Apple, zapisujemy tę hipotezę jako niepotwierdzoną i nie uruchamiamy pętli kolejnych logowań.
+
+
+## Wynik wykonania — zakres zamknięty
+
+[Wariant odrzucony przed Apple](evidence/simulator-team-signature-attempt-result-20261207.json). Po świeżej zgodzie instalacja na A/B przeszła, lecz jedyne uruchomienie A nie zwróciło procesu: NSPOSIX 3, RunningBoard 5 / pod spodem NSPOSIX 163, „Launchd job spawn failed”. To błąd startu wariantu, nie ponownie wykonany test -7084. Nie ponawiano startu/logowania, B nie uruchomiono, 0 prób Apple / kont / treści. Bazowy z 3 dopuszczonych odczytów dał nadal total 1 / owner 1 / enabled 1. Przywrócono na obu symulatorach poprzedni znany pakiet bez uruchamiania, niczego nie odinstalowano lub usunięto. Stała usługa i jej pięć sekretów pozostają aktywne. Limit zakończony, pozostały czas/odczyty nie przechodzą na kolejną próbę. Przyczyna pierwotnego błędu Apple i pełne A/B pozostają nieprzyjęte.

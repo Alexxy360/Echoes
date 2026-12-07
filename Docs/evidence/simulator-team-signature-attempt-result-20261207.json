@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "observedAtUTC": "2026-12-07T13:28:51.605652+00:00",
+  "approvedScopeCommit": "3c614ceb9be242b5b100c4aaaa999338095c13f4",
+  "scope": "Docs/ZAKRES_A_B_PO_ZMIANIE_PODPISU_SYMULATORA.md",
+  "candidateExecutableSHA256": "e20b18129c6af4350cbe620e6fa089cc96d53b9568e8721a618a0432914b9495",
+  "startedAtUTC": "2026-12-07T13:25:37.963469+00:00",
+  "closedAtUTC": "2026-12-07T13:27:34.220652+00:00",
+  "status": "candidate rejected before Apple authorization",
+  "installedOn": [
+    "A",
+    "B"
+  ],
+  "launchAttempts": {
+    "A": 1,
+    "B": 0
+  },
+  "launchCLI": {
+    "domain": "NSPOSIXErrorDomain",
+    "code": 3,
+    "message": "Application launch did not return a process handle nor launch error"
+  },
+  "OSLaunchEvidence": {
+    "domain": "RBSRequestErrorDomain",
+    "code": 5,
+    "underlyingDomain": "NSPOSIXErrorDomain",
+    "underlyingCode": 163,
+    "reason": "Launchd job spawn failed",
+    "preciseRootCauseNotEstablished": true
+  },
+  "AppleAttempts": {
+    "A": 0,
+    "B": 0
+  },
+  "gatewayAccountsCreatedByAttempt": 0,
+  "testContentWritten": false,
+  "SQLGuards": [
+    {
+      "phase": "baselineTeam",
+      "total": 1,
+      "owner": 1,
+      "enabled": 1,
+      "rowsRead": 1
+    }
+  ],
+  "SQLQueriesUsed": 1,
+  "SQLQueriesMaximum": 3,
+  "automaticRetry": false,
+  "anotherPackagingVariantLaunched": false,
+  "previousKnownOrdinaryPackagesRestoredWithoutLaunch": true,
+  "previousExecutableSHA256": "58151ed8e062a92669f47525a27965fcdd029d5921f03fdb07fafd6a75291547",
+  "appsStopped": true,
+  "testAccountsDeleted": false,
+  "persistentGatewayAndExistingSecretsRemainActive": true,
+  "productionChanged": false,
+  "paidPlanActivated": false,
+  "originalApple7084CauseOrFixProven": false,
+  "ordinaryGatewayABAccepted": false,
+  "privateLogsCommitted": false
+}
