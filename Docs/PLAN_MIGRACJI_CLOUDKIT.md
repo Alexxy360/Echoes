@@ -1,6 +1,16 @@
 # Plan migracji Echoes do CloudKit
 
-Aktualizacja: 7 grudnia 2026. **Migracja w toku; zwykła aplikacja i Release nadal korzystają z Firebase.** Docelowa architektura to prywatny profil CloudKit oraz chronione funkcje społecznościowe przez Cloudflare Workers Free. Model Individual zaakceptowany przez właściciela: jego konto ma prawa administratora, zwykłe konta mają korzystać z bramki. Nowy przepływ jest dostępny w kontrolowanym Debug; nie wykonano przełączenia zwykłego klienta ani promocji CloudKit Production.
+Aktualizacja: 7 grudnia 2026. **Klient iOS przełączony na CloudKit/Cloudflare w głównej gałęzi migracji; SDK Firebase usunięte. Backend pozostaje nieaktywny do przygotowanego wdrożenia.** Nie jest to jeszcze potwierdzenie działającej mapy i czatu w rzeczywistej usłudze ani gotowości do publikacji.
+
+Priorytet właściciela: logowanie, pseudonim, mapa, obecność, czat i usuwanie. **Zdjęcia profilowe oraz prace nad ich interfejsem są odłożone.** Natywny runtime nie udostępnia zdjęć. Dalsza kolejność: zwykły backend Development bez cyklu krótkich prób, podłączenie podpisanego klienta, sprawdzenie rzeczywistego przepływu, następnie pozostałe warunki kontrolowanych testów. Nie uruchamiać Production, płatności lub transferu nowych sekretów bez właściwego zakresu.
+
+[Przełączenie klienta](evidence/main-client-core-cutover-local-verification.json): 31/31 wybranych testów rdzenia, zero skip, poprawny unsigned Release i drugi Release z zachowaniem ustawień projektu właściciela; brak Firebase w obu paczkach. Testy pakietów i gateway pozostają w zwykłym CI. Wszystkie 110 metod UI zachowane; rozszerzony interfejs ma osobny ręczny workflow i nadal otwarte błędy. [CI167](evidence/ci-167-terminal-result.json): 103/108; [CI168 kandydata](evidence/ci-168-terminal-result.json): 103/109. Tych wyników nie przepisano na sukces.
+
+A i B są już zalogowane natywnie. [Własne systemowe rekordy publiczne obu kont odczytane](evidence/ordinary-accounts-own-public-system-control.json), tożsamości różne wzajemnie i od administratora. [Administrator odczytał 12/12 seedów](evidence/acl-owner-control-development-result-20261207.json), wszystkie dane próby posprzątane. Pełny odbiór społecznościowych ACL A/B pozostaje otwarty; sam kod 11 nie został globalnie uznany za odmowę. Poprzednich zamkniętych prób nie ponawiać.
+
+## Zapis wcześniejszych etapów
+
+Poniższe wpisy zachowują historyczne wyniki i ówczesny stan. Bieżący zakres i kolejność podano powyżej.
 
 Bieżące dowody, brakujące warunki i kolejność prac: [mapa odbioru](ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md). Logowanie i dobowy cykl własnego pustego konta przyjęto. [Dokończenie zachowanego biletu z6 grudnia](WYNIK_DOKONCZENIA_PRYWATNEGO_USUWANIA.md) zaliczone: private ACK 1, removed, brak konta/sesji/credentials; usługa wyłączona, sekrety odłączone, token unieważniony. Pełna społeczność, retencja treści, zwykłe konta A/B i wydanie pozostają otwarte.
 

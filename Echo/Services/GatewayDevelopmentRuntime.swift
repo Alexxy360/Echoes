@@ -27,6 +27,8 @@ import UIKit
 }
 
 @MainActor @Observable final class GatewayApplicationRuntime {
+    // Profile photos are deferred while the CloudKit core is brought into use.
+    static let avatarFeaturesEnabled = false
     let authentication: GatewaySignInHost
     let deletion: GatewayDeletionHost
     let community: GatewayCommunityHost
@@ -107,16 +109,18 @@ import UIKit
         let profile = PrivateProfileStore(
             account: auth.cloudKitAccount,
             scope: { current() ? scope : nil }, database: database, authorizeRead: authorize)
-        let avatarBinding: GatewayCommunityAvatarBinding
+        var avatarBinding: GatewayCommunityAvatarBinding? = nil
         do {
             // The new domain owns presentation lifetime after this synchronous handoff.
             guard bootstrap.isCurrent(pending), isCurrentScreen() else {
                 throw GatewayCommunityFailure.superseded
             }
-            avatarBinding = try avatars.bind(
-                session: presentation.domain.session,
-                pendingModeration: pending.upload, pendingReportedPhotoModeration: pending.reportedPhoto,
-                isCurrent: current)
+            if Self.avatarFeaturesEnabled {
+                avatarBinding = try avatars.bind(
+                    session: presentation.domain.session,
+                    pendingModeration: pending.upload, pendingReportedPhotoModeration: pending.reportedPhoto,
+                    isCurrent: current)
+            }
         } catch {
             community.invalidate()
             throw error
@@ -124,8 +128,9 @@ import UIKit
         let services = AppServices(
             nativeSession: presentation.domain.session,
             nativeEnvironment: configuration.environment,
-            privateProfile: profile, avatars: avatarBinding, avatarEditorHost: avatarEditor,
-            avatarReports: avatarReports,
+            privateProfile: profile, avatars: avatarBinding,
+            avatarEditorHost: Self.avatarFeaturesEnabled ? avatarEditor : nil,
+            avatarReports: Self.avatarFeaturesEnabled ? avatarReports : nil,
             isCurrent: current)
         relay.services = services
         communityServices = services
@@ -169,6 +174,7 @@ import UIKit
         #else
             try activation.validateBuildConfiguration(isDebug: false)
         #endif
+        let avatarsEnabled = Self.avatarFeaturesEnabled
         profileConfiguration = activation.cloudKit
         gatewayConfiguration = activation.configuration
         let client = GatewayHTTPClient(configuration: activation.configuration)
@@ -202,34 +208,40 @@ import UIKit
         self.avatarUploads = avatarUploads
         avatarOwner = try GatewayAvatarOwnerController(
             api: GatewayAvatarMutationHTTPClient(
-                configuration: activation.configuration, isEnabled: { activation.isActive() }),
+                configuration: activation.configuration,
+                isEnabled: { activation.isActive() && avatarsEnabled }),
             configuration: activation.configuration, cloudKit: activation.cloudKit,
-            authorization: auth, journal: avatarUploads, isEnabled: { activation.isActive() },
+            authorization: auth, journal: avatarUploads,
+            isEnabled: { activation.isActive() && avatarsEnabled },
             presentationChanged: { relay.avatars?.observeOwner($0, snapshot: $1) })
         avatarEditor = try GatewayAvatarEditorHost(
             controller: avatarOwner, cloudKit: activation.cloudKit, authorization: auth,
             ownerPreview: GatewayAvatarOwnerPreviewHost(
                 api: GatewayAvatarOwnerPreviewHTTPClient(
-                    configuration: activation.configuration, isEnabled: { activation.isActive() }),
+                    configuration: activation.configuration,
+                    isEnabled: { activation.isActive() && avatarsEnabled }),
                 configuration: activation.configuration, cloudKit: activation.cloudKit,
                 authorization: auth,
-                isEnabled: { activation.isActive() }),
-            isEnabled: { activation.isActive() })
+                isEnabled: { activation.isActive() && avatarsEnabled }),
+            isEnabled: { activation.isActive() && avatarsEnabled })
         relay.avatarEditor = avatarEditor
         avatars = try GatewayCommunityAvatarHost(
             api: GatewayAvatarHTTPClient(
-                configuration: activation.configuration, isEnabled: { activation.isActive() }),
+                configuration: activation.configuration,
+                isEnabled: { activation.isActive() && avatarsEnabled }),
             configuration: activation.configuration, cloudKit: activation.cloudKit,
-            authorization: auth, cache: avatarCache, isEnabled: { activation.isActive() })
+            authorization: auth, cache: avatarCache, isEnabled: { activation.isActive() && avatarsEnabled })
         relay.avatars = avatars
         let reviewJournal = GatewayAvatarReviewJournal(
             storage: KeychainGatewayAvatarReviewJournalStorage())
         avatarReviewJournal = reviewJournal
         let reviews = try GatewayAvatarReviewHost(
             api: GatewayAvatarReviewHTTPClient(
-                configuration: activation.configuration, isEnabled: { activation.isActive() }),
+                configuration: activation.configuration,
+                isEnabled: { activation.isActive() && avatarsEnabled }),
             configuration: activation.configuration, cloudKit: activation.cloudKit,
-            authorization: auth, journal: reviewJournal, isEnabled: { activation.isActive() },
+            authorization: auth, journal: reviewJournal,
+            isEnabled: { activation.isActive() && avatarsEnabled },
             publicationChanged: { [weak avatars = self.avatars] in avatars?.observeModeration($0) })
         avatarReviews = reviews
         relay.avatarReviews = reviews
@@ -248,9 +260,11 @@ import UIKit
         avatarReportReviewJournal = photoReviewJournal
         let photoReviews = try GatewayAvatarReportReviewHost(
             api: GatewayAvatarReportReviewHTTPClient(
-                configuration: activation.configuration, isEnabled: { activation.isActive() }),
+                configuration: activation.configuration,
+                isEnabled: { activation.isActive() && avatarsEnabled }),
             configuration: activation.configuration, cloudKit: activation.cloudKit,
-            authorization: auth, journal: photoReviewJournal, isEnabled: { activation.isActive() },
+            authorization: auth, journal: photoReviewJournal,
+            isEnabled: { activation.isActive() && avatarsEnabled },
             publicationChanged: { [weak avatars = self.avatars] in avatars?.observeModeration($0) })
         avatarReportReviews = photoReviews
         relay.avatarReportReviews = photoReviews
@@ -264,10 +278,12 @@ import UIKit
         let photoReports = GatewayAvatarReportPresenter(
             host: try GatewayAvatarReportHost(
                 api: GatewayAvatarReportHTTPClient(
-                    configuration: activation.configuration, isEnabled: { activation.isActive() }),
+                    configuration: activation.configuration,
+                    isEnabled: { activation.isActive() && avatarsEnabled }),
                 configuration: activation.configuration, cloudKit: activation.cloudKit,
-                authorization: auth, journal: photoJournal, isEnabled: { activation.isActive() },
-                canCancel: { activation.isActive() }))
+                authorization: auth, journal: photoJournal,
+                isEnabled: { activation.isActive() && avatarsEnabled },
+                canCancel: { activation.isActive() && avatarsEnabled }))
         avatarReports = photoReports
         relay.avatarReports = photoReports
         let communityStorage = KeychainGatewayCommunityJournalStorage()

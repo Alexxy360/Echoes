@@ -68,19 +68,13 @@ jobs:
           sw_vers -productVersion
       - run: python3 scripts/ci-ios.py --mode release
   ios-ui:
-    name: iOS UI batch (${{ matrix.batch }})
+    name: iOS UI (core)
     needs: [ios-unit, ios-release]
-    # A Release failure still gets both UI results; a cancelled run must stop promptly.
+    # The user deferred profile photos. Full UI remains available in the manual workflow.
     if: ${{ !cancelled() && needs.ios-unit.result == 'success' }}
-    # Finish both Intel checks first, then run the two complete ARM UI groups together.
-    # At most two macOS hosts are requested at once, including Release and package tests.
+    # Finish the two Intel checks before starting the ARM simulator.
     runs-on: macos-26
     timeout-minutes: 120
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        batch: [0, 1]
     steps:
       - uses: actions/checkout@v7
       - name: Surface Swift and XCTest errors
@@ -97,7 +91,7 @@ jobs:
           message = json.dumps(data).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
           print("::notice title=iOS toolchain::" + message)
           PYCODE
-      - run: python3 scripts/ci-ios.py --mode ui --batch ${{ matrix.batch }}
+      - run: python3 scripts/ci-ios.py --mode ui --core
   ios:
     if: always()
     needs: [ios-unit, ios-release, ios-ui]

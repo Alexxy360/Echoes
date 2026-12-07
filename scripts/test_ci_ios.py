@@ -17,6 +17,25 @@ DEVICES = {"devices": {"com.apple.CoreSimulator.SimRuntime.iOS-26-1": [
 
 
 class CIIOSTests(unittest.TestCase):
+    def test_core_scope_keeps_every_core_class_and_no_avatar_class(self):
+        self.assertEqual(ci.UI_CORE, ("EchoesUITests", "GatewayCommunityUITests", "GatewayProfileUITests",
+                                     "GatewayDeletionUITests", "GatewaySettingsUITests", "PrivateSDKProbeUITests"))
+        with patch.object(ci.subprocess, "run") as run, patch.object(
+                ci.subprocess, "check_output", return_value=json.dumps(DEVICES)):
+            ci.run("ui", core=True)
+            selected = [x.split("/", 1)[1] for x in run.call_args.args[0] if x.startswith("-only-testing:")]
+            self.assertEqual(selected, list(ci.UI_CORE))
+            self.assertFalse(any("Avatar" in name for name in selected))
+
+    def test_core_scope_rejects_mixed_or_non_ui_selection_before_io(self):
+        for kwargs in [{"mode": "all"}, {"mode": "release"}, {"shard": 0}, {"batch": 0}]:
+            with self.subTest(kwargs=kwargs), patch.object(ci.subprocess, "run") as run, patch.object(ci.subprocess, "check_output") as read:
+                options = {"mode": "ui", "core": True, **kwargs}
+                with self.assertRaises(ValueError):
+                    ci.run(**options)
+                run.assert_not_called()
+                read.assert_not_called()
+
     def test_every_current_ui_class_is_in_exactly_one_shard(self):
         ci.validate_shards()
 

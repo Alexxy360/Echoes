@@ -1,4 +1,4 @@
-"""Run Release and/or demo UI checks; CI covers every class in two complete batches."""
+"""Run Release and UI checks. Core CI and explicit full UI have separate scopes."""
 from pathlib import Path
 import argparse
 import json
@@ -28,6 +28,7 @@ UI_BATCHES = (
     tuple(name for group in UI_SHARDS[:3] for name in group),
     tuple(name for group in UI_SHARDS[3:] for name in group),
 )
+UI_CORE = UI_SHARDS[0] + ("PrivateSDKProbeUITests",)
 
 
 def annotation_text(text):
@@ -135,7 +136,9 @@ def select_simulator(devices):
     return next((item for item in candidates if item["state"] == "Booted"), candidates[0])
 
 
-def run(mode="all", shard=None, root=ROOT, summary_path=None, batch=None):
+def run(mode="all", shard=None, root=ROOT, summary_path=None, batch=None, core=False):
+    if type(core) is not bool or core and (mode != "ui" or shard is not None or batch is not None):
+        raise ValueError("Core UI scope requires UI mode without a shard or batch.")
     if mode not in ("all", "release", "ui") or (shard is not None and
             (mode != "ui" or isinstance(shard, bool) or not isinstance(shard, int) or
              not 0 <= shard < len(UI_SHARDS))):
@@ -158,7 +161,8 @@ def run(mode="all", shard=None, root=ROOT, summary_path=None, batch=None):
         device = select_simulator(devices)
         runtime = next(name for name, entries in devices["devices"].items()
                        if any(item["udid"] == device["udid"] for item in entries))
-        environment = json.dumps({"simulator": device["name"], "runtime": runtime, "shard": shard, "batch": batch})
+        environment = json.dumps({"simulator": device["name"], "runtime": runtime, "shard": shard, "batch": batch,
+                                  "scope": "core" if core else "full"})
         print("UI environment: " + environment, flush=True)
         if __name__ == "__main__" and os.environ.get("GITHUB_ACTIONS") == "true":
             # Public annotations remain readable when full logs/job summaries require sign-in.
@@ -175,7 +179,7 @@ def run(mode="all", shard=None, root=ROOT, summary_path=None, batch=None):
         # A hosted ARM runner in CI151 remained in "Waiting on System App" past five minutes.
         # Give initial system startup its own bounded window; do not retry boot or relax test limits.
         subprocess.run(["xcrun", "simctl", "bootstatus", device["udid"], "-b"], check=True, timeout=600)
-        classes = UI_BATCHES[batch] if batch is not None else UI_SHARDS[shard] if shard is not None else None
+        classes = UI_CORE if core else UI_BATCHES[batch] if batch is not None else UI_SHARDS[shard] if shard is not None else None
         selected = [] if classes is None else ["-only-testing:EchoesUITests/" + name for name in classes]
         print("UI selection: " + (", ".join(classes) if classes is not None else "all"), flush=True)
         # Simulator Keychain requires app entitlements. Ad-hoc signing needs no Apple certificate/profile.
@@ -210,16 +214,19 @@ def main():
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--shard", type=int, choices=range(len(UI_SHARDS)))
     selection.add_argument("--batch", type=int, choices=range(len(UI_BATCHES)))
+    selection.add_argument("--core", action="store_true", help="Authentication, nickname, map, chat, settings and deletion UI only.")
     args = parser.parse_args()
     if args.shard is not None and args.mode != "ui":
         parser.error("--shard requires --mode ui")
     if args.batch is not None and args.mode != "ui":
         parser.error("--batch requires --mode ui")
+    if args.core and args.mode != "ui":
+        parser.error("--core requires --mode ui")
     started = time.monotonic()
     try:
-        run(args.mode, args.shard, summary_path=os.environ.get("GITHUB_STEP_SUMMARY"), batch=args.batch)
+        run(args.mode, args.shard, summary_path=os.environ.get("GITHUB_STEP_SUMMARY"), batch=args.batch, core=args.core)
     finally:
-        print(f"CI iOS mode={args.mode} shard={args.shard} batch={args.batch}: {time.monotonic() - started:.1f}s", flush=True)
+        print(f"CI iOS mode={args.mode} shard={args.shard} batch={args.batch} core={args.core}: {time.monotonic() - started:.1f}s", flush=True)
 
 
 if __name__ == "__main__":

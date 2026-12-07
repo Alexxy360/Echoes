@@ -2369,3 +2369,16 @@ Dodano jawnie włączany tylko w Debug odczyt własnego systemowego rekordu `Use
 [Rzeczywiste SDK A i B](evidence/ordinary-accounts-own-public-system-control.json): oba dostępne, oba różne od administratora i wzajemnie różne; własne rekordy systemowe publicznej bazy odczytane bez błędu i bez pól. Dwa odczyty, zero zapisów, brak profili/treści aplikacji i fizycznego telefonu. Debug zbudowany w 13,139 s, strictformat poprawny; aplikacje po odczycie zatrzymane. Niezmienionych testów pakietów/backendu i całej regresji UI nie ponawiano. To dodatnia kontrola publicznego dostępu zwykłych kont, nie odbiór społecznościowych ACL. Kod 11 nadal nie jest globalnie uznawany za odmowę.
 
 Zdalna grupa [CI167 UI0 zakończona: 49/53](evidence/ci-167-ui0-completed-result.json), zero skip. Cztery wskazane awarie nadal dotyczą zgody edytora: wartość 0 i e0 po pojedynczym dotknięciu toru. Lokalny wynik 17/17 nie odtworzył pełnego zachowania zdalnego; przyczyna nadal niepotwierdzona. Pozostałe UI i kandydat CI168 trwają, bez cancel/retry/push źródeł. Nie traktować tego jako zielonego CI ani zmieniać asercji na podstawie samego braku zdarzenia.
+
+
+## R-09-core-cutover — 7 grudnia 2026 — główny klient CloudKit, zdjęcia odłożone
+
+Na wyraźne polecenie właściciela odłożono zdjęcia i ich testy interfejsu. Trzy lokalne poprawki związane z tym zakresem zachowano w prywatnym patchu i przywrócono ich źródła do bazowej wersji; nie są częścią przełączenia. Nie ponawiano ich testów po tej decyzji.
+
+Przeniesiono sprawdzone przełączenie klienta z kandydata do głównej gałęzi: domyślny Root Debug/Release korzysta z GatewayAccountRootView, bez Firebase i anonimowego fallbacku. Usunięto zależności SDK/Google, adapter Firebase i jego ustawienia; CommunityFailure jest niezależny. Zachowano nowe kontrolki diagnostyczne CloudKit i zaufane granice konfiguracji. Dawne dane i usługi Firebase pozostają nietknięte.
+
+Natywny runtime ma zdjęcia wyłączone: nie przekazuje ich hostów do mapy/ustawień, nie wiąże odczytu zdjęć i zamyka ich adaptery flagą. Ukryto wejścia zdjęć w panelu konta. Logowanie, pseudonim, obecność, wiadomości i usuwanie pozostają włączane przez właściwy backend. Zwykły CI obejmuje jawnie rdzeń; pełne 110 metod zachowano w osobnym ręcznym workflow, bez zmieniania wcześniejszych negatywnych wyników na sukces.
+
+[Dowody](evidence/main-client-core-cutover-local-verification.json): 31/31 wybranych UI, zero skip/fail, 422,11 s; canonical unsigned Release 14,879 s i wariant zachowujący projekt właściciela 39,998 s. Obie paczki sprawdzone pełnym niepustym nm: brak Firebase i aktywnych plików konfiguracji, GPX lub entitlements jako zasobów. 25 testów sterownika CI poprawnych. Źródła pakietów/backendu pozostają niezmienione względem zaliczonych 916 Swift i 1097 Node, więc nie powtarzano tych zestawów lokalnie.
+
+Projekt właściciela otrzymuje tylko zweryfikowaną zmianę zależności. Kanoniczny projekt w indeksie Git nie zawiera niezwiązanych zmian właściciela; te pozostają w jego pliku roboczym i są zachowane semantycznie wraz z kolejnością tablic. Nie aktywowano backendu, nie przekazano sekretów, nie instalowano tej wersji na telefonie, nie publikowano aplikacji lub CloudKit Production. Następny etap dotyczy zwykłego działającego backendu rdzenia, a nie kolejnej krótkiej próby zdjęć.

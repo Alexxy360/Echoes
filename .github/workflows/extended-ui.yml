@@ -1,0 +1,22 @@
+name: Extended iOS UI (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: extended-ui-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ios-ui-full:
+    name: Full iOS UI batch (${{ matrix.batch }})
+    runs-on: macos-26
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        batch: [0, 1]
+    steps:
+      - uses: actions/checkout@v7
+      - run: echo "::add-matcher::scripts/xcode-problem-matcher.json"
+      - run: python3 scripts/ci-ios.py --mode ui --batch ${{ matrix.batch }}

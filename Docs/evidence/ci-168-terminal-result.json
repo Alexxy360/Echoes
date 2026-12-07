@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "workflowNumber": 168,
+  "runID": 47716106821,
+  "headSHA": "3e13ed7d65113c3ea54ced6fe803d5576631321c",
+  "workflowConclusion": "failure",
+  "observedAtUTC": "2026-12-07T00:41:18.511983+00:00",
+  "allRequiredJobsPassed": false,
+  "jobs": [
+    {
+      "id": 146292603224,
+      "name": "ios-unit",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47716106821/job/146292603224"
+    },
+    {
+      "id": 146292603533,
+      "name": "ios-release",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47716106821/job/146292603533"
+    },
+    {
+      "id": 146292603539,
+      "name": "backend",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47716106821/job/146292603539"
+    },
+    {
+      "id": 146295147049,
+      "name": "iOS UI batch (1)",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47716106821/job/146295147049"
+    },
+    {
+      "id": 146295147097,
+      "name": "iOS UI batch (0)",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47716106821/job/146295147097"
+    },
+    {
+      "id": 146317309785,
+      "name": "ios",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47716106821/job/146317309785"
+    }
+  ],
+  "UI": {
+    "batch0": {
+      "totalTestCount": 54,
+      "passedTests": 49,
+      "failedTests": 5,
+      "skippedTests": 0,
+      "expectedFailures": 0,
+      "available": true,
+      "result": "Failed",
+      "xcodebuildSucceeded": false,
+      "allReportedTestsPassed": false,
+      "omittedFailureEntries": 0,
+      "firstFailures": [
+        {
+          "test": "GatewayAvatarEditorUITests/testClosingDraftDropsItsPreviewAndConsentOnReopen()",
+          "message": "XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=51s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 802.0),value:,label:}; avatar.editor.consent={enabled:true,frame:(16.0, 455.66666666666663, 370.0, 72.33333333333337),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status=absent; avatar.editor.error=absent; avatar.editor.approvedPreviewUnavaila"
+        },
+        {
+          "test": "GatewayAvatarEditorUITests/testExpiredSelectionRemainsRecoverableAtLargestAccessibilityTextSize()",
+          "message": "XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=87s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 801.9999999999998),value:,label:}; avatar.editor.consent={enabled:true,frame:(16.0, 411.66666666666674, 370.0, 341.33333333333326),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status=absent; avatar.editor.error=absent; avatar.editor.approvedPr"
+        },
+        {
+          "test": "GatewayAvatarEditorUITests/testLostPublicationReplyKeepsMetadataAndRecoversWithoutBlindPublishOrDiscard()",
+          "message": "XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=57s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 802.0),value:,label:}; avatar.editor.consent={enabled:true,frame:(16.0, 475.66666666666663, 370.0, 72.33333333333337),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status=absent; avatar.editor.error=absent; avatar.editor.approvedPreviewUnavaila"
+        }
+      ]
+    },
+    "batch1": {
+      "totalTestCount": 55,
+      "passedTests": 54,
+      "failedTests": 1,
+      "skippedTests": 0,
+      "expectedFailures": 0,
+      "available": true,
+      "result": "Failed",
+      "xcodebuildSucceeded": false,
+      "allReportedTestsPassed": false,
+      "omittedFailureEntries": 0,
+      "firstFailures": [
+        {
+          "test": "GatewayAvatarReviewUITests/testExpiryClosesPendingConfirmationAndRequiresNewImage()",
+          "message": "XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - Predicate: label CONTAINS 'Decyzje: 0' AND label CONTAINS 'Wylogowania: 0'; elapsedSinceLaunch=145s; avatar.review.previewNotice={enabled:true,frame:(16.0, 151.0, 370.0, 52.0),value:,label:Podgląd testowy • dane syntetyczne}; avatar.review.busy=absent; avatar.review.closed=absent; avatar.review.expired={enabled:true,frame:(16.0, 341.0, 370.0, 52.0),value:,label:Podgląd wygasł lub został zam"
+        }
+      ]
+    },
+    "total": 109,
+    "passed": 103,
+    "failed": 6,
+    "skipped": 0
+  },
+  "failures": [
+    {
+      "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+      "start_line": 208,
+      "title": "",
+      "message": "-[EchoesUITests.GatewayAvatarEditorUITests testNewChoiceAfterExpiryCanUploadWithFreshConsentAtLargestAccessibilityTextSize] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=233s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 802.0),value:,label:}; avatar.editor.consent={enabled:true,frame:(16.0, 385.0, 370.0, 341.33333333333326),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status=absent; avatar.editor.error=absent; avatar.editor.approvedPreviewUnavailable=absent; avatar.editor.approvedImage=absent; avatar.editor.confirmationContent=absent; avatar.editor.confirm=absent; avatar.editor.loadApprovedPreview=absent; avatar.editor.publish=absent; avatar.editor.pendingPublication=absent; consentEvents=e1r1a1c1b0s1"
+    },
+    {
+      "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+      "start_line": 208,
+      "title": "",
+      "message": "-[EchoesUITests.GatewayAvatarEditorUITests testLostReplyIsRecoveredAfterReopeningEditorWithoutRechoosingPhoto] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=51s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 802.0),value:,label:}; avatar.editor.consent={enabled:true,frame:(16.0, 540.3333333333333, 370.0, 72.33333333333337),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status=absent; avatar.editor.error=absent; avatar.editor.approvedPreviewUnavailable=absent; avatar.editor.approvedImage=absent; avatar.editor.confirmationContent=absent; avatar.editor.confirm=absent; avatar.editor.loadApprovedPreview=absent; avatar.editor.publish=absent; avatar.editor.pendingPublication=absent; consentEvents=e0"
+    },
+    {
+      "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+      "start_line": 208,
+      "title": "",
+      "message": "-[EchoesUITests.GatewayAvatarEditorUITests testLostPublicationReplyKeepsMetadataAndRecoversWithoutBlindPublishOrDiscard] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=57s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 802.0),value:,label:}; avatar.editor.consent={enabled:true,frame:(16.0, 475.66666666666663, 370.0, 72.33333333333337),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status=absent; avatar.editor.error=absent; avatar.editor.approvedPreviewUnavailable=absent; avatar.editor.approvedImage=absent; avatar.editor.confirmationContent=absent; avatar.editor.confirm=absent; avatar.editor.loadApprovedPreview=absent; avatar.editor.publish=absent; avatar.editor.pendingPublication=absent; consentEvents=e0"
+    },
+    {
+      "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+      "start_line": 208,
+      "title": "",
+      "message": "-[EchoesUITests.GatewayAvatarEditorUITests testExpiredSelectionRemainsRecoverableAtLargestAccessibilityTextSize] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=87s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 801.9999999999998),value:,label:}; avatar.editor.consent={enabled:true,frame:(16.0, 411.66666666666674, 370.0, 341.33333333333326),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status=absent; avatar.editor.error=absent; avatar.editor.approvedPreviewUnavailable=absent; avatar.editor.approvedImage=absent; avatar.editor.confirmationContent=absent; avatar.editor.confirm=absent; avatar.editor.loadApprovedPreview=absent; avatar.editor.publish=absent; avatar.editor.pendingPublication=absent; consentEvents=e0"
+    },
+    {
+      "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+      "start_line": 208,
+      "title": "",
+      "message": "-[EchoesUITests.GatewayAvatarEditorUITests testClosingDraftDropsItsPreviewAndConsentOnReopen] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=51s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 802.0),value:,label:}; avatar.editor.consent={enabled:true,frame:(16.0, 455.66666666666663, 370.0, 72.33333333333337),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status=absent; avatar.editor.error=absent; avatar.editor.approvedPreviewUnavailable=absent; avatar.editor.approvedImage=absent; avatar.editor.confirmationContent=absent; avatar.editor.confirm=absent; avatar.editor.loadApprovedPreview=absent; avatar.editor.publish=absent; avatar.editor.pendingPublication=absent; consentEvents=e0"
+    },
+    {
+      "path": "EchoesUITests/GatewayAvatarReviewUITests.swift",
+      "start_line": 114,
+      "title": "",
+      "message": "-[EchoesUITests.GatewayAvatarReviewUITests testExpiryClosesPendingConfirmationAndRequiresNewImage] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - Predicate: label CONTAINS 'Decyzje: 0' AND label CONTAINS 'Wylogowania: 0'; elapsedSinceLaunch=145s; avatar.review.previewNotice={enabled:true,frame:(16.0, 151.0, 370.0, 52.0),value:,label:Podgląd testowy • dane syntetyczne}; avatar.review.busy=absent; avatar.review.closed=absent; avatar.review.expired={enabled:true,frame:(16.0, 341.0, 370.0, 52.0),value:,label:Podgląd wygasł lub został zamknięty.}; avatar.review.error=absent; avatar.review.image=absent; avatar.review.item.0={enabled:true,frame:(16.0, 503.0, 370.0, 52.0),value:,label:Otwórz zdjęcie 1}; avatar.review.approve=absent; avatar.review.reject=absent; avatar.review.outcome=absent; avatar.review.fixture.count={enabled:true,frame:(0.0, 809.6666666666666, 402.0, 64.33333333333337),value:Zamknięcia: 0,label:Decyzje: 0 • Wylogowania: 0}"
+    }
+  ],
+  "rerunOrCancelPerformed": false,
+  "candidateIsSeparateUnmergedBranch": true,
+  "additionalCandidateOnlyCounterWaitFailureRootCauseConfirmed": false
+}

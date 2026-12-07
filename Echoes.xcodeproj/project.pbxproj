@@ -20,10 +20,7 @@
 
 /* Begin PBXBuildFile section */
         A30000000000000000000001 = {isa = PBXBuildFile; productRef = A30000000000000000000002; };
-        A10000000000000000000001 /* FirebaseFunctions in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000011; };
-        A10000000000000000000002 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000012; };
         A10000000000000000000003 /* EchoesCore in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000013; };
-		FAF217ED2F2F794A00EF97EC /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = FAF217EC2F2F794A00EF97EC /* FirebaseAuth */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -37,6 +34,7 @@
 				"Echoes-Info.plist",
                     "Echoes-Debug-Info.plist",
                     "Location.gpx",
+                    "GoogleService-Info.plist",
                     "Echo-Debug.entitlements",
 			);
 			target = FAF217CF2F2ECC9400EF97EC /* Echoes */;
@@ -59,11 +57,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-                A10000000000000000000001,
-                A10000000000000000000002,
                 A10000000000000000000003,
                 A30000000000000000000001,
-				FAF217ED2F2F794A00EF97EC /* FirebaseAuth in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -108,11 +103,8 @@
 			);
 			name = Echoes;
 			packageProductDependencies = (
-                A10000000000000000000011,
-                A10000000000000000000012,
                 A10000000000000000000013,
                 A30000000000000000000002,
-				FAF217EC2F2F794A00EF97EC /* FirebaseAuth */,
 			);
 			productName = Echo;
 			productReference = FAF217D02F2ECC9400EF97EC /* Echoes.app */;
@@ -145,7 +137,6 @@
 			packageReferences = (
                 A10000000000000000000020,
                 A30000000000000000000003,
-				FAF217EB2F2F794A00EF97EC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = FAF217D12F2ECC9400EF97EC /* Products */;
@@ -314,7 +305,6 @@
 				INFOPLIST_FILE = "Echo/Echoes-Debug-Info.plist";
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "Po włączeniu udostępniania muzyki inni użytkownicy w okolicy zobaczą tytuł i wykonawcę z aplikacji Muzyka.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Pozycja służy do wyszukiwania profili i wiadomości w okolicy. Twój profil jest widoczny dopiero po włączeniu udostępniania; publiczna pozycja jest przybliżona.";
-				INFOPLIST_KEY_FIREBASE_ANALYTICS_COLLECTION_DEACTIVATED = YES;
                 INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -351,7 +341,6 @@
 				INFOPLIST_FILE = "Echo/Echoes-Info.plist";
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "Po włączeniu udostępniania muzyki inni użytkownicy w okolicy zobaczą tytuł i wykonawcę z aplikacji Muzyka.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Pozycja służy do wyszukiwania profili i wiadomości w okolicy. Twój profil jest widoczny dopiero po włączeniu udostępniania; publiczna pozycja jest przybliżona.";
-				INFOPLIST_KEY_FIREBASE_ANALYTICS_COLLECTION_DEACTIVATED = YES;
                 INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -398,14 +387,6 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		FAF217EB2F2F794A00EF97EC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
-			requirement = {
-				kind = exactVersion;
-				version = 12.19.3;
-			};
-		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -414,14 +395,7 @@
 /* End XCLocalSwiftPackageReference section */
 /* Begin XCSwiftPackageProductDependency section */
         A30000000000000000000002 = {isa = XCSwiftPackageProductDependency; package = A30000000000000000000003; productName = EchoesCloudKit; };
-        A10000000000000000000011 = {isa = XCSwiftPackageProductDependency; package = FAF217EB2F2F794A00EF97EC; productName = FirebaseFunctions; };
-        A10000000000000000000012 = {isa = XCSwiftPackageProductDependency; package = FAF217EB2F2F794A00EF97EC; productName = FirebaseAppCheck; };
         A10000000000000000000013 = {isa = XCSwiftPackageProductDependency; package = A10000000000000000000020; productName = EchoesCore; };
-		FAF217EC2F2F794A00EF97EC /* FirebaseAuth */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = FAF217EB2F2F794A00EF97EC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAuth;
-		};
 /* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = FAF217C82F2ECC9400EF97EC /* Project object */;

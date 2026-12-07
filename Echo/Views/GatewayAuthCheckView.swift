@@ -124,12 +124,14 @@ struct GatewayAccountRootView: View {
                                     NavigationLink("Zgłoszenia", value: Destination.reports)
                                         .disabled(host.phase != .ready || runtime.openingCommunity)
                                         .accessibilityIdentifier("gateway.auth.reports")
-                                    NavigationLink("Zgłoszenia zdjęć", value: Destination.photoReports)
-                                        .disabled(host.phase != .ready || runtime.openingCommunity)
-                                        .accessibilityIdentifier("gateway.auth.photoReports")
-                                    NavigationLink("Ocena zdjęć", value: Destination.moderation)
-                                        .disabled(host.phase != .ready || runtime.openingCommunity)
-                                        .accessibilityIdentifier("gateway.auth.moderation")
+                                    if GatewayApplicationRuntime.avatarFeaturesEnabled {
+                                        NavigationLink("Zgłoszenia zdjęć", value: Destination.photoReports)
+                                            .disabled(host.phase != .ready || runtime.openingCommunity)
+                                            .accessibilityIdentifier("gateway.auth.photoReports")
+                                        NavigationLink("Ocena zdjęć", value: Destination.moderation)
+                                            .disabled(host.phase != .ready || runtime.openingCommunity)
+                                            .accessibilityIdentifier("gateway.auth.moderation")
+                                    }
                                 }
                                 NavigationLink("Usuwanie konta", value: Destination.deletion)
                                     .disabled(host.isBusy).accessibilityIdentifier(

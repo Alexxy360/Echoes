@@ -1,7 +1,3 @@
-import FirebaseAppCheck
-import FirebaseAuth
-import FirebaseCore
-import FirebaseFunctions
 import SwiftUI
 
 @main
@@ -63,8 +59,7 @@ struct EchoApp: App {
                 return
             }
         #endif
-        Self.configureFirebase()
-        _services = State(initialValue: AppServices(client: FirebaseCommunityAPI()))
+        _services = State(initialValue: AppServices.inactive())
     }
 
     var body: some Scene {
@@ -80,7 +75,16 @@ struct EchoApp: App {
                 {
                     GatewayAccountRootView()
                 } else if Self.isDevelopmentGatewayTrial {
-                    GatewayAuthCheckView()
+                    if Bundle.main.object(forInfoDictionaryKey: "EchoesGatewayAuthenticationTrial") as? Bool
+                        == true
+                        || Bundle.main.object(forInfoDictionaryKey: "EchoesGatewayLifecycleTrial") as? Bool
+                            == true
+                        || ProcessInfo.processInfo.environment["ECHOES_GATEWAY_AUTH_CHECK"] == "1"
+                    {
+                        GatewayAuthCheckView()
+                    } else {
+                        GatewayAccountRootView()
+                    }
                 } else if ProcessInfo.processInfo.environment["ECHOES_PRIVATE_PROFILE_SDK_TEST"] == "1" {
                     PrivateProfileSDKProbeView()
                 } else if let mode = ProcessInfo.processInfo.environment[
@@ -105,41 +109,14 @@ struct EchoApp: App {
 
                 } else if ProcessInfo.processInfo.environment["ECHOES_CLOUDKIT_PROBE"] == "1" {
                     CloudKitProbeView()
-                } else {
+                } else if ProcessInfo.processInfo.environment["ECHOES_DEMO_MODE"] == "1" {
                     ContentView(services: services)
+                } else {
+                    GatewayAccountRootView()
                 }
             #else
-                ContentView(services: services)
+                GatewayAccountRootView()
             #endif
         }
-    }
-
-    private static func configureFirebase() {
-        guard let path = Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist"),
-            let options = FirebaseOptions(contentsOfFile: path)
-        else { return }
-        AppCheck.setAppCheckProviderFactory(EchoesAppCheckFactory())
-        #if DEBUG
-            let emulator = ProcessInfo.processInfo.environment["ECHOES_USE_EMULATORS"] == "1"
-            if emulator { options.projectID = "demo-echoes" }
-        #endif
-        FirebaseApp.configure(options: options)
-        #if DEBUG
-            if emulator {
-                let host = ProcessInfo.processInfo.environment["ECHOES_EMULATOR_HOST"] ?? "127.0.0.1"
-                Auth.auth().useEmulator(withHost: host, port: 9099)
-                Functions.functions(region: "europe-west1").useEmulator(withHost: host, port: 5001)
-            }
-        #endif
-    }
-}
-
-private final class EchoesAppCheckFactory: NSObject, AppCheckProviderFactory {
-    func createProvider(with app: FirebaseApp) -> AppCheckProvider? {
-        #if DEBUG
-            return AppCheckDebugProvider(app: app)
-        #else
-            return AppAttestProvider(app: app) ?? DeviceCheckProvider(app: app)
-        #endif
     }
 }

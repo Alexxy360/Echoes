@@ -81,6 +81,19 @@ final class EchoesUITests: XCTestCase {
         attach(app, name: "account-application-unconfigured")
     }
 
+    func testOrdinaryLaunchWithoutConfigurationShowsAccountUnavailable() {
+        let app = XCUIApplication()
+        app.launch()
+        XCTAssertTrue(
+            app.staticTexts.matching(identifier: "gateway.auth.unconfigured").firstMatch.waitForExistence(
+                timeout: 10))
+        XCTAssertTrue(app.navigationBars["Echoes"].exists)
+        XCTAssertFalse(app.buttons["gateway.auth.signIn"].exists)
+        XCTAssertFalse(app.buttons["Czat w okolicy"].exists)
+        XCTAssertFalse(app.buttons["onboarding.enter"].exists)
+        attach(app, name: "ordinary-account-unconfigured")
+    }
+
     func testDevelopmentAccountEntryKeepsItsInactiveTrialExplanation() {
         let app = XCUIApplication()
         app.launchEnvironment["ECHOES_GATEWAY_AUTH_CHECK"] = "1"

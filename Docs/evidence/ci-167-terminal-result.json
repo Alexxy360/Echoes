@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "workflowNumber": 167,
+  "runID": 47715325976,
+  "headSHA": "28e6bf3160c5667c3c49aa1f854f590a03837e55",
+  "workflowConclusion": "failure",
+  "observedAtUTC": "2026-12-07T00:33:40.253140+00:00",
+  "allRequiredJobsPassed": false,
+  "jobs": [
+    {
+      "id": 146290125937,
+      "name": "backend",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47715325976/job/146290125937"
+    },
+    {
+      "id": 146290126144,
+      "name": "ios-unit",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47715325976/job/146290126144"
+    },
+    {
+      "id": 146290126311,
+      "name": "ios-release",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47715325976/job/146290126311"
+    },
+    {
+      "id": 146292670361,
+      "name": "iOS UI batch (0)",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47715325976/job/146292670361"
+    },
+    {
+      "id": 146292670389,
+      "name": "iOS UI batch (1)",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47715325976/job/146292670389"
+    },
+    {
+      "id": 146314193630,
+      "name": "ios",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47715325976/job/146314193630"
+    }
+  ],
+  "UI": {
+    "batch0": {
+      "totalTestCount": 53,
+      "passedTests": 49,
+      "failedTests": 4,
+      "skippedTests": 0,
+      "expectedFailures": 0,
+      "available": true,
+      "result": "Failed",
+      "xcodebuildSucceeded": false,
+      "allReportedTestsPassed": false,
+      "omittedFailureEntries": 0,
+      "firstFailures": [
+        {
+          "test": "GatewayAvatarEditorUITests/testClosingDraftDropsItsPreviewAndConsentOnReopen()",
+          "message": "XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=35s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 802.0),value:,label:}; avatar.editor.consent={enabled:true,frame:(16.0, 465.99999999999994, 370.0, 72.33333333333331),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status=absent; avatar.editor.error=absent; avatar.editor.approvedPreviewUnavaila"
+        },
+        {
+          "test": "GatewayAvatarEditorUITests/testConsentAndSubmitAreReachableWithLargestAccessibilityText()",
+          "message": "XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=109s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 802.0000000000002),value:,label:}; avatar.editor.consent={enabled:true,frame:(16.0, 399.33333333333326, 370.0, 341.33333333333326),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status=absent; avatar.editor.error=absent; avatar.editor.approvedP"
+        },
+        {
+          "test": "GatewayAvatarEditorUITests/testLostReplyIsRecoveredAfterReopeningEditorWithoutRechoosingPhoto()",
+          "message": "XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=52s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 802.0),value:,label:}; avatar.editor.consent={enabled:true,frame:(16.0, 466.3333333333333, 370.0, 72.33333333333331),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status=absent; avatar.editor.error=absent; avatar.editor.approvedPreviewUnavailab"
+        }
+      ]
+    },
+    "batch1": {
+      "totalTestCount": 55,
+      "passedTests": 54,
+      "failedTests": 1,
+      "skippedTests": 0,
+      "expectedFailures": 0,
+      "available": true,
+      "result": "Failed",
+      "xcodebuildSucceeded": false,
+      "allReportedTestsPassed": false,
+      "omittedFailureEntries": 0,
+      "firstFailures": [
+        {
+          "test": "GatewayReportReviewUITests/testLongestMaterialAndConfirmationRemainReachableAtLargestText()",
+          "message": "Test exceeded execution time allowance of 3 minutes"
+        }
+      ]
+    },
+    "total": 108,
+    "passed": 103,
+    "failed": 5,
+    "skipped": 0
+  },
+  "rawUI1LogInspection": {
+    "authenticatedBrowserRead": true,
+    "characters": 3211667,
+    "case": "GatewayReportReviewUITests/testLongestMaterialAndConfirmationRemainReachableAtLargestText",
+    "firstAssertionTimelineSeconds": {
+      "decisionTap": 156.6,
+      "outcomeAssertion": 176.11,
+      "decisionCountAssertion": 178.9,
+      "countResolved": 179.22,
+      "outcomeScreenshotAdded": 180.17
+    },
+    "timeoutAtFinalScreenshot": true,
+    "allFunctionalAssertionsBeforeFinalScreenshot": true,
+    "applicationDeadlockProven": false,
+    "timeLimitSeconds": 180,
+    "timeLimitNotChanged": true,
+    "signedLogURLNotStored": true
+  },
+  "rerunOrCancelPerformed": false
+}

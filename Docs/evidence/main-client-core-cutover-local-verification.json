@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "verifiedAtUTC": "2026-12-07T01:04:37.670307+00:00",
+  "status": "client-cutover-verified-backend-not-activated",
+  "userSteering": "Defer profile photos; prioritize working CloudKit authentication/nickname/map/presence/chat",
+  "baseCommit": "7e6d746751e7a91a4363a038fd69aa28ab666af9",
+  "sourceSHA256": {
+    "Echo/EchoApp.swift": "6882446197f213643f443c0ea3fd8defbaa552ff8f734ac2ac3a5fd6c62bfbe5",
+    "Echo/Echo.entitlements": "5b568d61dbe082166aa9a3fa1fff4d055c18a4913e5ddab3514a8025d168451d",
+    "Echo/Echoes-Debug-Info.plist": "a982678cb0f5c8c3c0e33c237ad8df0c1e0c2f195f1b0fd3ce36fdb58183e0cc",
+    "Echo/Echoes-Info.plist": "97704a8960b4facceef54397a08fb5d0a456247c3627359215aa2a27df22656c",
+    "Echo/Services/CommunityFailure.swift": "4564bfe61d8f267d4e27158268155b9aa9845437a94fad93c1c6737fef350194",
+    "Echo/Views/SettingsView.swift": "389eab23ac16a0f444ae1b54a5298ea13c176b3e0b0a2122a6b95aabfbba1a21",
+    "Echoes.xcodeproj/project.pbxproj": "4964681eea7ca578102369fd022702cc228957816c527886203c11caff7491c3",
+    "EchoesUITests/EchoesUITests.swift": "209cccc4b7d1bae445bb3d3ebae4cdfe663437621a5ff8407ba3b98ed6fa4198",
+    "Echo/Services/GatewayDevelopmentRuntime.swift": "5f0da909518192cd970609b2be5fcb77830fbf9afe5ad92f54a49a8f5088ffa8",
+    "Echo/Views/GatewayAuthCheckView.swift": "18811ed8da09d1b587d06c005a1311d21630ff8b8d924572ab47985e7036c125",
+    "scripts/ci-ios.py": "d9ffa83be48bd1c1103cc3bb118cd62941ec640b85fd64e8350f5263918169a6",
+    "scripts/test_ci_ios.py": "dc4830533f3229f1a46563ec8afc456f33e18e83dd3f9d632a78ceaa8ec52023",
+    ".github/workflows/checks.yml": "96d09430a67cada2d84814a36e359dded972746aa7ad0ff436cd3dc03e8c8969",
+    ".github/workflows/extended-ui.yml": "a908314e1900ca6078d0c9f7a8d7212d5688338e81338003d3d5db877c6f3764"
+  },
+  "removedPaths": [
+    "Echo/Services/CommunityAPI.swift",
+    "Echoes.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+  ],
+  "ordinaryRoot": "GatewayAccountRootView in Debug and Release; legacy content only explicit Debug demo",
+  "FirebaseClientSDKRemoved": true,
+  "FirebaseCloudDataChanged": false,
+  "avatarsEnabledInNativeRuntime": false,
+  "verification": {
+    "canonicalUnsignedRelease": {
+      "exitCode": 0,
+      "seconds": 14.879
+    },
+    "preservedUserProjectUnsignedRelease": {
+      "exitCode": 0,
+      "seconds": 39.998,
+      "originalUserProjectNotChangedYet": true
+    },
+    "coreUI": {
+      "totalTestCount": 31,
+      "passedTests": 31,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "result": "Passed"
+    },
+    "coreUIRun": {
+      "exitCode": 0,
+      "seconds": 422.11,
+      "sourceHashesUnchanged": true
+    },
+    "CIContractsPassed": 25,
+    "coreClassCount": 6,
+    "allUIClassCountRetained": 15,
+    "allUIMethodsRetained": 110,
+    "extendedUIAutomaticallyExecuted": false,
+    "moduleAndGatewaySuitesNotRepeatedBecauseTheirSourcesUnchanged": true
+  },
+  "canonicalArtifact": {
+    "binarySHA256": "dfd3c81ba9ef43047aa5d67333ee3fcd5d76596690c6a949d82c5376e0c3d841",
+    "nonemptyNMSymbolBytes": 6139962,
+    "FirebaseSymbols": [],
+    "configurationLikeResources": []
+  },
+  "preservedUserProjectArtifact": {
+    "binarySHA256": "52ed7b075a4c8cc06a44cae1f57ecde0f7b4b5c8ae24e8e512f5bcb0b03c543e",
+    "nonemptyNMSymbolBytes": 6139962,
+    "FirebaseSymbols": [],
+    "configurationLikeResources": []
+  },
+  "userProject": {
+    "originalSHA256": "740d486097d43f074f0e44b40d51eab2268224fabc95969536e9bed7c6248e66",
+    "canonicalGitSHA256": "4964681eea7ca578102369fd022702cc228957816c527886203c11caff7491c3",
+    "integratedWorkingSHA256": "5934ba2cd882110bd4dd794739639eab46ae614b4d1486389d9c6cc1161abc3e",
+    "unrelatedValuesAndArrayOrderPreserved": true,
+    "canonicalIndexDoesNotCommitUnrelatedUserEdits": true
+  },
+  "backend": {
+    "localBundlePrepared": true,
+    "deployed": false,
+    "fiveSecretsTransferred": false,
+    "FreePlanConfirmedInDashboard": true,
+    "existingNamespace": "bd06dae982424319823d1a2cad3f56b2",
+    "routeCurrentlyDisabled": true
+  },
+  "notClaimed": [
+    "live gateway map/chat acceptance",
+    "complete public ACL A/B acceptance",
+    "full extended UI success",
+    "Production activation",
+    "signed distribution or TestFlight readiness"
+  ],
+  "privateArtifacts": "/private/tmp/echoes-core-cutover-20261207"
+}
