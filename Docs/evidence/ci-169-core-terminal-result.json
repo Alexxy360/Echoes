@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "workflowNumber": 169,
+  "runID": 47726988549,
+  "headSHA": "578c73b215470f9b383779258a7f1ca500ccc62d",
+  "workflowConclusion": "success",
+  "observedAtUTC": "2026-12-07T01:45:08.819757+00:00",
+  "allRequiredJobsPassed": true,
+  "jobs": [
+    {
+      "name": "ios-unit",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47726988549/job/146327438446"
+    },
+    {
+      "name": "backend",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47726988549/job/146327438749"
+    },
+    {
+      "name": "ios-release",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47726988549/job/146327438881"
+    },
+    {
+      "name": "iOS UI (core)",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47726988549/job/146330674359"
+    },
+    {
+      "name": "ios",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47726988549/job/146339914759"
+    }
+  ],
+  "UI": [
+    {
+      "totalTestCount": 31,
+      "passedTests": 31,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "expectedFailures": 0,
+      "available": true,
+      "result": "Passed",
+      "xcodebuildSucceeded": true,
+      "allReportedTestsPassed": true,
+      "omittedFailureEntries": 0,
+      "firstFailures": []
+    }
+  ],
+  "scope": "Core 31 UI methods; all extended photo UI remains manual and its earlier failures are not relabeled.",
+  "rerunOrCancelPerformed": false,
+  "ordinaryDevelopmentNewSourceCovered": false,
+  "note": "This run proves the main client cutover 578c73b. The later ordinary Development configuration fd3ecff and count correction 6ff40c8 have separate local evidence and are not this run head."
+}

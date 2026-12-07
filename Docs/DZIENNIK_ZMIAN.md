@@ -2398,3 +2398,10 @@ Nie wdrożono usługi, nie przekazano sekretów, nie podpisano/nie zainstalowano
 ## CK-09d-korekta — 2026-12-07 — jawne pominięcia sprzętowe Swift
 
 Skorygowano licznik w dowodzie i opisach CK-09d: końcowy komunikat Swift raportuje 918 testów, ale log jawnie pomija dwa testy Data Protection wymagające fizycznego iOS. Wykonano i zaliczono 916; dwa pominięte dotyczą odłożonych zdjęć. Wcześniejsze 918/918 i testsSkipped=0 były niepoprawne. Testów nie ponawiano, kod i pakiety pozostają niezmienione. Node 1102/1102, UI 3/3 oraz oba buildy zachowują rzeczywiste wyniki.
+
+
+## CK-09e — 2026-12-07 — końcowy odbiór CI głównego klienta
+
+[CI169](https://github.com/Alexxy360/Echoes/actions/runs/47726988549) zakończyło się sukcesem dla dokładnego SHA578c73b. Wszystkie pięć zadań: backend, ios-unit, ios-release, iOS UI (core), ios — success. Rzeczywista adnotacja xcresult potwierdza 31/31 UI, zero failures/skip/expectedFailure. [Dowód](evidence/ci-169-core-terminal-result.json). Bez rerun, anulowania lub zmiany źródła w trakcie przebiegu.
+
+To odbiór przełączenia klienta, a nie rzeczywistej aktywacji zwykłego Development. Późniejsze fd3ecff oraz korekta liczników 6ff40c8 mają osobne lokalne dowody i są publikowane po zakończeniu CI169. Nie zmieniono wcześniejszych niepowodzeń pełnego UI zdjęć w sukces. Backend nadal wyłączony; konkretna zgoda na stałą aktywację oczekuje.
