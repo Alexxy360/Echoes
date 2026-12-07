@@ -9,6 +9,12 @@ export class GatewayLimitError extends Error {
     this.retryAfterSeconds = retryAfterSeconds;
   }
 }
+// Select only from trusted deployment configuration, never a request body/header.
+// Application budgets are for a small controlled release, not a capacity guarantee.
+export const gatewayLimitProfiles = Object.freeze({
+  development: Object.freeze({ requests: 2000, heavy: 300, networkPerMinute: 120, heavyPerMinute: 12 }),
+  application: Object.freeze({ requests: 10000, heavy: 8000, networkPerMinute: 120, heavyPerMinute: 60 }),
+});
 function networkIdentity(ip) {
   if (typeof ip !== "string" || ip.length > 64) throw new GatewayLimitError();
   if (isIP(ip) === 4) return "v4:" + ip;
@@ -34,11 +40,12 @@ export function edgeBudgetHash(ip, secret, now = Date.now()) {
 }
 
 export class GatewayLimits {
-  #storage; #clock;
-  constructor(storage, { clock = Date.now } = {}) {
+  #storage; #clock; #profile;
+  constructor(storage, { clock = Date.now, mode = "development" } = {}) {
     if (typeof storage?.sql?.exec !== "function" || typeof storage.transactionSync !== "function" ||
-        typeof storage.sync !== "function" || typeof clock !== "function") throw new GatewayLimitError();
-    this.#storage = storage; this.#clock = clock;
+        typeof storage.sync !== "function" || typeof clock !== "function" ||
+        typeof mode !== "string" || !Object.hasOwn(gatewayLimitProfiles, mode)) throw new GatewayLimitError();
+    this.#storage = storage; this.#clock = clock; this.#profile = gatewayLimitProfiles[mode];
     this.#tx(() => {
       storage.sql.exec(`CREATE TABLE IF NOT EXISTS gateway_daily_v1(day INTEGER PRIMARY KEY,requests INTEGER NOT NULL,heavy INTEGER NOT NULL)`);
       storage.sql.exec(`CREATE TABLE IF NOT EXISTS gateway_windows_v1(kind TEXT NOT NULL,key_hash TEXT NOT NULL,
@@ -55,19 +62,19 @@ export class GatewayLimits {
     const now = this.#now(), day = Math.floor(now / 86400000), minute = Math.floor(now / 60000) * 60000;
     const outcome = this.#tx(() => {
       const daily = this.#rows(`INSERT INTO gateway_daily_v1(day,requests,heavy) VALUES (?,1,0)
-        ON CONFLICT(day) DO UPDATE SET requests=requests+1 WHERE requests<2000 RETURNING heavy`, day)[0];
+        ON CONFLICT(day) DO UPDATE SET requests=requests+1 WHERE requests<? RETURNING heavy`, day, this.#profile.requests)[0];
       if (!daily) return new GatewayLimitError("RATE_LIMITED", Math.max(1, Math.ceil(((day + 1) * 86400000 - now) / 1000)));
       this.#storage.sql.exec(`DELETE FROM gateway_windows_v1 WHERE (kind,key_hash,window_start) IN
         (SELECT kind,key_hash,window_start FROM gateway_windows_v1 WHERE window_start<? LIMIT 20)`, minute);
-      for (const [kind, ceiling] of heavy ? [["network", 120], ["heavy", 12]] : [["network", 120]]) {
-        // At most two new windows/request, bounded by the persistent 2000/day counter.
+      for (const [kind, ceiling] of heavy ? [["network", this.#profile.networkPerMinute], ["heavy", this.#profile.heavyPerMinute]] : [["network", this.#profile.networkPerMinute]]) {
+        // At most two new windows/request, bounded by the persistent daily counter.
         // Expired-window removal outpaces new inserts; no full-table COUNT scan per request.
         const allowed = this.#rows(`INSERT INTO gateway_windows_v1(kind,key_hash,window_start,count) VALUES (?,?,?,1)
           ON CONFLICT(kind,key_hash,window_start) DO UPDATE SET count=count+1 WHERE count<? RETURNING count`, kind, serverBudgetHash, minute, ceiling);
         if (!allowed.length) return new GatewayLimitError("RATE_LIMITED", Math.max(1, Math.ceil((minute + 60000 - now) / 1000)));
       }
       if (heavy) {
-        const allowed = this.#rows("UPDATE gateway_daily_v1 SET heavy=heavy+1 WHERE day=? AND heavy<300 RETURNING heavy", day);
+        const allowed = this.#rows("UPDATE gateway_daily_v1 SET heavy=heavy+1 WHERE day=? AND heavy<? RETURNING heavy", day, this.#profile.heavy);
         if (!allowed.length) return new GatewayLimitError("RATE_LIMITED", Math.max(1, Math.ceil(((day + 1) * 86400000 - now) / 1000)));
       }
     });

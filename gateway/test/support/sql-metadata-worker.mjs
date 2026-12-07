@@ -11,8 +11,8 @@ import { sqlTableCount } from "../../src/sqlite-schema.mjs";
 export default { fetch(request, env) { return env.METADATA.get(env.METADATA.idFromName("synthetic-metadata")).fetch(request); } };
 export class MetadataAuthority extends DurableObject {
   async alarm() { throw new Error("Unexpected synthetic alarm."); }
-  async fetch() {
-    const now = Date.now(), operations = [];
+  async fetch(request) {
+    let now = Date.now(); const operations = [];
     let metering = false;
     const storage = {
       sql: { exec: (sql, ...args) => {
@@ -25,6 +25,22 @@ export class MetadataAuthority extends DurableObject {
       setAlarm: value => this.ctx.storage.setAlarm(value), deleteAlarm: () => this.ctx.storage.deleteAlarm(),
     };
     const clock = () => now;
+    if (new URL(request.url).pathname === "/admission") {
+      const limits = new GatewayLimits(storage, { clock, mode: "application" });
+      let accepted = 0;
+      metering = true;
+      for (let tick = 0; tick < 240; tick++) {
+        for (let account = 0; account < 2; account++) {
+          for (let call = 0; call < (tick % 2 === 0 ? 3 : 2); call++) {
+            await limits.consume("a".repeat(64), { heavy: true }); accepted++;
+          }
+        }
+        now += 15000;
+      }
+      return Response.json({ accepted, rowsRead: operations.reduce((n, o) => n + o.read, 0),
+        rowsWritten: operations.reduce((n, o) => n + o.written, 0),
+        databaseBytes: this.ctx.storage.sql.databaseSize, providerRequests: 0 });
+    }
     new AuthenticationState(storage, { clock, renewalProofs: new RenewalProofs({ activeKeyID: "synthetic",
       keys: { synthetic: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" } }) });
     new PublicRecordRegistry(storage, { clock });

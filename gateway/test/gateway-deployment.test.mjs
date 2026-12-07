@@ -209,6 +209,11 @@ for (const environment of ["production", "development"]) test("actual workerd co
     assert.equal(response.status, 503); assert.equal((await response.json()).error, "PUBLIC_UNAVAILABLE");
     const result = await (await fetch(worker.origin + "/__binding")).json();
     assert.deepEqual(result.bindings, [{ version: 1, container: "iCloud.mpvEcho.Echo", environment, mode: "application", authority: gatewayAuthorityName(env), checkpoint: gatewayCheckpointName(env) }]);
+    assert.equal((await fetch(worker.origin + "/__limitseed")).status, 200);
+    const admitted = await fetch(worker.origin + "/v1/auth/login", { method: "POST", headers: { "Content-Type": "application/json", "X-Echoes-Environment": environment }, body: "{}" });
+    assert.notEqual(admitted.status, 429); // Provider IO is still denied by the harness.
+    const budgets = await (await fetch(worker.origin + "/__limits")).json();
+    assert.deepEqual(budgets.rows, [{ requests: 301, heavy: 301 }]);
     const wrong = await fetch(worker.origin + "/v1/auth/challenge", { method: "POST", headers: { "X-Echoes-Environment": environment === "production" ? "development" : "production" }, body: "{}" });
     assert.equal(wrong.status, 409); assert.equal((await wrong.json()).error, "ENVIRONMENT_MISMATCH");
   } finally { if (worker) await worker.stop(); f.close(); }

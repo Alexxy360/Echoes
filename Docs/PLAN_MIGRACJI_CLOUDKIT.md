@@ -1,8 +1,12 @@
 # Plan migracji Echoes do CloudKit
 
-Aktualizacja: 7 grudnia 2026. **Klient iOS przełączony na CloudKit/Cloudflare w głównej gałęzi migracji; SDK Firebase usunięte. Backend pozostaje nieaktywny do przygotowanego wdrożenia.** Nie jest to jeszcze potwierdzenie działającej mapy i czatu w rzeczywistej usłudze ani gotowości do publikacji.
+Aktualizacja: 7 grudnia 2026. **Zwykła aplikacja działa już na CloudKit Development przez stały Cloudflare Workers Free. SDK Firebase usunięte z klienta.** Właściciel potwierdził na iPhonie logowanie, trwały pseudonim, mapę, obecność, czat i zachowanie sesji oraz wiadomości po restarcie. Rzeczywiste usunięcie treści obecności po 10 min i wiadomości po 2 h również przyjęte. [Bieżący odbiór i dowody](ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md).
 
-Priorytet właściciela: logowanie, pseudonim, mapa, obecność, czat i usuwanie. **Zdjęcia profilowe oraz prace nad ich interfejsem są odłożone.** Natywny runtime nie udostępnia zdjęć. Dalsza kolejność: zwykły backend Development bez cyklu krótkich prób, podłączenie podpisanego klienta, sprawdzenie rzeczywistego przepływu, następnie pozostałe warunki kontrolowanych testów. Nie uruchamiać Production, płatności lub transferu nowych sekretów bez właściwego zakresu.
+Priorytet właściciela: logowanie, pseudonim, mapa, obecność, czat i usuwanie. **Zdjęcia profilowe są odłożone i wyłączone.** Bezpośredni SDK A/B oraz pełne query/stronicowanie są zaliczone; nie powtarzać tych prób. Pozostaje przepływ dwóch kont przez zwykłą aplikację. Przed nim przygotowano [poprawkę budżetów pozostałych z trybu próbnego](BUDZETY_ZWYKLEJ_APLIKACJI_FREE.md), lokalnie 1120/1120; poprawka nie jest jeszcze wdrożona. Stałe istniejące sekrety i konto właściciela pozostają aktywne. Release/Production i TestFlight nadal wymagają końcowego przygotowania, bez nowych opłat lub uprawnień samym tym wpisem.
+
+## Historia wcześniejszych etapów
+
+Poniższe wyniki zachowują stan swoich dat; określenia „backend nieaktywny”, „klient Firebase” lub „B niezalogowane” nie opisują bieżącego stanu powyżej.
 
 [Przełączenie klienta](evidence/main-client-core-cutover-local-verification.json): 31/31 wybranych testów rdzenia, zero skip, poprawny unsigned Release i drugi Release z zachowaniem ustawień projektu właściciela; brak Firebase w obu paczkach. Testy pakietów i gateway pozostają w zwykłym CI. Wszystkie 110 metod UI zachowane; rozszerzony interfejs ma osobny ręczny workflow i nadal otwarte błędy. [CI167](evidence/ci-167-terminal-result.json): 103/108; [CI168 kandydata](evidence/ci-168-terminal-result.json): 103/109. Tych wyników nie przepisano na sukces.
 

@@ -6,6 +6,8 @@ Stały darmowy backend i pięć sekretów pozostają aktywne zgodnie z przyjęt�
 
 **Przygotowanie publikacji nadal trwa.** Pozostają: rzeczywisty bramkowy przepływ zwykłych A/B, dokładna polityka odległości, retencja/Free/PITR i warunki wydania. Pełne query i bezpośredni SDK A/B są przyjęte. Obecność po10min już sprawdzona, [odczyt po2h obu wiadomości przyjęty](evidence/ordinary-development-real-retention-result-20261207.json). [Bezpośredni SDK A/B zaliczony](evidence/native-acl-ab-observation-development-result-20261207.json):48+48operacji z niezależnymi kontrolami serwera i pełnym sprzątaniem; bramkowy przepływ A/B nadal otwarty. Release nie ma aktywnego Production, nie wysłano TestFlight. Obecne konto iPhone’a pozostaje do korzystania z aplikacji.
 
+**Nowe ustalenie Free:** przygotowano [oddzielenie budżetów aplikacji od prób](BUDZETY_ZWYKLEJ_APLIKACJI_FREE.md), lokalnie1120/1120. Wdrożony kod wciąż ma próbny limit300ciężkich żądań/dobę. Aktualizacja przed bramkowymA/B; nie obiecywać pojemności na podstawie samego podniesienia limitu.
+
 ## Wcześniejsze etapy
 
 Poniższe akapity zachowują wyniki poprzednich wersji. Ich stwierdzenia o nieaktywnym backendzie, kliencie Firebase i niezalogowanym B nie opisują bieżącego stanu powyżej.

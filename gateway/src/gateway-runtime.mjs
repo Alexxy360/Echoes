@@ -250,7 +250,7 @@ export function createGatewayRuntime(storage, env, { clock = Date.now, fetchImpl
           avatarRepository: avatars, profileRepository: publicRecords, checkpoint, isEnabled: isAvatarUploadEnabled });
       }
     }
-    const limits = new GatewayLimits(storage, { clock });
+    const limits = new GatewayLimits(storage, { clock, mode: config.mode });
     const deletions = new AccountDeletionState(storage, { clock });
     const localMaintenance = new GatewayMaintenance(storage, { clock, limits, deletions });
     const afterCheckpoint = async action => {

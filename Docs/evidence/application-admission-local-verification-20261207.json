@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "observedAtUTC": "2026-12-07T11:35:22.998380+00:00",
+  "baseCommit": "f771b4db6f71d9f41767cddfef5659fbc4595225",
+  "change": "Separate trusted application admission budgets from diagnostic trials",
+  "profiles": {
+    "development": {
+      "requestsPerDay": 2000,
+      "heavyPerDay": 300,
+      "networkPerMinute": 120,
+      "heavyPerMinute": 12
+    },
+    "application": {
+      "requestsPerDay": 10000,
+      "heavyPerDay": 8000,
+      "networkPerMinute": 120,
+      "heavyPerMinute": 60
+    }
+  },
+  "localRegression": {
+    "node": "v24.22.3",
+    "tests": 1120,
+    "pass": 1120,
+    "fail": 0,
+    "skipped": 0,
+    "elapsedSeconds": 22.15,
+    "logSHA256": "54d6ccb11764a401e97fe49bdf58cabc22234f0fc6338c913b2b71c092272805"
+  },
+  "actualLocalWorkerdAdmissionOnly": {
+    "simulatedClientCount": 2,
+    "simulatedMinutes": 60,
+    "acceptedRequests": 1200,
+    "rowsRead": 12234,
+    "rowsWritten": 5158,
+    "databaseBytes": 20480,
+    "providerRequests": 0,
+    "fullGatewayCapacityAccepted": false
+  },
+  "realWorkerdRuntimeWiring": {
+    "trustedApplicationModes": [
+      "development",
+      "production"
+    ],
+    "existingHeavyCounter": 300,
+    "counterAfterOneAdmission": 301,
+    "providerOutbound": "denied",
+    "remoteProductionChanged": false
+  },
+  "bundle": {
+    "index": {
+      "bytes": 783054,
+      "sha256": "5fd763187b833f3abb256ea606601a077a0cf650dbe51b3b25b4321392e7f431"
+    },
+    "wasmUnchanged": true,
+    "metadataUnchanged": true,
+    "deployed": false
+  },
+  "preserved": [
+    "all existing SQL counters and schema",
+    "diagnostic budgets",
+    "per-account policy and radius",
+    "session verification and provider checkpoints",
+    "retention and deletion limits",
+    "existing service, receiver, secrets and environment"
+  ],
+  "initialNewTestHarnessCorrection": "SQLite test adapter initially deferred CREATE until cursor consumption; changed to eager exec to match real storage. Initial failure retained in execution history; complete rerun passed.",
+  "sourceSHA256": {
+    "gateway/src/gateway-limits.mjs": "4e7a6328d9658922096edb807d9c1e925f5e76adf931133a674405c04f9ebff7",
+    "gateway/src/gateway-runtime.mjs": "276b7185fa296fea280571aa950b73d7542aa50d4e01b6d4bb035dcd2803968b",
+    "gateway/test/application-limits.test.mjs": "c4b3e1f8f5949db901d45362c6532897e9d785d53900f1edf339f95ec67e82ea",
+    "gateway/test/gateway-deployment.test.mjs": "0b0fe54d7b7b29b4f9cbad8546dec8cad8b604cec29a746c4ddb75570fb44317",
+    "gateway/test/sqlite-schema-workerd.test.mjs": "098d3c36728a2cfa7704f9858448f77435838606664ed0c184eb5f97a187cc2f",
+    "gateway/test/support/deployment-worker-proof.mjs": "4fef482d8c9af8b422f76dbe3614e2baa0732f2863a6df68242b1c22d6b8c2c3",
+    "gateway/test/support/sql-metadata-worker.mjs": "70e2afb5afb0ae31b26a074ce35e60273afa289d6e6f436bc79263212241de16"
+  },
+  "limitsNotCapacityGuarantee": true,
+  "hostedNewLimitsMeasured": false,
+  "references": [
+    "https://developers.cloudflare.com/workers/platform/limits/",
+    "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+    "https://developers.cloudflare.com/durable-objects/platform/limits/",
+    "https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/"
+  ]
+}

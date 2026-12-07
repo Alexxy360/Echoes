@@ -15,3 +15,17 @@ test("actual local workerd keeps idle maintenance SQL reads below100 and reads s
     assert.equal(result.nextAlarm, result.expectedAlarm);
   } finally { await worker.stop(); }
 });
+
+test("actual workerd meters shared-network application admission for two clients over one synthetic hour", { timeout: 30000 }, async () => {
+  const worker = await avatarWorker({ metadataEntry: true });
+  try {
+    const response = await fetch(worker.origin + "/admission");
+    assert.equal(response.status, 200);
+    const result = await response.json();
+    assert.equal(result.accepted, 1200); assert.equal(result.providerRequests, 0);
+    assert.ok(result.rowsRead > 0 && result.rowsRead < 15000, JSON.stringify(result));
+    assert.ok(result.rowsWritten > 0 && result.rowsWritten < 10000, JSON.stringify(result));
+    assert.ok(result.databaseBytes > 0, JSON.stringify(result));
+    console.log("Application admission only (not whole HTTP/provider capacity): " + JSON.stringify(result));
+  } finally { await worker.stop(); }
+});
