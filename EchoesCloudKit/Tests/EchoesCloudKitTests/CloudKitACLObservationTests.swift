@@ -35,6 +35,10 @@
             calls += 1
             after?()
             if let forced { return forced }
+            if operation == .delete {
+                let id = CKRecord.ID(recordName: target.existingRecordName)
+                return .deletionResult([id: .success(())], recordID: id)
+            }
             return .classify(
                 CKError(operation == .create ? .permissionFailure : .unknownItem),
                 recordID: .init(recordName: target.existingRecordName))
@@ -91,6 +95,27 @@
             #expect(CloudKitACLObservationOutcome.classify(error, recordID: id).disposition == .inconclusive)
         }
     }
+    @Test func observationDeleteAcknowledgementPreservesExactPerRecordErrorsAndNeverAcceptsOtherOperations() {
+        let id = CKRecord.ID(recordName: "own-synthetic")
+        let acknowledged = CloudKitACLObservationOutcome.deletionResult([id: .success(())], recordID: id)
+        #expect(acknowledged.disposition == .deleteAcknowledged)
+        #expect(acknowledged.permitsObservation(of: .delete))
+        for operation in [CloudKitACLProbeOperation.read, .create, .update] {
+            #expect(!acknowledged.permitsObservation(of: operation))
+        }
+        let denied = CloudKitACLObservationOutcome.deletionResult(
+            [id: .failure(CKError(.permissionFailure))], recordID: id)
+        #expect(denied.disposition == .permissionDenied && denied.rootCode == 10)
+        #expect(CloudKitACLObservationOutcome.deletionResult([:], recordID: id).disposition == .inconclusive)
+        let other = CKRecord.ID(recordName: "other")
+        #expect(
+            CloudKitACLObservationOutcome.deletionResult([other: .success(())], recordID: id).disposition
+                == .inconclusive)
+        #expect(
+            CloudKitACLObservationOutcome.deletionResult(
+                [id: .success(()), other: .success(())], recordID: id
+            ).disposition == .inconclusive)
+    }
     @MainActor @Test func observationRequiresBothControlsAndProducesObservationsWithoutAcceptance()
         async throws
     {
@@ -102,7 +127,7 @@
             result.observationsCompleted && result.ownPublicSystemControlPassed && result.privateControlPassed
         )
         #expect(result.operations.count == 48 && transport.calls == 48 && result.failure == nil)
-        #expect(result.operations.filter { $0.outcome.disposition == .notDisclosed }.count == 36)
+        #expect(result.operations.filter { $0.outcome.disposition == .notDisclosed }.count == 24)
         let value = try #require(
             JSONSerialization.jsonObject(with: JSONEncoder().encode(result)) as? [String: Any])
         #expect(

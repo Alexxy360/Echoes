@@ -108,6 +108,19 @@
         func observe(_ operation: CloudKitACLProbeOperation, target: CloudKitACLProbePlan.Target) async
             -> CloudKitACLObservationOutcome
         {
+            if operation == .delete {
+                let id = recordID(operation, target: target)
+                do {
+                    // Inspect the exact per-record result; the convenience delete API
+                    // cannot establish whether a hidden record was actually deleted.
+                    let response = try await database.modifyRecords(
+                        saving: [], deleting: [id], savePolicy: .ifServerRecordUnchanged, atomically: false)
+                    guard response.saveResults.isEmpty else {
+                        return .classify(GatewayFailure.configuration, recordID: id)
+                    }
+                    return .deletionResult(response.deleteResults, recordID: id)
+                } catch { return .classify(error, recordID: id) }
+            }
             switch await result(operation, target: target) {
             case .success: return .unexpectedlyAllowed
             case .failure(let error): return .classify(error, recordID: recordID(operation, target: target))

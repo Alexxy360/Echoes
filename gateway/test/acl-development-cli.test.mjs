@@ -188,3 +188,14 @@ test("v2 allowed access stays a failure, blocks B and permits conditional remova
  await observationEnvelope(f,"B","c".repeat(64));await assert.rejects(f.run("observe"),code("ACL_OBSERVATION_PAIR"));assert.equal(f.calls.length,4);
  assert.equal((await f.run("cleanup")).cleanupVerified,true);assert.equal(f.records.size,0);
 });
+
+test("delete acknowledgements require unchanged existing seeds; acknowledged actual deletion can never pass",async t=>{
+ const f=await fixture(t);await f.run("seed");const receipt=await f.receipt(),envelope=await observationEnvelope(f),rows=witnessRows(f);
+ for(const entry of envelope.nativeReport.operations)if(entry.operation==="delete")entry.outcome={disposition:"deleteAcknowledged"};
+ assert.equal(aclNativeObservationsComplete(envelope,f.inventory,receipt,f.permit.serviceIdentitySHA256),true);
+ assert.equal(aclObservationReceipt(envelope,rows,f.inventory,receipt,f.permit.serviceIdentitySHA256).observationAccepted,true);
+ const deleted=structuredClone(rows);deleted[0]={recordName:deleted[0].recordName,serverErrorCode:"NOT_FOUND"};
+ assert.equal(aclObservationReceipt(envelope,deleted,f.inventory,receipt,f.permit.serviceIdentitySHA256).observationAccepted,false);
+ for(const operation of ["read","create","update"]){const bad=structuredClone(envelope);bad.nativeReport.operations.find(v=>v.operation===operation).outcome={disposition:"deleteAcknowledged"};assert.equal(aclNativeObservationsComplete(bad,f.inventory,receipt,f.permit.serviceIdentitySHA256),false);}
+ await writeFile(f.reportPath,JSON.stringify(envelope),{mode:0o600});assert.equal((await f.run("observe")).observationAccepted,true);assert.equal((await f.run("cleanup")).cleanupVerified,true);
+});

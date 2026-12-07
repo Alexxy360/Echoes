@@ -1,0 +1,123 @@
+{
+  "observedAtUTC": "2026-12-07T10:04:56.864507+00:00",
+  "schemaSHA256": "64a263225972b9b9bd2c1956a9d4b4101e53e3ddd12f4c8dfc587db50aa2ac06",
+  "scopeCommit": "bd0d677c9c7b9d96bd7f0f0c81b0b24569c80a7d",
+  "environment": "Development",
+  "container": "iCloud.mpvEcho.Echo",
+  "nativeSDKIsolationAccepted": true,
+  "gatewayMultiuserFlowAccepted": false,
+  "nativeIdentitiesDistinctFromEachOtherAndAdministrator": true,
+  "participants": [
+    {
+      "participant": "A",
+      "observationsCompleted": true,
+      "ownPublicSystemControlPassed": true,
+      "privateControlPassed": true,
+      "publicOperations": 48,
+      "outcomes": [
+        {
+          "operation": "read",
+          "disposition": "notDisclosed",
+          "count": 12
+        },
+        {
+          "operation": "create",
+          "disposition": "permissionDenied",
+          "count": 12
+        },
+        {
+          "operation": "update",
+          "disposition": "permissionDenied",
+          "count": 12
+        },
+        {
+          "operation": "delete",
+          "disposition": "deleteAcknowledged",
+          "count": 12
+        }
+      ],
+      "privateZonesCleaned": 2,
+      "inactiveBundleRestored": true
+    },
+    {
+      "participant": "B",
+      "observationsCompleted": true,
+      "ownPublicSystemControlPassed": true,
+      "privateControlPassed": true,
+      "publicOperations": 48,
+      "outcomes": [
+        {
+          "operation": "read",
+          "disposition": "notDisclosed",
+          "count": 12
+        },
+        {
+          "operation": "create",
+          "disposition": "permissionDenied",
+          "count": 12
+        },
+        {
+          "operation": "update",
+          "disposition": "permissionDenied",
+          "count": 12
+        },
+        {
+          "operation": "delete",
+          "disposition": "deleteAcknowledged",
+          "count": 12
+        }
+      ],
+      "privateZonesCleaned": 2,
+      "inactiveBundleRestored": true
+    }
+  ],
+  "serverWitness": {
+    "afterEachParticipant": true,
+    "existingSeeds": 12,
+    "unchangedTypesMarkersAndChangeTags": true,
+    "attemptedCreatesAbsent": 12
+  },
+  "cleanup": {
+    "secondSetAbsentNames": 24,
+    "firstSetAbsentNames": 24,
+    "firstSetPrivateZonesCleaned": 2,
+    "secondSetPrivateZonesCleaned": 4,
+    "allVerified": true,
+    "allPermitsClosed": true
+  },
+  "firstRun": {
+    "accepted": false,
+    "operations": 4,
+    "reason": "Convenience delete API returned success while the known server seed remained unchanged. Preserved original unexpectedlyAllowed report, stopped before B and cleaned.",
+    "S2SBatches": 7
+  },
+  "technicalCorrection": {
+    "perRecordDeleteResultsInspected": true,
+    "deleteAcknowledgementIsNotPermissionDenial": true,
+    "acknowledgementAloneCannotAcceptIsolation": true,
+    "actualDeletionOrTagChangeFailsServerWitness": true,
+    "nativeV1ClassificationUnchanged": true,
+    "withinApprovedScope": true
+  },
+  "secondRun": {
+    "accepted": true,
+    "S2SBatches": 8,
+    "noFailure": true
+  },
+  "totalS2SBatches": 15,
+  "localVerification": {
+    "SwiftFocusedPassed": 28,
+    "nodeCLIPassed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "signedSimulatorDebug": "success"
+  },
+  "newCloudflareOperations": 0,
+  "newRightsOrAppleKeys": 0,
+  "physicalPhoneUsed": false,
+  "photosOrASSETUsed": false,
+  "currentOwnerAccountModifiedOrDeleted": false,
+  "ProductionChanged": false,
+  "additionalPaidServices": false,
+  "wholeTestFlightReadiness": false
+}

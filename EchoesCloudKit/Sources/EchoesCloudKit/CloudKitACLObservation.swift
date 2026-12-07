@@ -33,13 +33,28 @@
 
     public struct CloudKitACLObservationOutcome: Codable, Equatable, Sendable {
         public enum Disposition: String, Codable, Sendable {
-            case permissionDenied, notDisclosed, unexpectedlyAllowed, inconclusive
+            case permissionDenied, notDisclosed, deleteAcknowledged, unexpectedlyAllowed, inconclusive
         }
         public let disposition: Disposition
         public let rootCode: Int?
         public let itemCode: Int?
         public static let unexpectedlyAllowed = Self(
             disposition: .unexpectedlyAllowed, rootCode: nil, itemCode: nil)
+
+        /// A successful delete response is only an acknowledgement. The independent server
+        /// witness must still prove that the known existing seed was NOT deleted or changed.
+        public static func deletionResult(
+            _ results: [CKRecord.ID: Result<Void, any Error>], recordID: CKRecord.ID
+        ) -> Self {
+            guard results.count == 1, let result = results[recordID] else {
+                return .init(disposition: .inconclusive, rootCode: nil, itemCode: nil)
+            }
+            switch result {
+            case .success:
+                return .init(disposition: .deleteAcknowledged, rootCode: nil, itemCode: nil)
+            case .failure(let error): return .classify(error, recordID: recordID)
+            }
+        }
 
         public static func classify(_ error: any Error, recordID: CKRecord.ID) -> Self {
             guard let error = error as? CKError else {
@@ -65,6 +80,7 @@
 
         public func permitsObservation(of operation: CloudKitACLProbeOperation) -> Bool {
             disposition == .permissionDenied || (disposition == .notDisclosed && operation != .create)
+                || (disposition == .deleteAcknowledged && operation == .delete)
         }
     }
 

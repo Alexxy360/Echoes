@@ -23,18 +23,18 @@ function verifiedEnvelope(envelope, prepared, receipt, serviceIdentitySHA256) {
     const outcome = entry?.outcome;
     if (!exact(entry, ["recordType", "operation", "outcome"]) || entry.recordType !== aclRecordTypes[Math.floor(i / 4)] || entry.operation !== operations[i % 4] ||
         !plain(outcome) || !Object.hasOwn(outcome, "disposition") || Object.keys(outcome).some(k => !["disposition", "rootCode", "itemCode"].includes(k)) ||
-        !["permissionDenied", "notDisclosed", "unexpectedlyAllowed", "inconclusive"].includes(outcome.disposition) ||
+        !["permissionDenied", "notDisclosed", "deleteAcknowledged", "unexpectedlyAllowed", "inconclusive"].includes(outcome.disposition) ||
         [outcome.rootCode, outcome.itemCode].some(v => v != null && !Number.isSafeInteger(v))) deny("ACL_OBSERVATION_REPORT");
     const code = outcome.disposition === "permissionDenied" ? 10 : outcome.disposition === "notDisclosed" ? 11 : null;
     if (code !== null && !(outcome.rootCode === code && outcome.itemCode == null || outcome.rootCode === 2 && outcome.itemCode === code) ||
-        outcome.disposition === "unexpectedlyAllowed" && (outcome.rootCode != null || outcome.itemCode != null)) deny("ACL_OBSERVATION_REPORT");
+        ["unexpectedlyAllowed", "deleteAcknowledged"].includes(outcome.disposition) && (outcome.rootCode != null || outcome.itemCode != null)) deny("ACL_OBSERVATION_REPORT");
   }
   return { device, report };
 }
 export function aclNativeObservationsComplete(envelope, prepared, receipt, serviceIdentitySHA256) {
   const { report } = verifiedEnvelope(envelope, prepared, receipt, serviceIdentitySHA256);
   return report.observationsCompleted && report.ownPublicSystemControlPassed && report.privateControlPassed && report.failure == null && report.operations.length === 48 &&
-    report.operations.every(({ operation, outcome }) => outcome.disposition === "permissionDenied" || operation !== "create" && outcome.disposition === "notDisclosed");
+    report.operations.every(({ operation, outcome }) => outcome.disposition === "permissionDenied" || operation !== "create" && outcome.disposition === "notDisclosed" || operation === "delete" && outcome.disposition === "deleteAcknowledged");
 }
 /** Requires all existing seeds unchanged AND all twelve attempted creates absent after this participant. */
 export function aclObservationServerWitness(rows, prepared, receipt) {
