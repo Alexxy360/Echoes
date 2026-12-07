@@ -1,0 +1,46 @@
+{
+  "atUTC": "2026-12-07T15:15:38.715078+00:00",
+  "runNumber": 177,
+  "runID": 47846877987,
+  "attempt": 1,
+  "head": "00fdab789d2757144c9c4250e417f7c81d458b9e",
+  "status": "completed",
+  "conclusion": "failure",
+  "duration": "22m44s",
+  "jobs": {
+    "backend": {
+      "id": 146724887679,
+      "conclusion": "success",
+      "duration": "1m36s"
+    },
+    "ios-unit": {
+      "id": 146724887166,
+      "conclusion": "success",
+      "duration": "5m12s"
+    },
+    "ios-release": {
+      "id": 146724887735,
+      "conclusion": "success",
+      "duration": "7m32s"
+    },
+    "ios-ui": {
+      "id": 146730226801,
+      "conclusion": "cancelled",
+      "duration": "15m1s",
+      "testsExecuted": 0,
+      "reason": "The job was not acquired by Runner of type hosted even after multiple attempts"
+    },
+    "ios": {
+      "id": 146741129054,
+      "conclusion": "failure",
+      "duration": "4s"
+    }
+  },
+  "providerAnnotations": [
+    "The job was not acquired by Runner of type hosted even after multiple attempts",
+    "Internal server error. Correlation ID: 30dbc1bb-dd55-4502-a45f-30f22846e523",
+    "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+  ],
+  "manuallyCancelled": false,
+  "acceptedAsFullWorkflow": false
+}

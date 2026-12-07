@@ -1,0 +1,26 @@
+{
+  "atUTC": "2026-12-07T15:30:13.539907+00:00",
+  "attempts": [
+    {
+      "client": "Python urllib",
+      "httpStatus": 403,
+      "responseBodyNotRetained": true
+    },
+    {
+      "client": "curl",
+      "httpStatus": 200,
+      "body": {
+        "protocolVersion": 1,
+        "status": "ok",
+        "mode": "application-gateway"
+      }
+    }
+  ],
+  "requests": 2,
+  "firstDifferenceCause": "not established; no filtering or service configuration changed",
+  "localReceiptAssertionCorrected": "gatewayJSON includes protocolVersion:1; no additional HTTP request made",
+  "credentialsSent": false,
+  "userDataReadOrWritten": false,
+  "configurationChanged": false,
+  "proofScope": "Public health route only; not a new account/end-to-end/CloudKit-data acceptance test"
+}

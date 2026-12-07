@@ -1,0 +1,44 @@
+{
+  "atUTC": "2026-12-07T15:11:20.132391+00:00",
+  "CI176Source": "b66331cffe5a8e163afc06ec9ba6255bb4770d41",
+  "CI177Source": "00fdab789d2757144c9c4250e417f7c81d458b9e",
+  "currentHead": "c6f1076e67b8ff05abb34e3701240fbec680c603",
+  "onlyNonDocumentationChange": "gateway/test/community-full-query.test.mjs",
+  "changedPaths": [
+    "Docs/DZIENNIK_ZMIAN.md",
+    "Docs/INSTRUKCJA_KONTROLOWANYCH_TESTOW_TESTFLIGHT.md",
+    "Docs/ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md",
+    "Docs/PLAN_MIGRACJI_CLOUDKIT.md",
+    "Docs/ZAKRES_DOKONCZENIA_TESTOW_APLIKACJI_A_B.md",
+    "Docs/evidence/ci-176-core-terminal-result.json",
+    "Docs/evidence/ordinary-application-ab-completion-run1-20261207.json",
+    "Docs/evidence/ordinary-application-ab-completion-run2-20261207.json",
+    "Docs/evidence/query-missing-required-local-verification-20261207.json",
+    "Docs/evidence/simulator-certificate-preflight-20261207.json",
+    "gateway/test/community-full-query.test.mjs"
+  ],
+  "nativeRuntimeAndCIInputPrefixes": [
+    "Echo",
+    "EchoesCore",
+    "EchoesCloudKit",
+    "EchoesUITests",
+    "Echoes.xcodeproj",
+    "Configuration",
+    "scripts",
+    ".github",
+    "gateway/src"
+  ],
+  "immutableGitInputListsEqual": true,
+  "comparedTrackedInputs": 363,
+  "inputListSHA256": "e8c224915f8bd403c9716d126fcb642db2dc5783eac3dbcf1deb81e57b24d41b",
+  "CI176UIResult": {
+    "passed": 31,
+    "failed": 0,
+    "skipped": 0
+  },
+  "CI177BackendResult": "success",
+  "CI177UIResult": "not_yet_available; queued",
+  "fullCI177Accepted": false,
+  "protectedLocalProjectUnchanged": true,
+  "interpretation": "CI176 UI evidence applies to unchanged native/test sources; this comparison does not convert queued CI177 UI or real A/B into a passing observation."
+}
