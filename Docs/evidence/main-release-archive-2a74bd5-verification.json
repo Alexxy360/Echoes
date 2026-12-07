@@ -1,0 +1,23 @@
+{
+  "atUTC": "2026-12-07T10:45:39.082295+00:00",
+  "sourceHead": "2a74bd5090be23df1760c9674175ff89d6dc61d8",
+  "archiveSucceeded": true,
+  "canonicalCommittedProjectUsed": true,
+  "iOSInputsUnchangedAfterArchive": true,
+  "bundleIdentifier": "mpvEcho.Echo",
+  "version": "1.0",
+  "build": "1",
+  "executableSHA256": "991af9088c43c40079cbf1eff75bec906c08a0f2275aa27a4c95f273bb7bed15",
+  "applicationTreeSHA256": "ef7a02642161c171b7d8eda2ad88c066f448463df0b5a6a503ab210c0fb0ced4",
+  "forbiddenResourceCount": 0,
+  "firebaseOrDebugProbeUndefinedSymbols": 0,
+  "privacyManifestPlistParsed": true,
+  "sourceEntitlementsProduction": true,
+  "signedDistributionEntitlementsVerified": false,
+  "embeddedProfilePresent": false,
+  "codeSigned": false,
+  "releaseGatewayRecipientConfigured": false,
+  "newAppleProfilesOrCertificates": 0,
+  "uploadedOrProductionActivated": false,
+  "TestFlightReady": false
+}

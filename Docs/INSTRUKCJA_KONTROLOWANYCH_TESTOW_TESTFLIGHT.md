@@ -8,9 +8,9 @@ Główny klient jest przełączony na CloudKit, z usuniętym SDK Firebase w komp
 
 [Bezpośredni SDK A/B przyjęty](evidence/native-acl-ab-observation-development-result-20261207.json): dwa zwykłe natywne konta,48+48operacji, dodatnie kontrole Users/prywatne, niezależne niezmienione seedy i pełny cleanup. Nie ponawiać ich logowania/diagnozy SDK. Pełny przepływ obu kont przez bramkę nadal wymaga odbioru.
 
-[CI171](evidence/ci-171-core-terminal-result.json), dokładny a08d30e, ma pięć zielonych zadań, w tym rdzeń UI i Release. [CI172](https://github.com/Alexxy360/Echoes/actions/runs/47798054510) sprawdza późniejszy fe3a402; jego wynik jest obserwowany osobno. Późniejsze zmiany lokalnego narzędzia query mają własne testy i nie są przypisywane starszemu CI. Zdjęcia profilowe są odłożone i wyłączone w tej wersji; brak ich odbioru nie jest instrukcją, aby wracać do nich podczas migracji rdzenia.
+[CI171](evidence/ci-171-core-terminal-result.json), dokładny a08d30e, ma pięć zielonych zadań, w tym rdzeń UI i Release. [CI172](evidence/ci-172-core-terminal-result.json) dla późniejszego fe3a402 również zakończony kompletem pięciu zielonych zadań. Źródła iOS są zgodne z późniejszym2a74bd5. Późniejsze zmiany lokalnego narzędzia query mają własne testy i nie są przypisywane starszemu CI. Zdjęcia profilowe są odłożone i wyłączone w tej wersji; brak ich odbioru nie jest instrukcją, aby wracać do nich podczas migracji rdzenia.
 
-R-02: dwie próby pełnego query posprzątane, lecz niezaliczone. [Rozpoznano zgrubność indeksu Apple](evidence/full-query-coarse-index-investigation-20261207.json), przygotowano [odbiór poprawionego kryterium kandydatów](ZAKRES_QUERY_ZGRUBNEGO_INDEKSU_DEVELOPMENT.md). Promień aplikacji pozostaje3000m; indeks NEAR nie jest granicą autoryzacji. R-06: rzeczywista treść obecności usunięta po10min, odczyt dwóch wiadomości po2h w toku. Pełna pojemność Free/PITR i produkcyjne warunki publikacji pozostają otwarte. Bieżąca mapa dowodów: [ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md](ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md).
+R-02: [pełne query przyjęte](evidence/full-query-coarse-index-development-result-20261207.json),35wyników na dwóch stronach25+10obu typów;80nazw posprzątanych,11batch,0pending. Oba wcześniejsze wyniki pozostają niezaliczone. Promień aplikacji pozostaje3000m; zgrubny indeks NEAR nie jest granicą autoryzacji. R-06: rzeczywista treść obecności usunięta po10min, odczyt dwóch wiadomości po2h w toku. Pełna pojemność Free/PITR i produkcyjne warunki publikacji pozostają otwarte. Bieżąca mapa dowodów: [ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md](ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md).
 
 [Wcześniejszy cykl konta](evidence/lifecycle-real-24h-renewal-and-closure.json) objął rzeczywiste odnowienie po25,74h, serwerowy revoke i usunięcie własnego konta; [prywatny etap wcześniejszego zadania domknięty](WYNIK_DOKONCZENIA_PRYWATNEGO_USUWANIA.md). Nie zlecać ponownie usuwania obecnego konta właściciela, aby powtórzyć te historyczne kroki.
 
@@ -20,14 +20,14 @@ R-02: dwie próby pełnego query posprzątane, lecz niezaliczone. [Rozpoznano zg
 
 | Warunek | Stan obecny / wymagany dowód |
 | --- | --- |
-| R-02 pełne query / R-03 odłożone | Pełne stronicowanie i granice wymagają nowego odbioru po korekcie zgrubnego indeksu. Zdjęcia wyłączone na polecenie właściciela i poza tą wersją rdzenia. |
+| R-02 pełne query / R-03 odłożone | [Prawdziwe stronicowanie przyjęte](evidence/full-query-coarse-index-development-result-20261207.json); rzeczywista polityka bramki i A/B osobno. Zdjęcia wyłączone na polecenie właściciela i poza tą wersją rdzenia. |
 | R-04 logowanie i sesje | Logowanie/code exchange, restart, krótka rotacja oraz [rzeczywisty refresh po25,74h i serwerowy revoke przy usunięciu](evidence/lifecycle-real-24h-renewal-and-closure.json) zaliczone. Odbiór ponownego użycia odwołanych praw i docelowego buildu nadal wymagany. |
 | R-05 dwa zwykłe konta | [Natywne SDK A/B przyjęte](evidence/native-acl-ab-observation-development-result-20261207.json); oba konta zalogowane i odrębne od administratora. Nadal potrzebny rzeczywisty przepływ przez bramkę: odczyt wzajemnej treści, blokady/zgłoszenia i odrzucenie uprawnień. |
 | R-06/R-07 retencja i urządzenia | Rzeczywisty rdzeń właściciela z restartem i obecność10min przyjęte. Wiadomości2h, Free/PITR, pozostałe warunki urządzeń oraz Muzyka mają osobne granice; nie uznawać ich za odebrane samą kompilacją. |
 | R-08 kontakt i moderacja | Kontakt pozostaje „później”. Przed dystrybucją podać rzeczywisty kontakt wsparcia i feedback, przypisać obsługę zgłoszeń oraz opisać realną retencję. |
 | R-09 klient wydania | Główny klient CloudKit, natywny Release i brak SDK Firebase w kompozycji są wdrożone. Nadal wymagane docelowe Production i rzeczywisty odbiór tego archiwum; starej bazy Firebase nie usunięto. |
 | R-10 konfiguracja docelowa | Osobno przygotować spójne środowisko backend/CloudKit/entitlements/profil i zaufany origin wydania. Obecne klucze i endpointy Development nie są konfiguracją TestFlight. |
-| Artefakt i regresja | Zbudować i obejrzeć rzeczywiste archiwum z dokładnego commitu, zgodne Debug/Release i manifest prywatności. Testować ten sam build, który miałby trafić do testerów. |
+| Artefakt i regresja | [Unsigned archiwum głównego2a74bd5 zweryfikowane](evidence/main-release-archive-2a74bd5-verification.json), bez Firebase/fixture/sekretów i z poprawnym plist manifestu prywatności. Nadal wymagane aktywne Production, rzeczywisty podpisany artefakt/profil i odbiór dokładnie tej wersji przekazywanej testerom. |
 
 Każdy wiersz wymaga konkretnego wyniku i linku do dowodu. Przygotowana instrukcja lub zielona kompilacja nie zamyka pozostałych wierszy.
 

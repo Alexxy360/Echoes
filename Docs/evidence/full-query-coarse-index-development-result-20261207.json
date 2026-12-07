@@ -1,0 +1,70 @@
+{
+  "atUTC": "2026-12-07T10:45:39.012066+00:00",
+  "sourceHead": "2a74bd5090be23df1760c9674175ff89d6dc61d8",
+  "planSHA256": "a30856a46ca616bb503ed0c039a310c032dae243b6830cbf69e21b65dc54b62d",
+  "environment": "Development",
+  "purpose": "full-query-with-coarse-index-candidate-validation",
+  "fullQueryAccepted": true,
+  "exactProductionPredicatesAndPageSize": true,
+  "INFilterUsed": false,
+  "createdOwnRecords": 80,
+  "S2SBatches": 11,
+  "queryEvidence": {
+    "presence": {
+      "pages": 2,
+      "results": 35,
+      "requiredResults": 34,
+      "optionalOwnOuterBoundaryResults": 1,
+      "complete": true
+    },
+    "message": {
+      "pages": 2,
+      "results": 35,
+      "requiredResults": 34,
+      "optionalOwnOuterBoundaryResults": 1,
+      "complete": true
+    }
+  },
+  "responses": [
+    {
+      "rows": 25,
+      "cursorLength": 460,
+      "hasContinuation": true,
+      "responseSHA256": "59d4f0cc2109ebb1d03557891ba0c64ad28736fe06983de344b41f7e446ac232"
+    },
+    {
+      "rows": 10,
+      "cursorLength": null,
+      "hasContinuation": false,
+      "responseSHA256": "8a7db0b0b43d6a6c930df660b0c8c2940cae148d2c2805149ee5655ff0e1f261"
+    },
+    {
+      "rows": 25,
+      "cursorLength": 460,
+      "hasContinuation": true,
+      "responseSHA256": "daa6b92003419b3aae8c710346e5395027c4ba1bc9ae5bd8f2d794a9adc29b76"
+    },
+    {
+      "rows": 10,
+      "cursorLength": null,
+      "hasContinuation": false,
+      "responseSHA256": "4e85fd28dddc7e839c8fe515282ae9c950cfe3d33b5fec3155b93d127c9c33ae"
+    }
+  ],
+  "cleanupVerified": true,
+  "confirmedAbsentOwnNames": 80,
+  "pendingIO": false,
+  "pendingRecords": 0,
+  "skippedCollisions": 0,
+  "waitForIndexMilliseconds": 30000,
+  "productionRadiusMeters": 3000,
+  "productionPolicyVerification": "local real CommunityCoordinator test; separate from actual Apple planner acceptance",
+  "gatewayMultiuserOrExactRadiusLiveAccepted": false,
+  "oldFailedRunsRemainFailed": true,
+  "newCloudflareOperations": 0,
+  "newRightsKeysSchemaOrProduction": false,
+  "physicalPhoneUsed": false,
+  "additionalPaidServices": false,
+  "localBackendPassed": 1113,
+  "localBackendFailedOrSkipped": 0
+}
