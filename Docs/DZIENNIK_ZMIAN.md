@@ -2500,3 +2500,8 @@ Statyczny przegląd ujawnił, że stały Runtime odziedziczył 300 ciężkich ż
 Sześć nowych testów admission i siódmy rzeczywisty workerd meter, pełny backend1120/1120,0skip/fail. Dwóch klientów jednej sieci wykonuje1200admission/h; faktyczne liczniki workerd to12234read/5158write. Nie jest to pomiar całego Runtime ani gwarancjaFree. Istniejące dwa workerd testy składające Runtime obu środowisk dowodzą, że przy zachowanym liczniku300 nowa aplikacja przyjmuje kolejną próbę301; sieć dostawców zablokowana. Początkowy nowy adapter testowy odraczał CREATE do toArray i nie odpowiadał rzeczywistemu exec; poprawiony eager adapter przeszedł pełny kolejny przebieg.
 
 [Opis, artefakt i ograniczenia](BUDZETY_ZWYKLEJ_APLIKACJI_FREE.md), [dowód](evidence/application-admission-local-verification-20261207.json). Pakiet zbudowany, jeszcze niewdrożony. Nie zrobiono kolejnego SDK/query/2h lub logowania, nie zmieniono telefonu ani kont. Zaktualizowano też stare nagłówki planu i inwentarza danych: zwykły klient już używaCloudKit, SDK A/B i rzeczywista retencja są przyjęte; bramkowy przepływA/B oraz warunki wydania nadal otwarte.
+
+
+## R-10-CI173 — 2026-12-07 — pełny zielony rdzeń po query
+
+[CI173](evidence/ci-173-core-terminal-result.json), dokładny c47d036, zakończony kompletem pięciu zielonych zadań: backend, moduły, unsignedRelease, UIrdzenia i agregat. Adnotacja rzeczywistego xcresult potwierdza31/31,0fail/skip. Bez restartu lub anulowania. Nowy a1c1ee9 zmienia wyłącznie profile admission i ich testy oraz dokumentację; nie przypisujemy go starszemu CI. Nowa poprawka ma1120/1120 lokalnie, oczekuje wdrożenia i własnego nowego CI. Push następuje dopiero po zakończeniu173, aby nie anulować jego UI.

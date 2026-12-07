@@ -1,0 +1,63 @@
+{
+  "observedAtUTC": "2026-12-07T11:44:52.286257+00:00",
+  "runID": 47806959113,
+  "headSHA": "c47d036053aeaa4e5fe415509e85596ca2d79c95",
+  "runNumber": 173,
+  "URL": "https://github.com/Alexxy360/Echoes/actions/runs/47806959113",
+  "conclusion": "success",
+  "attempt": 1,
+  "allFiveRequiredJobsPassed": true,
+  "jobs": [
+    {
+      "name": "ios-unit",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47806959113/job/146587261414",
+      "started_at": "2026-12-07T11:07:51Z",
+      "completed_at": "2026-12-07T11:12:35Z"
+    },
+    {
+      "name": "backend",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47806959113/job/146587261687",
+      "started_at": "2026-12-07T11:07:49Z",
+      "completed_at": "2026-12-07T11:09:23Z"
+    },
+    {
+      "name": "ios-release",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47806959113/job/146587261892",
+      "started_at": "2026-12-07T11:07:50Z",
+      "completed_at": "2026-12-07T11:10:59Z"
+    },
+    {
+      "name": "iOS UI (core)",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47806959113/job/146590038805",
+      "started_at": "2026-12-07T11:12:37Z",
+      "completed_at": "2026-12-07T11:40:43Z"
+    },
+    {
+      "name": "ios",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47806959113/job/146606094809",
+      "started_at": "2026-12-07T11:40:44Z",
+      "completed_at": "2026-12-07T11:40:47Z"
+    }
+  ],
+  "UI": {
+    "totalTestCount": 31,
+    "passedTests": 31,
+    "failedTests": 0,
+    "skippedTests": 0,
+    "expectedFailures": 0,
+    "available": true,
+    "result": "Passed",
+    "xcodebuildSucceeded": true,
+    "allReportedTestsPassed": true,
+    "omittedFailureEntries": 0,
+    "firstFailures": []
+  },
+  "workflowRestartedOrCanceled": false,
+  "newApplicationLimitsCovered": false,
+  "newApplicationLimitsLocalRegression": 1120
+}
