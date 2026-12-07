@@ -1,6 +1,6 @@
 # Kontrolny odczyt publiczny SDK — przygotowanie
 
-Stan: 7 grudnia 2026. Kod i testy lokalne gotowe; rzeczywistej próby administratora nie wykonano. Ten dokument nie jest zgodą na nowy test chmurowy.
+Stan: 7 grudnia 2026. Kod i testy lokalne gotowe; jeden zatwierdzony rzeczywisty odczyt administratora zakończył się wynikiem 12/12 i potwierdzonym sprzątaniem. [Wynik](evidence/acl-owner-control-development-result-20261207.json). Nie zalicza to zwykłych ACL lub A/B. Ten dokument nie jest zgodą na kolejny test chmurowy.
 
 W zakończonej próbie konta A kontrola prywatna przeszła, ale pierwszy publiczny odczyt zwrócił `unknownItem` (11). Serwer potwierdził obecność i niezmienione wersje dwunastu własnych rekordów, a potem je usunął. Wynik pozostaje niejednoznaczny. Brakuje dodatniego odczytu tych samych rekordów przez natywne SDK administratora, który pozwoli sprawdzić zgodność adresowania serwera i SDK.
 
@@ -12,4 +12,4 @@ Kod działa tylko w Debug. Potrzebuje jawnego znacznika w Info.plist oraz popraw
 
 [Weryfikacja lokalna](evidence/acl-owner-control-local-preparation.json): 12 nowych testów Swift, 8 nowych testów Node, pełne 916 raportowanych testów Swift z dwoma istniejącymi pominięciami sprzętowymi oraz 1097/1097 na Node 22 i Node 24. Dwa testy nieaktywnego UI przeszły. Osobny pakiet symulatora z włączonym znacznikiem diagnostycznym, lecz bez wejścia, pozostał zablokowany mimo autorun: bez zajęcia zestawu i bez raportu. Obejrzano standardowe zrzuty; unsigned Release i unsigned Debug dla urządzenia kompilują się poprawnie. Nie wykonano odczytów rekordów CloudKit ani instalacji na fizycznym iPhonie.
 
-Klasyfikacja `unknownItem` w zwykłym teście nadal oznacza `inconclusive`. Wymaganie 48 potwierdzonych odmów pozostaje bez zmian. Przed przyszłą próbą trzeba przygotować właściwy podpisany pakiet, nowy inwentarz oraz konkretny zakres zapisu, kontroli i sprzątania serwera. Nie używać zamkniętego zestawu A ani jego wygasłej zgody. Rzeczywiste A/B i pozostałe kryteria migracji pozostają otwarte.
+Klasyfikacja `unknownItem` w zwykłym teście nadal oznacza `inconclusive`. Wymaganie 48 potwierdzonych odmów pozostaje bez zmian. Odczyt administratora potwierdził zgodność dokładnych ID, typów i tagów wersji dla nowego zestawu w tej samej bazie Development. Nie dowodzi przyczyny wcześniejszego wyniku konta A. Przed przyszłym testem zapisującym dane trzeba przygotować nowy inwentarz i konkretny zakres. Nie używać zamkniętych zestawów A lub administratora. Rzeczywiste A/B i pozostałe kryteria migracji pozostają otwarte.

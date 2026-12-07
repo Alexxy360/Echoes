@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "result": "owner-public-native-control-passed",
+  "scopeCommit": "430537cf3fa134e9f9ad48937ccd6d904c6da3a6",
+  "planSHA256": "91c3901f286ffa98680c459b0a5f8118ee10b3bcbc5663b324783125cb4addc0",
+  "nativeReport": {
+    "completed": true,
+    "completedAt": 1796603069145,
+    "ownerMatched": true,
+    "purpose": "echoes-owner-public-control-development-v1",
+    "records": [
+      {
+        "recordChangeTagSHA256": "4e04487aaeb7962d3cf974d488bbee70794434aa4a0fc4a3e1b0e65790ef6f19",
+        "recordNameSHA256": "af163e79ad3299a52660b1692a0c9e920fd6579ec58296a564e0df6a4ea238b6",
+        "recordType": "EchoesAccessProbeV1"
+      },
+      {
+        "recordChangeTagSHA256": "2e1587a4efa558983e2024f2aa791de9207bea8dad9c84827b81343310055608",
+        "recordNameSHA256": "b0429ae60195cc7d1dd548c69580fb0b3204ef0f26d287d2ef012e27dd46c35e",
+        "recordType": "EchoesAvatarProfileV1"
+      },
+      {
+        "recordChangeTagSHA256": "28b37d0566e48b944de1cb94680f2da7ce0ecbd1122f8bdc756235ca1e73b627",
+        "recordNameSHA256": "76a89829b9bf5f16e982e7d6ee81ccc19b3b716434d8ef269182a3c7d9501ee4",
+        "recordType": "EchoesAvatarReportV1"
+      },
+      {
+        "recordChangeTagSHA256": "0afd1afd9a36354a298c6623f075487d5ecc483139f1f4e7de638c2a58c193e5",
+        "recordNameSHA256": "ee48132c9312970a0ab4755b8cfdef722fd55f715df18a7b768de366822cb192",
+        "recordType": "EchoesAvatarV1"
+      },
+      {
+        "recordChangeTagSHA256": "c036deb9308dd855bbd330652c6f5af18b002d4ba8d6674ad32432caf3d2f3b4",
+        "recordNameSHA256": "80a07f1808d3426d51a3dcb82371153fe1ae1aff053be625dd7f807be888ebfd",
+        "recordType": "EchoesBlockV1"
+      },
+      {
+        "recordChangeTagSHA256": "f7199a277458b41c939479bbf76943d12797d2ab3c6934fe1fdd6033f0ab25eb",
+        "recordNameSHA256": "dbd7503fd0056a3aeaedc0cd6b2ebfdccd5aef699dee1221416979d7c4800ed6",
+        "recordType": "EchoesLocalMessageV1"
+      },
+      {
+        "recordChangeTagSHA256": "6511c252d1be3640de4402670dfb3c5eeb3fda22360474f094f9f5ba5cef5802",
+        "recordNameSHA256": "7c89fdd998d741c9cf136442df545e91f90afe1bade86e14c71e897ff8c78436",
+        "recordType": "EchoesPresenceV1"
+      },
+      {
+        "recordChangeTagSHA256": "24efdec236d50f5e72e44a0c8110997ac1c758f70a57f938dcb35197f32c8280",
+        "recordNameSHA256": "56de991053121aab1c97a545837d642b5404f59c09ca5befd2432566d45c7878",
+        "recordType": "EchoesPrivateProfileV1"
+      },
+      {
+        "recordChangeTagSHA256": "b44ae01f32bc0a61b50c50e74d8918fe8258035c51c6eec8ec6a5dc122e6b507",
+        "recordNameSHA256": "6a6bf1d626a5bf11c49a26963c8d56da128193484b7175325a53344e73892439",
+        "recordType": "EchoesPrivateScopeV1"
+      },
+      {
+        "recordChangeTagSHA256": "2cc335b03a46719127a00c1ec1e60d0a55dcb79d1015299851d25f2cc3e7f888",
+        "recordNameSHA256": "c785a6cc68624e646e6a3f0f20a88c2aabbdaf40e641f81dfd95714928a9076a",
+        "recordType": "EchoesPublicProfileV1"
+      },
+      {
+        "recordChangeTagSHA256": "4c93ff271ea02f3acf43326ef49b2207b13ac5b57972faedf99c5438932b2e94",
+        "recordNameSHA256": "163f9b733d18d16db2d3a6ce097848cff0fd79b2ac4bea4e6a1937db940a10f7",
+        "recordType": "EchoesRegistryCheckpointV1"
+      },
+      {
+        "recordChangeTagSHA256": "23a839b23c5fa36b203dc87db43ffb0b2d627478c55b7f424a133cd97db5453b",
+        "recordNameSHA256": "be9f7e5c3dd3cc2fbfd238eaa0c8218223e19f00be0f83fda3397c235151052f",
+        "recordType": "EchoesReportV1"
+      }
+    ],
+    "runID": "24697d9b-5cf4-49b3-843e-b2c3d21a2f95",
+    "schemaSHA256": "64a263225972b9b9bd2c1956a9d4b4101e53e3ddd12f4c8dfc587db50aa2ac06",
+    "seedReceiptSHA256": "f95db3b1b2647b621970fdcaea679ce8920aa580556b1fb8dcfc07d22f6f2f85"
+  },
+  "windowUTC": {
+    "issuedAt": "2026-12-07T00:24:19.240000+00:00",
+    "expiresAt": "2026-12-07T00:44:19.240000+00:00"
+  },
+  "completedAtUTC": "2026-12-07T00:24:34.565618+00:00",
+  "server": {
+    "batchRequests": 6,
+    "seedCount": 12,
+    "cleanupVerified": true,
+    "absentNames": 24,
+    "blockedNames": 0
+  },
+  "native": {
+    "readAttempts": 12,
+    "mutations": 0,
+    "ownerMatched": true,
+    "allExactRecordIdentifiersAndChangeTagsMatched": true,
+    "applicationTerminated": true,
+    "inactivePackageReinstalled": true
+  },
+  "privateZonesCreated": 0,
+  "ordinaryACLAccepted": false,
+  "ordinaryAccountsTestedInThisTrial": 0,
+  "retriesAfterNativeOrServerStart": 0,
+  "preflightCommandError": {
+    "phase": "inactive preflight before identity",
+    "exitCode": 64,
+    "error": "devicectl options placed after variadic bundle argument; parsed as app arguments",
+    "nativeSDKStarted": false,
+    "cloudRecordIO": 0,
+    "windowActivated": false,
+    "fixed": "move device/global options before bundle identifier; retain previous command logs",
+    "inventoryUnchanged": true,
+    "approvedOwnerControlNotStarted": true
+  },
+  "driverSHA256Executed": "8d37f886fcadcb9566fff83e3977638cac1e3602bcb54ba67bcb2e34e4441756",
+  "privateArtifactDirectory": "/private/tmp/echoes-acl-owner-control-preparation-20261207",
+  "newPermissionsOrKeys": false,
+  "cloudflareUsed": false,
+  "ProductionChanged": false,
+  "phoneMayBeDisconnected": true
+}

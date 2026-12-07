@@ -14,3 +14,9 @@ Cel: ustalić, czy natywne SDK administratora widzi dokładnie te same syntetycz
 Pakiet jest podpisany i zweryfikowany, lecz nie zainstalowany na telefonie. Sterownik przeszedł sprawdzenie offline: brak wywołań urządzenia i chmury. Nie utworzono okna ani permitu i nie użyto klucza serwerowego. Prywatne artefakty i sterownik pozostają poza Git; ich skróty są w [dowodach przygotowania](evidence/acl-owner-control-device-preparation.json).
 
 Bez nowych kont, kluczy, grantów lub importu schematu, Cloudflare, opłat, cudzych danych, CloudKit Production i zmian Firebase. Zgoda dotyczy tylko tego świeżego inwentarza i jednego przebiegu.
+
+## Wynik — zakres wykorzystany i zamknięty
+
+Właściciel zatwierdził cały zakres. [Rzeczywisty wynik](evidence/acl-owner-control-development-result-20261207.json): 12/12 odczytów SDK administratora zgodnych z dokładnymi nazwami, typami, znacznikiem i tagami serwera; bez natywnych mutacji. Sześć batch serwera łącznie, potwierdzona nieobecność wszystkich 24 nazw, bez blokowanych obcych rekordów. Nieaktywny pakiet przywrócony, telefon można odłączyć. Okno 00:24:19–00:44:19 UTC; zakończenie 00:24:34 UTC. Brak kolejnej próby, przedłużenia i odbioru zwykłych ACL.
+
+Przed startem SDK i okna pierwsze lokalne uruchomienie miało złą kolejność argumentów devicectl. Zachowano błąd; polecenie skorygowano w tym samym zatwierdzonym zakresie, bez zużytych operacji SDK lub serwera. Po rzeczywistym starcie nie było ponowienia. Późniejsze operacje zapisujące nowe dane wymagają odrębnego przygotowanego zakresu; tego inwentarza nie uruchamiać ponownie.
