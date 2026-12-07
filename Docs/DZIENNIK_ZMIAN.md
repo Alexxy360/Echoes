@@ -2390,6 +2390,11 @@ Dodano jawny tryb aplikacji dla CloudKit Development. Debug może użyć konfigu
 
 Przygotowano nieaktywną konfigurację pakowania do istniejącej usługi, bundler zwykłego modułu bez migracji namespace oraz lokalny niepodpisany pakiet Debug dla iPhone’a z konkretnym origin i środowiskiem Development. Zdjęcia pozostają wyłączone. [Opis](ZWYKLA_APLIKACJA_DEVELOPMENT.md) i [konkretny zakres stałej aktywacji](ZAKRES_URUCHOMIENIA_APLIKACJI_DEVELOPMENT.md) są gotowe do przejrzenia.
 
-[Weryfikacja](evidence/ordinary-development-application-local-verification.json): 918/918 Swift, 1102/1102 Node, 3/3 testów startu, unsigned Release i urządzeniowy Debug poprawne. workerd ładuje rzeczywisty pakiet; model sprawdza jego izolację i checkpoint. Pierwszy wybrany zestaw backendu miał 3 niepowodzenia: brak nowego prefiksu w walidacji checkpointu i stare oczekiwanie trybu health; naprawiono przed pełnym zaliczeniem. Późniejsze odczytanie xcresult początkowo nie zadziałało w sandboxie, a odczyt z odpowiednim dostępem potwierdził 3/3 bez ponawiania testów.
+[Weryfikacja](evidence/ordinary-development-application-local-verification.json): 916 wykonanych Swift / 2 sprzętowe pominięcia, 1102/1102 Node, 3/3 testów startu, unsigned Release i urządzeniowy Debug poprawne. workerd ładuje rzeczywisty pakiet; model sprawdza jego izolację i checkpoint. Pierwszy wybrany zestaw backendu miał 3 niepowodzenia: brak nowego prefiksu w walidacji checkpointu i stare oczekiwanie trybu health; naprawiono przed pełnym zaliczeniem. Późniejsze odczytanie xcresult początkowo nie zadziałało w sandboxie, a odczyt z odpowiednim dostępem potwierdził 3/3 bez ponawiania testów.
 
 Nie wdrożono usługi, nie przekazano sekretów, nie podpisano/nie zainstalowano nowej wersji na telefonie i nie zmieniono Production. Nowa aktywacja wymaga zgody, ponieważ pozostawia sekrety w usłudze do wyłączenia, zamiast korzystać z wygasłego zakresu krótkiej próby. Lokalna regresja nie zalicza prawdziwej mapy/czatu, A/B ani retencji.
+
+
+## CK-09d-korekta — 2026-12-07 — jawne pominięcia sprzętowe Swift
+
+Skorygowano licznik w dowodzie i opisach CK-09d: końcowy komunikat Swift raportuje 918 testów, ale log jawnie pomija dwa testy Data Protection wymagające fizycznego iOS. Wykonano i zaliczono 916; dwa pominięte dotyczą odłożonych zdjęć. Wcześniejsze 918/918 i testsSkipped=0 były niepoprawne. Testów nie ponawiano, kod i pakiety pozostają niezmienione. Node 1102/1102, UI 3/3 oraz oba buildy zachowują rzeczywiste wyniki.

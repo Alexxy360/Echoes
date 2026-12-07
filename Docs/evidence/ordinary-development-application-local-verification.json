@@ -19,9 +19,15 @@
     "swift-full": {
       "exitCode": 0,
       "seconds": 37.767,
-      "testsPassed": 918,
+      "testsPassed": 916,
       "testsFailed": 0,
-      "testsSkipped": 0
+      "testsSkipped": 2,
+      "testsReported": 918,
+      "skippedTests": [
+        "avatarUploadJournalPhysicalFileProtectionIsComplete",
+        "avatarDiskCachePhysicalFileProtectionIsComplete"
+      ],
+      "skipReason": "Require physical iOS Data Protection evidence; photo scope deferred by owner."
     },
     "node-full": {
       "exitCode": 0,
