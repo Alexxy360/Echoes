@@ -16,7 +16,8 @@ export function bindGatewayDeployment(storage, env, { initialize = true } = {}) 
       if (rows.length !== 1 || rows[0].singleton !== 1 || rows[0].binding !== expected) throw new Error("Gateway deployment is unavailable.");
       return;
     }
-    // Historical instances were exclusively Development. Production may bind only an empty instance.
+    // Historical trial instances were exclusively Development. Application mode, in either
+    // environment, may bind only an empty instance; it never adopts a previous trial's state.
     const nonempty = tables.some(row => row.schema === "main" && !["sqlite_schema", "sqlite_sequence", "_cf_KV"].includes(row.name));
     if (!initialize || scope.mode === "application" && nonempty) throw new Error("Gateway deployment is unavailable.");
     storage.sql.exec("CREATE TABLE gateway_deployment_v1 (singleton INTEGER PRIMARY KEY CHECK(singleton=1), binding TEXT NOT NULL)");

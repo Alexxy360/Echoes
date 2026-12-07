@@ -15,14 +15,16 @@ private func runtimeDevelopment() throws -> GatewayDevelopmentActivation {
             ]
         ], bundleIdentifier: "mpvEcho.Echo", now: runtimeNow)
 }
-private func runtimeApplication() throws -> GatewayApplicationConfiguration {
+private func runtimeApplication(
+    environment: CloudKitConfiguration.Environment = .production
+) throws -> GatewayApplicationConfiguration {
     try .init(
         infoDictionary: [
             "EchoesGatewayApplication": [
                 "enabled": true, "origin": runtimeOrigin, "container": "iCloud.mpvEcho.Echo",
-                "environment": "Production",
+                "environment": environment.rawValue,
             ]
-        ], bundleIdentifier: "mpvEcho.Echo")
+        ], bundleIdentifier: "mpvEcho.Echo", expectedEnvironment: environment)
 }
 private enum RuntimeProbeError: Error, Equatable { case reached }
 private final class RuntimeProbeClock: @unchecked Sendable {
@@ -169,6 +171,22 @@ private func runtimeCalls(
     #expect(throws: GatewayFailure.configuration) {
         try application.validateBuildConfiguration(isDebug: true)
     }
+}
+
+@Test func developmentApplicationStaysActiveBeyondTrialLifetimeButCannotRunAsRelease() async throws {
+    let activation = GatewayRuntimeActivation.application(
+        try runtimeApplication(environment: .development))
+    try activation.validateBuildConfiguration(isDebug: true)
+    #expect(throws: GatewayFailure.configuration) {
+        try activation.validateBuildConfiguration(isDebug: false)
+    }
+    let date = runtimeNow.addingTimeInterval(60 * 86400)
+    #expect(activation.isActive(at: date))
+    let api = RuntimeProbeAPI()
+    for call in try runtimeCalls(activation, api: api, at: date) {
+        await #expect(throws: RuntimeProbeError.reached) { try await call() }
+    }
+    #expect(await api.calls.count == 13)
 }
 
 @Test func sharedRuntimeBothTrustedPoliciesForwardAllProviderMethodsWithoutChangingErrors() async throws {

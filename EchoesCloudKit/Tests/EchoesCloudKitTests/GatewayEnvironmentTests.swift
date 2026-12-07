@@ -23,6 +23,38 @@ private var applicationSettings: [String: Any] {
     #expect(try GatewayConfiguration(origin: environmentOrigin).environment == .development)
 }
 
+@Test func developmentApplicationRequiresExplicitMatchingEnvironmentAndRejectsTrialMixing() throws {
+    var settings = applicationSettings
+    settings["environment"] = "Development"
+    let info: [String: Any] = ["EchoesGatewayApplication": settings]
+    let value = try GatewayApplicationConfiguration(
+        infoDictionary: info, bundleIdentifier: "mpvEcho.Echo", expectedEnvironment: .development)
+    #expect(value.gateway.environment == .development)
+    #expect(value.gateway.accepts(value.cloudKit))
+    // The default release initializer still cannot select Development from its bundle.
+    #expect(throws: GatewayFailure.configuration) {
+        try GatewayApplicationConfiguration(infoDictionary: info, bundleIdentifier: "mpvEcho.Echo")
+    }
+    #expect(throws: GatewayFailure.configuration) {
+        try GatewayApplicationConfiguration(
+            infoDictionary: ["EchoesGatewayApplication": applicationSettings],
+            bundleIdentifier: "mpvEcho.Echo", expectedEnvironment: .development)
+    }
+    let extras: [(String, Any)] = [
+        ("EchoesGatewayDevelopment", ["enabled": true]),
+        ("EchoesGatewayAuthenticationTrial", true),
+        ("EchoesGatewayLifecycleTrial", true),
+        ("EchoesGatewayDevelopmentTrial", true),
+    ]
+    for (key, extra) in extras {
+        #expect(throws: GatewayFailure.configuration) {
+            try GatewayApplicationConfiguration(
+                infoDictionary: info.merging([key: extra]) { _, new in new },
+                bundleIdentifier: "mpvEcho.Echo", expectedEnvironment: .development)
+        }
+    }
+}
+
 @Test func applicationDeploymentRejectsMissingForeignMalformedAndDevelopmentValues() {
     #expect(throws: GatewayFailure.configuration) {
         try GatewayApplicationConfiguration(infoDictionary: [:], bundleIdentifier: "mpvEcho.Echo")

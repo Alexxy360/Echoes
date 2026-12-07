@@ -1,0 +1,21 @@
+# Do zatwierdzenia: zwykły backend i aplikacja Development
+
+Przygotowano 7 grudnia 2026. **Jeszcze niewdrożone i nieaktywne.** Celem jest działająca aplikacja do używania i sprawdzania przez właściciela, bez kolejnych 20-minutowych okien diagnostycznych. To nie jest wydanie publiczne ani TestFlight.
+
+## Konkretny zakres
+
+1. Wgrać sprawdzony zwykły moduł do istniejącej usługi Cloudflare **echoes-lifecycle-development**, konto `3f9b8653a6c3d3b747361243345e4967`, wyłącznie Workers Free. Włączyć jej istniejący adres `https://echoes-lifecycle-development.2rnd2bt6rd.workers.dev`. Bez płatnego planu, domeny, preview URLs i logów żądań.
+2. W istniejącym namespace SQLite `bd06dae982424319823d1a2cad3f56b2` użyć jednej nowej nazwanej instancji `echoes-community-development-v1-0b82716f-7c84-44e1-8f68-a2b22f1d0736`. Nie przejmować danych i barier poprzednich prób. W CloudKit **Development** kontenera `iCloud.mpvEcho.Echo`, zespół `22YC9RAP4P`, powstanie odpowiadający jej checkpoint `community-registry-checkpoint-development-v1-0b82716f-7c84-44e1-8f68-a2b22f1d0736`. Istniejący schemat i role pozostają bez zmian.
+3. Przekazać wyłącznie tej usłudze pięć sekretów: istniejący `APPLE_SIGNIN_PRIVATE_KEY` (SIWA `QPBMSAY553`), istniejący `CLOUDKIT_PRIVATE_KEY` (Development `e6017216…`), nowe niezależne `REFRESH_KEYS_JSON`, `RENEWAL_KEYS_JSON` i `REQUEST_BUDGET_KEY`. Sekrety pozostaną aktywne **do wyłączenia tej konfiguracji**, a nie do końca krótkiej próby; nie zapisujemy ich w Git ani logach. Cloudflare otrzyma administracyjne prawa do **całej publicznej bazy Development**, także poza 3 km. Nie otrzyma klucza do prywatnej bazy iCloud. Klucz SIWA nie ma podziału Development/Production; historyczne kopie dostawcy mogą pozostać po odłączeniu.
+4. Włączyć logowanie/sesje, publiczne rekordy, retencję, mapę, obecność, czat oraz usuwanie własnego konta. Wszystkie funkcje zdjęć i panele operatora pozostają wyłączone. Limity i uwierzytelnianie nadal obowiązują. Bez gwarancji nieograniczonej pojemności darmowego planu.
+5. Jeśli panel wymaga uploadu API: najwyżej jeden nowy token Editor ograniczony **wyłącznie do tej usługi**, ważny maksymalnie 30 minut i unieważniony po wdrożeniu. Szerszego zakresu nie tworzyć. Nie tworzyć nowych kluczy Apple, kontenerów, ról ani namespace.
+6. Podpisać przygotowany zwykły Debug przy użyciu dotychczasowej lokalnej konfiguracji Development i zainstalować na obecnym iPhonie 15 Pro bez odinstalowania aplikacji. Jeśli istniejący profil nie wystarczy, zatrzymać podpisywanie i przedstawić konkretną potrzebną zmianę. Instalacja zastępuje wersję deweloperską; nie kasuje danych. Na telefonie właściciel sam potwierdza logowanie Apple/Face ID. Używane jest wyłącznie jego własne konto i zawartość. Nie usuwamy konta automatycznie po każdym przebiegu.
+7. Sprawdzić kolejno: logowanie → zapis i odczyt pseudonimu → mapa → obecność → dwie własne wiadomości → ponowne otwarcie. Właściciel sam włącza obecność. Dokładna pozycja może trafić do Cloudflare także przy odczycie okolicy z ukrytym profilem na podstawie istniejącej zgody iOS; do CloudKit trafia przybliżenie około 500 m. Muzykę pozostawić wyłączoną, zdjęć nie używać. Nie wykonywać nowego usunięcia konta bez wyboru właściciela. Błąd zatrzymuje zależny krok; bez automatycznych ponowień logowania i bez pozornego sukcesu demo.
+
+## Zatrzymanie i granice
+
+Przy błędzie wdrożenia wyłączyć flagi/trasy i odłączyć sekrety z aktywnej wersji, zachowując istniejące rekordy i bariery. Nie usuwać danych po to, żeby pozornie naprawić stan. Po udanym uruchomieniu konfiguracja Development pozostaje dostępna; właściciel może zlecić jej wyłączenie. Nie ma procesu wymagającego stale włączonego Maca lub podłączonego telefonu.
+
+Bez opłat, cudzych kont/danych, CloudKit Production, nowych uprawnień Apple, publikacji aplikacji i zmian/usuwania Firebase. Odbiór dwóch zwykłych kont i pozostałe warunki publikacji nadal są otwarte. Lokalna weryfikacja i opis zmiany: [zwykła aplikacja Development](ZWYKLA_APLIKACJA_DEVELOPMENT.md).
+
+Nowa konkretna zgoda jest potrzebna, ponieważ poprzednie zgody dotyczyły wygasłych prób, a ten zakres pozostawia klucze i usługę aktywne do wyłączenia. Po zatwierdzeniu nie wymagać ponownej zgody na te same już opisane czynności.

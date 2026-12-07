@@ -6,10 +6,11 @@ export function gatewayDeployment(env) {
   if (!env || typeof env !== "object") throw new Error("Gateway deployment is unavailable.");
   const empty = value => value === undefined || value === "";
   if (env.GATEWAY_MODE === "application") {
-    if (env.GATEWAY_ENVIRONMENT !== "production" || env.CLOUDKIT_ENVIRONMENT !== "production" ||
+    if (!["development", "production"].includes(env.GATEWAY_ENVIRONMENT) ||
+        env.CLOUDKIT_ENVIRONMENT !== env.GATEWAY_ENVIRONMENT ||
         typeof env.GATEWAY_DEPLOYMENT_ID !== "string" || !publicUUID.test(env.GATEWAY_DEPLOYMENT_ID) ||
         !empty(env.GATEWAY_TRIAL_ID) || !empty(env.GATEWAY_EXPIRES_AT)) throw new Error("Gateway deployment is unavailable.");
-    return Object.freeze({ mode: "application", environment: "production", id: env.GATEWAY_DEPLOYMENT_ID });
+    return Object.freeze({ mode: "application", environment: env.GATEWAY_ENVIRONMENT, id: env.GATEWAY_DEPLOYMENT_ID });
   }
   if (env.GATEWAY_MODE !== undefined && env.GATEWAY_MODE !== "development" ||
       env.GATEWAY_ENVIRONMENT !== undefined && env.GATEWAY_ENVIRONMENT !== "development" ||

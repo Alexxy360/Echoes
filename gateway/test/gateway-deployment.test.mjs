@@ -15,6 +15,7 @@ import { profileInput } from "./support/public-record-fixture.mjs";
 import { avatarWorker } from "./support/workerd-image-harness.mjs";
 
 function production(id = randomUUID()) { return { GATEWAY_MODE: "application", GATEWAY_ENVIRONMENT: "production", CLOUDKIT_ENVIRONMENT: "production", GATEWAY_DEPLOYMENT_ID: id, GATEWAY_EXPIRES_AT: "", CLOUDKIT_CONTAINER: "iCloud.mpvEcho.Echo" }; }
+function developmentApplication(id = randomUUID()) { return { ...production(id), GATEWAY_ENVIRONMENT: "development", CLOUDKIT_ENVIRONMENT: "development" }; }
 function sqlite(path = ":memory:") {
   const db = new DatabaseSync(path);
   const storage = { sql: { exec(sql, ...bindings) { const rows = db.prepare(sql).all(...bindings); return { toArray: () => rows }; } },
@@ -49,6 +50,44 @@ test("same UUID cannot alias Development and Production authority/checkpoint; li
   assert.equal(isolatedGatewayScope({ ...app, GATEWAY_TRIAL_ID: id }), false);
   assert.equal(isolatedGatewayScope(app), false); assert.equal(isolatedGatewayScope(dev), true);
   assert.equal(gatewayDeployment({}).environment, "development");
+});
+test("ordinary Development is explicitly isolated from both trials and Production, without weakening trial expiry", async () => {
+  const f = await maintenanceRuntimeFixture(), id = randomUUID();
+  try {
+    const app = developmentApplication(id), env = { ...f.env, ...app };
+    const active = activeGatewayConfiguration(env, f.clock() + 60 * 86400000);
+    assert.equal(active.mode, "application"); assert.equal(active.environment, "development");
+    assert.equal(active.deadline, null); assert.equal(isolatedGatewayScope(env), false);
+    assert.equal(activeGatewayConfiguration(f.env, f.clock() + 60 * 86400000), null);
+    assert.equal(gatewayAuthorityName(app), `echoes-community-development-v1-${id}`);
+    assert.equal(gatewayCheckpointName(app), `community-registry-checkpoint-development-v1-${id}`);
+    for (const other of [production(id), { GATEWAY_TRIAL_ID: id }, {}]) {
+      assert.notEqual(gatewayAuthorityName(app), gatewayAuthorityName(other));
+      assert.notEqual(gatewayCheckpointName(app), gatewayCheckpointName(other));
+    }
+    // Existing Production addresses stay byte-for-byte compatible.
+    assert.equal(gatewayAuthorityName(production(id)), `echoes-community-production-v1-${id}`);
+    assert.equal(gatewayCheckpointName(production(id)), `community-registry-checkpoint-production-v1-${id}`);
+    for (const change of [{ GATEWAY_MODE: undefined }, { CLOUDKIT_ENVIRONMENT: "production" },
+      { GATEWAY_ENVIRONMENT: "production" }, { GATEWAY_ENVIRONMENT: "Development", CLOUDKIT_ENVIRONMENT: "Development" },
+      { GATEWAY_TRIAL_ID: id }, { GATEWAY_EXPIRES_AT: f.env.GATEWAY_EXPIRES_AT }])
+      assert.equal(activeGatewayConfiguration({ ...env, ...change }, f.clock()), null);
+  } finally { f.close(); }
+});
+test("ordinary Development refuses a nonempty trial database and persists its own binding across restart", () => {
+  const trial = sqlite(), fresh = sqlite(), app = developmentApplication();
+  try {
+    trial.db.exec("CREATE TABLE retained_fence(value TEXT); INSERT INTO retained_fence VALUES('erased')");
+    assert.throws(() => bindGatewayDeployment(trial.storage, app));
+    assert.equal(trial.db.prepare("SELECT value FROM retained_fence").get().value, "erased");
+    bindGatewayDeployment(fresh.storage, app);
+    const before = fresh.db.prepare("SELECT * FROM gateway_deployment_v1").all();
+    bindGatewayDeployment(fresh.storage, app, { initialize: false });
+    for (const env of [production(app.GATEWAY_DEPLOYMENT_ID), developmentApplication(),
+      { CLOUDKIT_CONTAINER: app.CLOUDKIT_CONTAINER, GATEWAY_TRIAL_ID: app.GATEWAY_DEPLOYMENT_ID }])
+      assert.throws(() => bindGatewayDeployment(fresh.storage, env));
+    assert.deepEqual(fresh.db.prepare("SELECT * FROM gateway_deployment_v1").all(), before);
+  } finally { trial.close(); fresh.close(); }
 });
 test("signer binds signature to the trusted public environment and legacy probe still refuses Production", async () => {
   const keys = generateKeyPairSync("ec", { namedCurve: "prime256v1" });
@@ -91,7 +130,7 @@ test("Production cannot adopt any legacy nonempty database; Development migratio
 test("edge rejects missing, duplicate or wrong environment before accessing a Durable Object on every native route family", async () => {
   const f = await maintenanceRuntimeFixture(); const before = f.counts(); let calls = 0;
   try {
-    for (const env of [f.env, { ...f.env, ...production() }]) {
+    for (const env of [f.env, { ...f.env, ...production() }, { ...f.env, ...developmentApplication() }]) {
       env.COMMUNITY_AUTHORITY = { idFromName() { calls++; throw new Error("must not dispatch"); } };
       for (const path of ["/v1/auth/challenge", "/v1/account/deletion/status", "/v1/community/config", "/v1/community/avatar/read", "/v1/community/avatar/upload", "/v1/community/avatar/preview", "/v1/community/avatar/report", "/v1/moderation/avatar/queue", "/v1/moderation/reports/queue", "/v1/moderation/avatar-reports/queue"])
         for (const value of [undefined, "other", env.GATEWAY_ENVIRONMENT === "development" ? "production" : "development", "Development", "development, production"]) {
@@ -105,7 +144,7 @@ test("edge rejects missing, duplicate or wrong environment before accessing a Du
 test("edge preserves trusted environment and rejects an independently forged DO envelope before runtime handling", async () => {
   const f = await maintenanceRuntimeFixture();
   try {
-    for (const env of [f.env, { ...f.env, ...production() }]) {
+    for (const env of [f.env, { ...f.env, ...production() }, { ...f.env, ...developmentApplication() }]) {
       const config = activeGatewayConfiguration(env, f.clock()); let handled = 0, seen;
       const runtime = { handle(request) { handled++; seen = request; return Response.json({ protocolVersion: 1, accepted: true }); } };
       env.COMMUNITY_AUTHORITY = { idFromName(name) { assert.equal(name, config.authorityName); return "expected"; }, get(id) { return { fetch(request) { return handleAuthorityRequest(request, { runtime, env, objectID: id, clock: f.clock }); } }; } };
@@ -133,6 +172,24 @@ test("Production Runtime performs only synthetic Production public record/checkp
     assert.throws(() => createGatewayLocalMaintenance(f.storage, { clock: f.clock, env: { ...f.env, ...production() } }));
   } finally { f.close(); }
 });
+test("ordinary Development uses only its own synthetic CloudKit checkpoint and rejects a later deployment change", async () => {
+  const env = developmentApplication(), checkpointName = gatewayCheckpointName(env);
+  const f = await maintenanceRuntimeFixture({ checkpointName, beforeInitialize: storage => bindGatewayDeployment(storage, env) });
+  try {
+    const runtime = f.activate(env);
+    assert.equal((await runtime.publicRecords.write(profileInput(f.signedIn))).fields.name.value, "Maja");
+    const restarted = createGatewayRuntime(f.storage, f.env, { clock: f.clock, fetchImplementation: (...args) => f.model.fetch(...args) });
+    assert.ok(restarted.publicRecords);
+    for (const call of f.model.checkpointRequests) {
+      const names = call.body.records?.map(r => r.recordName) ?? call.body.operations.map(o => o.record.recordName);
+      assert.deepEqual(names, [checkpointName]);
+    }
+    const before = f.model.requests.length;
+    f.model.afterCheckpoint = () => { f.env.GATEWAY_DEPLOYMENT_ID = randomUUID(); };
+    await assert.rejects(runtime.publicRecords.write(profileInput(f.signedIn, "Inne")));
+    assert.equal(f.model.requests.length, before);
+  } finally { f.close(); }
+});
 test("actual workerd lifecycle wrapper cannot be repurposed as a Production deployment", { timeout: 30000 }, async () => {
   const f = await maintenanceRuntimeFixture(); let worker;
   try {
@@ -143,16 +200,16 @@ test("actual workerd lifecycle wrapper cannot be repurposed as a Production depl
   } finally { if (worker) await worker.stop(); f.close(); }
 });
 
-test("actual workerd composes the isolated Production Runtime and binding but refuses a challenge when provider outbound is denied", { timeout: 30000 }, async () => {
+for (const environment of ["production", "development"]) test("actual workerd composes the isolated " + environment + " application Runtime and binding but refuses a challenge when provider outbound is denied", { timeout: 30000 }, async () => {
   const f = await maintenanceRuntimeFixture(); let worker;
   try {
-    const env = { ...f.env, ...production() };
+    const env = { ...f.env, ...(environment === "production" ? production() : developmentApplication()) };
     worker = await avatarWorker({ deploymentEntry: true, envBindings: env });
-    const response = await fetch(worker.origin + "/v1/auth/challenge", { method: "POST", headers: { "Content-Type": "application/json", "X-Echoes-Environment": "production" }, body: '{"purpose":"login"}' });
+    const response = await fetch(worker.origin + "/v1/auth/challenge", { method: "POST", headers: { "Content-Type": "application/json", "X-Echoes-Environment": environment }, body: '{"purpose":"login"}' });
     assert.equal(response.status, 503); assert.equal((await response.json()).error, "PUBLIC_UNAVAILABLE");
     const result = await (await fetch(worker.origin + "/__binding")).json();
-    assert.deepEqual(result.bindings, [{ version: 1, container: "iCloud.mpvEcho.Echo", environment: "production", mode: "application", authority: gatewayAuthorityName(env), checkpoint: gatewayCheckpointName(env) }]);
-    const wrong = await fetch(worker.origin + "/v1/auth/challenge", { method: "POST", headers: { "X-Echoes-Environment": "development" }, body: "{}" });
+    assert.deepEqual(result.bindings, [{ version: 1, container: "iCloud.mpvEcho.Echo", environment, mode: "application", authority: gatewayAuthorityName(env), checkpoint: gatewayCheckpointName(env) }]);
+    const wrong = await fetch(worker.origin + "/v1/auth/challenge", { method: "POST", headers: { "X-Echoes-Environment": environment === "production" ? "development" : "production" }, body: "{}" });
     assert.equal(wrong.status, 409); assert.equal((await wrong.json()).error, "ENVIRONMENT_MISMATCH");
   } finally { if (worker) await worker.stop(); f.close(); }
 });

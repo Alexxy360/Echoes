@@ -2382,3 +2382,14 @@ Natywny runtime ma zdjęcia wyłączone: nie przekazuje ich hostów do mapy/usta
 [Dowody](evidence/main-client-core-cutover-local-verification.json): 31/31 wybranych UI, zero skip/fail, 422,11 s; canonical unsigned Release 14,879 s i wariant zachowujący projekt właściciela 39,998 s. Obie paczki sprawdzone pełnym niepustym nm: brak Firebase i aktywnych plików konfiguracji, GPX lub entitlements jako zasobów. 25 testów sterownika CI poprawnych. Źródła pakietów/backendu pozostają niezmienione względem zaliczonych 916 Swift i 1097 Node, więc nie powtarzano tych zestawów lokalnie.
 
 Projekt właściciela otrzymuje tylko zweryfikowaną zmianę zależności. Kanoniczny projekt w indeksie Git nie zawiera niezwiązanych zmian właściciela; te pozostają w jego pliku roboczym i są zachowane semantycznie wraz z kolejnością tablic. Nie aktywowano backendu, nie przekazano sekretów, nie instalowano tej wersji na telefonie, nie publikowano aplikacji lub CloudKit Production. Następny etap dotyczy zwykłego działającego backendu rdzenia, a nie kolejnej krótkiej próby zdjęć.
+
+
+## CK-09d — 2026-12-07 — zwykła aplikacja Development zamiast kolejnych okien prób
+
+Dodano jawny tryb aplikacji dla CloudKit Development. Debug może użyć konfiguracji zwykłej aplikacji z podpisanej paczki; Release nadal wymaga Production. Backend wiąże nowy UUID z osobną instancją SQLite i checkpointem, odmawia przejęcia niepustej instancji próby i odcina operacje po zmianie wdrożenia. Źródła limitu czasowego starej aktywacji i runtime pozostają niezmienione; stare próby nadal wygasają. Domyślne konfiguracje klienta i serwera pozostają nieaktywne.
+
+Przygotowano nieaktywną konfigurację pakowania do istniejącej usługi, bundler zwykłego modułu bez migracji namespace oraz lokalny niepodpisany pakiet Debug dla iPhone’a z konkretnym origin i środowiskiem Development. Zdjęcia pozostają wyłączone. [Opis](ZWYKLA_APLIKACJA_DEVELOPMENT.md) i [konkretny zakres stałej aktywacji](ZAKRES_URUCHOMIENIA_APLIKACJI_DEVELOPMENT.md) są gotowe do przejrzenia.
+
+[Weryfikacja](evidence/ordinary-development-application-local-verification.json): 918/918 Swift, 1102/1102 Node, 3/3 testów startu, unsigned Release i urządzeniowy Debug poprawne. workerd ładuje rzeczywisty pakiet; model sprawdza jego izolację i checkpoint. Pierwszy wybrany zestaw backendu miał 3 niepowodzenia: brak nowego prefiksu w walidacji checkpointu i stare oczekiwanie trybu health; naprawiono przed pełnym zaliczeniem. Późniejsze odczytanie xcresult początkowo nie zadziałało w sandboxie, a odczyt z odpowiednim dostępem potwierdził 3/3 bez ponawiania testów.
+
+Nie wdrożono usługi, nie przekazano sekretów, nie podpisano/nie zainstalowano nowej wersji na telefonie i nie zmieniono Production. Nowa aktywacja wymaga zgody, ponieważ pozostawia sekrety w usłudze do wyłączenia, zamiast korzystać z wygasłego zakresu krótkiej próby. Lokalna regresja nie zalicza prawdziwej mapy/czatu, A/B ani retencji.

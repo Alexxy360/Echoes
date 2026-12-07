@@ -7,10 +7,11 @@ import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { createHash } from "node:crypto";
-import { bundleCommunityDevelopment, bundleLifecycleDevelopment } from "../scripts/bundle-community-development.mjs";
+import { bundleCommunityDevelopment, bundleLifecycleDevelopment, bundleApplicationDevelopment } from "../scripts/bundle-community-development.mjs";
 const runtime = createRequire(import.meta.url)("workerd");
 
-for (const lifecycle of [false, true]) test("actual inactive " + (lifecycle ? "isolated lifecycle" : "community") + " deployment bundle loads its static Wasm modules in workerd and refuses community operations", async t => {
+for (const kind of ["community", "lifecycle", "application"]) test("actual inactive " + kind + " deployment bundle loads its static Wasm modules in workerd and refuses community operations", async t => {
+  const lifecycle = kind === "lifecycle", application = kind === "application";
   const parent = await mkdtemp(join(tmpdir(), "echoes-deployment-proof-"));
   let child;
   t.after(async () => {
@@ -21,7 +22,7 @@ for (const lifecycle of [false, true]) test("actual inactive " + (lifecycle ? "i
     }
     await rm(parent, { recursive: true, force: true });
   });
-  const report = await (lifecycle ? bundleLifecycleDevelopment : bundleCommunityDevelopment)(parent), directory = report.directory;
+  const report = await (application ? bundleApplicationDevelopment : lifecycle ? bundleLifecycleDevelopment : bundleCommunityDevelopment)(parent), directory = report.directory;
   for (const [name, expected] of Object.entries(report.files)) {
     const bytes = await readFile(join(directory, name));
     assert.equal(bytes.length, expected.bytes);
@@ -29,9 +30,13 @@ for (const lifecycle of [false, true]) test("actual inactive " + (lifecycle ? "i
   }
   const metadata = JSON.parse(await readFile(join(directory, "metadata.json"), "utf8"));
   assert.equal(report.inactive, true); assert.equal(report.deployed, false);
-  assert.equal(report.target, lifecycle ? "echoes-lifecycle-development" : "echoes-community-development");
+  assert.equal(report.target, lifecycle || application ? "echoes-lifecycle-development" : "echoes-community-development");
   assert.equal(metadata.main_module, "index.mjs");
-  assert.deepEqual(metadata.migrations, { new_tag: "community-v1", new_sqlite_classes: ["CommunityAuthority"] });
+  if (application) {
+    assert.equal(metadata.migrations, undefined);
+    assert.equal(metadata.bindings.find(item => item.name === "COMMUNITY_AUTHORITY").namespace_id, "bd06dae982424319823d1a2cad3f56b2");
+    assert.equal(metadata.bindings.find(item => item.name === "GATEWAY_MODE").text, "application");
+  } else assert.deepEqual(metadata.migrations, { new_tag: "community-v1", new_sqlite_classes: ["CommunityAuthority"] });
   assert.equal(metadata.bindings.some(item => item.type === "secret_text"), false);
   assert.equal(metadata.bindings.find(item => item.name === "GATEWAY_ENABLED").text, "0");
   const trial = metadata.bindings.find(item => item.name === "GATEWAY_TRIAL_ID");
@@ -65,7 +70,7 @@ const config :Workerd.Config = (services = [
   });
   const origin = "http://127.0.0.1:" + port;
   const health = await fetch(origin + "/health"); assert.equal(health.status, 200);
-  assert.deepEqual(await health.json(), { protocolVersion: 1, status: "ok", mode: "development-gateway" });
+  assert.deepEqual(await health.json(), { protocolVersion: 1, status: "ok", mode: application ? "application-gateway" : "development-gateway" });
   const denied = await fetch(origin + "/v1/community/nearby", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
   assert.equal(denied.status, 503); assert.deepEqual(await denied.json(), { protocolVersion: 1, error: "GATEWAY_DISABLED" });
 });

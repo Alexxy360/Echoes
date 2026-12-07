@@ -1,0 +1,87 @@
+{
+  "observedAtUTC": "2026-12-07T01:21:19.519978+00:00",
+  "sourceBase": "578c73b215470f9b383779258a7f1ca500ccc62d",
+  "sourceHashes": {
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayApplicationConfiguration.swift": "c195a5f0aa17aad382f5005ce6ea9ff337418e96e2494586bc44563c8b711261",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayEnvironmentTests.swift": "7ab381016b45ae74e66eb5ce2383708cb24ddea95740247cd2b240e974760466",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayRuntimeActivationTests.swift": "8a90ef350689d0171ee8c890e18827c76154402098678a5f6874e037089438fc",
+    "Echo/Views/GatewayAuthCheckView.swift": "9d54cdfbb2e5697976aafff99bfad2b06f37fd66e6498984f7621b12e439d144",
+    "gateway/src/gateway-deployment.mjs": "e10a0efd9b5c03f8498a651544478733e84d8f110176c7786b5ffece1ffccd84",
+    "gateway/src/gateway-deployment-storage.mjs": "70474706daf8fb62c5120f8848442ff6e4a8c3bfcb8a46ea241a2c8c269a4fb8",
+    "gateway/src/gateway-trial-scope.mjs": "582774a0ed22241d6c9baf65411951b72eee8d6302e2529558de7348dfbeccf2",
+    "gateway/test/gateway-deployment.test.mjs": "b8e36aac010b7a4cb2b1ad7717def53fe85f51481b3628980a78ca1de49c3f04",
+    "gateway/application-development.json": "0a631a8e4adb4452120687727d225ec20f36f1ed99bd6372e725c34e86f94bfe",
+    "gateway/scripts/bundle-community-development.mjs": "06e540d74602c28e752fc8e14fb84ce2d6d9fa5b2691298030de055ac909e84e",
+    "gateway/test/community-deployment-bundle.test.mjs": "991cb0cf4df4517f5b542448fcb006f33cf9e9a8b9b043d42d00a623a843d45b",
+    "gateway/src/public-registry-checkpoint.mjs": "24157c4c290f13b62b900be2ebea33a052dbe2fa33d2cab6b4ab487374011d98"
+  },
+  "checks": {
+    "swift-full": {
+      "exitCode": 0,
+      "seconds": 37.767,
+      "testsPassed": 918,
+      "testsFailed": 0,
+      "testsSkipped": 0
+    },
+    "node-full": {
+      "exitCode": 0,
+      "seconds": 28.793,
+      "testsPassed": 1102,
+      "testsFailed": 0,
+      "testsSkipped": 0
+    },
+    "startup-ui": {
+      "result": "Passed",
+      "totalTestCount": 3,
+      "passedTests": 3,
+      "failedTests": 0,
+      "skippedTests": 0
+    },
+    "unsignedRelease": {
+      "exitCode": 0,
+      "seconds": 26.24
+    },
+    "unsignedDeviceDebug": {
+      "exitCode": 0,
+      "seconds": 9.655
+    }
+  },
+  "preservedTrialSources": {
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayDevelopmentActivation.swift": true,
+    "gateway/src/gateway-runtime.mjs": true
+  },
+  "initialFocusedBackendAttempt": {
+    "passed": 20,
+    "failed": 3,
+    "cause": "New Development application checkpoint prefix was missing from validation; new bundle health assertion still expected trial mode. Corrected before full verification."
+  },
+  "backendBundle": {
+    "target": "echoes-lifecycle-development",
+    "inactive": true,
+    "deployed": false,
+    "networkRequests": 0,
+    "modules": [
+      "index.mjs",
+      "jpeg_decoder.wasm",
+      "jpeg_encoder.wasm"
+    ],
+    "index": {
+      "bytes": 782505,
+      "sha256": "745ec2b29b1e972d997ffa8a6c31ef48c3482ed1f0529f6ed92f2626efe45d8f"
+    }
+  },
+  "remoteServicesChanged": false,
+  "secretsTransferred": false,
+  "physicalDeviceInstalled": false,
+  "productionChanged": false,
+  "ordinaryDevelopmentLiveAccepted": false,
+  "preparedDeviceApp": {
+    "unsigned": true,
+    "installed": false,
+    "configuredOrigin": "https://echoes-lifecycle-development.2rnd2bt6rd.workers.dev",
+    "cloudKitEnvironment": "Development",
+    "bundleID": "mpvEcho.Echo",
+    "executableSHA256": "1d5dc57f4a6edcd39a0e7c7e1c57eda7f780c56b410b782234c43afd97388ca9",
+    "infoSHA256": "e5e285e53590680a89b2203abb2b876e1d4091b5fcad3832dfab53ab8f842541"
+  }
+}

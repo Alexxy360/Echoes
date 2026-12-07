@@ -1,0 +1,55 @@
+{
+  "name": "echoes-lifecycle-development",
+  "main": "src/community-worker.mjs",
+  "compatibility_date": "2026-11-14",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "enable_request_signal"
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "vars": {
+    "GATEWAY_ENABLED": "0",
+    "GATEWAY_ENVIRONMENT": "development",
+    "GATEWAY_EXPIRES_AT": "",
+    "ACCOUNT_DELETION_ENABLED": "0",
+    "PUBLIC_RECORDS_ENABLED": "0",
+    "PUBLIC_RETENTION_ENABLED": "0",
+    "COMMUNITY_ENABLED": "0",
+    "AVATAR_READ_ENABLED": "0",
+    "AVATAR_REPORT_ENABLED": "0",
+    "AVATAR_REPORT_CANCEL_ENABLED": "0",
+    "AVATAR_OWNER_PREVIEW_ENABLED": "0",
+    "AVATAR_DOWNLOAD_HOSTS_JSON": "[]",
+    "AVATAR_UPLOAD_ENABLED": "0",
+    "AVATAR_REVIEW_ENABLED": "0",
+    "AVATAR_REPORT_REVIEW_ENABLED": "0",
+    "AVATAR_REPORT_REVIEWER_IDS_JSON": "[]",
+    "REPORT_REVIEW_ENABLED": "0",
+    "REPORT_REVIEWER_IDS_JSON": "[]",
+    "AVATAR_REVIEWER_IDS_JSON": "[]",
+    "AVATAR_UPLOAD_HOSTS_JSON": "[]",
+    "COMMUNITY_SUPPORT_URL": "",
+    "COMMUNITY_BLOCKED_PHRASES_JSON": "[]",
+    "CLOUDKIT_CONTAINER": "iCloud.mpvEcho.Echo",
+    "CLOUDKIT_ENVIRONMENT": "development",
+    "REFRESH_ACTIVE_KEY_ID": "v1",
+    "RENEWAL_ACTIVE_KEY_ID": "v1",
+    "GATEWAY_MODE": "application",
+    "GATEWAY_DEPLOYMENT_ID": "0b82716f-7c84-44e1-8f68-a2b22f1d0736",
+    "APPLE_SIGNIN_KEY_ID": "QPBMSAY553",
+    "CLOUDKIT_KEY_ID": "e601721628f60c732d866bf669dcea4c2dfc7e99cb7dc9f68643a5a778330b10"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "COMMUNITY_AUTHORITY",
+        "class_name": "CommunityAuthority",
+        "namespace_id": "bd06dae982424319823d1a2cad3f56b2"
+      }
+    ]
+  }
+}

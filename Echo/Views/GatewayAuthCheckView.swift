@@ -316,7 +316,16 @@ struct GatewayAccountRootView: View {
     }
     private func makeRuntime() throws -> GatewayApplicationRuntime {
         #if DEBUG
-            return try GatewayApplicationRuntime(anchor: { [weak anchor] in anchor?.window })
+            // Existing diagnostic bundles retain their bounded activation. An ordinary Debug
+            // application must explicitly bundle its Development deployment instead.
+            guard Bundle.main.object(forInfoDictionaryKey: "EchoesGatewayApplication") != nil else {
+                return try GatewayApplicationRuntime(anchor: { [weak anchor] in anchor?.window })
+            }
+            let configuration = try GatewayApplicationConfiguration(
+                infoDictionary: Bundle.main.infoDictionary ?? [:],
+                bundleIdentifier: Bundle.main.bundleIdentifier, expectedEnvironment: .development)
+            return try GatewayApplicationRuntime(
+                application: configuration, anchor: { [weak anchor] in anchor?.window })
         #else
             let configuration = try GatewayApplicationConfiguration(
                 infoDictionary: Bundle.main.infoDictionary ?? [:],
