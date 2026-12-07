@@ -1,0 +1,70 @@
+{
+  "observedAtUTC": "2026-12-07T11:10:13.037Z",
+  "environment": "Development",
+  "liveApplicationDeployment": "0b82716f-7c84-44e1-8f68-a2b22f1d0736",
+  "cloudKitContentRetentionAccepted": true,
+  "ownPresenceRecords": 1,
+  "ownMessageRecords": 2,
+  "lookupRequestsIncludingInitial": 3,
+  "noWrites": true,
+  "realElapsedTime": true,
+  "observations": [
+    {
+      "stage": "presence-after-expiry",
+      "atUTC": "2026-12-07T09:21:24.475Z",
+      "records": [
+        {
+          "kind": "presence",
+          "dueAtUTC": "2026-12-07T09:20:18.248Z",
+          "contentRemoved": true,
+          "erased": 1,
+          "remainingFields": [
+            "erased",
+            "ownerKey",
+            "retentionKey",
+            "schemaVersion"
+          ],
+          "changedExpiryWhileLive": false
+        }
+      ]
+    },
+    {
+      "stage": "message-after-expiry",
+      "atUTC": "2026-12-07T11:10:13.035Z",
+      "records": [
+        {
+          "kind": "message",
+          "dueAtUTC": "2026-12-07T11:08:49.227Z",
+          "contentRemoved": true,
+          "erased": 1,
+          "remainingFields": [
+            "erased",
+            "ownerKey",
+            "retentionKey",
+            "schemaVersion"
+          ],
+          "changedExpiryWhileLive": false
+        },
+        {
+          "kind": "message",
+          "dueAtUTC": "2026-12-07T11:09:07.586Z",
+          "contentRemoved": true,
+          "erased": 1,
+          "remainingFields": [
+            "erased",
+            "ownerKey",
+            "retentionKey",
+            "schemaVersion"
+          ],
+          "changedExpiryWhileLive": false
+        }
+      ]
+    }
+  ],
+  "minimalErasureFencesRetained": true,
+  "GPSAndMessageBodyNotExported": true,
+  "scope": "Exact three own CloudKit public records; not a new account deletion, load/PITR test or proof of historical provider backup purging.",
+  "phoneOrLoginRequired": false,
+  "ProductionChanged": false,
+  "additionalPaidServices": false
+}

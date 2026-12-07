@@ -740,3 +740,6 @@ R-06: dokładny odczyt rzeczywistej obecności właściciela potwierdził usuni�
 
 
 7 grudnia — **R-02pełne query przyjęte**: [prawdziwe35wyników i2strony25+10obu typów](evidence/full-query-coarse-index-development-result-20261207.json),80własnych rekordów,11batch, całe80nieobecne po cleanup,0pending. Poprawiono błędne założenie testu o precyzji indeksu Apple: obowiązkowe34i tylko jeden opcjonalny znany near-outside, bez zmiany3km produktu; stare wyniki nadal niezaliczone. V1hash i produkcyjne predykaty/25wyników zachowane. [Archiwum bieżącego głównego2a74bd5](evidence/main-release-archive-2a74bd5-verification.json) poprawne, bez Firebase, ale unsigned/bez profilu i aktywnegoProductionorigin. Nie wracać do odebranych SDK/query. Kolejny rzeczywisty krok: bramkowy przepływ A/B oraz wynik retencji, potem pozostałe warunki wydania. Zdjęcia nadal odłożone, obecnego konta iPhone’a nie usuwać.
+
+
+7 grudnia — **R-06treściCloudKit po rzeczywistym TTL przyjęte**: [trzy dokładne własne rekordy](evidence/ordinary-development-real-retention-result-20261207.json),1obecność po10min i2wiadomości po2h, końcowe pola wyłącznie minimalnych barier,3lookup/0write. Bez telefonu/nowego logowania i bez przesunięcia expiry. Nie powtarzać identycznego czekania. Free/pojemność/PITR i kopie historyczne nie są odbierane tym dowodem; obecne konto i stały backend zachowane.
