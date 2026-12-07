@@ -20,6 +20,7 @@
         private let profileDatabase = CommunityPreviewProfileDatabase()
         private let profileConfiguration: CloudKitConfiguration
         private let profileAccount: CloudKitAccountSession
+        private let onboarding: GatewayOnboardingStore
         private var configuredProfileFailure = false
         private(set) var services: AppServices?
         private var first = true
@@ -37,6 +38,10 @@
                 ].contains(mode)
             else { throw GatewayFailure.configuration }
             self.mode = mode
+            guard let preferences = UserDefaults(suiteName: "EchoesRulesPreview-" + UUID().uuidString) else {
+                throw GatewayFailure.configuration
+            }
+            onboarding = GatewayOnboardingStore(preferences: preferences)
             source = try CommunityPreviewAuthorization()
             api = CommunityPreviewAPI(avatars: mode.hasPrefix("avatars") || mode.hasPrefix("avatar-report"))
             profileConfiguration = try .init(
@@ -106,6 +111,7 @@
                     })
                 let current = AppServices(
                     nativeSession: presentation.domain.session, privateProfile: profile,
+                    onboarding: onboarding, privateScope: scope,
                     avatars: try avatarHost?.bind(session: presentation.domain.session, isCurrent: gate),
                     avatarEditorHost: ownerPhotos?.host, avatarReports: reportPhotos?.presenter,
                     avatarPreviewSelection: ownerPhotos?.selection,

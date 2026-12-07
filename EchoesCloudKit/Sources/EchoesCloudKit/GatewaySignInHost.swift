@@ -384,8 +384,8 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
     }
     private func checkApple(_ userID: String, operation: UUID) async throws {
         let state = try await apple.credentialState(userID: userID)
-        try check(operation)
         guard state == .authorized else { throw GatewayFailure.signInRequired }
+        try check(operation)
     }
     private func resetUI(to phase: Phase) -> UUID {
         generation = UUID()
@@ -412,6 +412,15 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
     private func fail(_ error: any Error, operation: UUID) async {
         guard operation == generation else { return }
         let failure = error as? GatewayFailure
+        // SwiftUI cancels foreground work when Control Center or notifications cover the scene.
+        // Cancelling that caller does not revoke the account's existing grant. Genuine identity,
+        // credential and server failures still fence access, even if the caller was also cancelled.
+        if Task.isCancelled,
+            error is CancellationError || failure == .superseded || failure == .cancelled
+                || (error as? URLError)?.code == .cancelled
+        {
+            return
+        }
         if case .server(let code, _, _) = failure,
             [.accountDisabled, .deletionInProgress, .noAccount].contains(code)
         {

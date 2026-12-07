@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-07",
+  "changeID": "UI-01",
+  "baseCommit": "47a162e3bfcd519c9ee1725e383d8fe3fc0d448a",
+  "changes": [
+    "Cancellation of foreground requests preserves the existing native grant; real revocation still fences access.",
+    "Ordinary sign-in/restoration opens community automatically; account controls have a separate route.",
+    "Rules version receipt is isolated by verified account, iCloud identity, container and environment; account deletion erases that receipt.",
+    "Saved private nicknames are read from iCloud; initial name entry is shown only when no private profile exists."
+  ],
+  "verification": {
+    "cloudKitPackage": {
+      "result": "passed",
+      "reportedTests": 930,
+      "hardwareOnlySkipped": 2,
+      "newCancellationCases": 3,
+      "newRulesReceiptTests": 2
+    },
+    "ui": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "normalFont": true,
+      "liveBackend": false,
+      "syntheticDataOnly": true
+    },
+    "debugSimulator": "build-succeeded",
+    "releaseDeviceUnsigned": "build-succeeded",
+    "debugDeviceSigned": "build-succeeded",
+    "screenshotsInspected": [
+      "profile-private-restored",
+      "profile-new-account-after-late-read"
+    ]
+  },
+  "iphone": {
+    "atUTC": "2026-12-07T16:28:30.358284+00:00",
+    "bundleID": "mpvEcho.Echo",
+    "team": "22YC9RAP4P",
+    "environment": "Development",
+    "signatureVerified": true,
+    "existingSigningAssetsOnly": true,
+    "ordinaryApplication": true,
+    "binarySHA256": "1e47c4390ce54491a403e26680eb85832b6727bf1a92dc898ee988ee506b946a",
+    "noUninstall": true,
+    "installed": true,
+    "launch": "blocked-by-device-lock"
+  },
+  "sourceSHA256": {
+    "Echo/Services/AppServices.swift": "b7591d72c0b4d4d7179090733a712adb64e356de108c662ae36819b6752f7a81",
+    "Echo/Services/CommunityPreviewFixture.swift": "7e01cd89283cc03dc719bc2c9c9c616a12d1963dc6a0bcaec436ec458e65df89",
+    "Echo/Services/GatewayDevelopmentRuntime.swift": "23cc325ae39ebfa9ec663d83e2f145bb1b887342f385a2402106d98291843cf7",
+    "Echo/Views/GatewayAuthCheckView.swift": "417d3baaa7af7525151eb7feb0e2f9c72877c9c3f1288eefb3e8134f338f8956",
+    "Echo/Views/WelcomeView.swift": "e64e63bfb677cb776db0f59bf22955a7ab7cd3303e7bd697d0bf8cc288a457a2",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewaySignInHost.swift": "c2fc618eecbb02fe8446c458ef947f6ec84b01ea3fb0b3eb8a220766e0b41717",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayOnboardingStore.swift": "7c07de33802390e42567882c78f0eec16a98e33e4fba5043401db5314aba4250",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayHostTests.swift": "70fc46c4bda5176705530a7f29335b7e53cc50178bb8236318954e396fe2b1d4",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayOnboardingTests.swift": "07133d0b89644812f629dfeec137d41896e756e7e2c19b92f106808958f57023",
+    "EchoesUITests/GatewayProfileUITests.swift": "7cbb9ef4507757ce6412499ffe3c4efcd238dfe6cfc5ae306959812e85f08185"
+  },
+  "limitations": [
+    "Physical iPhone Control Center regression has not yet been confirmed manually; installation succeeded, launch was denied because the device was locked.",
+    "First explicit acceptance is still required on this device after this update because earlier native versions never persisted it. Reinstall/new device or a new rules version also requires acceptance.",
+    "This is a Development update, not TestFlight or Production acceptance. No new live A/B flow was run."
+  ],
+  "unchangedExternalServices": true,
+  "newKeysOrFees": false
+}

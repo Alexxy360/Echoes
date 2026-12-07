@@ -56,128 +56,7 @@ struct GatewayAccountRootView: View {
                 if configurationFailed {
                     GatewayAuthUnavailableView(isDevelopment: isDevelopmentInterface)
                 } else if let runtime {
-                    let host = runtime.authentication
-                    Form {
-                        Section("Logowanie Apple") {
-                            Text(trialDescription)
-                                .font(.caption).foregroundStyle(.secondary)
-                            if host.phase == .ready {
-                                Label("Zalogowano", systemImage: "checkmark.circle")
-                                    .accessibilityIdentifier("gateway.auth.ready")
-                                if isDevelopmentInterface, isLifecycleTrial, let accountID = host.accountID {
-                                    LabeledContent("Identyfikator testu", value: accountID)
-                                        .accessibilityIdentifier("gateway.auth.trialAccount")
-                                }
-                                Button("Wyloguj to urządzenie") { Task { await host.signOut() } }
-                                Button("Wyloguj wszystkie urządzenia", role: .destructive) {
-                                    if let accountID = host.accountID {
-                                        confirmation = .logoutAll(accountID)
-                                    }
-                                }
-                            } else {
-                                GatewayAppleSignInControl(
-                                    anchor: anchor,
-                                    enabled: host.phase == .signedOut || host.phase == .unavailable
-                                ) {
-                                    Task { await host.signIn() }
-                                }
-                                .frame(height: 50).accessibilityIdentifier("gateway.auth.signIn")
-                                if host.isBusy {
-                                    ProgressView("Sprawdzanie konta…")
-                                }
-                                Button("Sprawdź ponownie") { Task { await host.activate() } }
-                                    .disabled(host.isBusy)
-                                if host.canResetSessions {
-                                    Button("Wyloguj poprzednie sesje", role: .destructive) {
-                                        confirmation = .reset
-                                    }
-                                    .disabled(host.isBusy).accessibilityIdentifier(
-                                        "gateway.auth.resetSessions")
-                                }
-                            }
-                        }
-                        if !isLifecycleTrial {
-                            Section(isDevelopmentInterface ? "Okolica — Development" : "Okolica") {
-                                Button("Otwórz mapę i czat") {
-                                    Task {
-                                        do {
-                                            let id = try await runtime.openCommunity(isCurrent: {
-                                                scenePhase == .active && path.isEmpty
-                                            })
-                                            guard scenePhase == .active, path.isEmpty else {
-                                                runtime.discardCommunity(id)
-                                                return
-                                            }
-                                            path = [.community(id)]
-                                        } catch {
-                                            presentationError = error.localizedDescription
-                                        }
-                                    }
-                                }.disabled(host.phase != .ready || runtime.openingCommunity)
-                                    .accessibilityIdentifier(
-                                        "gateway.auth.community")
-                            }
-                        }
-                        if !isAuthenticationTrial {
-                            Section("Konto") {
-                                if !isLifecycleTrial, isDevelopmentInterface {
-                                    NavigationLink("Zgłoszenia", value: Destination.reports)
-                                        .disabled(host.phase != .ready || runtime.openingCommunity)
-                                        .accessibilityIdentifier("gateway.auth.reports")
-                                    if GatewayApplicationRuntime.avatarFeaturesEnabled {
-                                        NavigationLink("Zgłoszenia zdjęć", value: Destination.photoReports)
-                                            .disabled(host.phase != .ready || runtime.openingCommunity)
-                                            .accessibilityIdentifier("gateway.auth.photoReports")
-                                        NavigationLink("Ocena zdjęć", value: Destination.moderation)
-                                            .disabled(host.phase != .ready || runtime.openingCommunity)
-                                            .accessibilityIdentifier("gateway.auth.moderation")
-                                    }
-                                }
-                                NavigationLink("Usuwanie konta", value: Destination.deletion)
-                                    .disabled(host.isBusy).accessibilityIdentifier(
-                                        "gateway.auth.deletion")
-                            }
-                        }
-                        if let error = presentationError ?? host.errorMessage {
-                            Section { Text(error).accessibilityIdentifier("gateway.auth.error") }
-                        }
-                        if host.logoutUnconfirmed {
-                            Section {
-                                Text("Wylogowano lokalnie. Serwer nie potwierdził unieważnienia sesji.")
-                            }
-                        }
-                        if host.resetCompleted {
-                            Section {
-                                Text("Poprzednie sesje wylogowane. Zaloguj się ponownie.")
-                                    .accessibilityIdentifier("gateway.auth.resetCompleted")
-                            }
-                        }
-                    }
-                    .confirmationDialog(
-                        confirmation?.title ?? "",
-                        isPresented: Binding(
-                            get: { confirmation != nil },
-                            set: { if !$0 { confirmation = nil } }), titleVisibility: .visible,
-                        presenting: confirmation
-                    ) { action in
-                        Button(action.button, role: .destructive) {
-                            Task {
-                                switch action {
-                                case .logoutAll(let expectedAccountID):
-                                    guard host.accountID == expectedAccountID, host.phase == .ready else {
-                                        return
-                                    }
-                                    await host.signOut(allDevices: true)
-                                case .reset: await host.resetSessions()
-                                }
-                            }
-                        }
-                    } message: { action in
-                        Text(action.message)
-                    }
-                    .onChange(of: host.canResetSessions) { _, canReset in
-                        if !canReset, confirmation == .reset { confirmation = nil }
-                    }
+                    accountForm(runtime)
                 } else {
                     ProgressView("Przygotowanie…")
                 }
@@ -200,6 +79,8 @@ struct GatewayAccountRootView: View {
                         AvatarReviewView(
                             host: runtime.avatarReviews, isCurrent: { path.last == .moderation },
                             beforeOpening: { runtime.prepareReportReview() })
+                    case .account:
+                        accountForm(runtime).navigationTitle("Konto")
                     case .deletion: GatewayAccountDeletionView(host: runtime.deletion)
                     case .community(let id):
                         if runtime.community.isCurrent(id), runtime.communityPresentationID == id,
@@ -209,9 +90,10 @@ struct GatewayAccountRootView: View {
                                 services: services, usesNavigationStack: false,
                                 openNativeAccount: {
                                     guard runtime.community.isCurrent(id) else { return }
-                                    path = isDevelopmentInterface ? [.deletion] : []
+                                    path = isDevelopmentInterface ? [.deletion] : [.account]
                                 }
                             ).id(id)
+                                .navigationBarBackButtonHidden(!isDevelopmentInterface)
                         } else {
                             ContentUnavailableView("Sesja została zamknięta", systemImage: "lock")
                         }
@@ -231,6 +113,13 @@ struct GatewayAccountRootView: View {
                 runtime?.community.reconcileAuthorization()
                 do { try await Task.sleep(for: .seconds(1)) } catch { break }
             }
+        }
+        .task(id: automaticCommunityRequest) {
+            guard automaticCommunityRequest != nil, presentationError == nil, let runtime else { return }
+            await openCommunity(runtime)
+        }
+        .onChange(of: runtime?.authentication.phase) { _, phase in
+            if phase == .signedOut, path == [.account] { path = [] }
         }
         .onChange(of: runtime?.authentication.authenticatedIdentity) { _, _ in
             confirmation = nil
@@ -262,7 +151,9 @@ struct GatewayAccountRootView: View {
                 runtime?.deletion.suspend()
             } else if phase == .active {
                 Task {
-                    if path.isEmpty { await runtime?.authentication.activate() }
+                    if path.isEmpty || runtime?.authentication.phase != .ready {
+                        await runtime?.authentication.activate()
+                    }
                 }
             }
         }
@@ -276,7 +167,7 @@ struct GatewayAccountRootView: View {
                 }
                 // A forced close already carries an authentication error. Restoring immediately
                 // would clear that error and silently return to "Zalogowano" after a failed save.
-                if path.isEmpty, current.isEmpty {
+                if isDevelopmentInterface, path.isEmpty, current.isEmpty {
                     await runtime?.authentication.refreshAfterNavigation()
                 }
             }
@@ -286,6 +177,143 @@ struct GatewayAccountRootView: View {
             runtime?.avatarReportReviews.setForeground(false)
             runtime?.authentication.stop()
             runtime?.deletion.stop()
+        }
+    }
+
+    private var automaticCommunityRequest: GatewayCommunityAuthorization? {
+        guard !isDevelopmentInterface, !isLifecycleTrial, scenePhase == .active, path.isEmpty else {
+            return nil
+        }
+        return runtime?.authentication.communityAuthorization
+    }
+
+    private func openCommunity(_ runtime: GatewayApplicationRuntime) async {
+        guard !runtime.openingCommunity, path.isEmpty, scenePhase == .active else { return }
+        presentationError = nil
+        do {
+            let id = try await runtime.openCommunity(isCurrent: {
+                scenePhase == .active && path.isEmpty
+            })
+            guard !Task.isCancelled, scenePhase == .active, path.isEmpty else {
+                runtime.discardCommunity(id)
+                return
+            }
+            path = [.community(id)]
+        } catch {
+            guard !Task.isCancelled, scenePhase == .active, path.isEmpty else { return }
+            presentationError = error.localizedDescription
+        }
+    }
+
+    @ViewBuilder private func accountForm(_ runtime: GatewayApplicationRuntime) -> some View {
+        let host = runtime.authentication
+        Form {
+            Section("Logowanie Apple") {
+                Text(trialDescription)
+                    .font(.caption).foregroundStyle(.secondary)
+                if host.phase == .ready {
+                    Label("Zalogowano", systemImage: "checkmark.circle")
+                        .accessibilityIdentifier("gateway.auth.ready")
+                    if isDevelopmentInterface, isLifecycleTrial, let accountID = host.accountID {
+                        LabeledContent("Identyfikator testu", value: accountID)
+                            .accessibilityIdentifier("gateway.auth.trialAccount")
+                    }
+                    Button("Wyloguj to urządzenie") { Task { await host.signOut() } }
+                    Button("Wyloguj wszystkie urządzenia", role: .destructive) {
+                        if let accountID = host.accountID {
+                            confirmation = .logoutAll(accountID)
+                        }
+                    }
+                } else {
+                    GatewayAppleSignInControl(
+                        anchor: anchor,
+                        enabled: host.phase == .signedOut || host.phase == .unavailable
+                    ) {
+                        Task { await host.signIn() }
+                    }
+                    .frame(height: 50).accessibilityIdentifier("gateway.auth.signIn")
+                    if host.isBusy {
+                        ProgressView("Sprawdzanie konta…")
+                    }
+                    Button("Sprawdź ponownie") { Task { await host.activate() } }
+                        .disabled(host.isBusy)
+                    if host.canResetSessions {
+                        Button("Wyloguj poprzednie sesje", role: .destructive) {
+                            confirmation = .reset
+                        }
+                        .disabled(host.isBusy).accessibilityIdentifier(
+                            "gateway.auth.resetSessions")
+                    }
+                }
+            }
+            if !isLifecycleTrial, isDevelopmentInterface || (path.isEmpty && presentationError != nil) {
+                Section(isDevelopmentInterface ? "Okolica — Development" : "Okolica") {
+                    Button("Otwórz mapę i czat") {
+                        Task { await openCommunity(runtime) }
+                    }.disabled(host.phase != .ready || runtime.openingCommunity)
+                        .accessibilityIdentifier(
+                            "gateway.auth.community")
+                }
+            }
+            if !isAuthenticationTrial {
+                Section("Konto") {
+                    if !isLifecycleTrial, isDevelopmentInterface {
+                        NavigationLink("Zgłoszenia", value: Destination.reports)
+                            .disabled(host.phase != .ready || runtime.openingCommunity)
+                            .accessibilityIdentifier("gateway.auth.reports")
+                        if GatewayApplicationRuntime.avatarFeaturesEnabled {
+                            NavigationLink("Zgłoszenia zdjęć", value: Destination.photoReports)
+                                .disabled(host.phase != .ready || runtime.openingCommunity)
+                                .accessibilityIdentifier("gateway.auth.photoReports")
+                            NavigationLink("Ocena zdjęć", value: Destination.moderation)
+                                .disabled(host.phase != .ready || runtime.openingCommunity)
+                                .accessibilityIdentifier("gateway.auth.moderation")
+                        }
+                    }
+                    NavigationLink("Usuwanie konta", value: Destination.deletion)
+                        .disabled(host.isBusy).accessibilityIdentifier(
+                            "gateway.auth.deletion")
+                }
+            }
+            if let error = presentationError ?? host.errorMessage {
+                Section { Text(error).accessibilityIdentifier("gateway.auth.error") }
+            }
+            if host.logoutUnconfirmed {
+                Section {
+                    Text("Wylogowano lokalnie. Serwer nie potwierdził unieważnienia sesji.")
+                }
+            }
+            if host.resetCompleted {
+                Section {
+                    Text("Poprzednie sesje wylogowane. Zaloguj się ponownie.")
+                        .accessibilityIdentifier("gateway.auth.resetCompleted")
+                }
+            }
+        }
+        .confirmationDialog(
+            confirmation?.title ?? "",
+            isPresented: Binding(
+                get: { confirmation != nil },
+                set: { if !$0 { confirmation = nil } }), titleVisibility: .visible,
+            presenting: confirmation
+        ) { action in
+            Button(action.button, role: .destructive) {
+                Task {
+                    switch action {
+                    case .logoutAll(let expectedAccountID):
+                        guard host.accountID == expectedAccountID, host.phase == .ready else {
+                            return
+                        }
+                        await host.signOut(allDevices: true)
+                    case .reset: await host.resetSessions()
+                    }
+                }
+            }
+        } message: { action in
+            Text(action.message)
+        }
+        .onChange(of: host.canResetSessions) { _, canReset in
+            if !canReset, confirmation == .reset { confirmation = nil }
         }
     }
 
@@ -304,6 +332,7 @@ struct GatewayAccountRootView: View {
     }
 
     private enum Destination: Hashable {
+        case account
         case reports
         case photoReports
         case deletion

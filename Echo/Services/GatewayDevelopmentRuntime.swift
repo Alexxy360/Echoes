@@ -52,6 +52,7 @@ import UIKit
     private let relay: GatewayCommunityInvalidationRelay
     private let profileConfiguration: CloudKitConfiguration
     private let gatewayConfiguration: GatewayConfiguration
+    private let onboarding = GatewayOnboardingStore()
 
     /// Close the old community domain synchronously before the report panel starts a new lease.
     func prepareReportReview() {
@@ -128,7 +129,8 @@ import UIKit
         let services = AppServices(
             nativeSession: presentation.domain.session,
             nativeEnvironment: configuration.environment,
-            privateProfile: profile, avatars: avatarBinding,
+            privateProfile: profile, onboarding: onboarding, privateScope: scope,
+            avatars: avatarBinding,
             avatarEditorHost: Self.avatarFeaturesEnabled ? avatarEditor : nil,
             avatarReports: Self.avatarFeaturesEnabled ? avatarReports : nil,
             isCurrent: current)
@@ -295,6 +297,7 @@ import UIKit
             authorization: auth, storage: communityStorage, isEnabled: { activation.isActive() },
             clearLocalState: { relay.clearServices() })
         relay.host = community
+        let onboarding = self.onboarding
         deletion = GatewayDeletionHost(
             api: deletionAPI, cloudKitAccount: account,
             apple: NativeAppleGatewayIdentitySource(),
@@ -341,6 +344,7 @@ import UIKit
                             binding: binding, accountID: accountID)
                     },
                     clearLocalData: { scope in
+                        onboarding.erase(scope: scope)
                         try await local.erase(scope: scope)
                         try await avatarCache.erase(scope: scope)
                         try await avatarUploads.erase(scope: scope)

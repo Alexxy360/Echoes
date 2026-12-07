@@ -144,10 +144,18 @@ private actor HostAPI: GatewayAuthenticationAPI {
     var state = AppleGatewayCredentialState.authorized
     var unavailable = false
     var requests = 0
+    var hold = false
+    var waiter: CheckedContinuation<AppleGatewayCredentialState, any Error>?
     func credentialState(userID: String) async throws -> AppleGatewayCredentialState {
         requests += 1
+        if hold { return try await withCheckedThrowingContinuation { waiter = $0 } }
         if unavailable { throw GatewayFailure.transport }
         return state
+    }
+    func resume(_ state: AppleGatewayCredentialState) {
+        waiter?.resume(returning: state)
+        waiter = nil
+        hold = false
     }
 }
 @MainActor private final class HostAuthorizer: AppleGatewayAuthorizer {
@@ -690,6 +698,52 @@ private func activationInfo(expires: Date = hostNow.addingTimeInterval(3_600)) -
         try await f.host.communityAccessToken(for: authorization)
     }
     #expect(f.host.communityAuthorization == nil && f.policy.invalidations > invalidations)
+    f.host.stop()
+}
+
+@Test(arguments: [false, true]) @MainActor
+func cancelledForegroundRequestKeepsTheSameAuthorizedAccount(privateWrite: Bool) async throws {
+    let f = HostFixture()
+    await f.signIn()
+    let authorization = try #require(f.host.communityAuthorization)
+    let scope = try #require(
+        f.host.privateDataScope(
+            configuration: .init(
+                containerIdentifier: "iCloud.example.private", environment: .development)))
+    let invalidations = f.policy.invalidations
+    f.apple.hold = true
+    let request = Task {
+        if privateWrite {
+            try await f.host.authorizePrivateWrite(scope)
+        } else {
+            _ = try await f.host.communityAccessToken(for: authorization)
+        }
+    }
+    try await waitForHost { f.apple.waiter != nil }
+    request.cancel()
+    f.apple.resume(.authorized)
+    await #expect(throws: GatewayFailure.superseded) { try await request.value }
+    #expect(f.host.phase == .ready)
+    #expect(f.host.communityAuthorization == authorization)
+    #expect(f.policy.invalidations == invalidations)
+    #expect(f.host.errorMessage == nil)
+    // The next foreground dispatch still performs the real native credential check.
+    _ = try await f.host.communityAccessToken(for: authorization)
+    f.host.stop()
+}
+
+@Test @MainActor func cancellationCannotHideRealCredentialRevocation() async throws {
+    let f = HostFixture()
+    await f.signIn()
+    let authorization = try #require(f.host.communityAuthorization)
+    f.apple.hold = true
+    let request = Task { try await f.host.communityAccessToken(for: authorization) }
+    try await waitForHost { f.apple.waiter != nil }
+    request.cancel()
+    f.apple.resume(.revoked)
+    await #expect(throws: GatewayFailure.signInRequired) { try await request.value }
+    #expect(f.host.phase == .signedOut && f.host.communityAuthorization == nil)
+    #expect(try f.storage.savedState() == .signedOut)
     f.host.stop()
 }
 

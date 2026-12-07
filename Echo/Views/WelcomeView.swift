@@ -7,6 +7,8 @@ struct WelcomeView: View {
     @State private var name = ""
     @State private var isEntering = false
     @FocusState private var nameFocused: Bool
+    private var hasSavedProfile: Bool { services.privateProfile?.profile != nil }
+    private var enteringName: String { hasSavedProfile ? services.savedName : name }
     private var accountDescription: String {
         guard services.usesGateway else {
             return
@@ -41,12 +43,19 @@ struct WelcomeView: View {
                 )
                 .font(.subheadline).foregroundStyle(.secondary)
                 PrivateProfileStatusView(services: services)
-                TextField("Twój pseudonim", text: $name).textContentType(.nickname).textFieldStyle(
-                    .roundedBorder
-                )
-                .accessibilityIdentifier("onboarding.name")
-                .focused($nameFocused).autocorrectionDisabled()
-                .submitLabel(.done).onSubmit { nameFocused = false }
+                if hasSavedProfile {
+                    LabeledContent("Twój pseudonim", value: services.savedName)
+                        .accessibilityIdentifier("onboarding.savedName")
+                    Text("Pseudonim możesz zmienić w ustawieniach.")
+                        .font(.caption).foregroundStyle(.secondary)
+                } else if services.privateProfile?.didLoad ?? true {
+                    TextField("Twój pseudonim", text: $name).textContentType(.nickname).textFieldStyle(
+                        .roundedBorder
+                    )
+                    .accessibilityIdentifier("onboarding.name")
+                    .focused($nameFocused).autocorrectionDisabled()
+                    .submitLabel(.done).onSubmit { nameFocused = false }
+                }
                 Button(action: enter) {
                     if isEntering {
                         ProgressView("Łączenie…").frame(maxWidth: .infinity)
@@ -55,7 +64,8 @@ struct WelcomeView: View {
                     }
                 }
                 .buttonStyle(.borderedProminent).disabled(
-                    (try? InputValidation.name(name)) == nil || isEntering || !services.canEnterProfile
+                    (try? InputValidation.name(enteringName)) == nil || isEntering
+                        || !services.canEnterProfile
                 )
                 .accessibilityIdentifier("onboarding.enter")
                 Text(accountDescription)
@@ -76,7 +86,7 @@ struct WelcomeView: View {
     private func enter() {
         isEntering = true
         Task {
-            await services.enter(name: name)
+            await services.enter(name: enteringName)
             isEntering = false
         }
     }

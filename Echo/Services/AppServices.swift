@@ -19,6 +19,8 @@ final class AppServices {
     let location = LocationService()
     let music = MusicService()
     private let preferences: UserDefaults?
+    private let onboarding: GatewayOnboardingStore?
+    private let privateScope: PrivateAccountScope?
     private let demo: Bool
     let nativeEnvironment: CloudKitConfiguration.Environment?
     var usesGateway: Bool { nativeEnvironment != nil }
@@ -38,6 +40,8 @@ final class AppServices {
         avatarEditorHost = nil
         avatarPreviewSelection = nil
         self.preferences = preferences
+        onboarding = nil
+        privateScope = nil
         self.demo = demo
         nativeEnvironment = nil
         isCurrent = { true }
@@ -52,6 +56,8 @@ final class AppServices {
         nativeSession: CommunitySession,
         nativeEnvironment: CloudKitConfiguration.Environment = .development,
         privateProfile: PrivateProfileStore? = nil,
+        onboarding: GatewayOnboardingStore? = nil,
+        privateScope: PrivateAccountScope? = nil,
         avatars: GatewayCommunityAvatarBinding? = nil,
         avatarEditorHost: GatewayAvatarEditorHost? = nil,
         avatarReports: GatewayAvatarReportPresenter? = nil,
@@ -61,6 +67,8 @@ final class AppServices {
     ) {
         session = nativeSession
         self.privateProfile = privateProfile
+        self.onboarding = onboarding
+        self.privateScope = privateScope
         self.avatars = avatars
         self.avatarReports = avatarReports
         self.avatarEditorHost = avatarEditorHost
@@ -113,6 +121,9 @@ final class AppServices {
         await privateProfile.load()
         guard isCurrent(), !Task.isCancelled, privateProfile.didLoad, !hasAcceptedPrivacy else { return }
         savedName = privateProfile.profile?.displayName ?? ""
+        if !savedName.isEmpty, let onboarding, let privateScope {
+            hasAcceptedPrivacy = onboarding.hasAcceptedRules(for: privateScope)
+        }
     }
 
     var canUseNativeSensors: Bool { isCurrent() && !demo }
@@ -134,6 +145,7 @@ final class AppServices {
             }
             preferences?.set(validated, forKey: "userName")
             preferences?.set(true, forKey: "privacyAcceptedV2")
+            if let onboarding, let privateScope { onboarding.acceptRules(for: privateScope) }
             savedName = validated
             hasAcceptedPrivacy = true
             await session.connect(name: validated)

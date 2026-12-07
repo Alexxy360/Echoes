@@ -73,12 +73,33 @@ import XCTest
         XCTAssertTrue(element(app, "profile.loaded").label.contains("NowyProfil"))
         app.buttons["Gotowe"].tap()
         closeAndReopen(app)
-        XCTAssertTrue(element(app, "profile.loaded").waitForExistence(timeout: 10))
-        let restored = element(app, "onboarding.name")
-        reveal(app, restored)
+        let restored = settings(app)
         XCTAssertEqual(restored.value as? String, "NowyProfil")
+        XCTAssertFalse(element(app, "onboarding.enter").exists)
         attach(app, "profile-private-restored")
     }
+    func testAcceptedRulesDoNotRepeatButAnotherAccountMustAcceptItsOwnRules() {
+        let app = application("profile-onboarding")
+        XCTAssertTrue(element(app, "profile.loaded").waitForExistence(timeout: 10))
+        XCTAssertFalse(element(app, "onboarding.name").exists)
+        let enter = app.buttons["onboarding.enter"]
+        reveal(app, enter)
+        enter.tap()
+        XCTAssertTrue(app.staticTexts["Twój profil jest ukryty."].waitForExistence(timeout: 10))
+        closeAndReopen(app)
+        XCTAssertTrue(app.staticTexts["Twój profil jest ukryty."].waitForExistence(timeout: 10))
+        XCTAssertFalse(enter.exists)
+        XCTAssertEqual(settings(app).value as? String, "Zapisany pseudonim")
+        app.buttons["Gotowe"].tap()
+        app.buttons["community.preview.actions"].tap()
+        app.buttons["Zmień konto testowe"].tap()
+        XCTAssertTrue(element(app, "profile.loaded").waitForExistence(timeout: 10))
+        XCTAssertTrue(element(app, "profile.loaded").label.contains("Pseudonim konta B"))
+        XCTAssertFalse(app.buttons["Ustawienia"].isEnabled)
+        reveal(app, enter)
+        XCTAssertTrue(enter.isEnabled)
+    }
+
     func testOfflineReadRequiresExplicitRefreshAndNeverFallsBackToLegacyName() {
         let app = application("profile-offline", legacy: true)
         let error = element(app, "profile.error")
@@ -89,9 +110,8 @@ import XCTest
         reveal(app, refresh)
         refresh.tap()
         XCTAssertTrue(error.waitForNonExistence(timeout: 5))
-        let field = element(app, "onboarding.name")
-        reveal(app, field)
-        XCTAssertEqual(field.value as? String, "Zapisany pseudonim")
+        XCTAssertFalse(element(app, "onboarding.name").exists)
+        XCTAssertTrue(element(app, "profile.loaded").label.contains("Zapisany pseudonim"))
         let enter = app.buttons["onboarding.enter"]
         reveal(app, enter)
         XCTAssertTrue(enter.isEnabled)
@@ -154,24 +174,24 @@ import XCTest
         app.buttons["community.preview.actions"].tap()
         app.buttons["Zmień konto testowe"].tap()
         XCTAssertTrue(element(app, "profile.loaded").waitForExistence(timeout: 10))
-        let field = element(app, "onboarding.name")
+        let field = element(app, "profile.loaded")
         reveal(app, field)
-        XCTAssertEqual(field.value as? String, "Pseudonim konta B")
+        XCTAssertTrue(field.label.contains("Pseudonim konta B"))
+        XCTAssertFalse(element(app, "onboarding.name").exists)
         app.buttons["community.preview.actions"].tap()
         app.buttons["Zakończ opóźniony odczyt"].tap()
         let stale = XCTNSPredicateExpectation(
-            predicate: NSPredicate(format: "value CONTAINS %@", "Zapisany pseudonim"), object: field)
+            predicate: NSPredicate(format: "label CONTAINS %@", "Zapisany pseudonim"), object: field)
         stale.isInverted = true
         wait(for: [stale], timeout: 1)
-        XCTAssertEqual(field.value as? String, "Pseudonim konta B")
+        XCTAssertTrue(field.label.contains("Pseudonim konta B"))
         attach(app, "profile-new-account-after-late-read")
     }
     func testLargeTextKeepsRestoredNameAndConsentActionAccessible() {
         let app = application("profile-onboarding", large: true)
         XCTAssertTrue(element(app, "profile.loaded").waitForExistence(timeout: 10))
-        let field = element(app, "onboarding.name")
-        reveal(app, field)
-        XCTAssertEqual(field.value as? String, "Zapisany pseudonim")
+        XCTAssertFalse(element(app, "onboarding.name").exists)
+        XCTAssertTrue(element(app, "profile.loaded").label.contains("Zapisany pseudonim"))
         let enter = app.buttons["onboarding.enter"]
         reveal(app, enter)
         XCTAssertLessThanOrEqual(enter.frame.maxX, app.windows.firstMatch.frame.maxX + 1)
@@ -182,7 +202,7 @@ import XCTest
     }
 
     func testLargestTextCanDismissOnboardingKeyboardWithoutChangingPrivateName() {
-        let app = application("profile-onboarding", large: true)
+        let app = application("profile-empty", large: true)
         XCTAssertTrue(element(app, "profile.loaded").waitForExistence(timeout: 10))
         let field = element(app, "onboarding.name")
         reveal(app, field)
