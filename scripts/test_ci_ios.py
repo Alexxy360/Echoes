@@ -4,6 +4,7 @@ import io
 from pathlib import Path
 import json
 import tempfile
+import plistlib
 import unittest
 from unittest.mock import patch
 
@@ -17,6 +18,21 @@ DEVICES = {"devices": {"com.apple.CoreSimulator.SimRuntime.iOS-26-1": [
 
 
 class CIIOSTests(unittest.TestCase):
+    def test_ui_fixture_stays_inactive_when_ordinary_debug_is_configured(self):
+        fixture_path = ci.ROOT / "Configuration" / "Echoes-UI-Tests-Info.plist"
+        fixture = plistlib.loads(fixture_path.read_bytes())
+        self.assertFalse(any(key.startswith("EchoesGateway") for key in fixture))
+        debug = plistlib.loads((ci.ROOT / "Echo" / "Echoes-Debug-Info.plist").read_bytes())
+        self.assertTrue(debug["EchoesGatewayApplication"]["enabled"])
+        self.assertEqual(debug["EchoesGatewayApplication"]["environment"], "Development")
+        with patch.object(ci.subprocess, "run") as run, patch.object(
+                ci.subprocess, "check_output", return_value=json.dumps(DEVICES)):
+            ci.run("all")
+            commands = [call.args[0] for call in run.call_args_list if call.args[0][0] == "xcodebuild"]
+            self.assertEqual(len(commands), 2)
+            self.assertFalse(any(item.startswith("INFOPLIST_FILE=") for item in commands[0]))
+            self.assertIn("INFOPLIST_FILE=" + str(fixture_path), commands[1])
+
     def test_core_scope_keeps_every_core_class_and_no_avatar_class(self):
         self.assertEqual(ci.UI_CORE, ("EchoesUITests", "GatewayCommunityUITests", "GatewayProfileUITests",
                                      "GatewayDeletionUITests", "GatewaySettingsUITests", "PrivateSDKProbeUITests"))

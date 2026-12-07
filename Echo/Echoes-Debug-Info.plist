@@ -2,6 +2,17 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>EchoesGatewayApplication</key>
+	<dict>
+		<key>container</key>
+		<string>iCloud.mpvEcho.Echo</string>
+		<key>enabled</key>
+		<true/>
+		<key>environment</key>
+		<string>Development</string>
+		<key>origin</key>
+		<string>https://echoes-lifecycle-development.2rnd2bt6rd.workers.dev</string>
+	</dict>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>

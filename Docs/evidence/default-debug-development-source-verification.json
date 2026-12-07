@@ -1,0 +1,28 @@
+{
+  "observedAtUTC": "2026-12-07T09:22:04.112400+00:00",
+  "sourceBase": "1a7711513df9c0da883a3b618c511bdaf8254f02",
+  "CIContractTests": {
+    "passed": 26,
+    "failed": 0
+  },
+  "startupUI": {
+    "failedTests": 0,
+    "passedTests": 3,
+    "result": "Passed",
+    "skippedTests": 0,
+    "totalTestCount": 3
+  },
+  "unsignedDeviceDebug": {
+    "exitCode": 0,
+    "seconds": 3.773
+  },
+  "ordinaryDebugConfiguration": {
+    "container": "iCloud.mpvEcho.Echo",
+    "enabled": true,
+    "environment": "Development",
+    "origin": "https://echoes-lifecycle-development.2rnd2bt6rd.workers.dev"
+  },
+  "UIFixtureHasNoGatewayRecipient": true,
+  "ReleaseInfoAndBuildPathUnchanged": true,
+  "newCloudKitOrCloudflareOperations": 0
+}

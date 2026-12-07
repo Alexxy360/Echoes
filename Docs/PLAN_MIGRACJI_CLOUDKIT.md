@@ -720,3 +720,10 @@ Następny zależny krok po jednej konkretnej zgodzie: wdrożyć tę konfiguracj�
 
 
 7 grudnia — R-09/R-10: [CI169 głównego przełączenia klienta](evidence/ci-169-core-terminal-result.json) terminalnie success: pięć wymaganych zadań i 31/31 UI rdzenia, zero pominięć. Nie ponawiano ani nie anulowano. Późniejszy zwykły tryb Development pozostaje gotowy lokalnie z 916 wykonanymi Swift / 2 sprzętowymi pominięciami, 1102/1102 Node, 3/3 testów startu oraz poprawnymi Debug/Release. Nie uznawać CI169 za odbiór późniejszego SHA lub zdalnej aktywacji. Publikacja etapów na origin po tym wyniku; kolejny zależny krok to zatwierdzona stała aktywacja, a nie kolejne próby zdjęć.
+
+
+### R-07 / R-09 — 7 grudnia: działający zwykły Development na iPhonie
+
+[Stała aktywacja wykonana](evidence/ordinary-development-activation-result-20261207.json) na istniejącym Workers Free, bez opłat lub Production. Właściwy nowy checkpoint powstał po kontroli pustej instancji; trasa i pięć sekretów pozostają aktywne według przyjętej zgody, token wdrożeniowy usunięty. Właściciel potwierdził SIWA, trwały pseudonim EchoTest07B, mapę, widoczność, dwie wiadomości i zachowanie sesji/wiadomości po restarcie. To rzeczywista kompozycja na fizycznym iPhonie, nie demo. Nie trzeba nowych okien prób do każdego otwarcia.
+
+Debug źródłowy korzysta z tego samego aktywnego Development; skrypt UI podstawia osobny nieaktywny Info.plist.26kontraktów CI i3/3testów startu oraz unsignedDebug poprawne. [CI170 dla wcześniejszego1a77115](evidence/ci-170-core-terminal-result.json) ma komplet pięciu zielonych zadań i31/31UI. Zdjęcia pozostają odłożone, pełne UI nie jest udawane jako zaliczone. R-06: trwa odczyt rzeczywistej retencji tych samych trzech własnych rekordów; nie zaliczać przed wynikiem. Nadal do zamknięcia zwykłe A/B i pozostałe warunki R-02/R-06/R-08 oraz środowisko Production/podpis dystrybucyjny przed TestFlight. Obecny telefon można odłączyć; bieżące konto pozostaje do korzystania z aplikacji.

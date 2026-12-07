@@ -1,0 +1,113 @@
+{
+  "observedAtUTC": "2026-12-07T09:18:19.201035+00:00",
+  "sourceBase": "1a7711513df9c0da883a3b618c511bdaf8254f02",
+  "environment": "CloudKit Development",
+  "service": "echoes-lifecycle-development",
+  "origin": "https://echoes-lifecycle-development.2rnd2bt6rd.workers.dev",
+  "persistent": true,
+  "workerVersionID": "cb7c7d81-0c64-448a-a2de-c6e26cc99891",
+  "workerDeploymentID": "3f34fe6d-c1fb-4b78-a612-5b0e0c3e9fed",
+  "moduleSHA256": "745ec2b29b1e972d997ffa8a6c31ef48c3482ed1f0529f6ed92f2626efe45d8f",
+  "existingNamespacePreserved": true,
+  "newNamedInstanceCount": 1,
+  "newCheckpointCount": 1,
+  "bootstrap": {
+    "createOnly": true,
+    "verified": true,
+    "requests": 3,
+    "emptyAccountsAndRegistryVerifiedFirst": true
+  },
+  "runtimeSecretNames": [
+    "APPLE_SIGNIN_PRIVATE_KEY",
+    "CLOUDKIT_PRIVATE_KEY",
+    "REFRESH_KEYS_JSON",
+    "RENEWAL_KEYS_JSON",
+    "REQUEST_BUDGET_KEY"
+  ],
+  "deploymentToken": {
+    "countCreated": 1,
+    "onlyNamedWorker": true,
+    "permission": "Individual Workers Editor",
+    "validityLessThan30Minutes": true,
+    "revokedAfterUpload": true,
+    "localTokenValueRemoved": true
+  },
+  "enabledFlags": [
+    "GATEWAY_ENABLED",
+    "ACCOUNT_DELETION_ENABLED",
+    "PUBLIC_RECORDS_ENABLED",
+    "PUBLIC_RETENTION_ENABLED",
+    "COMMUNITY_ENABLED"
+  ],
+  "photosEnabled": false,
+  "musicEnabled": false,
+  "checks": [
+    {
+      "path": "/health",
+      "method": "GET",
+      "status": 200,
+      "protocolVersion": 1
+    },
+    {
+      "path": "/v1/auth/challenge",
+      "method": "POST",
+      "status": 200,
+      "protocolVersion": 1
+    }
+  ],
+  "signedDeviceApp": {
+    "signatureVerified": true,
+    "cloudKitEnvironment": "Development",
+    "team": "22YC9RAP4P",
+    "newProfileOrPermissionsCreated": false,
+    "installed": true
+  },
+  "realDeviceUserAcceptance": {
+    "appleLogin": true,
+    "mapOpened": true,
+    "nicknameSavedAndReadAfterReopeningSettings": "EchoTest07B",
+    "presencePublished": true,
+    "twoMessagesSentAndVisible": true,
+    "sessionRestoredAfterProcessRestartWithoutAppleSheet": true,
+    "twoMessagesVisibleAfterRestart": true
+  },
+  "serverInventory": {
+    "ownAccounts": 1,
+    "presenceRecords": 1,
+    "messageRecords": 2,
+    "allSettledAtObservation": true,
+    "contentValuesNotLogged": true
+  },
+  "defaultDebugSource": {
+    "activeApprovedOriginBundled": true,
+    "CIUsesSeparateInactivePlist": true,
+    "CIContractTestsPassed": 26,
+    "startupUI": {
+      "result": "Passed",
+      "totalTestCount": 3,
+      "passedTests": 3,
+      "failedTests": 0,
+      "skippedTests": 0
+    },
+    "unsignedDeviceBuildPassed": true
+  },
+  "firstActivationAttempt": {
+    "health": 200,
+    "challenge": 503,
+    "error": "PUBLIC_REGISTRY_UNVERIFIED",
+    "cause": "Operator bootstrap step omitted before first challenge. Guard correctly refused uninitialized registry.",
+    "closure": "Route and flags disabled; initial secret cleanup used incorrect collection DELETE and returned405. Correct named-secret DELETE removed all5; absence verified before reactivation.",
+    "correctedBy": "Fresh own empty SQLite observation, create-only checkpoint and exact read, same code/instance/keys/permissions reactivated successfully."
+  },
+  "paidPlanActivated": false,
+  "cloudKitProductionChanged": false,
+  "firebaseChanged": false,
+  "newAccountDeleted": false,
+  "allMigrationOrTestFlightGatesAccepted": false,
+  "remainingReleaseGates": [
+    "ordinary A/B isolation",
+    "real retention completion and Free capacity/PITR acceptance",
+    "Production environment and signed distribution",
+    "support/moderation/privacy publication requirements"
+  ]
+}

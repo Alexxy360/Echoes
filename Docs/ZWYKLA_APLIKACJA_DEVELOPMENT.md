@@ -1,10 +1,10 @@
 # Zwykła aplikacja na CloudKit Development
 
-Stan 7 grudnia 2026: kod i lokalne pakiety przygotowane; zdalny backend pozostaje wyłączony. Zdjęcia profilowe są odłożone na wyraźne polecenie właściciela. Zakres bieżący to logowanie Apple, pseudonim, mapa, obecność, czat i usuwanie konta.
+Stan 7 grudnia 2026: backend Development jest aktywny, a zwykła wersja działa na iPhonie. Właściciel potwierdził logowanie Apple, trwały pseudonim, mapę, widoczność i dwie wiadomości oraz ich odczyt i zachowanie sesji po restarcie bez nowego arkusza Apple. [Rzeczywisty wynik](evidence/ordinary-development-activation-result-20261207.json). Zdjęcia profilowe są odłożone i wyłączone.
 
 ## Zmiana działania
 
-Zwykły Debug może teraz odczytać z podpisanej paczki `EchoesGatewayApplication` z `enabled=true`, właściwym origin, kontenerem `iCloud.mpvEcho.Echo` i `environment=Development`. Nie wymaga terminu krótkiej próby. Bez tej konfiguracji nadal odmawia logowania. Domyślne pliki Info.plist w repozytorium pozostają nieaktywne; aktywną konfigurację przygotowano wyłącznie w lokalnej kopii pakietu do zatwierdzenia.
+Zwykły Debug odczytuje z podpisanej paczki `EchoesGatewayApplication` z `enabled=true`, właściwym origin, kontenerem `iCloud.mpvEcho.Echo` i `environment=Development`. Nie wymaga terminu krótkiej próby. Domyślny Debug w repozytorium ma zatwierdzoną aktywną konfigurację. CI podstawia osobny plik `Configuration/Echoes-UI-Tests-Info.plist` bez odbiorcy logowania; jego istniejące testy odmowy pozostają rzeczywistymi testami nieaktywnej paczki. Bez właściwej konfiguracji klient nadal odmawia logowania.
 
 Release nadal wymaga Production. Kompozycja natywna odrzuca Development w Release oraz Production w Debug. Żądanie HTTP nie wybiera środowiska lub klucza serwera.
 
@@ -20,10 +20,10 @@ Dotychczasowe próby pozostają ograniczone terminem. Nie zmieniono źródeł `G
 node gateway/scripts/bundle-community-development.mjs /absolute/output/parent --application-development
 ```
 
-Pakowany jest zwykły `community-worker.mjs`; starszy `lifecycle-worker.mjs` nadal jest przeznaczony wyłącznie do izolowanych prób. Bundler nie wykonuje sieci ani wdrożenia. Wgranie lub aktywacja wymaga [zatwierdzenia przygotowanego zakresu](ZAKRES_URUCHOMIENIA_APLIKACJI_DEVELOPMENT.md).
+Pakowany jest zwykły `community-worker.mjs`; starszy `lifecycle-worker.mjs` nadal jest przeznaczony wyłącznie do izolowanych prób. Bundler nie wykonuje sieci ani wdrożenia. Obecne uruchomienie wykonano według [zatwierdzonego zakresu](ZAKRES_URUCHOMIENIA_APLIKACJI_DEVELOPMENT.md): pięć sekretów pozostaje wyłącznie w tej usłudze, a jeden ograniczony token wdrożeniowy został unieważniony po uploadzie. Nowe uprawnienia, odbiorcy lub Production wymagają odrębnego zakresu; tej samej przyjętej zgody nie ponawiamy dla już objętych nią czynności.
 
 ## Weryfikacja i granice wyniku
 
 [Dowód lokalny](evidence/ordinary-development-application-local-verification.json): 916 wykonanych Swift / 2 sprzętowe pominięcia, 1102/1102 Node, 3/3 istniejących testów startu oraz unsigned Release. workerd ładuje rzeczywisty nieaktywny pakiet i sprawdza jego odmowę; przy aktywnych syntetycznych ustawieniach wiąże instancję z właściwym środowiskiem. Model protokołu sprawdza zapis, checkpoint, restart i odcięcie po zmianie wdrożenia. Pierwsze trzy niepowodzenia testów i poprawkę walidacji nowej nazwy zachowano w dowodzie.
 
-Te wyniki nie potwierdzają działania nowej zwykłej konfiguracji na prawdziwym backendzie. Następny krok to zatwierdzone uruchomienie Development i jeden przebieg aplikacji na iPhonie. Nie wymaga zakładania i usuwania konta przed każdym otwarciem. A/B, rzeczywista retencja, dostępność przy większym obciążeniu oraz warunki wydania pozostają osobnymi otwartymi bramkami przed publikacją. Niczego nie wdrożono do CloudKit Production ani TestFlight.
+Osobny rzeczywisty odbiór obejmuje już podpisany pakiet, właściwy profil Development, inicjalizację nowego pustego rejestru, odpowiedzi health/challenge200 oraz wyżej opisany przebieg na iPhonie. SQLite potwierdza jedno własne konto, jedną obecność i dwie wiadomości; dokładny odczyt CloudKit potwierdził trzy zgodne wersje rekordów. Nie wymaga zakładania i usuwania konta przed każdym otwarciem. Kontrola rzeczywistych terminów retencji jest odrębnym odczytem tych samych trzech rekordów, bez nowych zapisów. A/B, zakończenie retencji, dostępność przy większym obciążeniu oraz warunki wydania pozostają osobnymi otwartymi bramkami przed publikacją. Niczego nie wdrożono do CloudKit Production ani TestFlight.

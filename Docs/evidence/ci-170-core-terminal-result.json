@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "workflowNumber": 170,
+  "runID": 47731155186,
+  "headSHA": "1a7711513df9c0da883a3b618c511bdaf8254f02",
+  "workflowConclusion": "success",
+  "observedAtUTC": "2026-12-07T09:12:36.183259+00:00",
+  "allRequiredJobsPassed": true,
+  "jobs": [
+    {
+      "name": "backend",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47731155186/job/146340584951"
+    },
+    {
+      "name": "ios-release",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47731155186/job/146340585040"
+    },
+    {
+      "name": "ios-unit",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47731155186/job/146340585163"
+    },
+    {
+      "name": "iOS UI (core)",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47731155186/job/146343667066"
+    },
+    {
+      "name": "ios",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47731155186/job/146350958838"
+    }
+  ],
+  "UI": [
+    {
+      "totalTestCount": 31,
+      "passedTests": 31,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "expectedFailures": 0,
+      "available": true,
+      "result": "Passed",
+      "xcodebuildSucceeded": true,
+      "allReportedTestsPassed": true,
+      "omittedFailureEntries": 0,
+      "firstFailures": []
+    }
+  ],
+  "scope": "Core UI only; full extended photo UI remains deferred/manual.",
+  "rerunOrCancelPerformed": false
+}

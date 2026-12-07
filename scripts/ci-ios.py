@@ -190,6 +190,9 @@ def run(mode="all", shard=None, root=ROOT, summary_path=None, batch=None, core=F
         succeeded = False
         try:
             subprocess.run(base + ["CODE_SIGNING_ALLOWED=YES", "CODE_SIGN_IDENTITY=-",
+                              # UI fixtures never inherit the real Development recipient. The
+                              # ordinary Debug app keeps its own explicit bundled configuration.
+                              "INFOPLIST_FILE=" + str(root / "Configuration" / "Echoes-UI-Tests-Info.plist"),
                               "-configuration", "Debug", "-destination",
                               "platform=iOS Simulator,id=" + device["udid"],
                               "-destination-timeout", "60", "-parallel-testing-enabled", "NO",
