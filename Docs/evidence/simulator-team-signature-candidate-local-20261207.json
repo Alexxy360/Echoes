@@ -1,0 +1,33 @@
+{
+  "observedAtUTC": "2026-12-07T13:20:09.362937+00:00",
+  "sourceCommit": "01a616277552b7d9b41340291d4198593aabeded",
+  "bundleIdentifier": "mpvEcho.Echo",
+  "executableSHA256": "e20b18129c6af4350cbe620e6fa089cc96d53b9568e8721a618a0432914b9495",
+  "infoSHA256": "c0f736691502aad6aeb32373b4cf3f43deee70a2ec594788f529a01d48facced",
+  "signedEntitlements": {
+    "application-identifier": "22YC9RAP4P.mpvEcho.Echo",
+    "com.apple.developer.applesignin": [
+      "Default"
+    ],
+    "com.apple.developer.icloud-container-environment": "Development",
+    "com.apple.developer.icloud-container-identifiers": [
+      "iCloud.mpvEcho.Echo"
+    ],
+    "com.apple.developer.icloud-services": [
+      "CloudKit"
+    ],
+    "com.apple.developer.team-identifier": "22YC9RAP4P"
+  },
+  "embeddedSimulatorEntitlementsMatchSignature": true,
+  "codesignVerifyStrictDeep": true,
+  "usesSameGateway": true,
+  "nativeAuthorizationPolicyUnchanged": true,
+  "installed": false,
+  "launched": false,
+  "AppleErrorCauseOrFixNotProven": true,
+  "existingXcodeSimulatorSignatureWasEmpty": true,
+  "changes": [
+    "embed existing team identifier for simulator",
+    "include same existing six entitlements in ad hoc signature and simulator section"
+  ]
+}
