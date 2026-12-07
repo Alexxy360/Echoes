@@ -2,7 +2,7 @@
 
 7 grudnia 2026. **Przygotowany zakres; nie rozpoczyna nowej próby.** Dotychczasowe dwa zakresy są zamknięte: pierwszy wykazał błąd natywnej kontroli Apple -7084 przed serwerem, drugi wariant podpisu nie uruchomił się. A/B nie jest odebrane. Poprzednie pakiety przywrócono bez logowania lub usuwania danych.
 
-Aktualizacja7grudnia: zakres został **osobno zatwierdzony** odpowiedzią „Tak, zatwierdzam i mogę teraz”. [Przebieg1 zamknięty](evidence/ordinary-application-ab-completion-run1-20261207.json), ostrożny licznik Apple3z6,0treści. Przebieg2 po [lokalnej kontroli rzeczywistego certyfikatu](evidence/simulator-certificate-preflight-20261207.json) ma wynik Apple oczekujący; nie jest odbiorem. Szczegółowe trwałe liczniki pozostają lokalnie poza Git. Dalsze granice poniżej pozostają obowiązujące.
+Aktualizacja7grudnia: zakres został **osobno zatwierdzony** odpowiedzią „Tak, zatwierdzam i mogę teraz”. [Przebieg1 zamknięty](evidence/ordinary-application-ab-completion-run1-20261207.json), ostrożny licznik Apple3z6,0treści. Przebieg2 po [lokalnej kontroli rzeczywistego certyfikatu](evidence/simulator-certificate-preflight-20261207.json) [zakończył się tym samym -7084](evidence/ordinary-application-ab-completion-run2-20261207.json) i został zamknięty, bez kont/treści. Licznik ostrożny Apple4z6,SQL3z9; trzeciego przebiegu nie uruchomiono. Nie powtarzać podpisów/logowań bez konkretnej nowej poprawki; nie jest to odbiór. Szczegółowe trwałe liczniki pozostają lokalnie poza Git. Dalsze granice poniżej pozostają obowiązujące.
 
 ## Gotowy pierwszy pakiet
 
