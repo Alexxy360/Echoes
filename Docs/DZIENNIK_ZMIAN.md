@@ -2505,3 +2505,12 @@ Sześć nowych testów admission i siódmy rzeczywisty workerd meter, pełny bac
 ## R-10-CI173 — 2026-12-07 — pełny zielony rdzeń po query
 
 [CI173](evidence/ci-173-core-terminal-result.json), dokładny c47d036, zakończony kompletem pięciu zielonych zadań: backend, moduły, unsignedRelease, UIrdzenia i agregat. Adnotacja rzeczywistego xcresult potwierdza31/31,0fail/skip. Bez restartu lub anulowania. Nowy a1c1ee9 zmienia wyłącznie profile admission i ich testy oraz dokumentację; nie przypisujemy go starszemu CI. Nowa poprawka ma1120/1120 lokalnie, oczekuje wdrożenia i własnego nowego CI. Push następuje dopiero po zakończeniu173, aby nie anulować jego UI.
+
+
+## R-06-code-update-transport / CI174 — 2026-12-07 — aktualizacja jeszcze niewdrożona
+
+Przyjęto zgodę na same nowe budżety i normalny przepływA/B. Próba użycia QuickEdit nie dała zgodnej kopii nowego modułu. Pełny pierwotny kod odczytano i sprawdzono jegoSHA; duże wklejanie/typowanie zatrzymało się na przetwarzaniu edytora, szkicu nie wdrożono. Wybrano ponownie aktywną wersję i odrzucono niewdrożone zmiany; panel nadal pokazuje cb7c7d81/100%Ready. Nie używać ani nie wdrażać pozostawionego bufora QuickEdit. Tymczasowa strona z samym niepoufnym modułem działała wyłącznie na127.0.0.1; kartę i serwer zamknięto.
+
+[Przygotowany zakres API](ZAKRES_AKTUALIZACJI_KODU_BRAMKI_API.md) dodaje jedną, jeszcze nieprzyjętą zgodę na30mintoken tylko tego Workera. Operator zachowuje istniejące wartości sekretów przez keep_bindings, weryfikuje pełny kod i nie zmienia danych; lokalny dry-run przeszedł bez sieci. Poprzedniej zgody „bez nowego tokenu” nie rozszerzono samodzielnie.
+
+[CI174](evidence/ci-174-application-budgets-terminal-result.json): backend i Release success, moduły cancelled podczasBuildEchoesCore, UIrdzenia skipped i agregat failure. Nie ponawiano/anulowano przez agenta. Sam status nie ustala przyczyny anulowania; to nie pełny zielonyCI. iOSnie zmieniło się względem wcześniejszego zielonego173/31UI. Dwa pakietyA/B zainstalowano i nadano wyłącznie syntetycznyGPS/lokalizacjęWhenInUse w zatwierdzonych symulatorach; bez uruchomienia/logowania/okna60min, bez telefonu.
