@@ -1,0 +1,48 @@
+{
+  "verifiedAtUTC": "2026-12-07T13:45:35.303937+00:00",
+  "sourceIOSCommit": "01a616277552b7d9b41340291d4198593aabeded",
+  "binarySHA256": "7b56f36a5a761425f3fca76c189ba33871e3e51a140350f8e17cde6c395c2e31",
+  "bundleIdentifier": "mpvEcho.Echo",
+  "version": "1.0",
+  "build": "1",
+  "signatureVerifyDeepStrict": true,
+  "team": "22YC9RAP4P",
+  "environment": "Development",
+  "container": "iCloud.mpvEcho.Echo",
+  "AppleSignIn": true,
+  "profileValidUntilUTC": "2027-11-21T17:08:46Z",
+  "ordinaryGatewayConfiguration": {
+    "container": "iCloud.mpvEcho.Echo",
+    "enabled": true,
+    "environment": "Development",
+    "origin": "https://echoes-lifecycle-development.2rnd2bt6rd.workers.dev"
+  },
+  "diagnosticMode": false,
+  "forbiddenResources": false,
+  "installed": true,
+  "launched": false,
+  "ProductionOrTestFlight": false,
+  "installedAtUTC": "2026-12-07T13:48:06.269073+00:00",
+  "preflight": {
+    "status": "entitlements-match",
+    "environment": "Development",
+    "checks": {
+      "appEntitlements": [],
+      "provisioningProfile": []
+    },
+    "liveCloudKitVerified": false,
+    "note": "Even matching entitlements do not prove container access, roles, or two-account isolation."
+  },
+  "localCoreUI": {
+    "passed": 31,
+    "failed": 0,
+    "skipped": 0
+  },
+  "existingAppAndDataPreserved": true,
+  "uninstallPerformed": false,
+  "newKeysProfilesOrPermissionsCreated": false,
+  "automaticPhoneLaunch": false,
+  "ownerUIConfirmation": "pending",
+  "ABBatchScopeApproved": false,
+  "userPriority": "usable ordinary Development app now"
+}

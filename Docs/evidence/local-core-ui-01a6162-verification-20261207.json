@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "verifiedAtUTC": "2026-12-07T13:49:28.977159+00:00",
+  "sourceIOSCommit": "01a616277552b7d9b41340291d4198593aabeded",
+  "scope": "existing six coreUIclasses",
+  "classes": [
+    "EchoesUITests",
+    "GatewayCommunityUITests",
+    "GatewayProfileUITests",
+    "GatewayDeletionUITests",
+    "GatewaySettingsUITests",
+    "PrivateSDKProbeUITests"
+  ],
+  "result": "Passed",
+  "total": 31,
+  "passed": 31,
+  "failed": 0,
+  "skipped": 0,
+  "xcodebuildExitCode": 0,
+  "TEST_SUCCEEDED": true,
+  "xcresultSummaryVerified": true,
+  "startTimeUTC": "2026-12-07T13:34:45.334000+00:00",
+  "finishTimeUTC": "2026-12-07T13:41:46.315000+00:00",
+  "toolchain": "Xcode 27.1\nBuild version 27A9275",
+  "hostDescription": "Echoes \u00b7 Built with macOS 27.0.1",
+  "simulatorAlias": "separate local CI reproduction / iOS26.4",
+  "fixtureGatewayInactive": true,
+  "ABSimulatorsUsed": false,
+  "AppleSignInOrCloudKitCalled": false,
+  "retry": false,
+  "remoteCIReplacedByThisResult": false
+}

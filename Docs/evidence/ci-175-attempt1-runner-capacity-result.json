@@ -1,0 +1,63 @@
+{
+  "observedAtUTC": "2026-12-07T13:41:47.513264+00:00",
+  "runID": 47826713242,
+  "runNumber": 175,
+  "attempt": 1,
+  "headSHA": "01a616277552b7d9b41340291d4198593aabeded",
+  "URL": "https://github.com/Alexxy360/Echoes/actions/runs/47826713242",
+  "conclusion": "failure",
+  "allRequiredJobsPassed": false,
+  "jobs": [
+    {
+      "name": "backend",
+      "conclusion": "success",
+      "jobID": 146654827104,
+      "duration": "1m54s"
+    },
+    {
+      "name": "ios-release",
+      "conclusion": "success",
+      "jobID": 146654826648,
+      "duration": "4m29s"
+    },
+    {
+      "name": "ios-unit",
+      "conclusion": "success",
+      "jobID": 146654827240,
+      "duration": "11m4s"
+    },
+    {
+      "name": "iOS UI (core)",
+      "conclusion": "cancelled",
+      "jobID": 146661757857,
+      "duration": "15m1s",
+      "testsExecuted": 0
+    },
+    {
+      "name": "ios",
+      "conclusion": "failure",
+      "jobID": 146671198838,
+      "duration": "3s"
+    }
+  ],
+  "annotations": [
+    "The job was not acquired by Runner of type hosted even after multiple attempts",
+    "Internal server error. Correlation ID: 89e3c6fc-69eb-4189-aacc-eaecfa1a883c",
+    "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+  ],
+  "UIFailureWasRunnerAcquisitionBeforeTests": true,
+  "canceledByAgent": false,
+  "sourceCauseImplied": false,
+  "plannedAction": "one rerun of failed jobs only; passed prerequisitejobs retained",
+  "followup": {
+    "rerunCountByAgent": 1,
+    "onlyJobs": [
+      "iOS UI (core)",
+      "ios"
+    ],
+    "existingSuccessesRetained": true,
+    "UIJobID": 146677908911,
+    "lastObservedStatus": "in_progress",
+    "noFullSuccessClaim": true
+  }
+}
