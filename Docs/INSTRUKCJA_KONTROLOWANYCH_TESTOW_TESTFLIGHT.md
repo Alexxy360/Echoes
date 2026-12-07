@@ -27,7 +27,7 @@ R-02: [pełne query przyjęte](evidence/full-query-coarse-index-development-resu
 | R-08 kontakt i moderacja | Kontakt pozostaje „później”. Przed dystrybucją podać rzeczywisty kontakt wsparcia i feedback, przypisać obsługę zgłoszeń oraz opisać realną retencję. |
 | R-09 klient wydania | Główny klient CloudKit, natywny Release i brak SDK Firebase w kompozycji są wdrożone. Nadal wymagane docelowe Production i rzeczywisty odbiór tego archiwum; starej bazy Firebase nie usunięto. |
 | R-10 konfiguracja docelowa | Osobno przygotować spójne środowisko backend/CloudKit/entitlements/profil i zaufany origin wydania. Obecne klucze i endpointy Development nie są konfiguracją TestFlight. |
-| Artefakt i regresja | [Wcześniejsze unsigned archiwum głównego2a74bd5 zweryfikowane](evidence/main-release-archive-2a74bd5-verification.json), bez Firebase/fixture/sekretów i z poprawnym plist manifestu prywatności. Archiwum2a74bd5 poprzedza zmianę komunikatu logowania01a6162. Nadal wymagane aktualne archiwum, aktywne Production, rzeczywisty podpisany artefakt/profil i odbiór dokładnie tej wersji przekazywanej testerom. |
+| Artefakt i regresja | [Aktualne unsigned archiwum01a6162 zweryfikowane](evidence/main-release-archive-01a6162-verification.json), bez Firebase/fixture/sekretów i z poprawnym plist manifestu prywatności. Archiwum odpowiada bieżącym źródłom iOS01a6162;257wejść zweryfikowano przed i po buildzie. Nadal wymagane aktywne Production, rzeczywisty podpisany artefakt/profil i odbiór dokładnie tej wersji przekazywanej testerom. |
 
 Każdy wiersz wymaga konkretnego wyniku i linku do dowodu. Przygotowana instrukcja lub zielona kompilacja nie zamyka pozostałych wierszy.
 

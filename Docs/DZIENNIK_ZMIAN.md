@@ -2571,3 +2571,10 @@ Pierwsza lista urządzeń pokazywała nieotwarty tunel. Bez ponownej prośby o p
 ## R-07-current-iphone-map-confirmed — 2026-12-07 — aktualna mapa potwierdzona
 
 Właściciel otworzył nowy podpisany Debug01a6162 na iPhonie. Pierwsze otwarcie pokazało logowanie; po jednym ręcznym potwierdzeniu Apple wybrał mapę i zgłosił „Widzę mapę”. [Dowód przekazania uzupełniony](evidence/ordinary-iphone-update-01a6162-20261207.json). Nie żądano kolejnych wiadomości, włączania obecności, zdjęć lub Muzyki, nie kasowano konta i nie powtarzano restartu. Przyczyna konieczności logowania po aktualizacji nie jest ustalona; nie deklarujemy zachowania tej wcześniejszej sesji przez instalację. Aplikacja może być używana bez podłączenia Maca; stała bramka pozostaje aktywna. To odbiór aktualnego Development na jednym urządzeniu, bez nowej zgody na A/B lub publikację.
+
+
+## R-10-current-archive — 2026-12-07 — aktualne archiwum Release
+
+[ARCHIVE SUCCEEDED dla aktualnego iOS01a6162](evidence/main-release-archive-01a6162-verification.json), kanoniczny projekt z Git i257wejść aplikacji/pakietów/konfiguracji zgodnych z commitf22c0e6 przed buildem i niezmienionych po nim. Zastany projekt właściciela zachowany. Poprawne mpvEcho.Echo/1.0(1), arm64 i dSYM; executable SHA79d3e670…, manifest prywatności parsowalny,0zabronionych zasobów i0symboli undefined wskazanych rodzin Firebase/debug-probe. Archiwum zastępuje wcześniejszy techniczny artefakt2a74bd5.
+
+Bez podpisu dystrybucyjnego, osadzonego profilu i aktywnego odbiorcy Release. Źródłowe entitlements Production są obecne; podpisanych uprawnień dystrybucyjnych nie zaliczamy. Nie tworzono profili/certyfikatów, nie uruchamiano Production, nie eksportowano lub wysyłano IPA/TestFlight. Aktualna działająca wersja na telefonie nadal jest odrębnym podpisanym Development7b56f36a… . Nowe archiwum nie zamyka A/B, polityk wydania lub pozostałego odbioru.
