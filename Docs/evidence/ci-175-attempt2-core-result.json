@@ -1,0 +1,68 @@
+{
+  "observedAtUTC": "2026-12-07T14:09:47.609451+00:00",
+  "runID": 47826713242,
+  "runNumber": 175,
+  "attempt": 2,
+  "headSHA": "01a616277552b7d9b41340291d4198593aabeded",
+  "UIJobID": 146677908911,
+  "UIJobURL": "https://github.com/Alexxy360/Echoes/actions/runs/47826713242/job/146677908911",
+  "UIConclusion": "failure",
+  "allRequiredJobsPassed": false,
+  "UI": {
+    "total": 31,
+    "passed": 30,
+    "failed": 1,
+    "skipped": 0,
+    "result": "Failed",
+    "xcodebuildSucceeded": false,
+    "failures": [
+      {
+        "test": "EchoesUITests/testSendErrorKeepsDraftAndShowsFeedbackInsideChat()",
+        "message": "failed - Draft entry did not finish before Send; actual value: Optional(Zachowaj szkic po błędzie)"
+      }
+    ]
+  },
+  "durationSeconds": 1509.2,
+  "sourceRegressionCauseNotYetEstablished": true,
+  "additionalRerunStarted": false,
+  "conclusion": "failure",
+  "otherJobs": {
+    "backend": "success",
+    "ios-release": "success",
+    "ios-unit": "success",
+    "ios": "failure"
+  },
+  "aggregateJobID": 146694696279,
+  "diagnostic": {
+    "reportedActualDraftCanonicalMatch": true,
+    "reportedScalars": [
+      90,
+      97,
+      99,
+      104,
+      111,
+      119,
+      97,
+      106,
+      32,
+      115,
+      122,
+      107,
+      105,
+      99,
+      32,
+      112,
+      111,
+      32,
+      98,
+      322,
+      281,
+      100,
+      122,
+      105,
+      101
+    ],
+    "observedCriterion": "XCTWaiter result was not completed; subsequent reported field already exactly matched expected text",
+    "preciseTimingCauseNotProven": true
+  }
+}

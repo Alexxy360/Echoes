@@ -1,0 +1,25 @@
+{
+  "atUTC": "2026-12-07T14:16:07.472753+00:00",
+  "sourceParent": "971449a6f6123348c20d4344679bf61d38aa0fba",
+  "sourceTestFileSHA256": "6b52d8faede71ba088562a792efd0be2535a8a90c16a3971ca9abbfef87ed9bc",
+  "change": "gate Send on fresh exact Swift String snapshot after same bounded5second settling wait",
+  "localUI": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "result": "Passed",
+    "scope": "entire EchoesUITests class",
+    "xcresultVerified": true,
+    "xcodebuildExitCode": 0
+  },
+  "typingRetried": false,
+  "timeoutsIncreased": false,
+  "assertionsRemoved": false,
+  "canonicalUnicodeEqualityPreserved": true,
+  "failedSendDraftAndFeedbackAssertionsPreserved": true,
+  "applicationOrGatewaySourcesChanged": false,
+  "actualPhoneApplicationUpdateNeeded": false,
+  "CI175ObservedFinalSnapshotCanonicalMatch": true,
+  "earlierLocalCoreUI31Of31WasBeforeThisTestOnlyCorrection": true
+}

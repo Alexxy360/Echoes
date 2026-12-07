@@ -133,9 +133,15 @@ final class EchoesUITests: XCTestCase {
                 // The Polish keyboard can expose the same text as decomposed scalars.
                 (element as? XCUIElement)?.value as? String == "Zachowaj szkic po błędzie"
             }, object: draft)
-        guard XCTWaiter.wait(for: [completeDraft], timeout: 5) == .completed else {
+        _ = XCTWaiter.wait(for: [completeDraft], timeout: 5)
+        // A slow AX read can complete at the waiter's deadline. Gate Send on one fresh,
+        // exact snapshot instead of failing after a timeout with already-complete input.
+        let enteredDraft = draft.value as? String
+        guard enteredDraft == "Zachowaj szkic po błędzie" else {
+            let scalars = enteredDraft.map { $0.unicodeScalars.map { $0.value } }
             XCTFail(
-                "Draft entry did not finish before Send; actual value: \(String(describing: draft.value))")
+                "Draft entry did not finish before Send; actual value: \(String(describing: enteredDraft)); scalars: \(String(describing: scalars))"
+            )
             attach(app, name: "chat-incomplete-input-before-send")
             return
         }
