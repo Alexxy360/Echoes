@@ -1,0 +1,54 @@
+{
+  "atUTC": "2026-12-07T14:28:30.034980+00:00",
+  "baseHead": "b66331cffe5a8e163afc06ec9ba6255bb4770d41",
+  "CI176": {
+    "runID": 47839970805,
+    "backendJobID": 146700734803,
+    "gatewayPassed": 1119,
+    "gatewayFailed": 1,
+    "failedTest": "coarse Apple location candidates may contain only the known outer boundary in exact sort order",
+    "error": "Missing expected exception.",
+    "location": "gateway/test/community-full-query.test.mjs:216",
+    "iosUnit": "success",
+    "iosRelease": "success",
+    "coreUI": "in_progress",
+    "fullWorkflowAccepted": false
+  },
+  "cause": "Random record-name ordering can put the optional near-outside fixture first on page two. The old negative case removed that arbitrary row and wrongly required rejection although all mandatory records remained.",
+  "deterministicBefore": {
+    "seed": "70000000-0000-4000-8000-000000000002",
+    "failed": 1,
+    "error": "Missing expected exception.",
+    "reproducedSameLocation": true
+  },
+  "correction": "Select a mandatory record by identity for the missing-required negative case; independently accept all 34 mandatory records with the optional boundary omitted. Fixed seeds cover the former page-two boundary position for both presence and message.",
+  "localVerification": {
+    "node22": {
+      "version": "v22.23.5",
+      "passed": 1120,
+      "failed": 0,
+      "skipped": 0,
+      "testFiles": 96
+    },
+    "node24RelatedFile": {
+      "version": "v24.22.3",
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "firstFullNode24SandboxRun": {
+    "passed": 1084,
+    "failed": 36,
+    "accepted": false,
+    "reason": "Sandboxed local integration run failed, including loopback EPERM. Raw failures preserved privately. Full Node22 suite passed with local loopback allowed."
+  },
+  "changedTestSHA256": "c6702445c4cf67b1612d9fd7d11cd94187e390bc74f75ee58bcbfed0b0aa1311",
+  "runtimeChanged": false,
+  "radiusOrAuthorizationChanged": false,
+  "cloudCalls": 0,
+  "phoneActions": 0,
+  "testsSkipped": false,
+  "timeoutsIncreased": false,
+  "remotePush": "pending_terminal_CI176_to_preserve_running_UI"
+}

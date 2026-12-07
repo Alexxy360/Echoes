@@ -201,7 +201,11 @@ test("legacy v1 never invokes the optional full-query index barrier",async t=>{
 });
 
 test("coarse Apple location candidates may contain only the known outer boundary in exact sort order",()=>{
- const prepared=makeCommunityFullQueryPlan(),{plan}=prepared;
+ // These seeds put the optional boundary first on page two for presence and
+ // messages respectively. Removing an arbitrary first row can remove only that
+ // optional result, which is valid and must not be expected to throw.
+ for(const runID of ["70000000-0000-4000-8000-000000000002","70000000-0000-4000-8000-000000000011"]){
+ const prepared=makeCommunityFullQueryPlan({runID,startedAt:1796594400000}),{plan}=prepared;
  for(const kind of ["presence","message"]){
   const key=kind==="presence"?"updatedAt":"createdAt";
   const allowed=plan.records.filter(r=>r.kind===kind&&(plan.expected[kind].includes(r.recordName)||r.scenario==="near-outside"))
@@ -213,7 +217,15 @@ test("coarse Apple location candidates may contain only the known outer boundary
    const bad=structuredClone(first);bad.records[0]=row(plan,plan.records.find(r=>r.kind===kind&&r.scenario===scenario).recordName);
    assert.throws(()=>new CommunityQueryPages(prepared,kind).accept(bad));
   }
-  const missing=new CommunityQueryPages(prepared,kind);missing.accept(first);assert.throws(()=>missing.accept({...last,records:last.records.slice(1)}));
+  const optional=plan.records.find(r=>r.kind===kind&&r.scenario==="near-outside").recordName;
+  const withoutOptional=allowed.filter(r=>r.recordName!==optional);
+  const requiredOnly=new CommunityQueryPages(prepared,kind);
+  assert.equal(requiredOnly.accept({records:withoutOptional.slice(0,25).map(r=>row(plan,r.recordName)),continuationMarker:"required-next"}).complete,false);
+  const requiredFinal=requiredOnly.accept({records:withoutOptional.slice(25).map(r=>row(plan,r.recordName))});
+  assert.equal(requiredFinal.complete,true);assert.deepEqual(requiredFinal.recordNames,plan.expected[kind]);
+  const requiredMissing=last.records.find(r=>plan.expected[kind].includes(r.recordName));assert.ok(requiredMissing);
+  const missing=new CommunityQueryPages(prepared,kind);missing.accept(first);assert.throws(()=>missing.accept({...last,records:last.records.filter(r=>r.recordName!==requiredMissing.recordName)}));
   const duplicate=new CommunityQueryPages(prepared,kind);duplicate.accept(first);assert.throws(()=>duplicate.accept({...last,records:[first.records[0],...last.records]}));
+ }
  }
 });
