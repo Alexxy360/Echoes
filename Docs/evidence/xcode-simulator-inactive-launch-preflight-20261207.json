@@ -1,0 +1,17 @@
+{
+  "preparedAtUTC": "2026-12-07T13:31:40.185387+00:00",
+  "sourceCommit": "01a616277552b7d9b41340291d4198593aabeded",
+  "bundleIdentifier": "mpvEcho.Echo",
+  "gatewayEnabled": false,
+  "configurationFailsBeforeRuntime": true,
+  "realSigningEntitlements": {},
+  "codesignVerify": true,
+  "AorBChanged": false,
+  "simulator": "D59288F1-12CF-425F-9C55-8589CC815C95",
+  "launched": true,
+  "launchReturnCode": 0,
+  "launchOutput": "mpvEcho.Echo: 74494",
+  "launchError": "",
+  "stoppedBeforeFixtureUI": true,
+  "UIObserved": false
+}
