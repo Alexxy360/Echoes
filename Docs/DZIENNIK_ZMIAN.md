@@ -2566,3 +2566,8 @@ Pierwsza lista urządzeń pokazywała nieotwarty tunel. Bez ponownej prośby o p
 [Lokalna regresja rdzeniaUI01a6162](evidence/local-core-ui-01a6162-verification-20261207.json):31/31,0fail/skip/retry, rzeczywisty xcresult na osobnym symulatorze CI z nieaktywną fixture. Dwa wcześniejsze A/B pozostają niezaliczone. Właściciel nie zatwierdził łącznego zakresu0664829 — pilna prośba o aplikację nie jest taką zgodą; nie wykonano dodatkowych logowań lub treści.
 
 [CI175 pierwsza próba](evidence/ci-175-attempt1-runner-capacity-result.json): backend, ios-unit i Release success. UI anulowany przed wykonaniem testów: host ARM nie został przydzielony, adnotacje wskazują capacity i Internal server error; agregat prawidłowo odmówił zielonego wyniku. Zapisano terminalny wynik i raz wybrano Re-run failed jobs tylko UI+ios, zachowując trzy sukcesy. Nowy UI146677908911 rzeczywiście wystartował; pełny rezultat pozostaje do odbioru. Bez zmiany testów, timeoutów lub runnera i bez kasowania starego wyniku.
+
+
+## R-07-current-iphone-map-confirmed — 2026-12-07 — aktualna mapa potwierdzona
+
+Właściciel otworzył nowy podpisany Debug01a6162 na iPhonie. Pierwsze otwarcie pokazało logowanie; po jednym ręcznym potwierdzeniu Apple wybrał mapę i zgłosił „Widzę mapę”. [Dowód przekazania uzupełniony](evidence/ordinary-iphone-update-01a6162-20261207.json). Nie żądano kolejnych wiadomości, włączania obecności, zdjęć lub Muzyki, nie kasowano konta i nie powtarzano restartu. Przyczyna konieczności logowania po aktualizacji nie jest ustalona; nie deklarujemy zachowania tej wcześniejszej sesji przez instalację. Aplikacja może być używana bez podłączenia Maca; stała bramka pozostaje aktywna. To odbiór aktualnego Development na jednym urządzeniu, bez nowej zgody na A/B lub publikację.

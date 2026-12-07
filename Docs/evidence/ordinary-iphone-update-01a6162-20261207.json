@@ -42,7 +42,15 @@
   "uninstallPerformed": false,
   "newKeysProfilesOrPermissionsCreated": false,
   "automaticPhoneLaunch": false,
-  "ownerUIConfirmation": "pending",
+  "ownerUIConfirmation": {
+    "observedAtUTC": "2026-12-07T13:55:20.168009+00:00",
+    "source": "user confirmed visible map on existing iPhone after one manual Apple sign-in",
+    "firstOpenRequiredSignIn": true,
+    "currentMapVisible": true,
+    "freshMessagesOrPresenceNotRequested": true,
+    "reasonForMissingRestoredSessionNotEstablished": true,
+    "furtherRestartNotRepeated": true
+  },
   "ABBatchScopeApproved": false,
   "userPriority": "usable ordinary Development app now"
 }
