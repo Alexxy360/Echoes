@@ -1,0 +1,49 @@
+{
+  "observedAtUTC": "2026-12-07T10:10:59.943629+00:00",
+  "runID": 47790110554,
+  "headSHA": "a08d30ef2c6dd8bae3b15981f8d076477b1c401c",
+  "runNumber": 171,
+  "URL": "https://github.com/Alexxy360/Echoes/actions/runs/47790110554",
+  "conclusion": "success",
+  "attempt": 1,
+  "allFiveRequiredJobsPassed": true,
+  "jobs": [
+    {
+      "name": "ios-release",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47790110554/job/146529963041",
+      "started_at": "2026-12-07T09:27:23Z",
+      "completed_at": "2026-12-07T09:32:49Z"
+    },
+    {
+      "name": "ios-unit",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47790110554/job/146529963511",
+      "started_at": "2026-12-07T09:27:23Z",
+      "completed_at": "2026-12-07T09:32:32Z"
+    },
+    {
+      "name": "backend",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47790110554/job/146529963520",
+      "started_at": "2026-12-07T09:27:23Z",
+      "completed_at": "2026-12-07T09:28:58Z"
+    },
+    {
+      "name": "iOS UI (core)",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47790110554/job/146533126333",
+      "started_at": "2026-12-07T09:37:52Z",
+      "completed_at": "2026-12-07T10:06:24Z"
+    },
+    {
+      "name": "ios",
+      "conclusion": "success",
+      "html_url": "https://github.com/Alexxy360/Echoes/actions/runs/47790110554/job/146552277606",
+      "started_at": "2026-12-07T10:06:26Z",
+      "completed_at": "2026-12-07T10:06:28Z"
+    }
+  ],
+  "workflowRestartedOrCanceled": false,
+  "laterNativeABChangesCovered": false
+}
