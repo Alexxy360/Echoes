@@ -1,10 +1,12 @@
 #if DEBUG
+    import CloudKit
     import CryptoKit
     import EchoesCloudKit
     import Foundation
     import Observation
 
-    /// Read-only account comparison. Never fetches profiles or reads/writes application records.
+    /// Read-only account comparison. Optional public control fetches only the current system Users ID.
+    /// Never fetches profiles or reads/writes application content.
     @MainActor @Observable
     final class CloudKitIdentityCheck {
         struct Report: Codable {
@@ -15,6 +17,9 @@
             var container = "iCloud.mpvEcho.Echo"
             var accountAvailable = false
             var accountMatchesServiceIdentity: Bool?
+            var ownPublicSystemRecordReadable: Bool?
+            var ownPublicSystemRecordErrorCode: Int?
+            var comparedIdentitySHA256: String?
             var error: String?
         }
         private(set) var running = false
@@ -41,8 +46,8 @@
                 else { throw CloudKitFailure.configuration }
                 let configuration = try CloudKitConfiguration(
                     containerIdentifier: result.container, environment: .development)
-                let account = CloudKitAccountSession(
-                    source: NativeCloudKitAccountSource(configuration: configuration))
+                let source = NativeCloudKitAccountSource(configuration: configuration)
+                let account = CloudKitAccountSession(source: source)
                 account.startMonitoring()
                 defer { account.stopMonitoring() }
                 await account.refresh()
@@ -53,6 +58,38 @@
                 let actual = SHA256.hash(data: Data(identity.utf8))
                     .map { String(format: "%02x", $0) }.joined()
                 result.accountMatchesServiceIdentity = actual == expected
+                if ProcessInfo.processInfo.environment["ECHOES_CLOUDKIT_OWN_PUBLIC_CONTROL"] == "1" {
+                    result.ownPublicSystemRecordReadable = false
+                    let revision = account.identityRevision
+                    do {
+                        let container = CKContainer(identifier: configuration.containerIdentifier)
+                        let id = try await container.userRecordID()
+                        guard account.state == .ready, account.identityRevision == revision,
+                            id.recordName == identity, account.userRecordName == identity
+                        else { throw CloudKitFailure.unavailable }
+                        // Empty desiredKeys excludes every custom field, including the system Users roles.
+                        let rows = try await container.publicCloudDatabase.records(
+                            for: [id], desiredKeys: [])
+                        guard rows.count == 1, let row = rows[id] else {
+                            throw CloudKitFailure.unavailable
+                        }
+                        let record = try row.get()
+                        guard record.recordID == id, record.recordType == "Users",
+                            record.allKeys().isEmpty, account.state == .ready,
+                            account.identityRevision == revision, account.userRecordName == identity,
+                            try await source.availability() == .available,
+                            try await source.userRecordName() == identity,
+                            account.state == .ready, account.identityRevision == revision,
+                            account.userRecordName == identity
+                        else { throw CloudKitFailure.unavailable }
+                        result.ownPublicSystemRecordReadable = true
+                        // Kept only in the private diagnostic result, for comparing A against B offline.
+                        result.comparedIdentitySHA256 = actual
+                    } catch {
+                        result.ownPublicSystemRecordErrorCode = (error as? CKError)?.code.rawValue
+                        throw error
+                    }
+                }
             } catch {
                 result.error = CloudKitFailure.classify(error).localizedDescription
             }

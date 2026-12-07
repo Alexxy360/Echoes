@@ -1,0 +1,39 @@
+{
+  "observedAtUTC": "2026-12-07T00:30:48.905572+00:00",
+  "accounts": {
+    "A": {
+      "accountAvailable": true,
+      "accountMatchesServiceIdentity": false,
+      "ownPublicSystemRecordReadable": true,
+      "ownPublicSystemRecordErrorCode": null,
+      "error": null
+    },
+    "B": {
+      "accountAvailable": true,
+      "accountMatchesServiceIdentity": false,
+      "ownPublicSystemRecordReadable": true,
+      "ownPublicSystemRecordErrorCode": null,
+      "error": null
+    }
+  },
+  "nativeIdentitiesDistinct": true,
+  "customFieldsRequested": [],
+  "systemRecordReads": 2,
+  "applicationContentRecordReads": 0,
+  "writes": 0,
+  "physicalPhoneUsed": false,
+  "rawIdentityExported": false,
+  "version": 1,
+  "result": "ordinary-accounts-own-public-system-control-passed",
+  "sourceSHA256": {
+    "Echo/Services/CloudKitIdentityCheck.swift": "8360f0ebeeab26f989c8dafd086231cd29d5e2e4fcebeb90e13434838f2901a9"
+  },
+  "build": {
+    "exitCode": 0,
+    "seconds": 13.139
+  },
+  "strictFormatPassed": true,
+  "ordinaryCommunityACLAccepted": false,
+  "privateArtifactsContainOnlySaltlessIdentityDigestsNotRawNames": true,
+  "privateArtifactsPublished": false
+}

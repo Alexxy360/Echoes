@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "observedAtUTC": "2026-12-07T00:30:22.054869+00:00",
+  "workflowNumber": 167,
+  "workflowRunID": 47715325976,
+  "headSHA": "28e6bf3160c5667c3c49aa1f854f590a03837e55",
+  "jobID": 146292670361,
+  "jobName": "iOS UI batch (0)",
+  "jobConclusion": "failure",
+  "workflowTerminal": false,
+  "otherUIBatchStillRunningAtObservation": true,
+  "reportedResults": {
+    "totalTestCount": 53,
+    "passedTests": 49,
+    "failedTests": 4,
+    "skippedTests": 0,
+    "expectedFailures": 0,
+    "available": true,
+    "result": "Failed",
+    "xcodebuildSucceeded": false,
+    "allReportedTestsPassed": false,
+    "omittedFailureEntries": 0,
+    "firstFailures": [
+      {
+        "test": "GatewayAvatarEditorUITests/testClosingDraftDropsItsPreviewAndConsentOnReopen()",
+        "message": "XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=35s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 802.0),value:,label:}; avatar.editor.consent={enabled:true,frame:(16.0, 465.99999999999994, 370.0, 72.33333333333331),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status=absent; avatar.editor.error=absent; avatar.editor.approvedPreviewUnavaila"
+      },
+      {
+        "test": "GatewayAvatarEditorUITests/testConsentAndSubmitAreReachableWithLargestAccessibilityText()",
+        "message": "XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=109s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 802.0000000000002),value:,label:}; avatar.editor.consent={enabled:true,frame:(16.0, 399.33333333333326, 370.0, 341.33333333333326),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status=absent; avatar.editor.error=absent; avatar.editor.approvedP"
+      },
+      {
+        "test": "GatewayAvatarEditorUITests/testLostReplyIsRecoveredAfterReopeningEditorWithoutRechoosingPhoto()",
+        "message": "XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=52s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 802.0),value:,label:}; avatar.editor.consent={enabled:true,frame:(16.0, 466.3333333333333, 370.0, 72.33333333333331),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status=absent; avatar.editor.error=absent; avatar.editor.approvedPreviewUnavailab"
+      }
+    ]
+  },
+  "failures": [
+    {
+      "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+      "blob_href": "https://github.com/Alexxy360/Echoes/blob/28e6bf3160c5667c3c49aa1f854f590a03837e55/EchoesUITests/GatewayAvatarEditorUITests.swift",
+      "start_line": 208,
+      "start_column": null,
+      "end_line": 208,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "-[EchoesUITests.GatewayAvatarEditorUITests testPublishedOwnPhotoReloadsWithoutLocationOrAnUnsentDraft] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=44s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 802.0),value:,label:}; avatar.editor.consent={enabled:true,frame:(16.0, 447.66666666666663, 370.0, 72.33333333333337),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status=absent; avatar.editor.error=absent; avatar.editor.approvedPreviewUnavailable=absent; avatar.editor.approvedImage=absent; avatar.editor.confirmationContent=absent; avatar.editor.confirm=absent; avatar.editor.loadApprovedPreview=absent; avatar.editor.publish=absent; avatar.editor.pendingPublication=absent; consentEvents=e0",
+      "raw_details": ""
+    },
+    {
+      "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+      "blob_href": "https://github.com/Alexxy360/Echoes/blob/28e6bf3160c5667c3c49aa1f854f590a03837e55/EchoesUITests/GatewayAvatarEditorUITests.swift",
+      "start_line": 208,
+      "start_column": null,
+      "end_line": 208,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "-[EchoesUITests.GatewayAvatarEditorUITests testLostReplyIsRecoveredAfterReopeningEditorWithoutRechoosingPhoto] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=52s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 802.0),value:,label:}; avatar.editor.consent={enabled:true,frame:(16.0, 466.3333333333333, 370.0, 72.33333333333331),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status=absent; avatar.editor.error=absent; avatar.editor.approvedPreviewUnavailable=absent; avatar.editor.approvedImage=absent; avatar.editor.confirmationContent=absent; avatar.editor.confirm=absent; avatar.editor.loadApprovedPreview=absent; avatar.editor.publish=absent; avatar.editor.pendingPublication=absent; consentEvents=e0",
+      "raw_details": ""
+    },
+    {
+      "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+      "blob_href": "https://github.com/Alexxy360/Echoes/blob/28e6bf3160c5667c3c49aa1f854f590a03837e55/EchoesUITests/GatewayAvatarEditorUITests.swift",
+      "start_line": 208,
+      "start_column": null,
+      "end_line": 208,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "-[EchoesUITests.GatewayAvatarEditorUITests testConsentAndSubmitAreReachableWithLargestAccessibilityText] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=109s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 802.0000000000002),value:,label:}; avatar.editor.consent={enabled:true,frame:(16.0, 399.33333333333326, 370.0, 341.33333333333326),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status=absent; avatar.editor.error=absent; avatar.editor.approvedPreviewUnavailable=absent; avatar.editor.approvedImage=absent; avatar.editor.confirmationContent=absent; avatar.editor.confirm=absent; avatar.editor.loadApprovedPreview=absent; avatar.editor.publish=absent; avatar.editor.pendingPublication=absent; consentEvents=e0",
+      "raw_details": ""
+    },
+    {
+      "path": "EchoesUITests/GatewayAvatarEditorUITests.swift",
+      "blob_href": "https://github.com/Alexxy360/Echoes/blob/28e6bf3160c5667c3c49aa1f854f590a03837e55/EchoesUITests/GatewayAvatarEditorUITests.swift",
+      "start_line": 208,
+      "start_column": null,
+      "end_line": 208,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "-[EchoesUITests.GatewayAvatarEditorUITests testClosingDraftDropsItsPreviewAndConsentOnReopen] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - elapsedSinceLaunch=35s; avatar.editor.form={enabled:true,frame:(0.0, 72.0, 402.0, 802.0),value:,label:}; avatar.editor.consent={enabled:true,frame:(16.0, 465.99999999999994, 370.0, 72.33333333333331),value:0,label:Zgadzam się na przesłanie i sprawdzenie zdjęcia}; avatar.editor.fixedActions=absent; avatar.editor.status=absent; avatar.editor.error=absent; avatar.editor.approvedPreviewUnavailable=absent; avatar.editor.approvedImage=absent; avatar.editor.confirmationContent=absent; avatar.editor.confirm=absent; avatar.editor.loadApprovedPreview=absent; avatar.editor.publish=absent; avatar.editor.pendingPublication=absent; consentEvents=e0",
+      "raw_details": ""
+    }
+  ],
+  "confirmedFinding": "All four listed failures have consent value 0 and consentEvents=e0 after the single track tap; root cause remains unconfirmed.",
+  "sourceCorrectionNotYetImplemented": true,
+  "rerunOrCancelPerformed": false
+}
