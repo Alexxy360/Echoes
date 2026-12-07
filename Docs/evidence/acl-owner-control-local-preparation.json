@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "preparedAtUTC": "2026-12-07T00:08:46.813059+00:00",
+  "status": "local-preparation-only",
+  "baseCommit": "28e6bf3160c5667c3c49aa1f854f590a03837e55",
+  "sourceSHA256": {
+    "Echo/EchoApp.swift": "d522ff1bbe84e5ead493c5d5edb81971f08343e5000b184c30e4190bc2532ba5",
+    "Echo/Services/CloudKitACLOwnerControlProbe.swift": "aeb33371d776da8765c49a62fb169708ebd1fb9282b6a0f2b17af6eb191a9867",
+    "Echo/Views/CloudKitACLOwnerControlView.swift": "2c77f219d70bf01ada368228e69f8627af71e86424af06a577fe16aeff48ffd2",
+    "Echo/Views/CloudKitACLProbeView.swift": "0ad3cbe4dae7fb56ce64fef1aedbd92f821a9c2f1325a48a1890ff2e0973374b",
+    "EchoesUITests/PrivateSDKProbeUITests.swift": "8dd15c53e2ffc215b3bddf1ba757add899873448a9836a17a1a81d5f0e15e080",
+    "EchoesCloudKit/Sources/EchoesCloudKit/CloudKitACLOwnerControl.swift": "6d444a4f50e9faa3bd324d52b9ea94af1b9345aade151800d25969e9a66dd2f9",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/CloudKitACLOwnerControlTests.swift": "f1863ba14647d7a7c7d68bb3f34bcd26ac2ae0f23e285913c85797711ad7a017",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/Fixtures/acl-owner-control-synthetic-input.json": "964db0b9a0714b547acf109a0830e2e95389483062f84f286d168cf7963b6224",
+    "gateway/scripts/acl-owner-control-input.mjs": "04fcb17bc0179d14fa4fb3864b4904d891d770c795519b9b6dc56d81817cc1f5",
+    "gateway/test/acl-owner-control-input.test.mjs": "34ebe41cbf3da48863e187a55b0370436d741cc654fd5e9743d42c089c3fcf5d"
+  },
+  "scope": {
+    "purpose": "echoes-owner-public-control-development-v1",
+    "recordReadsMaximum": 12,
+    "cloudMutationMethods": 0,
+    "inputBytesMaximum": 16384,
+    "canonicalReceiptBytesMaximum": 12288,
+    "maximumWindowMilliseconds": 1800000,
+    "expectedAccount": "accepted Individual administrator",
+    "records": "exact existing synthetic S2S seed identifiers and change tags only",
+    "receiptExample": "synthetic fixture only"
+  },
+  "ordinaryACL": {
+    "unknownItemStillInconclusive": true,
+    "permissionDeniedRequired": 48,
+    "unchangedSourceSHA256": {
+      "EchoesCloudKit/Sources/EchoesCloudKit/CloudKitACLProbePlan.swift": "c3e35f040186cc2db681dd085d879494500d86d590fa0bde98e3fce88fd55056",
+      "Echo/Services/CloudKitACLProbe.swift": "1617cccec9dfe84156db29de969b1ffd3cf3f19b99cefbbfe6d20312f24b0a49",
+      "gateway/scripts/acl-development-cli.mjs": "d802bf8db983083fc46fae3c1708633f04b6e26a2e57e37e4faec8859d215575",
+      "gateway/scripts/acl-development-plan.mjs": "f98168e2c3ba66e7246d0f964fcdb583f4146079e37fbf93a7ca0d013b976de3",
+      "gateway/scripts/acl-development-transport.mjs": "8d5305e2a423956651a522afd2123efbebbd773132f6244a53b8d6ffce3e95f0"
+    },
+    "ownerReportRejectedByOrdinaryValidator": true
+  },
+  "verification": {
+    "newSwiftSelected": {
+      "passed": 12,
+      "failed": 0
+    },
+    "newNodeSelected": {
+      "passed": 8,
+      "failed": 0
+    },
+    "fullSwift": {
+      "reported": 916,
+      "expectedHardwareSkipped": 2,
+      "issues": 0,
+      "exitCode": 0,
+      "seconds": 44.775
+    },
+    "fullNode22": {
+      "version": "v22.23.5",
+      "passed": 1097,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "seconds": 25.214
+    },
+    "fullNode24": {
+      "passed": 1097,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "seconds": 24.341,
+      "version": "v24.22.3"
+    },
+    "inactiveUI": {
+      "totalTestCount": 2,
+      "passedTests": 2,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "result": "Passed"
+    },
+    "trustedModeWithoutInput": {
+      "trustedModeEnabled": true,
+      "bundledInputPresent": false,
+      "autorunEnabled": true,
+      "sourceBinaryBuiltByXcode": true,
+      "signatureVerified": true,
+      "installedInDedicatedSimulatorOnly": true,
+      "claimDirectoryAbsent": true,
+      "resultFileAbsent": true,
+      "binarySHA256": "b2de0d2591db2830445664edae55aeb31db4c3fc149917db4ef6e15e18656735",
+      "physicalPhoneInstalled": false,
+      "CloudKitRecordIOStarted": false
+    },
+    "unsignedRelease": {
+      "exitCode": 0,
+      "seconds": 37.422,
+      "sourceHashesUnchanged": true
+    },
+    "unsignedDeviceDebug": {
+      "exitCode": 0,
+      "seconds": 12.67,
+      "sourceHashesUnchanged": true
+    },
+    "strictFormatSwiftFiles": 7,
+    "ciScriptContractsPassed": 23,
+    "UIInventory": {
+      "methods": 109,
+      "classes": 15,
+      "workflowAndBudgetsUnchanged": true
+    },
+    "standardScreenshotsInspected": true,
+    "initialNewTestHelperCompilationError": {
+      "phase": "first selected Swift test build",
+      "testCasesExecuted": 0,
+      "error": "nested #require in new test fixture helper causes recursive macro expansion",
+      "corrected": "extract the canonical String before the outer #require",
+      "runtimeSourcesCompiled": true
+    }
+  },
+  "notPerformed": {
+    "liveCloudKitRecordIO": true,
+    "physicalPhoneInstallation": true,
+    "signedPhysicalArtifact": true,
+    "newCloudPermissionsOrSecrets": true,
+    "CloudflareDeployment": true,
+    "ordinaryABAcceptance": true,
+    "Production": true
+  },
+  "userProjectSHA256Preserved": "740d486097d43f074f0e44b40d51eab2268224fabc95969536e9bed7c6248e66",
+  "privateArtifactDirectory": "/private/tmp/echoes-acl-owner-control-preparation-20261207",
+  "sourcePushHeldForCI": [
+    167,
+    168
+  ]
+}

@@ -3,6 +3,16 @@
     import SwiftUI
 
     struct CloudKitACLProbeView: View {
+        var body: some View {
+            if Bundle.main.object(forInfoDictionaryKey: "EchoesCloudKitACLOwnerControl") as? Bool == true {
+                CloudKitACLOwnerControlView()
+            } else {
+                CloudKitOrdinaryACLProbeView()
+            }
+        }
+    }
+
+    private struct CloudKitOrdinaryACLProbeView: View {
         @State private var probe = CloudKitACLProbe()
         var body: some View {
             NavigationStack {

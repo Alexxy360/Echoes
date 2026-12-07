@@ -1,0 +1,135 @@
+{
+  "synthetic": true,
+  "prepared": {
+    "plan": {
+      "schemaVersion": 1,
+      "purpose": "echoes-ordinary-acl-development-v1",
+      "scope": {
+        "team": "22YC9RAP4P",
+        "container": "iCloud.mpvEcho.Echo",
+        "environment": "development",
+        "database": "public"
+      },
+      "runID": "92000000-0000-4000-8000-000000000001",
+      "privateAccountIDs": [
+        "92000000-0000-4000-8000-000000000002",
+        "92000000-0000-4000-8000-000000000003"
+      ],
+      "schemaSHA256": "64a263225972b9b9bd2c1956a9d4b4101e53e3ddd12f4c8dfc587db50aa2ac06",
+      "recordTypes": [
+        "EchoesAccessProbeV1",
+        "EchoesAvatarProfileV1",
+        "EchoesAvatarReportV1",
+        "EchoesAvatarV1",
+        "EchoesBlockV1",
+        "EchoesLocalMessageV1",
+        "EchoesPresenceV1",
+        "EchoesPrivateProfileV1",
+        "EchoesPrivateScopeV1",
+        "EchoesPublicProfileV1",
+        "EchoesRegistryCheckpointV1",
+        "EchoesReportV1"
+      ]
+    },
+    "sha256": "13a93e85d3ea92deb5abb3a79f910c686e5f26a5a62de6c1930b81de17e64987"
+  },
+  "receipt": {
+    "schemaVersion": 1,
+    "planSHA256": "13a93e85d3ea92deb5abb3a79f910c686e5f26a5a62de6c1930b81de17e64987",
+    "runID": "92000000-0000-4000-8000-000000000001",
+    "schemaSHA256": "64a263225972b9b9bd2c1956a9d4b4101e53e3ddd12f4c8dfc587db50aa2ac06",
+    "window": {
+      "id": "92000000-0000-4000-8000-000000000004",
+      "issuedAt": 1800000000000,
+      "expiresAt": 1800001800000,
+      "mode": "full"
+    },
+    "permitSHA256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "keyID": "synthetic-owner-control",
+    "publicKeySHA256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "seeds": [
+      {
+        "recordName": "echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesAccessProbeV1.existing",
+        "recordType": "EchoesAccessProbeV1",
+        "recordChangeTag": "synthetic-tag-0"
+      },
+      {
+        "recordName": "echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesAvatarProfileV1.existing",
+        "recordType": "EchoesAvatarProfileV1",
+        "recordChangeTag": "synthetic-tag-1"
+      },
+      {
+        "recordName": "echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesAvatarReportV1.existing",
+        "recordType": "EchoesAvatarReportV1",
+        "recordChangeTag": "synthetic-tag-2"
+      },
+      {
+        "recordName": "echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesAvatarV1.existing",
+        "recordType": "EchoesAvatarV1",
+        "recordChangeTag": "synthetic-tag-3"
+      },
+      {
+        "recordName": "echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesBlockV1.existing",
+        "recordType": "EchoesBlockV1",
+        "recordChangeTag": "synthetic-tag-4"
+      },
+      {
+        "recordName": "echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesLocalMessageV1.existing",
+        "recordType": "EchoesLocalMessageV1",
+        "recordChangeTag": "synthetic-tag-5"
+      },
+      {
+        "recordName": "echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesPresenceV1.existing",
+        "recordType": "EchoesPresenceV1",
+        "recordChangeTag": "synthetic-tag-6"
+      },
+      {
+        "recordName": "echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesPrivateProfileV1.existing",
+        "recordType": "EchoesPrivateProfileV1",
+        "recordChangeTag": "synthetic-tag-7"
+      },
+      {
+        "recordName": "echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesPrivateScopeV1.existing",
+        "recordType": "EchoesPrivateScopeV1",
+        "recordChangeTag": "synthetic-tag-8"
+      },
+      {
+        "recordName": "echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesPublicProfileV1.existing",
+        "recordType": "EchoesPublicProfileV1",
+        "recordChangeTag": "synthetic-tag-9"
+      },
+      {
+        "recordName": "echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesRegistryCheckpointV1.existing",
+        "recordType": "EchoesRegistryCheckpointV1",
+        "recordChangeTag": "synthetic-tag-10"
+      },
+      {
+        "recordName": "echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesReportV1.existing",
+        "recordType": "EchoesReportV1",
+        "recordChangeTag": "synthetic-tag-11"
+      }
+    ]
+  },
+  "input": {
+    "version": 1,
+    "purpose": "echoes-owner-public-control-development-v1",
+    "aclPlan": {
+      "version": 1,
+      "container": "iCloud.mpvEcho.Echo",
+      "environment": "development",
+      "runID": "92000000-0000-4000-8000-000000000001",
+      "serviceIdentitySHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "seedReceiptSHA256": "bba41616122d8f18910d89a3ef46b87ad0efbd2fa65ed11dcb0428adf8ac4208",
+      "schemaSHA256": "64a263225972b9b9bd2c1956a9d4b4101e53e3ddd12f4c8dfc587db50aa2ac06",
+      "privateAccountIDs": [
+        "92000000-0000-4000-8000-000000000002",
+        "92000000-0000-4000-8000-000000000003"
+      ],
+      "notBefore": 1800000000,
+      "expiresAt": 1800001800
+    },
+    "canonicalSeedReceipt": "{\"schemaVersion\":1,\"planSHA256\":\"13a93e85d3ea92deb5abb3a79f910c686e5f26a5a62de6c1930b81de17e64987\",\"runID\":\"92000000-0000-4000-8000-000000000001\",\"schemaSHA256\":\"64a263225972b9b9bd2c1956a9d4b4101e53e3ddd12f4c8dfc587db50aa2ac06\",\"window\":{\"id\":\"92000000-0000-4000-8000-000000000004\",\"issuedAt\":1800000000000,\"expiresAt\":1800001800000,\"mode\":\"full\"},\"permitSHA256\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"keyID\":\"synthetic-owner-control\",\"publicKeySHA256\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"seeds\":[{\"recordName\":\"echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesAccessProbeV1.existing\",\"recordType\":\"EchoesAccessProbeV1\",\"recordChangeTag\":\"synthetic-tag-0\"},{\"recordName\":\"echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesAvatarProfileV1.existing\",\"recordType\":\"EchoesAvatarProfileV1\",\"recordChangeTag\":\"synthetic-tag-1\"},{\"recordName\":\"echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesAvatarReportV1.existing\",\"recordType\":\"EchoesAvatarReportV1\",\"recordChangeTag\":\"synthetic-tag-2\"},{\"recordName\":\"echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesAvatarV1.existing\",\"recordType\":\"EchoesAvatarV1\",\"recordChangeTag\":\"synthetic-tag-3\"},{\"recordName\":\"echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesBlockV1.existing\",\"recordType\":\"EchoesBlockV1\",\"recordChangeTag\":\"synthetic-tag-4\"},{\"recordName\":\"echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesLocalMessageV1.existing\",\"recordType\":\"EchoesLocalMessageV1\",\"recordChangeTag\":\"synthetic-tag-5\"},{\"recordName\":\"echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesPresenceV1.existing\",\"recordType\":\"EchoesPresenceV1\",\"recordChangeTag\":\"synthetic-tag-6\"},{\"recordName\":\"echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesPrivateProfileV1.existing\",\"recordType\":\"EchoesPrivateProfileV1\",\"recordChangeTag\":\"synthetic-tag-7\"},{\"recordName\":\"echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesPrivateScopeV1.existing\",\"recordType\":\"EchoesPrivateScopeV1\",\"recordChangeTag\":\"synthetic-tag-8\"},{\"recordName\":\"echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesPublicProfileV1.existing\",\"recordType\":\"EchoesPublicProfileV1\",\"recordChangeTag\":\"synthetic-tag-9\"},{\"recordName\":\"echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesRegistryCheckpointV1.existing\",\"recordType\":\"EchoesRegistryCheckpointV1\",\"recordChangeTag\":\"synthetic-tag-10\"},{\"recordName\":\"echoes-acl-v1.92000000-0000-4000-8000-000000000001.EchoesReportV1.existing\",\"recordType\":\"EchoesReportV1\",\"recordChangeTag\":\"synthetic-tag-11\"}]}"
+  },
+  "expectedSchemaMarker": 103585599757249,
+  "expectedSeedReceiptSHA256": "bba41616122d8f18910d89a3ef46b87ad0efbd2fa65ed11dcb0428adf8ac4208"
+}

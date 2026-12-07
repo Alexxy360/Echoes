@@ -18,6 +18,10 @@ struct EchoApp: App {
             Bundle.main.object(forInfoDictionaryKey: "EchoesCloudKitACLProbe") as? Bool == true
         }
 
+        private static var isCloudKitACLOwnerControlPreview: Bool {
+            ProcessInfo.processInfo.environment["ECHOES_CLOUDKIT_ACL_OWNER_VIEW_PREVIEW"] == "1"
+        }
+
         private static var isDevelopmentGatewayTrial: Bool {
             Bundle.main.object(forInfoDictionaryKey: "EchoesGatewayAuthenticationTrial") as? Bool == true
                 || Bundle.main.object(forInfoDictionaryKey: "EchoesGatewayLifecycleTrial") as? Bool == true
@@ -33,7 +37,7 @@ struct EchoApp: App {
                 _services = State(initialValue: AppServices.inactive())
                 return
             }
-            if Self.isCloudKitACLProbe {
+            if Self.isCloudKitACLProbe || Self.isCloudKitACLOwnerControlPreview {
                 _services = State(initialValue: AppServices.inactive())
                 return
             }
@@ -70,6 +74,8 @@ struct EchoApp: App {
                     CloudKitIdentityCheckView()
                 } else if Self.isCloudKitACLProbe {
                     CloudKitACLProbeView()
+                } else if Self.isCloudKitACLOwnerControlPreview {
+                    CloudKitACLOwnerControlView()
                 } else if ProcessInfo.processInfo.environment["ECHOES_GATEWAY_APPLICATION_UI_PREVIEW"] == "1"
                 {
                     GatewayAccountRootView()

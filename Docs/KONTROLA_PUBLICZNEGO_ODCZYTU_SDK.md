@@ -1,0 +1,15 @@
+# Kontrolny odczyt publiczny SDK — przygotowanie
+
+Stan: 7 grudnia 2026. Kod i testy lokalne gotowe; rzeczywistej próby administratora nie wykonano. Ten dokument nie jest zgodą na nowy test chmurowy.
+
+W zakończonej próbie konta A kontrola prywatna przeszła, ale pierwszy publiczny odczyt zwrócił `unknownItem` (11). Serwer potwierdził obecność i niezmienione wersje dwunastu własnych rekordów, a potem je usunął. Wynik pozostaje niejednoznaczny. Brakuje dodatniego odczytu tych samych rekordów przez natywne SDK administratora, który pozwoli sprawdzić zgodność adresowania serwera i SDK.
+
+Nowa diagnostyka jest osobna od testu izolacji. Odczytuje najwyżej dwanaście istniejących syntetycznych rekordów z zatwierdzonego zestawu; adapter nie udostępnia zapisu ani usuwania. Używa tej samej publicznej bazy kontenera i tego samego konstruktora `CKRecord.ID(recordName:)` co zwykły odczyt konta A. Sprawdza identyfikator, typ, znacznik schematu oraz dokładny `recordChangeTag` otrzymany wcześniej z serwera. Dostęp administratora do danych społecznościowych jest zgodny z przyjętym modelem konta Individual.
+
+Wejście ma osobny cel `echoes-owner-public-control-development-v1`. Generator Node działa wyłącznie offline i wiąże plan urządzenia z pełnym potwierdzeniem zapisanych rekordów. Swift wymaga zgodnego SHA-256, zamkniętego zestawu pól, dwunastu dokładnych nazw/typów i okna do 30 minut. Limity wynoszą 16 KiB wejścia i 12 KiB potwierdzenia. Przed każdym odczytem i po nim sprawdzane są konto administratora, rewizja tożsamości, kontener, publiczny zakres, anulowanie i czas. Trwałe lokalne zajęcie zestawu zapobiega ponownemu wykonaniu; błąd zatrzymuje przebieg bez retry.
+
+Kod działa tylko w Debug. Potrzebuje jawnego znacznika w Info.plist oraz poprawnego, aktywnego pliku `EchoesCloudKitACLOwnerControl.json`. Sam podgląd ekranu lub zmienna autorun nie daje uprawnień. Raport zawiera skróty nazw i tagów, bez surowej tożsamości lub pól profilu; zapis jest atomowy z pełną ochroną pliku. Wynik trafia do osobnego pliku i nie jest przyjmowany jako raport zwykłych ACL.
+
+[Weryfikacja lokalna](evidence/acl-owner-control-local-preparation.json): 12 nowych testów Swift, 8 nowych testów Node, pełne 916 raportowanych testów Swift z dwoma istniejącymi pominięciami sprzętowymi oraz 1097/1097 na Node 22 i Node 24. Dwa testy nieaktywnego UI przeszły. Osobny pakiet symulatora z włączonym znacznikiem diagnostycznym, lecz bez wejścia, pozostał zablokowany mimo autorun: bez zajęcia zestawu i bez raportu. Obejrzano standardowe zrzuty; unsigned Release i unsigned Debug dla urządzenia kompilują się poprawnie. Nie wykonano odczytów rekordów CloudKit ani instalacji na fizycznym iPhonie.
+
+Klasyfikacja `unknownItem` w zwykłym teście nadal oznacza `inconclusive`. Wymaganie 48 potwierdzonych odmów pozostaje bez zmian. Przed przyszłą próbą trzeba przygotować właściwy podpisany pakiet, nowy inwentarz oraz konkretny zakres zapisu, kontroli i sprzątania serwera. Nie używać zamkniętego zestawu A ani jego wygasłej zgody. Rzeczywiste A/B i pozostałe kryteria migracji pozostają otwarte.
