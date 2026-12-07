@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "preparedAtUTC": "2026-12-07T00:21:05.383776+00:00",
+  "status": "prepared-not-authorized-not-executed",
+  "planSHA256": "91c3901f286ffa98680c459b0a5f8118ee10b3bcbc5663b324783125cb4addc0",
+  "inactiveArtifact": {
+    "bundleIdentifier": "mpvEcho.Echo",
+    "binarySHA256": "df52dfe38b831ddfdcd1b6e56d7e921a0ee92b1a730660bc4f6f15312c8bee14",
+    "profileUUID": "081f2d4a-2ba3-46af-9fb8-d021dc959d0c",
+    "profileExpiration": "2027-11-21 17:08:46",
+    "signedAndVerified": true,
+    "originalEntitlementsPreserved": true,
+    "developmentOnly": true,
+    "containerIdentifiers": [
+      "iCloud.mpvEcho.Echo"
+    ],
+    "activePlanAbsent": true,
+    "appIsDiagnosticInactive": true,
+    "installedOnPhone": false,
+    "newProfilesOrCapabilities": false
+  },
+  "build": {
+    "exitCode": 0,
+    "seconds": 11.441,
+    "provisioningUpdatesAllowed": false,
+    "installationPerformed": false,
+    "previousFailure": "global provisioning profile override incorrectly applied to Swift package resource targets; no tests or phone installation"
+  },
+  "driverSHA256": "e18ea714221ce2e597e1f0626957b77863962a8a8fb8f5d50adb4f46919a8233",
+  "driverOfflineCheck": {
+    "passed": true,
+    "cloudCalls": 0,
+    "deviceCalls": 0
+  },
+  "limits": {
+    "windowMinutes": 20,
+    "nativeRecordReadsMaximum": 12,
+    "nativeMutationMethods": 0,
+    "S2SBatchMaximum": 9,
+    "expectedS2SBatch": 6,
+    "SDKReportWaitMinutesMaximum": 8
+  },
+  "windowActivated": false,
+  "serverKeyUsed": false,
+  "phoneInstalled": false,
+  "cloudRecordIO": 0,
+  "provisioningOrPermissionChanges": false
+}

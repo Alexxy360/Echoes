@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "observedAtUTC": "2026-12-07T00:15:05.490058+00:00",
+  "accountLabel": "ordinary test account B",
+  "webPanelObserved": true,
+  "nativeAppleAccountSettingsObserved": true,
+  "nativeSDK": {
+    "mode": "account-identity-only",
+    "environment": "Development",
+    "container": "iCloud.mpvEcho.Echo",
+    "accountAvailable": true,
+    "accountMatchesServiceIdentity": false,
+    "error": null
+  },
+  "appRecordOperations": 0,
+  "activeACLPlanAbsent": true,
+  "applicationStoppedAfterRead": true,
+  "ordinaryABAcceptance": false,
+  "rawIdentityExported": false
+}
