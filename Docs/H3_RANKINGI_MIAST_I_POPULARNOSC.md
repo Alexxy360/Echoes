@@ -1,5 +1,7 @@
 # Przyszłe agregaty H3 — zakres architektury
 
+**Uzupełnienie SP-00, 14 grudnia 2026:** techniczna możliwość agregacji H3 nie oznacza prawa użycia dowolnego źródła muzyki. Dla danych Spotify własne rankingi słuchalności, heatmapy utworów i profilowanie gustu pozostają wstrzymane do wyjaśnienia warunków/uzyskania właściwych uprawnień. Zgoda użytkownika i anonimizacja nie znoszą ograniczeń dostawcy. Szczegóły: [plan Spotify](PLAN_INTEGRACJI_SPOTIFY.md). Ogólne planowanie H3 nie stanowi zgody na zbieranie tych danych.
+
 H3 nie jest dodane do obecnego klienta ani gatewaya. Ta notatka rezerwuje kierunek funkcji, nie deklaruje wdrożenia statystyk.
 
 ## Rozdzielenie danych

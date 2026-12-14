@@ -2751,3 +2751,10 @@ Weryfikacja: 5 różnych scenariuszy UI przyjętych etapami, normalna czcionka i
 Końcowy Debug zainstalowano na dotychczasowym iPhonie bez odinstalowania i resetu danych. Uruchomienie pakietu potwierdzone przez devicectl; ręczny odbiór wyglądu przez właściciela pozostaje niepotwierdzony.
 
 Backend, CloudKit, uprawnienia, sekrety i opłaty bez zmian. Oryginalną modyfikację PBX właściciela zachowano poza commitem. Pełne dokumenty publikacyjne i rzeczywisty adres/proces wsparcia pozostają do uzupełnienia przed wydaniem. Nie ogłoszono odbioru zdalnego CI ani gotowości TestFlight.
+
+
+## SP-00 — plan Spotify i weryfikacja dostępu (14 grudnia 2026)
+
+Przejrzano MusicService, AppServices, MusicLink i kontrakt gatewaya. Spotify nie jest obecnie obsługiwane, a identyfikatory i linki zakładają Apple Music. Zapisano [plan integracji](PLAN_INTEGRACJI_SPOTIFY.md): dostęp Personal/Business, osobny dostawca utworu, PKCE/Keychain, odczyt i wygaszanie, zgodny kontrakt, ustawienia, rozłączanie, odbiór i koszty pollingu. Uwzględniono zmianę zasad Spotify z 8 grudnia, niepewną kwalifikację osoby fizycznej do Business i zastrzeżenia dotyczące pochodnych statystyk. W planie H3 dodano odpowiednie ograniczenie źródeł.
+
+To wykonana analiza i dokumentacja, nie wdrożona integracja. Nie zmieniano kodu aplikacji, kont, konfiguracji Spotify/Apple/Cloudflare, sekretów, danych ani opłat. Weryfikacja: aktualne oficjalne źródła i przegląd kodu; bez uruchamiania testów funkcjonalnych dla samej dokumentacji.
