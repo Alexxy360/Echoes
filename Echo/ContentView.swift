@@ -24,11 +24,15 @@ private enum AppSheet: Identifiable {
 struct ContentView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    #if DEBUG
+        @Environment(\.gatewayStartupCameraObservation) private var startupCameraObservation
+    #endif
     let services: AppServices
     var usesNavigationStack = true
     var presentationNotice: String? = nil
     var openNativeAccount: (() -> Void)? = nil
     var managesStartup = true
+    var communityAccessReady = true
     @State private var camera: MapCameraPosition = .automatic
     @State private var sheet: AppSheet?
     @State private var hasCentered = false
@@ -38,13 +42,14 @@ struct ContentView: View {
     init(
         services: AppServices, usesNavigationStack: Bool = true,
         presentationNotice: String? = nil, openNativeAccount: (() -> Void)? = nil,
-        managesStartup: Bool = true
+        managesStartup: Bool = true, communityAccessReady: Bool = true
     ) {
         self.services = services
         self.usesNavigationStack = usesNavigationStack
         self.presentationNotice = presentationNotice
         self.openNativeAccount = openNativeAccount
         self.managesStartup = managesStartup
+        self.communityAccessReady = communityAccessReady
         let coordinate = services.hasAcceptedPrivacy ? services.session.usableCoordinate : nil
         _camera = State(initialValue: coordinate.map(Self.localCamera) ?? .automatic)
         _hasCentered = State(initialValue: coordinate != nil)
@@ -78,7 +83,9 @@ struct ContentView: View {
                 .foregroundStyle(Color.meddleTeal.opacity(0.06))
                 .stroke(Color.meddleTeal.opacity(0.6), lineWidth: 1)
             }
-            if services.hasAcceptedPrivacy && services.canUseNativeSensors { UserAnnotation() }
+            if communityAccessReady && services.hasAcceptedPrivacy && services.canUseNativeSensors {
+                UserAnnotation()
+            }
             ForEach(services.session.users) { user in
                 Annotation(
                     user.name,
@@ -102,6 +109,9 @@ struct ContentView: View {
         .opacity(hasCentered ? 1 : 0)
         .background(Color.meddleNavy)
         .onMapCameraChange { context in
+            #if DEBUG
+                startupCameraObservation?(context.region)
+            #endif
             guard presentationNotice != nil, let coordinate = services.session.usableCoordinate else {
                 return
             }
@@ -139,6 +149,7 @@ struct ContentView: View {
         }
         .safeAreaInset(edge: .bottom) {
             MapControls(session: services.session, openChat: { sheet = .chat })
+                .disabled(!communityAccessReady)
         }
         .toolbar {
             ToolbarItem(placement: .principal) {
@@ -150,9 +161,16 @@ struct ContentView: View {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button("Moja pozycja", systemImage: "location.fill", action: centerMap).labelStyle(
                     .iconOnly
-                ).disabled(!services.hasAcceptedPrivacy)
+                ).disabled(!services.hasAcceptedPrivacy || !communityAccessReady)
                 Button("Ustawienia", systemImage: "gearshape") { sheet = .settings }.labelStyle(.iconOnly)
-                    .disabled(!services.hasAcceptedPrivacy)
+                    .disabled(!services.hasAcceptedPrivacy || !communityAccessReady)
+            }
+        }
+        .overlay(alignment: .topLeading) {
+            if !communityAccessReady && scenePhase == .active {
+                ProgressView("Odświeżanie…").font(.caption)
+                    .padding(10).background(.regularMaterial, in: Capsule())
+                    .padding(12).accessibilityIdentifier("community.resume.refreshing")
             }
         }
         .overlay {
@@ -193,7 +211,7 @@ struct ContentView: View {
         .sheet(
             item: $sheet,
             onDismiss: {
-                if requestedNativeAccount {
+                if requestedNativeAccount, communityAccessReady, scenePhase == .active {
                     requestedNativeAccount = false
                     openNativeAccount?()
                 }
@@ -224,12 +242,15 @@ struct ContentView: View {
                         .accessibilityIdentifier("community.preview.sheetBanner")
                 }
             }
+            .overlay {
+                if scenePhase == .background { Color.meddleNavy.ignoresSafeArea() }
+            }
         }
         .navigationBarTitleDisplayMode(.inline)
         .alert(
             "Nie udało się wykonać operacji",
             isPresented: Binding(
-                get: { services.session.errorMessage != nil && sheet == nil },
+                get: { communityAccessReady && services.session.errorMessage != nil && sheet == nil },
                 set: { if !$0 { services.session.errorMessage = nil } })
         ) {
             Button("OK") { services.session.errorMessage = nil }
@@ -237,11 +258,20 @@ struct ContentView: View {
             Text(services.session.errorMessage ?? "")
         }
         .task { if managesStartup { await services.prepareProfile() } }
-        .task(id: services.hasAcceptedPrivacy && scenePhase == .active) {
+        .task(id: communityAccessReady && services.hasAcceptedPrivacy && scenePhase == .active) {
             await runForegroundSession()
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background { Task { await services.deactivate() } }
+            if phase == .background {
+                // Presented sheets are above the root privacy layer. Cover them while dismissing
+                // and clear navigation requests first, so onDismiss cannot open an old account.
+                requestedNativeAccount = false
+                var transaction = Transaction()
+                transaction.disablesAnimations = true
+                withTransaction(transaction) { sheet = nil }
+                services.session.isChatOpen = false
+                if managesStartup { Task { await services.deactivate() } }
+            }
         }
         .onChange(of: services.session.usableCoordinate, initial: true) { _, coordinate in
             if let coordinate, !hasCentered {
@@ -252,7 +282,7 @@ struct ContentView: View {
     }
 
     private func runForegroundSession() async {
-        guard services.hasAcceptedPrivacy, scenePhase == .active else { return }
+        guard communityAccessReady, services.hasAcceptedPrivacy, scenePhase == .active else { return }
         await services.activate()
         await services.run()
     }

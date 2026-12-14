@@ -52,7 +52,9 @@ import Observation
     }
     public func isCurrent(_ id: UUID) -> Bool {
         guard isEnabled(), let current = presentation, current.id == id else { return false }
-        return current.authorization == source.communityAuthorization
+        // Presentation ownership may survive a warm pause. Request authorization is still
+        // checked independently by the client before and after every awaited provider call.
+        return current.authorization == source.communityPresentationAuthorization
     }
     public func reconcileAuthorization() {
         if let current = presentation, !isCurrent(current.id) { invalidate() }

@@ -53,10 +53,11 @@ public final class CloudKitAccountSession {
     public private(set) var availability: CloudKitAccountAvailability = .unknown
     public private(set) var userRecordName: String?
     public private(set) var failure: CloudKitFailure?
-    /// Changes before each identity recheck, so consumers can invalidate account-scoped caches.
+    /// Changes before a hard identity recheck or invalidation. Same-user warm validation preserves it.
     public private(set) var identityRevision: UInt64 = 0
     @ObservationIgnored private let source: any CloudKitAccountSource
     @ObservationIgnored private var observer: AccountNotificationToken?
+    @ObservationIgnored private var revalidationEpoch = UUID()
 
     public init(source: any CloudKitAccountSource) { self.source = source }
 
@@ -117,8 +118,50 @@ public final class CloudKitAccountSession {
         }
     }
 
+    /// Rechecks the retained native identity without replacing a verified same-user cache scope.
+    /// A mismatch/unavailable account invalidates that scope; an obsolete caller cannot change it.
+    public func revalidateSameUser(expectedRecordName: String) async -> Bool {
+        let epoch = UUID()
+        revalidationEpoch = epoch
+        guard state == .ready, userRecordName == expectedRecordName,
+            !expectedRecordName.isEmpty, expectedRecordName != CKCurrentUserDefaultName,
+            !Task.isCancelled
+        else { return false }
+        let revision = identityRevision
+        do {
+            let current = try await source.availability()
+            guard epoch == revalidationEpoch, revision == identityRevision, !Task.isCancelled else { return false }
+            guard current == .available else {
+                invalidate()
+                availability = current
+                state = .unavailable
+                failure = current == .noAccount ? .notAuthenticated : current == .restricted ? .restricted : .unavailable
+                return false
+            }
+            let name = try await source.userRecordName()
+            guard epoch == revalidationEpoch, revision == identityRevision, !Task.isCancelled else { return false }
+            guard name == expectedRecordName else {
+                invalidate()
+                state = .unavailable
+                failure = .notAuthenticated
+                return false
+            }
+            return true
+        } catch {
+            guard epoch == revalidationEpoch, revision == identityRevision, !Task.isCancelled else { return false }
+            invalidate()
+            state = .unavailable
+            failure = CloudKitFailure.classify(error)
+            return false
+        }
+    }
+
+    /// Revoke pending soft checks without replacing the retained account/cache identity.
+    public func cancelRevalidationKeepingIdentity() { revalidationEpoch = UUID() }
+
     /// Must be called before clearing/replacing account-owned domain state in the host app.
     public func invalidate() {
+        cancelRevalidationKeepingIdentity()
         identityRevision &+= 1
         userRecordName = nil
         availability = .unknown

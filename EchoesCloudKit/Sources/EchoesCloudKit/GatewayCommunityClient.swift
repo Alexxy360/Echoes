@@ -7,6 +7,7 @@ import Foundation
         let authorization: GatewayCommunityAuthorization
         let scope: GatewayCommunityScope
         let lease: String
+        let requestEpoch: UUID
     }
     private let api: any GatewayCommunityAPI
     private let configuration: GatewayConfiguration
@@ -54,6 +55,21 @@ import Foundation
         serverTimeOffset = 0
         visibilityEpoch = UUID()
     }
+    /// Revoke awaited results while preserving the account's durable operation identities and lease.
+    public func pauseRequests() {
+        if let current = context {
+            context = .init(
+                authorization: current.authorization, scope: current.scope, lease: current.lease,
+                requestEpoch: UUID())
+        }
+        connecting = nil
+        publishing = nil
+        stopping = nil
+        reporting = nil
+        sending = nil
+        blocking = [:]
+        visibilityEpoch = UUID()
+    }
     public func connect() async throws -> String {
         guard connecting == nil else { throw GatewayCommunityFailure.busy }
         invalidate()
@@ -64,7 +80,8 @@ import Foundation
         let scope = try GatewayCommunityScope(
             configuration: configuration, cloudKit: cloudKit, accountID: native.identity.accountID,
             binding: native.identity.binding)
-        let value = Context(authorization: native, scope: scope, lease: operation.uuidString.lowercased())
+        let value = Context(
+            authorization: native, scope: scope, lease: operation.uuidString.lowercased(), requestEpoch: UUID())
         try journal.open(scope, lease: value.lease)
         context = value
         do {
@@ -104,6 +121,9 @@ import Foundation
             return reply
         } catch {
             if error as? GatewayFailure == .signInRequired {
+                guard self.context == context,
+                    authorization.communityAuthorization == context.authorization
+                else { throw GatewayCommunityFailure.superseded }
                 await authorization.rejectCommunityAccess(for: context.authorization)
                 if self.context == context { invalidate() }
                 throw error

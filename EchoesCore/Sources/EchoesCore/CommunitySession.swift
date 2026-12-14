@@ -237,6 +237,37 @@ public final class CommunitySession {
     }
     private func isCurrent(_ epoch: UUID) -> Bool { epoch == sessionEpoch && !Task.isCancelled }
 
+    /// Preserve this domain's own state while native identity is revalidated on foreground return.
+    /// The host closes request authorization separately; no network operation starts here.
+    public func pauseForBackground() {
+        pendingStop = pendingStop || isSharing || isChangingVisibility
+        sessionEpoch = UUID()
+        visibilityEpoch += 1
+        locationEpoch += 1
+        isForeground = false
+        isSharing = false
+        isChangingVisibility = false
+        isSending = false
+        isLoadingMessages = false
+        isLoadingUsers = false
+        isLoadingOlder = false
+        blockingUserIDs = []
+        users = []
+        messages = []
+        didLoadUsers = false
+        didLoadMessages = false
+        nextCursor = nil
+        location = nil
+        hasUsableLocation = false
+        previousArea = nil
+        lastRefresh = .distantPast
+        if outgoingMessage?.state == .sending {
+            outgoingMessage?.state = .unconfirmed
+            if draft.isEmpty, let outgoingMessage { draft = outgoingMessage.text }
+            if let pending = try? client.pendingMessage() { pendingMessage = pending }
+        }
+    }
+
     public func connect(name value: String) async {
         guard phase != .connecting else { return }
         let validated: String

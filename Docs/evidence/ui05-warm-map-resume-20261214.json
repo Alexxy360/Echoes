@@ -1,0 +1,111 @@
+{
+  "stage": "UI-05",
+  "date": "2026-12-14",
+  "baseCommit": "da91c3248eca892bbca1cfc5b2246145576b54f2",
+  "sourceSHA256": {
+    "Echo/ContentView.swift": "56a36707145ccad656515d21226d4b188b752bcf6055bd4905d1902bde3a6858",
+    "Echo/Services/AppServices.swift": "1119fec8d18dbc38af1fdefad21843b2f449cd1f8fd92ea132dbba8de343beca",
+    "Echo/Services/GatewayDevelopmentRuntime.swift": "1fd2002e1363934cf832b9498695c2548f0ab9e64194a2e7d65f3e082b205830",
+    "Echo/Services/GatewayStartupPreviewFixture.swift": "474df116b7b57eb2a03e505d92c288c42a332f9adaf00a15dc3be261c8ca6694",
+    "Echo/Views/GatewayAuthCheckView.swift": "67efafe618755a878e7f8466630d1046b6ea8cdc58a454ef060e5b11e9e14e5a",
+    "EchoesCloudKit/Sources/EchoesCloudKit/CloudKitAccountSession.swift": "be8ea39460064212f43558ea56434ae2901e837c27743c55061a7e3ced4fdd4e",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayCommunityClient.swift": "8c8777d377030f575766ed9656871b1792dae57d01d6f7b6944461942f79e7b0",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayCommunityHost.swift": "3f5e705cf864d898d1e6a26125605b9fd529dae25167db90e25c9f2d0599f516",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayCommunityJournal.swift": "33efeacb72dec42d343127fedb0d6c124049864affb2e6fd34595a6f3317c431",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewaySignInHost.swift": "7d3115c13e5e046d6d8d850b4b4a90c6cec8967a3d0ff3ced4e4aeec102fe343",
+    "EchoesCloudKit/Sources/EchoesCloudKit/PrivateProfileStore.swift": "b485736016a764e0e682a8dd28ffa5afece8194a824975e0d3583288c71397a9",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayWarmResumeTests.swift": "626d099c8bad89434fcd5c792decdbcff79c66a83f387c7e5dbcdf1488dc89de",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/WarmPauseRequestTests.swift": "e836cbb5d24216ac0f39f66a8d3f352495d206ffff5e2eb8fb4e096a2d69e15f",
+    "EchoesCore/Sources/EchoesCore/CommunitySession.swift": "cf09613d8a02ab335bfaafacd96de2143c1089269da3e9cfc064aa92de6904c9",
+    "EchoesCore/Tests/EchoesCoreTests/CommunityWarmPauseTests.swift": "4ec06c52506d8eea5582ea5d0d5bc7e527d6db807d1684000a57c23ec67bed07",
+    "EchoesUITests/GatewayStartupUITests.swift": "08ab23520b79bad0a59ba403bc7e335eb7f3d038c77b3be49c371be5176bee08",
+    "scripts/ci-ios.py": "d09b0ecd3334163598e2cd49474fa291a97b036dd18dc332005ae67ba549d003",
+    "scripts/test_ci_ios.py": "ebb4000245185bcd4c56cda4108e11f41744aaf587e3cda6ef8715be5fa58128"
+  },
+  "behavior": {
+    "sameMountedMapOnWarmReturn": true,
+    "cameraPositionAndZoomPreserved": true,
+    "sessionRevalidatedSeparately": true,
+    "cachedMapReadOnlyUntilAuthorized": true,
+    "noBootstrapProfileConnectForHiddenWarmReturn": true,
+    "peerDataRefreshedAfterAuthorization": true,
+    "draftPreservedAndSheetsDismissed": true,
+    "sensorsAndLiveRequestsPaused": true,
+    "noAutomaticPresenceRepublish": true,
+    "pendingMutationRequestIDsPreserved": true,
+    "hardAccountRevocationLogoutLockStillInvalidate": true
+  },
+  "verification": {
+    "core": {
+      "tests": 38,
+      "passed": 38,
+      "failed": 0
+    },
+    "cloudKitFinal": {
+      "reportedTests": 960,
+      "failed": 0,
+      "physicalDataProtectionSkips": 2
+    },
+    "ui": {
+      "uniqueScenariosAccepted": 8,
+      "wholeRootRun": {
+        "tests": 8,
+        "passedTests": 7,
+        "failedTests": 1,
+        "failedAssertions": 2,
+        "reason": "fixture displayed cached runtime handoff ID after actual host presentation already invalidated; actual draft clearing/sign-in/map removal passed"
+      },
+      "afterDiagnosticAndQueuedTaskGuardFix": {
+        "tests": 2,
+        "passed": 2,
+        "failed": 0,
+        "covers": [
+          "actual MapKit camera after real pan",
+          "held revalidation without startup splash",
+          "same presentation/draft/startup counters",
+          "two rapid background cycles and late callbacks",
+          "revocation clearing retained UI"
+        ]
+      },
+      "subsequentSoftNativeValidationNonce": {
+        "checkedByFinalFullSwiftSuite": true,
+        "debugAndReleaseRebuilt": true,
+        "uiNotRepeatedForInternalGuard": true
+      },
+      "font": "normal",
+      "providers": "synthetic",
+      "cloudAccountsUsed": false
+    },
+    "ciRegistration": {
+      "coreIncludesGatewayStartupUITests": true,
+      "pythonContractTests": 26,
+      "passed": 26
+    },
+    "builds": {
+      "debugSimulator": "passed",
+      "signedDeviceDebug": "passed",
+      "unsignedRelease": "passed"
+    }
+  },
+  "device": {
+    "signatureVerified": true,
+    "environment": "Development",
+    "binarySHA256": "d5d7248dc09dbc43bdbcef58337334e482da93bd6b7b7525466b9cec3cd7c920",
+    "noTrialFlagsOrPrivateKeys": true,
+    "installed": true,
+    "ordinaryLaunchSucceeded": true,
+    "uninstalled": false,
+    "dataReset": false,
+    "realDeviceWarmCycleManuallyConfirmed": false,
+    "debugDylibSHA256": "2ffa4590925ac252d9a1584de5b6764656feaa37d3b9de99f4d83bf34ce30d9f"
+  },
+  "boundaries": {
+    "backendChanged": false,
+    "cloudKitDataOrSchemaChangedByTests": false,
+    "newAppleKeysOrPermissions": false,
+    "cloudflareTokensOrSecretsChanged": false,
+    "newFees": false,
+    "testFlightReadinessClaimed": false,
+    "userProjectPBXPreserved": true
+  }
+}

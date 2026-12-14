@@ -1,11 +1,23 @@
 #if DEBUG
+    import AuthenticationServices
     import CloudKit
     import CryptoKit
     import EchoesCloudKit
     import EchoesCore
     import Foundation
+    import MapKit
     import Observation
     import SwiftUI
+
+    private struct GatewayStartupCameraObservationKey: EnvironmentKey {
+        nonisolated static let defaultValue: (@MainActor (MKCoordinateRegion) -> Void)? = nil
+    }
+    extension EnvironmentValues {
+        var gatewayStartupCameraObservation: (@MainActor (MKCoordinateRegion) -> Void)? {
+            get { self[GatewayStartupCameraObservationKey.self] }
+            set { self[GatewayStartupCameraObservationKey.self] = newValue }
+        }
+    }
 
     /// Diagnostic controls surround the actual account root without changing its layout or flow.
     struct GatewayStartupPreviewView: View {
@@ -18,6 +30,9 @@
             Group {
                 if let fixture {
                     GatewayAccountRootView(makeRuntime: { try await fixture.makeRuntime() })
+                        .environment(\.gatewayStartupCameraObservation, { region in
+                            fixture.stats.cameraRegion = region
+                        })
                         .overlay(alignment: .topTrailing) {
                             VStack(alignment: .trailing, spacing: 4) {
                                 Text(fixture.gates.stage.rawValue)
@@ -34,6 +49,32 @@
                                     .accessibilityIdentifier("startup.preview.stopCount")
                                 Text(fixture.stats.stopRetryUsedFreshIdentity ? "Nowa próba ukrycia" : "Pierwsza próba ukrycia")
                                     .accessibilityIdentifier("startup.preview.stopIdentity")
+                                Menu("Test powrotu") {
+                                    Button("Wstrzymaj kolejną walidację") { fixture.resumeGate.arm() }
+                                        .accessibilityIdentifier("startup.preview.resume.arm")
+                                    Button("Zwolnij najstarszą walidację") { fixture.resumeGate.releaseOldest() }
+                                        .accessibilityIdentifier("startup.preview.resume.release")
+                                    Button("Unieważnij poświadczenie testowe") { fixture.revokeIdentity() }
+                                        .accessibilityIdentifier("startup.preview.identity.revoke")
+                                    Button("Zmień cicho tożsamość iCloud") { fixture.changeCloudIdentity() }
+                                        .accessibilityIdentifier("startup.preview.identity.changeCloud")
+                                }.accessibilityIdentifier("startup.preview.resume.actions")
+                                Text("Walidacje").accessibilityLabel(fixture.resumeGate.summary)
+                                    .accessibilityIdentifier("startup.preview.resume.state")
+                                Text("Prezentacja").accessibilityLabel(fixture.presentationID)
+                                    .accessibilityIdentifier("startup.preview.presentation")
+                                Text("Dostęp").accessibilityLabel(fixture.pauseState)
+                                    .accessibilityIdentifier("startup.preview.paused")
+                                Text("Praca startowa").accessibilityLabel(fixture.coldCallSummary)
+                                    .accessibilityIdentifier("startup.preview.coldCalls")
+                                Text("Źródła tożsamości").accessibilityLabel(fixture.stats.sourceCallSummary)
+                                    .accessibilityIdentifier("startup.preview.sourceCalls")
+                                Text("Żądania okolicy").accessibilityLabel(String(fixture.stats.communityRequests))
+                                    .accessibilityIdentifier("startup.preview.communityCalls")
+                                Text("Szkic").accessibilityLabel(fixture.retainedDraft)
+                                    .accessibilityIdentifier("startup.preview.draft")
+                                Text("Kamera mapy").accessibilityLabel(fixture.stats.cameraSummary)
+                                    .accessibilityIdentifier("startup.preview.camera")
                             }
                             .font(.caption2).padding(6).background(.ultraThinMaterial)
                             .padding(.top, 4).padding(.trailing, 4)
@@ -52,6 +93,7 @@
         private(set) var stage: Stage = .creating
         private(set) var events: [String] = []
         private(set) var lifecycle: [String] = []
+        private(set) var calls: [Stage: Int] = [:]
         func note(_ checkpoint: String) {
             lifecycle.append(checkpoint)
             FileHandle.standardOutput.write(Data("ECHOES_STARTUP_FIXTURE checkpoint=\(checkpoint)\n".utf8))
@@ -59,6 +101,7 @@
         private var released: Set<Stage> = []
         private var waiters: [Stage: [CheckedContinuation<Void, Never>]] = [:]
         func wait(_ value: Stage) async {
+            calls[value, default: 0] += 1
             if !events.contains(value.rawValue) { events.append(value.rawValue) }
             guard !released.contains(value) else { return }
             stage = value
@@ -74,9 +117,55 @@
         }
     }
 
+    /// One numbered native callback per armed resume. Cancellation leaves its response held.
+    @MainActor @Observable final class GatewayStartupResumeGate {
+        private struct Held {
+            let id: Int
+            let continuation: CheckedContinuation<Void, Never>
+        }
+        private var armed = 0
+        private var held: [Held] = []
+        private(set) var entered = 0
+        private(set) var released = 0
+        var summary: String {
+            "armed=\(armed);entered=\(entered);pending=\(held.map { String($0.id) }.joined(separator: ","));released=\(released)"
+        }
+        func arm() { armed += 1 }
+        func waitIfArmed() async {
+            guard armed > 0 else { return }
+            armed -= 1
+            entered += 1
+            let id = entered
+            await withCheckedContinuation { held.append(Held(id: id, continuation: $0)) }
+        }
+        func releaseOldest() {
+            guard !held.isEmpty else { return }
+            let value = held.removeFirst()
+            released += 1
+            value.continuation.resume()
+        }
+    }
+
     @MainActor @Observable final class GatewayStartupStats {
         struct Stop { let id: String; let generation: Int }
         var visibilityReads = 0
+        var cloudAvailabilityReads = 0
+        var cloudIdentityReads = 0
+        var appleReads = 0
+        var gatewayStatusReads = 0
+        var profileReads = 0
+        var configurationReads = 0
+        var blockedReads = 0
+        var communityRequests = 0
+        var cameraRegion: MKCoordinateRegion?
+        var sourceCallSummary: String {
+            "availability=\(cloudAvailabilityReads);identity=\(cloudIdentityReads);apple=\(appleReads);status=\(gatewayStatusReads)"
+        }
+        var cameraSummary: String {
+            guard let region = cameraRegion else { return "unavailable" }
+            return String(format: "%.6f,%.6f,%.6f,%.6f", region.center.latitude,
+                          region.center.longitude, region.span.latitudeDelta, region.span.longitudeDelta)
+        }
         var stops: [Stop] = []
         var stopRetryUsedFreshIdentity: Bool {
             guard stops.count >= 2 else { return false }
@@ -91,6 +180,10 @@
         static let cloudID = "synthetic-startup-cloud"
         let gates = GatewayStartupGates()
         let stats = GatewayStartupStats()
+        let resumeGate = GatewayStartupResumeGate()
+        private let center = NotificationCenter()
+        private let cloud: StartupCloud
+        private let apple: StartupApple
         private let mode: String
         private let activation: GatewayRuntimeActivation
         private let api: StartupAccountAPI
@@ -103,12 +196,34 @@
         var authenticationPhase: String {
             runtime.map { String(describing: $0.authentication.phase) } ?? "noRuntime"
         }
+        var presentationID: String {
+            // The runtime's handoff ID may outlive invalidation; ownership lives in the host.
+            guard let runtime, let presentation = runtime.community.presentation,
+                runtime.community.isCurrent(presentation.id)
+            else { return "none" }
+            return presentation.id.uuidString
+        }
+        var pauseState: String { runtime?.authentication.isCommunityAccessPaused == true ? "paused" : "active" }
+        var retainedDraft: String {
+            let value = runtime?.communityServices?.session.draft ?? ""
+            return value.isEmpty ? "<empty>" : value
+        }
+        var coldCallSummary: String {
+            "upload=\(gates.calls[.bootstrapUpload, default: 0]);photo=\(gates.calls[.bootstrapPhoto, default: 0]);profile=\(stats.profileReads);visibility=\(stats.visibilityReads);stop=\(stats.stops.count);config=\(stats.configurationReads);blocked=\(stats.blockedReads)"
+        }
+        func revokeIdentity() {
+            apple.state = .revoked
+            center.post(name: ASAuthorizationAppleIDProvider.credentialRevokedNotification, object: nil)
+        }
+        func changeCloudIdentity() { cloud.name = "synthetic-startup-changed-cloud" }
 
         init(mode: String) throws {
             guard ["held", "fresh", "stale-stop", "profile-failure", "bootstrap-failure"].contains(mode) else {
                 throw GatewayFailure.configuration
             }
             self.mode = mode
+            cloud = StartupCloud(gates: gates, resumeGate: resumeGate, stats: stats)
+            apple = StartupApple(stats: stats)
             let application = try GatewayApplicationConfiguration(
                 infoDictionary: ["EchoesGatewayApplication": [
                     "enabled": true, "origin": Self.origin, "container": "iCloud.mpvEcho.Echo",
@@ -118,7 +233,7 @@
             bootstrapFails = mode == "bootstrap-failure"
             api = try StartupAccountAPI(gates: gates, stats: stats, staleStop: mode == "stale-stop")
             profile = StartupProfileDatabase(
-                gates: gates, name: mode == "fresh" ? nil : "Zapisany profil",
+                gates: gates, stats: stats, name: mode == "fresh" ? nil : "Zapisany profil",
                 failRead: mode == "profile-failure")
             guard let preferences = UserDefaults(suiteName: "EchoesStartupPreview-" + UUID().uuidString) else {
                 throw GatewayFailure.configuration
@@ -168,9 +283,9 @@
                 communityStorage: StartupCommunityStorage(), avatarReviewStorage: StartupMemoryStorage(),
                 reportReviewStorage: StartupMemoryStorage(), avatarReportReviewStorage: StartupMemoryStorage(),
                 avatarReportStorage: StartupMemoryStorage(),
-                cloudKit: StartupCloud(gates: gates), deletionCloudKit: StartupCloud(gates: nil),
-                apple: StartupApple(), authorizer: StartupAuthorizer(), deletionAuthorizer: StartupAuthorizer(),
-                bootstrap: bootstrap, onboarding: onboarding, notificationCenter: NotificationCenter(),
+                cloudKit: cloud, deletionCloudKit: StartupCloud(gates: nil, resumeGate: nil, stats: nil),
+                apple: apple, authorizer: StartupAuthorizer(), deletionAuthorizer: StartupAuthorizer(),
+                bootstrap: bootstrap, onboarding: onboarding, notificationCenter: center,
                 now: { Date() }, cachesRoot: root.appendingPathComponent("Caches"),
                 supportRoot: root.appendingPathComponent("Support"),
                 simulatedCoordinate: PreviewCommunityClient.center,
@@ -185,15 +300,33 @@
 
     @MainActor private final class StartupCloud: CloudKitAccountSource {
         let gates: GatewayStartupGates?
-        init(gates: GatewayStartupGates?) { self.gates = gates }
+        let resumeGate: GatewayStartupResumeGate?
+        let stats: GatewayStartupStats?
+        var name = GatewayStartupPreviewFixture.cloudID
+        init(gates: GatewayStartupGates?, resumeGate: GatewayStartupResumeGate?, stats: GatewayStartupStats?) {
+            self.gates = gates
+            self.resumeGate = resumeGate
+            self.stats = stats
+        }
         func availability() async throws -> CloudKitAccountAvailability {
+            stats?.cloudAvailabilityReads += 1
             await gates?.wait(.authentication)
+            await resumeGate?.waitIfArmed()
             return .available
         }
-        func userRecordName() async throws -> String { GatewayStartupPreviewFixture.cloudID }
+        func userRecordName() async throws -> String {
+            stats?.cloudIdentityReads += 1
+            return name
+        }
     }
     @MainActor private final class StartupApple: AppleGatewayIdentitySource {
-        func credentialState(userID: String) async throws -> AppleGatewayCredentialState { .authorized }
+        let stats: GatewayStartupStats
+        var state = AppleGatewayCredentialState.authorized
+        init(stats: GatewayStartupStats) { self.stats = stats }
+        func credentialState(userID: String) async throws -> AppleGatewayCredentialState {
+            stats.appleReads += 1
+            return state
+        }
     }
     @MainActor private final class StartupAuthorizer: AppleGatewayAuthorizer {
         func authorize(challenge: GatewayChallenge) async throws -> AppleGatewayProof {
@@ -204,14 +337,17 @@
     }
     @MainActor private final class StartupProfileDatabase: PrivateProfileDatabase {
         let gates: GatewayStartupGates
+        let stats: GatewayStartupStats
         private var name: String?
         private var failRead: Bool
-        init(gates: GatewayStartupGates, name: String?, failRead: Bool) {
+        init(gates: GatewayStartupGates, stats: GatewayStartupStats, name: String?, failRead: Bool) {
             self.gates = gates
+            self.stats = stats
             self.name = name
             self.failRead = failRead
         }
         func fetchProfile(scope: PrivateAccountScope) async throws -> CKRecord? {
+            stats.profileReads += 1
             let snapshot = try name.map {
                 try PrivateProfileRecordCodec.encode(.init(displayName: $0), updating: nil, scope: scope)
             }
@@ -298,7 +434,8 @@
             async throws -> GatewaySessionPair { pair }
         func renew(token: GatewaySecret) async throws -> GatewaySessionPair { pair }
         func session(token: GatewaySecret) async throws -> GatewaySessionStatus {
-            try startupDecode([
+            await MainActor.run { stats.gatewayStatusReads += 1 }
+            return try startupDecode([
                 "protocolVersion": 1, "accountID": pair.accountID, "expiresAt": pair.expiresAt,
             ])
         }
@@ -314,6 +451,7 @@
             return "community-v1-presence-" + digest("echoes/public-record/v1\0" + owner + "\0presence\0" + logical)
         }
         func perform(_ operation: GatewayCommunityOperation, token: GatewaySecret) async throws -> GatewayCommunityReply {
+            await MainActor.run { stats.communityRequests += 1 }
             let value: GatewayCommunityValue
             switch operation {
             case .visibility:
@@ -330,8 +468,12 @@
                 guard previous == generation else { throw GatewayCommunityFailure.stale }
                 generation += 1
                 value = .publication(id: presenceID(), generation: generation, visible: false)
-            case .configuration: value = .configuration(supportURL: nil)
-            case .blocked: value = .blocked([])
+            case .configuration:
+                await MainActor.run { stats.configurationReads += 1 }
+                value = .configuration(supportURL: nil)
+            case .blocked:
+                await MainActor.run { stats.blockedReads += 1 }
+                value = .blocked([])
             case .nearby: value = .nearby([])
             case .messages: value = .messages(.init(messages: [], nextCursor: nil))
             case .profile: value = .profile(nil)

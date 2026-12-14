@@ -27,6 +27,7 @@ final class AppServices {
     var usesGateway: Bool { nativeEnvironment != nil }
     var isGatewayDevelopment: Bool { nativeEnvironment == .development }
     private let isCurrent: @MainActor () -> Bool
+    private let hasCommunityAccess: @MainActor () -> Bool
     private let simulatedCoordinate: Coordinate?
     @ObservationIgnored private var hasPreparedProfile = false
     private(set) var isPreparingProfile = false
@@ -47,6 +48,7 @@ final class AppServices {
         self.demo = demo
         nativeEnvironment = nil
         isCurrent = { true }
+        hasCommunityAccess = { true }
         simulatedCoordinate = demo ? PreviewCommunityClient.center : nil
         session = CommunitySession(client: client)
         savedName = preferences.string(forKey: "userName") ?? ""
@@ -65,7 +67,8 @@ final class AppServices {
         avatarReports: GatewayAvatarReportPresenter? = nil,
         avatarPreviewSelection: GatewayAvatarPreparation? = nil,
         simulatedCoordinate: Coordinate? = nil,
-        isCurrent: @escaping @MainActor () -> Bool
+        isCurrent: @escaping @MainActor () -> Bool,
+        canAccessCommunity: (@MainActor () -> Bool)? = nil
     ) {
         session = nativeSession
         self.privateProfile = privateProfile
@@ -79,6 +82,7 @@ final class AppServices {
         demo = simulatedCoordinate != nil
         self.simulatedCoordinate = simulatedCoordinate
         self.isCurrent = isCurrent
+        hasCommunityAccess = canAccessCommunity ?? isCurrent
         self.nativeEnvironment = nativeEnvironment
         savedName = ""
         hasAcceptedPrivacy = false
@@ -101,7 +105,7 @@ final class AppServices {
     }
 
     var canEnterProfile: Bool {
-        isCurrent() && !isUpdatingName && (privateProfile?.didLoad ?? true)
+        isCurrent() && hasCommunityAccess() && !isUpdatingName && (privateProfile?.didLoad ?? true)
             && !(privateProfile?.isBusy ?? false)
     }
     var entryState: EntryState {
@@ -124,7 +128,7 @@ final class AppServices {
         return session
     }
     func prepareProfile(force: Bool = false) async {
-        guard isCurrent(), let privateProfile, !Task.isCancelled else { return }
+        guard isCurrent(), hasCommunityAccess(), let privateProfile, !Task.isCancelled else { return }
         guard force || !hasPreparedProfile else { return }
         hasPreparedProfile = true
         isPreparingProfile = true
@@ -137,7 +141,7 @@ final class AppServices {
         }
     }
 
-    var canUseNativeSensors: Bool { isCurrent() && !demo }
+    var canUseNativeSensors: Bool { isCurrent() && hasCommunityAccess() && !demo }
     func requestLocationPermission() {
         guard canUseNativeSensors else { return }
         location.requestPermission()
@@ -173,17 +177,17 @@ final class AppServices {
 
     /// Parent startup owns connection preparation. Sensors start only when the ready map appears.
     func prepareConnectionForPresentation() async {
-        guard hasAcceptedPrivacy, isCurrent(), !Task.isCancelled else { return }
+        guard hasAcceptedPrivacy, isCurrent(), hasCommunityAccess(), !Task.isCancelled else { return }
         await session.setForeground(true)
-        guard isCurrent(), !Task.isCancelled else { return }
+        guard isCurrent(), hasCommunityAccess(), !Task.isCancelled else { return }
         if session.phase == .idle { await session.connect(name: savedName) }
     }
 
     func activate() async {
-        guard isCurrent(), !Task.isCancelled else { return }
+        guard isCurrent(), hasCommunityAccess(), !Task.isCancelled else { return }
         music.refresh()
         await session.setForeground(true)
-        guard isCurrent(), !Task.isCancelled else { return }
+        guard isCurrent(), hasCommunityAccess(), !Task.isCancelled else { return }
         if hasAcceptedPrivacy {
             if session.phase == .idle { await session.connect(name: savedName) }
             if isCurrent(), !demo { location.resume() }
@@ -198,9 +202,21 @@ final class AppServices {
         await session.setForeground(false)
     }
 
+    /// A warm pause preserves account-owned cache, but fences pending work and stops sensors.
+    /// The parent must reopen native authorization before activate/run can be called again.
+    func pauseForBackground() {
+        avatarReports?.invalidate(ownerID: reportOwnerID)
+        activeAvatarEditor?.close()
+        activeAvatarEditor = nil
+        location.pause()
+        privateProfile?.pauseRequestsKeepingCache()
+        isUpdatingName = false
+        session.pauseForBackground()
+    }
+
     func run() async {
-        guard hasAcceptedPrivacy, isCurrent() else { return }
-        while !Task.isCancelled, isCurrent() {
+        guard hasAcceptedPrivacy, isCurrent(), hasCommunityAccess() else { return }
+        while !Task.isCancelled, isCurrent(), hasCommunityAccess() {
             if let simulatedCoordinate {
                 session.updateLocation(
                     .init(coordinate: simulatedCoordinate, accuracy: 10, measuredAt: Date()))

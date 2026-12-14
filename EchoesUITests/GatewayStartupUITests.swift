@@ -196,4 +196,146 @@ import XCTest
         XCTAssertEqual(element(app, "startup.preview.stopCount").label, "Próby ukrycia: 1")
     }
 
+
+    private func readyForWarmReturn(_ app: XCUIApplication) {
+        releaseThroughProfile(app)
+        advance(app)
+        assertLoadingFillsWindowWithoutChrome(app, stage: "connection")
+        advance(app)
+        assertMapReady(app)
+    }
+    private func diagnosticAction(_ app: XCUIApplication, _ id: String) {
+        app.buttons["startup.preview.resume.actions"].tap()
+        let action = app.buttons[id]
+        XCTAssertTrue(action.waitForExistence(timeout: 5))
+        action.tap()
+    }
+    private func waitForLabel(_ app: XCUIApplication, _ id: String, _ value: String) {
+        let item = element(app, id)
+        XCTAssertTrue(item.waitForExistence(timeout: 5))
+        let expected = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label == %@", value), object: item)
+        XCTAssertEqual(
+            XCTWaiter.wait(for: [expected], timeout: 10), .completed,
+            "Expected \(id)=\(value), actual \(item.label)")
+    }
+    private func writeWarmDraft(_ app: XCUIApplication, close: Bool) -> String {
+        app.buttons["Czat w okolicy"].tap()
+        let draft = element(app, "chat.draft")
+        XCTAssertTrue(draft.waitForExistence(timeout: 5))
+        draft.tap()
+        draft.typeText("Szkic po powrocie")
+        let text = draft.value as? String ?? ""
+        XCTAssertTrue(text.contains("Szkic po powrocie"))
+        let hide = app.buttons["chat.keyboard.hide"]
+        XCTAssertTrue(hide.waitForExistence(timeout: 5))
+        hide.tap()
+        if close { app.buttons["Zamknij"].tap() }
+        return text
+    }
+    private func assertRetainedPausedMap(
+        _ app: XCUIApplication, presentation: String, coldCalls: String, camera: String, draft: String
+    ) {
+        waitForLabel(app, "startup.preview.paused", "paused")
+        XCTAssertFalse(element(app, "gateway.entry.loading").exists)
+        XCTAssertTrue(element(app, "map.controls").exists)
+        XCTAssertFalse(app.buttons["Czat w okolicy"].isEnabled)
+        XCTAssertFalse(app.switches["Widoczność na mapie"].isEnabled)
+        XCTAssertEqual(app.switches["Widoczność na mapie"].value as? String, "0")
+        // A real background dismisses the sheet while its session-owned draft remains.
+        XCTAssertTrue(element(app, "chat.draft").waitForNonExistence(timeout: 5))
+        XCTAssertEqual(element(app, "startup.preview.presentation").label, presentation)
+        XCTAssertEqual(element(app, "startup.preview.coldCalls").label, coldCalls)
+        XCTAssertEqual(element(app, "startup.preview.camera").label, camera)
+        XCTAssertEqual(element(app, "startup.preview.draft").label, draft)
+    }
+
+    func testWarmReturnRetainsMapCameraAndDraftWhileValidationIsHeldAndOldCallbacksDrain() {
+        let app = application()
+        readyForWarmReturn(app)
+        let camera = element(app, "startup.preview.camera")
+        let observed = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label != %@", "unavailable"), object: camera)
+        XCTAssertEqual(XCTWaiter.wait(for: [observed], timeout: 10), .completed)
+        let initialCamera = camera.label
+        let map = app.maps.firstMatch
+        XCTAssertTrue(map.waitForExistence(timeout: 5))
+        map.coordinate(withNormalizedOffset: .init(dx: 0.25, dy: 0.65))
+            .press(forDuration: 0.1, thenDragTo: map.coordinate(withNormalizedOffset: .init(dx: 0.65, dy: 0.65)))
+        let moved = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label != %@", initialCamera), object: camera)
+        XCTAssertEqual(XCTWaiter.wait(for: [moved], timeout: 5), .completed)
+        let pannedCamera = camera.label // Actual MapKit onMapCameraChange region, not session location.
+        let presentation = element(app, "startup.preview.presentation").label
+        XCTAssertNotEqual(presentation, "none")
+        let coldCalls = element(app, "startup.preview.coldCalls").label
+        diagnosticAction(app, "startup.preview.resume.arm")
+        let draft = writeWarmDraft(app, close: false)
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        waitForLabel(app, "startup.preview.resume.state", "armed=0;entered=1;pending=1;released=0")
+        assertRetainedPausedMap(app, presentation: presentation, coldCalls: coldCalls, camera: pannedCamera, draft: draft)
+        let pausedRequests = element(app, "startup.preview.communityCalls").label
+        attach(app, "warm-return-paused-with-retained-map-camera")
+        XCTAssertEqual(element(app, "startup.preview.communityCalls").label, pausedRequests)
+        diagnosticAction(app, "startup.preview.resume.release")
+        waitForLabel(app, "startup.preview.paused", "active")
+        assertMapReady(app)
+        XCTAssertEqual(element(app, "startup.preview.presentation").label, presentation)
+        XCTAssertEqual(element(app, "startup.preview.coldCalls").label, coldCalls)
+        XCTAssertEqual(element(app, "startup.preview.camera").label, pannedCamera)
+        app.buttons["Czat w okolicy"].tap()
+        let restored = element(app, "chat.draft")
+        XCTAssertTrue(restored.waitForExistence(timeout: 5))
+        XCTAssertEqual(restored.value as? String, draft)
+        app.buttons["Zamknij"].tap()
+
+        // The next two callbacks are independently held. A late first return cannot reopen access.
+        diagnosticAction(app, "startup.preview.resume.arm")
+        diagnosticAction(app, "startup.preview.resume.arm")
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        waitForLabel(app, "startup.preview.resume.state", "armed=1;entered=2;pending=2;released=1")
+        assertRetainedPausedMap(app, presentation: presentation, coldCalls: coldCalls, camera: pannedCamera, draft: draft)
+        let secondPausedRequests = element(app, "startup.preview.communityCalls").label
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        waitForLabel(app, "startup.preview.paused", "paused")
+        diagnosticAction(app, "startup.preview.resume.release")
+        waitForLabel(app, "startup.preview.resume.state", "armed=0;entered=3;pending=3;released=2")
+        assertRetainedPausedMap(app, presentation: presentation, coldCalls: coldCalls, camera: pannedCamera, draft: draft)
+        XCTAssertEqual(element(app, "startup.preview.communityCalls").label, secondPausedRequests)
+        diagnosticAction(app, "startup.preview.resume.release")
+        waitForLabel(app, "startup.preview.paused", "active")
+        assertMapReady(app)
+        XCTAssertEqual(element(app, "startup.preview.presentation").label, presentation)
+        XCTAssertEqual(element(app, "startup.preview.coldCalls").label, coldCalls)
+        XCTAssertEqual(element(app, "startup.preview.camera").label, pannedCamera)
+        XCTAssertEqual(element(app, "startup.preview.draft").label, draft)
+    }
+
+    func testRevocationDuringHeldWarmValidationClearsDraftAndLateResponseCannotRestoreMap() {
+        let app = application()
+        readyForWarmReturn(app)
+        let draft = writeWarmDraft(app, close: true)
+        XCTAssertEqual(element(app, "startup.preview.draft").label, draft)
+        diagnosticAction(app, "startup.preview.resume.arm")
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        waitForLabel(app, "startup.preview.resume.state", "armed=0;entered=1;pending=1;released=0")
+        waitForLabel(app, "startup.preview.paused", "paused")
+        diagnosticAction(app, "startup.preview.identity.revoke")
+        waitForLabel(app, "startup.preview.presentation", "none")
+        waitForLabel(app, "startup.preview.draft", "<empty>")
+        XCTAssertTrue(element(app, "gateway.auth.signIn").waitForExistence(timeout: 5))
+        XCTAssertFalse(element(app, "map.controls").exists)
+        diagnosticAction(app, "startup.preview.resume.release")
+        waitForLabel(app, "startup.preview.resume.state", "armed=0;entered=1;pending=;released=1")
+        XCTAssertEqual(element(app, "startup.preview.presentation").label, "none")
+        XCTAssertEqual(element(app, "startup.preview.draft").label, "<empty>")
+        XCTAssertTrue(element(app, "gateway.auth.signIn").exists)
+        XCTAssertFalse(element(app, "map.controls").exists)
+        attach(app, "warm-revocation-rejects-late-validation")
+    }
+
 }

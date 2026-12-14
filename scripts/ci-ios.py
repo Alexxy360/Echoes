@@ -11,7 +11,7 @@ import uuid
 ROOT = Path(__file__).resolve().parents[1]
 # Whole classes keep their real process-restart/Keychain scenarios together.
 UI_SHARDS = (
-    ("EchoesUITests", "GatewayCommunityUITests", "GatewayProfileUITests",
+    ("EchoesUITests", "GatewayStartupUITests", "GatewayCommunityUITests", "GatewayProfileUITests",
      "GatewayDeletionUITests", "GatewaySettingsUITests"),
     ("GatewayAvatarEditorUITests",),
     ("GatewayAvatarUITests", "PrivateSDKProbeUITests"),

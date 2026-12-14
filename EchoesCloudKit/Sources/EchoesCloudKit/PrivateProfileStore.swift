@@ -76,6 +76,13 @@ public final class PrivateProfileStore {
         let scope: Scope
         let id: UUID
     }
+    private struct CacheSnapshot {
+        let scope: Scope
+        let profile: PrivateProfile?
+        let record: CKRecord?
+        let error: String?
+        let loaded: Bool
+    }
     private let account: CloudKitAccountSession
     @ObservationIgnored private let scopeProvider: @MainActor () -> PrivateAccountScope?
     @ObservationIgnored private let database: any PrivateProfileDatabase
@@ -87,6 +94,7 @@ public final class PrivateProfileStore {
     private var loaded = false
     private var cacheScope: Scope?
     private var busy: Operation?
+    @ObservationIgnored private var loadingSnapshot: (operation: Operation, value: CacheSnapshot)?
 
     public init(
         account: CloudKitAccountSession, scope: @escaping @MainActor () -> PrivateAccountScope?,
@@ -117,6 +125,20 @@ public final class PrivateProfileStore {
         cachedProfile = nil
         cachedError = nil
         loaded = false
+        loadingSnapshot = nil
+    }
+    /// Keep a verified display snapshot, but never let a pre-pause read or write publish its result.
+    public func pauseRequestsKeepingCache() {
+        if let snapshot = loadingSnapshot, snapshot.operation == busy {
+            cacheScope = snapshot.value.scope
+            cachedProfile = snapshot.value.profile
+            cachedRecord = snapshot.value.record
+            cachedError = snapshot.value.error
+            loaded = snapshot.value.loaded
+        }
+        generation = UUID()
+        busy = nil
+        loadingSnapshot = nil
     }
     private func isCurrent(_ operation: Operation) -> Bool {
         operation.id == generation && operation.scope == currentScope && !Task.isCancelled
@@ -129,10 +151,17 @@ public final class PrivateProfileStore {
     }
     public func load() async {
         guard !isBusy, let scope = currentScope else { return }
+        let previous = cacheScope == scope
+            ? CacheSnapshot(scope: scope, profile: cachedProfile, record: cachedRecord, error: cachedError, loaded: loaded)
+            : nil
         clearCache()
         cacheScope = scope
         let operation = begin(scope)
-        defer { if busy == operation { busy = nil } }
+        if let previous { loadingSnapshot = (operation, previous) }
+        defer {
+            if busy == operation { busy = nil }
+            if loadingSnapshot?.operation == operation { loadingSnapshot = nil }
+        }
         do {
             try await authorizeRead(scope.domain)
             guard isCurrent(operation) else { return }

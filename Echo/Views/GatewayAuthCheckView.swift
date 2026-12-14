@@ -11,6 +11,7 @@ struct GatewayAccountRootView: View {
     @State private var path: [Destination] = []
     @State private var anchor = GatewayPresentationWindow()
     @State private var startupWork = GatewayStartupWork()
+    @State private var authenticationActivationEpoch = UUID()
     @State private var preparedCommunityID: UUID?
     @State private var readyCommunityID: UUID?
     @State private var configurationFailed = false
@@ -88,6 +89,20 @@ struct GatewayAccountRootView: View {
     }
 
     var body: some View {
+        identityObservedPresentation
+        .onChange(of: scenePhase) { _, phase in sceneChanged(phase) }
+        .onChange(of: path) { previous, current in pathChanged(previous: previous, current: current) }
+        .onDisappear {
+            authenticationActivationEpoch = UUID()
+            startupWork.invalidate()
+            runtime?.invalidateCommunityOpening()
+            runtime?.avatarReportReviews.setForeground(false)
+            runtime?.authentication.stop()
+            runtime?.deletion.stop()
+        }
+    }
+
+    private var navigationPresentation: some View {
         ZStack {
             Color.meddleNavy.ignoresSafeArea()
             NavigationStack(path: $path) {
@@ -112,7 +127,14 @@ struct GatewayAccountRootView: View {
             if showsStartup {
                 GatewayStartupView().ignoresSafeArea().zIndex(1)
             }
+            if scenePhase == .background {
+                Color.meddleNavy.ignoresSafeArea().zIndex(2).accessibilityHidden(true)
+            }
         }
+    }
+
+    private var confirmationPresentation: some View {
+        navigationPresentation
         .preferredColorScheme(isDevelopmentInterface ? nil : .dark).tint(.meddleCoral)
         .background(GatewayWindowReader(anchor: anchor).frame(width: 0, height: 0))
         .confirmationDialog(
@@ -138,6 +160,10 @@ struct GatewayAccountRootView: View {
         .onChange(of: runtime?.authentication.canResetSessions) { _, canReset in
             if canReset != true, confirmation == .reset { confirmation = nil }
         }
+    }
+
+    private var startupObservedPresentation: some View {
+        confirmationPresentation
         .task {
             await prepare()
             while !Task.isCancelled {
@@ -150,12 +176,26 @@ struct GatewayAccountRootView: View {
             await openCommunity(runtime)
         }
         .onChange(of: authenticationActivationTarget, initial: true) { _, target in
-            guard target != nil, let host = runtime?.authentication, host.phase != .ready else { return }
+            let activation = UUID()
+            authenticationActivationEpoch = activation
+            guard target != nil, let host = runtime?.authentication,
+                host.phase != .ready || host.isCommunityAccessPaused
+            else { return }
             // Observe runtime availability AND the current scene together. The async factory may
             // finish after the active transition; its captured View must not decide activation.
             // Keep this caller independent of inactive transitions caused by native Apple sheets.
-            Task { await host.activate() }
+            Task {
+                // A background transition can precede this queued task's first instruction.
+                // Read the persistent epoch, not the View's earlier scenePhase snapshot.
+                guard authenticationActivationEpoch == activation else { return }
+                if host.isCommunityAccessPaused { await host.resumeCommunityAccess() }
+                else { await host.activate() }
+            }
         }
+    }
+
+    private var identityObservedPresentation: some View {
+        startupObservedPresentation
         .onChange(of: runtime?.authentication.phase) { _, phase in
             if phase == .signedOut, path == [.account] { path = [] }
         }
@@ -177,15 +217,6 @@ struct GatewayAccountRootView: View {
                 readyCommunityID = nil
                 if path.contains(where: { $0.communityID != nil }) { path = [] }
             }
-        }
-        .onChange(of: scenePhase) { _, phase in sceneChanged(phase) }
-        .onChange(of: path) { previous, current in pathChanged(previous: previous, current: current) }
-        .onDisappear {
-            startupWork.invalidate()
-            runtime?.invalidateCommunityOpening()
-            runtime?.avatarReportReviews.setForeground(false)
-            runtime?.authentication.stop()
-            runtime?.deletion.stop()
         }
     }
 
@@ -223,6 +254,26 @@ struct GatewayAccountRootView: View {
 
     @ViewBuilder private func ordinaryEntry(_ runtime: GatewayApplicationRuntime) -> some View {
         let host = runtime.authentication
+        // One structural branch owns the map across ready -> warm pause -> revalidation.
+        // Its @State camera is never replaced by a second copy in another authentication branch.
+        if mapIsReady, let services = preparedServices, let id = preparedCommunityID {
+            ContentView(
+                services: services, usesNavigationStack: false,
+                openNativeAccount: {
+                    guard runtime.community.isCurrent(id),
+                        runtime.authentication.communityAuthorization != nil
+                    else { return }
+                    path = [.account]
+                }, managesStartup: false,
+                communityAccessReady: host.communityAuthorization != nil && !host.isCommunityAccessPaused
+            ).id(id)
+        } else {
+            ordinaryColdEntry(runtime)
+        }
+    }
+
+    @ViewBuilder private func ordinaryColdEntry(_ runtime: GatewayApplicationRuntime) -> some View {
+        let host = runtime.authentication
         switch host.phase {
         case .suspended, .checking, .signingOut, .resettingSessions: Color.meddleNavy
         case .ready:
@@ -241,16 +292,7 @@ struct GatewayAccountRootView: View {
                         services: services,
                         enterAction: { name in await finishConsent(name, services: services, id: id) })
                 case .ready:
-                    if mapIsReady {
-                        ContentView(
-                            services: services, usesNavigationStack: false,
-                            openNativeAccount: {
-                                guard runtime.community.isCurrent(id) else { return }
-                                path = [.account]
-                            },
-                            managesStartup: false
-                        ).id(id)
-                    } else if services.session.phase == .failed {
+                    if services.session.phase == .failed {
                         startupFailure(
                             "Nie udało się połączyć z okolicą", error: services.session.errorMessage,
                             identifier: "gateway.entry.retryConnection")
@@ -359,6 +401,7 @@ struct GatewayAccountRootView: View {
 
     private func sceneChanged(_ phase: ScenePhase) {
         if phase != .active {
+            authenticationActivationEpoch = UUID()
             if startupWork.isRunning {
                 startupWork.invalidate()
                 preparedCommunityID = nil
@@ -368,9 +411,14 @@ struct GatewayAccountRootView: View {
             runtime?.avatarReportReviews.setForeground(false)
         }
         if phase == .background {
-            preparedCommunityID = nil
-            readyCommunityID = nil
-            runtime?.authentication.suspend()
+            confirmation = nil
+            let warm = isOrdinary && path.isEmpty && mapIsReady
+                && preparedCommunityID.map { runtime?.pauseReadyCommunity($0) == true } == true
+            if !warm {
+                preparedCommunityID = nil
+                readyCommunityID = nil
+                runtime?.authentication.suspend()
+            }
             runtime?.deletion.suspend()
         }
     }

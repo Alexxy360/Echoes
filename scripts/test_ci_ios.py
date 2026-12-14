@@ -34,8 +34,9 @@ class CIIOSTests(unittest.TestCase):
             self.assertIn("INFOPLIST_FILE=" + str(fixture_path), commands[1])
 
     def test_core_scope_keeps_every_core_class_and_no_avatar_class(self):
-        self.assertEqual(ci.UI_CORE, ("EchoesUITests", "GatewayCommunityUITests", "GatewayProfileUITests",
-                                     "GatewayDeletionUITests", "GatewaySettingsUITests", "PrivateSDKProbeUITests"))
+        self.assertEqual(ci.UI_CORE, ("EchoesUITests", "GatewayStartupUITests", "GatewayCommunityUITests",
+                                     "GatewayProfileUITests", "GatewayDeletionUITests", "GatewaySettingsUITests",
+                                     "PrivateSDKProbeUITests"))
         with patch.object(ci.subprocess, "run") as run, patch.object(
                 ci.subprocess, "check_output", return_value=json.dumps(DEVICES)):
             ci.run("ui", core=True)

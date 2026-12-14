@@ -30,6 +30,7 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
     public private(set) var logoutUnconfirmed = false
     public private(set) var canResetSessions = false
     public private(set) var resetCompleted = false
+    public private(set) var isCommunityAccessPaused = false
     public var isBusy: Bool { [.checking, .signingIn, .signingOut, .resettingSessions].contains(phase) }
     public let cloudKitAccount: CloudKitAccountSession
     @ObservationIgnored private let api: any GatewayAuthenticationAPI
@@ -44,6 +45,8 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
     @ObservationIgnored private var barrier: Task<Void, any Error>?
     @ObservationIgnored private var resetCandidate: GatewayIdentityBinding?
     private var generation = UUID()
+    private var grantRevision = UUID()
+    @ObservationIgnored private var communityResumeOperation: UUID?
     private var foreground = false
     private var authorizedRevision: UInt64?
     private var authorizedBinding: GatewayIdentityBinding?
@@ -68,6 +71,10 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
     }
 
     public func activate() async {
+        if isCommunityAccessPaused {
+            await resumeCommunityAccess()
+            return
+        }
         foreground = true
         startMonitoring()
         // Apple sheets may make a scene inactive and active again. Do not cancel the user's own sheet.
@@ -191,7 +198,7 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
     }
 
     public func accessToken() async throws -> GatewaySecret {
-        guard foreground, phase == .ready else { throw GatewayFailure.signInRequired }
+        guard foreground, !isCommunityAccessPaused, phase == .ready else { throw GatewayFailure.signInRequired }
         if let validatedAt, now().timeIntervalSince(validatedAt) >= 60 || now() < validatedAt {
             await activate()
         }
@@ -209,7 +216,12 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
     }
 
     public var authenticatedIdentity: GatewayAuthenticatedIdentity? {
-        guard foreground, phase == .ready, isEnabled(), let accountID, let binding = authorizedBinding,
+        guard foreground, !isCommunityAccessPaused else { return nil }
+        return retainedIdentity
+    }
+
+    private var retainedIdentity: GatewayAuthenticatedIdentity? {
+        guard phase == .ready, isEnabled(), let accountID, let binding = authorizedBinding,
             authorizedRevision == cloudKitAccount.identityRevision, cloudKitAccount.state == .ready,
             let name = cloudKitAccount.userRecordName,
             (try? GatewayIdentityBinding(appleUserID: binding.appleUserID, cloudKitRecordName: name))
@@ -220,7 +232,11 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
 
     public var communityAuthorization: GatewayCommunityAuthorization? {
         guard let identity = authenticatedIdentity else { return nil }
-        return try? .init(accountID: identity.accountID, binding: identity.binding, revision: generation)
+        return try? .init(accountID: identity.accountID, binding: identity.binding, revision: grantRevision)
+    }
+    public var communityPresentationAuthorization: GatewayCommunityAuthorization? {
+        guard let identity = retainedIdentity else { return nil }
+        return try? .init(accountID: identity.accountID, binding: identity.binding, revision: grantRevision)
     }
     /// Public data requests use their own server authorization. Check the native Apple state on
     /// every dispatch without resetting the whole domain UI for the 60-second login refresh.
@@ -244,7 +260,7 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
         }
     }
     public func rejectCommunityAccess(for authorization: GatewayCommunityAuthorization) async {
-        guard communityAuthorization == authorization else { return }
+        guard communityPresentationAuthorization == authorization else { return }
         await fail(GatewayFailure.signInRequired, operation: generation)
     }
 
@@ -254,7 +270,7 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
         async throws
     {
         guard !isBusy else { throw GatewayFailure.operationInProgress }
-        let current = authenticatedIdentity
+        let current = retainedIdentity
         let matchesUI = current?.binding == binding && (expectedID == nil || current?.accountID == expectedID)
         let operation = matchesUI ? fence(to: .signedOut, erase: false) : generation
         let previous = barrier
@@ -283,13 +299,19 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
     /// A scope is not itself proof of authorization. The private database must also call
     /// authorizePrivateWrite before dispatching a mutation.
     public func privateDataScope(configuration: CloudKitConfiguration) -> PrivateAccountScope? {
-        guard foreground, phase == .ready, isEnabled(), let accountID, let revision = authorizedRevision,
+        guard foreground, !isCommunityAccessPaused else { return nil }
+        return retainedPrivateDataScope(configuration: configuration)
+    }
+    /// A cache/presentation scope only. authorizePrivateWrite still requires live foreground access.
+    public func retainedPrivateDataScope(configuration: CloudKitConfiguration) -> PrivateAccountScope? {
+        guard retainedIdentity != nil, let accountID, let revision = authorizedRevision,
             cloudKitAccount.state == .ready, revision == cloudKitAccount.identityRevision,
             let name = cloudKitAccount.userRecordName
         else { return nil }
         return try? .init(configuration: configuration, accountID: accountID, cloudKitRecordName: name)
     }
     public func authorizePrivateWrite(_ scope: PrivateAccountScope) async throws {
+        guard foreground, !isCommunityAccessPaused else { throw GatewayFailure.superseded }
         guard privateDataScope(configuration: scope.configuration) == scope, let revision = authorizedRevision
         else {
             throw GatewayFailure.accountMismatch
@@ -316,6 +338,73 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
         } catch {
             await fail(error, operation: operation)
             throw error
+        }
+    }
+
+    /// Retains only an already verified ready presentation. All request access closes synchronously.
+    /// Call suspend instead when this returns false, including during incomplete authentication.
+    @discardableResult public func pauseCommunityAccess() -> Bool {
+        guard phase == .ready, retainedIdentity != nil else { return false }
+        cloudKitAccount.cancelRevalidationKeepingIdentity()
+        foreground = false
+        isCommunityAccessPaused = true
+        generation = UUID()
+        communityResumeOperation = nil
+        let previous = barrier
+        let session = self.session
+        barrier = Task {
+            _ = try? await previous?.value
+            await session.suspendAccess()
+        }
+        return true
+    }
+
+    /// Restores request access to the exact retained account without rotating its presentation grant.
+    /// Existing durable renewal uncertainty remains enforced by GatewaySessionController.restore.
+    public func resumeCommunityAccess() async {
+        guard isCommunityAccessPaused, communityResumeOperation == nil else { return }
+        guard let retained = communityPresentationAuthorization, let revision = authorizedRevision,
+            let name = cloudKitAccount.userRecordName
+        else {
+            suspend()
+            return
+        }
+        foreground = true
+        startMonitoring()
+        let operation = UUID()
+        generation = operation
+        communityResumeOperation = operation
+        defer { if communityResumeOperation == operation { communityResumeOperation = nil } }
+        do {
+            try await waitForBarrier(operation)
+            guard let saved = try await session.storedIdentity() else { throw GatewayFailure.signInRequired }
+            try check(operation, cloudRevision: revision)
+            guard saved == retained.identity.binding else { throw GatewayFailure.accountMismatch }
+            let sameUser = await cloudKitAccount.revalidateSameUser(expectedRecordName: name)
+            try check(operation)
+            guard sameUser else { throw GatewayFailure.accountMismatch }
+            try check(operation, cloudRevision: revision)
+            try await checkApple(saved.appleUserID, operation: operation)
+            try await session.restore(verifiedBinding: saved)
+            try check(operation, cloudRevision: revision)
+            let restored = await session.state
+            try check(operation, cloudRevision: revision)
+            guard case .ready(let identifier) = restored, identifier == retained.identity.accountID,
+                communityPresentationAuthorization == retained
+            else { throw GatewayFailure.accountMismatch }
+            errorMessage = nil
+            validatedAt = now()
+            isCommunityAccessPaused = false
+        } catch {
+            let failure = error as? GatewayFailure
+            if operation == generation, Task.isCancelled,
+                error is CancellationError || failure == .superseded || failure == .cancelled
+                    || (error as? URLError)?.code == .cancelled
+            {
+                _ = pauseCommunityAccess()
+            } else {
+                await fail(error, operation: operation)
+            }
         }
     }
 
@@ -358,6 +447,8 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
         authorizedRevision = cloudRevision
         authorizedBinding = binding
         validatedAt = now()
+        grantRevision = UUID()
+        isCommunityAccessPaused = false
         phase = .ready
     }
     private func check(_ operation: UUID, cloudRevision: UInt64? = nil) throws {
@@ -389,6 +480,9 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
     }
     private func resetUI(to phase: Phase) -> UUID {
         generation = UUID()
+        grantRevision = UUID()
+        isCommunityAccessPaused = false
+        communityResumeOperation = nil
         self.phase = phase
         accountID = nil
         authorizedRevision = nil

@@ -100,8 +100,8 @@ import UIKit
         let presentation = try community.open()
         let id = presentation.id
         let current: @MainActor () -> Bool = { [weak community, weak auth] in
-            community?.isCurrent(id) == true && auth?.communityAuthorization == native
-                && auth?.privateDataScope(configuration: configuration) == scope
+            community?.isCurrent(id) == true && auth?.communityPresentationAuthorization == native
+                && auth?.retainedPrivateDataScope(configuration: configuration) == scope
         }
         let authorize: @MainActor (PrivateAccountScope) async throws -> Void = { requested in
             guard current(), requested == scope else { throw PrivateDataFailure.invalidScope }
@@ -135,11 +135,34 @@ import UIKit
             avatars: avatarBinding,
             avatarEditorHost: Self.avatarFeaturesEnabled ? avatarEditor : nil,
             avatarReports: Self.avatarFeaturesEnabled ? avatarReports : nil,
-            simulatedCoordinate: simulatedCoordinate, isCurrent: current)
+            simulatedCoordinate: simulatedCoordinate, isCurrent: current,
+            canAccessCommunity: { [weak auth] in
+                auth?.communityAuthorization == native
+                    && auth?.privateDataScope(configuration: configuration) == scope
+            })
         relay.services = services
         communityServices = services
         communityPresentationID = id
         return id
+    }
+
+    /// Keep a ready map's ownership and camera while closing access before the next await.
+    /// An incomplete startup or any hard identity/lock event continues to use full invalidation.
+    func pauseReadyCommunity(_ id: UUID) -> Bool {
+        guard communityPresentationID == id, community.isCurrent(id),
+            let services = communityServices, services.hasAcceptedPrivacy,
+            services.session.phase == .ready
+        else { return false }
+        // Snapshot a pending send from its local journal before closing the live grant.
+        // This synchronous MainActor boundary cannot interleave another dispatch.
+        services.pauseForBackground()
+        community.presentation?.domain.client.pauseRequests()
+        guard authentication.pauseCommunityAccess() else { return false }
+        avatarReports.invalidate()
+        avatarReviews.setForeground(false)
+        reportReviews.setForeground(false)
+        avatarReportReviews.setForeground(false)
+        return true
     }
     /// Startup owns the presentation until profile and privacy cleanup finish. The map is mounted later.
     func prepareCommunity(id: UUID) async {

@@ -16,8 +16,13 @@ public struct GatewayCommunityAuthorization: Equatable, Sendable, CustomStringCo
 }
 @MainActor public protocol GatewayCommunityAuthorizationSource: AnyObject {
     var communityAuthorization: GatewayCommunityAuthorization? { get }
+    /// Presentation ownership only; this snapshot never authorizes a request.
+    var communityPresentationAuthorization: GatewayCommunityAuthorization? { get }
     func communityAccessToken(for authorization: GatewayCommunityAuthorization) async throws -> GatewaySecret
     func rejectCommunityAccess(for authorization: GatewayCommunityAuthorization) async
+}
+extension GatewayCommunityAuthorizationSource {
+    public var communityPresentationAuthorization: GatewayCommunityAuthorization? { communityAuthorization }
 }
 public struct GatewayCommunityScope: Equatable, Sendable, CustomStringConvertible, CustomReflectable {
     public let digest: String
