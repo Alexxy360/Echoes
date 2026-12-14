@@ -1,8 +1,7 @@
 import Foundation
 
-/// Device-local rules receipt, scoped to the verified Echoes account, iCloud identity, container
-/// and environment. Contains only the accepted version; names and credentials remain elsewhere.
-/// A new account or rules version requires explicit acceptance again.
+/// Device-local rules receipt and sharing choice, scoped to the verified Echoes account,
+/// iCloud identity, container and environment. A new rules version requires explicit acceptance.
 @MainActor public final class GatewayOnboardingStore {
     public static let rulesVersion = 1
     private let preferences: UserDefaults
@@ -15,8 +14,20 @@ import Foundation
     public func acceptRules(for scope: PrivateAccountScope) {
         preferences.set(Self.rulesVersion, forKey: key(scope))
     }
+    public func isMusicSharingEnabled(for scope: PrivateAccountScope) -> Bool {
+        preferences.bool(forKey: musicKey(scope))
+    }
+    public func setMusicSharingEnabled(_ enabled: Bool, for scope: PrivateAccountScope) {
+        if enabled {
+            preferences.set(true, forKey: musicKey(scope))
+        } else {
+            preferences.removeObject(forKey: musicKey(scope))
+        }
+    }
     public func erase(scope: PrivateAccountScope) {
         preferences.removeObject(forKey: key(scope))
+        preferences.removeObject(forKey: musicKey(scope))
     }
     private func key(_ scope: PrivateAccountScope) -> String { "echoes.rules." + scope.digest }
+    private func musicKey(_ scope: PrivateAccountScope) -> String { "echoes.music-sharing." + scope.digest }
 }

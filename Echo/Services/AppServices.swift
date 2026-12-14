@@ -142,6 +142,37 @@ final class AppServices {
     }
 
     var canUseNativeSensors: Bool { isCurrent() && hasCommunityAccess() && !demo }
+
+    private var musicSharingPreference: Bool {
+        if let onboarding, let privateScope {
+            return onboarding.isMusicSharingEnabled(for: privateScope)
+        }
+        return preferences?.bool(forKey: "musicSharingEnabled") ?? false
+    }
+
+    private func saveMusicSharingPreference(_ enabled: Bool) {
+        if let onboarding, let privateScope {
+            onboarding.setMusicSharingEnabled(enabled, for: privateScope)
+        } else {
+            preferences?.set(enabled, forKey: "musicSharingEnabled")
+        }
+    }
+
+    func setMusicSharing(_ enabled: Bool) async {
+        guard hasAcceptedPrivacy, canUseNativeSensors else { return }
+        if enabled {
+            await music.enable()
+            guard hasAcceptedPrivacy, canUseNativeSensors, !Task.isCancelled else {
+                music.disable()
+                return
+            }
+        } else {
+            music.disable()
+        }
+        saveMusicSharingPreference(music.isEnabled)
+        session.updateTrack(title: music.title, id: music.songID)
+    }
+
     func requestLocationPermission() {
         guard canUseNativeSensors else { return }
         location.requestPermission()
@@ -185,7 +216,10 @@ final class AppServices {
 
     func activate() async {
         guard isCurrent(), hasCommunityAccess(), !Task.isCancelled else { return }
-        music.refresh()
+        if hasAcceptedPrivacy, canUseNativeSensors, musicSharingPreference {
+            music.restore()
+        }
+        session.updateTrack(title: music.title, id: music.songID)
         await session.setForeground(true)
         guard isCurrent(), hasCommunityAccess(), !Task.isCancelled else { return }
         if hasAcceptedPrivacy {
@@ -265,6 +299,7 @@ final class AppServices {
             location.pause()
             preferences?.removeObject(forKey: "userName")
             preferences?.removeObject(forKey: "privacyAcceptedV2")
+            preferences?.removeObject(forKey: "musicSharingEnabled")
             hasAcceptedPrivacy = false
             savedName = ""
         }

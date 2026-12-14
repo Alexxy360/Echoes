@@ -2758,3 +2758,12 @@ Backend, CloudKit, uprawnienia, sekrety i opłaty bez zmian. Oryginalną modyfik
 Przejrzano MusicService, AppServices, MusicLink i kontrakt gatewaya. Spotify nie jest obecnie obsługiwane, a identyfikatory i linki zakładają Apple Music. Zapisano [plan integracji](PLAN_INTEGRACJI_SPOTIFY.md): dostęp Personal/Business, osobny dostawca utworu, PKCE/Keychain, odczyt i wygaszanie, zgodny kontrakt, ustawienia, rozłączanie, odbiór i koszty pollingu. Uwzględniono zmianę zasad Spotify z 8 grudnia, niepewną kwalifikację osoby fizycznej do Business i zastrzeżenia dotyczące pochodnych statystyk. W planie H3 dodano odpowiednie ograniczenie źródeł.
 
 To wykonana analiza i dokumentacja, nie wdrożona integracja. Nie zmieniano kodu aplikacji, kont, konfiguracji Spotify/Apple/Cloudflare, sekretów, danych ani opłat. Weryfikacja: aktualne oficjalne źródła i przegląd kodu; bez uruchamiania testów funkcjonalnych dla samej dokumentacji.
+
+
+## AM-01 — zapamiętywanie udostępniania Apple Music i aktualność utworu (14 grudnia 2026)
+
+Przełącznik muzyki zapisuje wybór lokalnie w zakresie konta Echoes, tożsamości iCloud, kontenera i środowiska. Aplikacja przywraca wybór po ponownym uruchomieniu, jeśli iOS nadal zezwala na dostęp do biblioteki. Odtworzenie preferencji nie otwiera okna uprawnień. Usunięcie konta usuwa także zapisany wybór.
+
+Na mapie i karcie profilu Echoes pokazuje ostatnio udostępniony utwór przez maksymalnie 60 sekund od publikacji potwierdzonej przez serwer. Po tym czasie wygasają tytuł i link, także przy odczycie starszej odpowiedzi z serwera. Widoczność profilu zachowuje własną retencję. Przejście w tło nadal wstrzymuje publikowanie, więc w tym czasie aplikacja może pokazać ostatnią migawkę, a kolejne utwory wymagają ponownego odczytu odtwarzacza. Ten limit jest stosowany przez nową wersję klienta podczas wyświetlania danych.
+
+Pliki obejmują MusicService, AppServices, SettingsView, UserProfileView, GatewayOnboardingStore oraz modele i sesję EchoesCore. Weryfikacja obejmuje 39 testów EchoesCore, test zapamiętywania i izolacji preferencji oraz kompilację iOS Debug dla symulatora arm64. Pierwsza kompilacja wsadowa Xcode zgłosiła błąd bez diagnostyki kompilatora, ponowienie bez trybu wsadowego przeszło. Odczyt prawdziwego odtwarzacza i widok drugiego uczestnika po blokadzie pozostają do sprawdzenia na urządzeniach.

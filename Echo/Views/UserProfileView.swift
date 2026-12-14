@@ -37,8 +37,14 @@ struct UserProfileView: View {
                         }
                         if let reportError { Text(reportError).font(.caption).foregroundStyle(.secondary) }
                         Text(user.name).font(.title2.bold())
-                        Text(user.lastSong.isEmpty ? "Nie udostępnia teraz muzyki" : user.lastSong)
-                            .multilineTextAlignment(.center)
+                        if user.lastSong.isEmpty {
+                            Text("Brak udostępnionego utworu")
+                        } else {
+                            VStack(spacing: 4) {
+                                Text("Ostatnio udostępniony utwór").font(.caption).foregroundStyle(.secondary)
+                                Text(user.lastSong).multilineTextAlignment(.center)
+                            }
+                        }
                         Text("Pozycja na mapie jest przybliżona.").font(.caption).foregroundStyle(.secondary)
                         if let url = MusicLink.url(id: user.appleMusicID, title: user.lastSong) {
                             Link("Otwórz w Apple Music", destination: url).buttonStyle(.borderedProminent)

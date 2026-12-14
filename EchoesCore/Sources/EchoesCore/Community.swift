@@ -4,6 +4,7 @@ public enum CommunityPolicy {
     public static let radiusMeters = 3_000.0
     public static let areaRefreshDistanceMeters = 250.0
     public static let presenceLifetime = 600.0
+    public static let sharedTrackLifetime: TimeInterval = 60
     public static let minimumPresencePublicationInterval = 5.0
     public static let messageLifetime = 7_200.0
     public static let maximumLocationAge = 60.0
@@ -109,6 +110,16 @@ public struct NearbyProfile: Codable, Identifiable, Equatable, Sendable {
         self.appleMusicID = appleMusicID
         self.expiresAt = expiresAt
         self.avatarVersionID = avatarVersionID
+    }
+
+    func hidingExpiredTrack(at date: Date) -> Self {
+        guard !lastSong.isEmpty || !appleMusicID.isEmpty else { return self }
+        // Both adapters expire presence 10 minutes after the server accepts the snapshot.
+        let trackExpiresAt = expiresAt - (CommunityPolicy.presenceLifetime - CommunityPolicy.sharedTrackLifetime) * 1000
+        guard date.timeIntervalSince1970 * 1000 >= trackExpiresAt else { return self }
+        return .init(
+            id: id, name: name, coordinate: coordinate, lastSong: "", appleMusicID: "",
+            expiresAt: expiresAt, avatarVersionID: avatarVersionID)
     }
 
     public func isValid(at date: Date) -> Bool {

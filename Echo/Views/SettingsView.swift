@@ -116,8 +116,9 @@ struct SettingsView: View {
                             "Dostęp do biblioteki muzycznej jest wyłączony. Możesz zmienić go w ustawieniach iOS."
                         ).font(.caption)
                     }
-                    Text("Działa z aplikacją Muzyka. Spotify i inne odtwarzacze nie są obecnie obsługiwane.")
-                        .font(.caption)
+                    Text(
+                        "Widoczny profil może pokazywać ostatnio udostępniony utwór z aplikacji Muzyka. Po przejściu w tło mapa może pokazywać ten utwór do minuty od jego publikacji."
+                    ).font(.caption)
                 }.listRowBackground(Color.meddleTeal.opacity(0.10))
             }
             if category == nil || category == .privacy {
@@ -229,19 +230,11 @@ struct SettingsView: View {
     }
 
     private func changeMusic(_ enabled: Bool) {
-        if !enabled {
-            services.music.disable()
-            return
-        }
         guard canUseAccountActions, services.canUseNativeSensors else { return }
         musicBusy = true
         Task {
-            guard services.canUseNativeSensors else {
-                musicBusy = false
-                return
-            }
-            await services.music.enable()
-            musicBusy = false
+            defer { musicBusy = false }
+            await services.setMusicSharing(enabled)
         }
     }
     private func openAvatar() {

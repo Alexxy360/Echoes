@@ -227,6 +227,33 @@ private final class Clock {
     #expect(client.publishCount == 2)
 }
 
+@MainActor @Test func sharedTrackExpiresFromCacheAndLateResponsesBeforeProfileExpires() async {
+    let client = MockClient()
+    let clock = Clock()
+    let session = CommunitySession(client: client, now: { clock.date })
+    let start = clock.date
+    let profile = NearbyProfile(
+        id: "peer", name: "Maja", coordinate: clock.fix.coordinate, lastSong: "Utwór",
+        appleMusicID: "123", expiresAt: start.addingTimeInterval(600).timeIntervalSince1970 * 1000)
+    client.profiles = [profile]
+    await session.connect(name: "Gość")
+    await session.setForeground(true)
+    session.updateLocation(clock.fix)
+    await session.refreshUsers()
+    #expect(session.users == [profile])
+
+    clock.date = start.addingTimeInterval(60)
+    session.expireCached()
+    #expect(session.users.count == 1)
+    #expect(session.users.first?.lastSong == "")
+    #expect(session.users.first?.appleMusicID == "")
+
+    session.updateLocation(clock.fix)
+    await session.refreshUsers()
+    #expect(session.users.first?.lastSong == "")
+    #expect(session.users.first?.appleMusicID == "")
+}
+
 @MainActor @Test func lateLocationStartsChatAndOldAreaResponsesAreDiscarded() async {
     let client = MockClient()
     let clock = Clock()

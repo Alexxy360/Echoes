@@ -483,9 +483,10 @@ public final class CommunitySession {
         do {
             let result = try await client.nearby(coordinate: coordinate)
             guard isCurrent(session), epoch == locationEpoch, isForeground else { return }
+            let date = serverNow
             let valid = result.filter {
-                $0.id != userID && !blockedIDs.contains($0.id) && $0.isValid(at: serverNow)
-            }
+                $0.id != userID && !blockedIDs.contains($0.id) && $0.isValid(at: date)
+            }.map { $0.hidingExpiredTrack(at: date) }
             if users != valid { users = valid }
             didLoadUsers = true
         } catch {
@@ -656,9 +657,9 @@ public final class CommunitySession {
 
     public func expireCached() {
         let date = serverNow
-        if users.contains(where: { !$0.isValid(at: date) || blockedIDs.contains($0.id) }) {
-            users.removeAll { !$0.isValid(at: date) || blockedIDs.contains($0.id) }
-        }
+        let validUsers = users.filter { $0.isValid(at: date) && !blockedIDs.contains($0.id) }
+            .map { $0.hidingExpiredTrack(at: date) }
+        if users != validUsers { users = validUsers }
         if messages.contains(where: { !$0.isValid(at: date) || blockedIDs.contains($0.senderID) }) {
             messages.removeAll { !$0.isValid(at: date) || blockedIDs.contains($0.senderID) }
         }

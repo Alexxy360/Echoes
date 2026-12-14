@@ -24,6 +24,19 @@ final class MusicService {
             disable()
             return
         }
+        startObserving()
+    }
+
+    func restore() {
+        authorization = MPMediaLibrary.authorizationStatus()
+        guard authorization == .authorized else {
+            disable()
+            return
+        }
+        startObserving()
+    }
+
+    private func startObserving() {
         isEnabled = true
         if !observing {
             let player = MPMusicPlayerController.systemMusicPlayer
