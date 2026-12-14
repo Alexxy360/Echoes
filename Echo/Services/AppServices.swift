@@ -362,8 +362,10 @@ final class AppServices {
     /// Close interactive work even when a presence-only lease can continue.
     @discardableResult func pauseForBackground(requiresPresence: Bool = false) -> Bool {
         if hasActiveBackgroundPresence { return true }
-        music.refresh()
         let lease = eligibleBackgroundLease
+        if lease == nil, backgroundPresenceEnabled, session.isSharing {
+            backgroundPresenceNotice = "Udostępnianie w tle nie było gotowe przed blokadą"
+        }
         if requiresPresence, lease == nil { return false }
         avatarReports?.invalidate(ownerID: reportOwnerID)
         activeAvatarEditor?.close()
@@ -396,8 +398,10 @@ final class AppServices {
     }
 
     private var eligibleBackgroundLease: GatewayCommunityClient.BackgroundPresenceLease? {
+        // Only the foreground can arm the lease. Once armed, a transient playback read during
+        // the lock transition is handled by the background loop's bounded grace period.
         guard session.isForeground, backgroundPresenceEnabled, location.backgroundUpdatesEnabled,
-            music.isEnabled, !music.title.isEmpty, let lease = backgroundLease, backgroundPresenceClient != nil,
+            music.isEnabled, location.hasAuthorization, let lease = backgroundLease, backgroundPresenceClient != nil,
             min(lease.expiresAt, backgroundTrialDeadline).timeIntervalSinceNow > 30,
             session.backgroundVisibilityGeneration == lease.generation else { return nil }
         return lease
