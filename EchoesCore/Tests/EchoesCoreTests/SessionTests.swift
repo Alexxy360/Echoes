@@ -103,6 +103,7 @@ private final class MockClient: CommunityClient {
     func report(messageID: String, reason: String) async throws {}
     func deleteOwnData() async throws { deleteCalls += 1 }
     func pendingMessage() throws -> PendingCommunityMessage? { pending }
+    func outgoingMessageID(requestID: String) throws -> String? { requestID }
     func forgetPendingMessage(_ expected: PendingCommunityMessage) throws {
         guard pending == expected else { throw PendingMessageFailure.changed }
         pending = nil
@@ -310,15 +311,17 @@ private final class Clock {
 @MainActor @Test func oldConnectCannotRunMoreRequestsOrReplaceANewlyConnectedAccount() async {
     let client = MockClient()
     let tested = CommunitySession(client: client)
+    var blockReadsBeforeSwitch = 0
     client.onConfiguration = {
         client.onConfiguration = nil
+        blockReadsBeforeSwitch = client.blockReads
         tested.invalidateForAccountChange()
         client.uid = "new-viewer"
         await tested.connect(name: "Nowy")
     }
     await tested.connect(name: "Poprzedni")
     #expect(tested.userID == "new-viewer" && tested.name == "Nowy" && tested.phase == .ready)
-    #expect(client.blockReads == 1 && client.stopCount == 2)
+    #expect(client.blockReads == blockReadsBeforeSwitch + 1 && client.stopCount == 2)
 }
 
 @MainActor @Test func oldSendCannotClearTheDraftOrPopulateTheTimelineAfterSameAccountReconnection() async {
@@ -527,4 +530,85 @@ private final class Clock {
     #expect(tested.blockedIDs.isEmpty)
     tested.invalidateForAccountChange()
     #expect(!observer.foreground)
+}
+
+@MainActor @Test func messageAppearsBeforeNetworkCompletionAndPreservesTheNextDraft() async {
+    let client = MockClient()
+    let clock = Clock()
+    let session = CommunitySession(client: client)
+    await session.connect(name: "Gość")
+    await session.setForeground(true)
+    session.updateLocation(clock.fix)
+    session.draft = "Pierwsza wiadomość"
+    client.onSend = {
+        #expect(session.isSending && session.messages.isEmpty)
+        #expect(session.outgoingMessage?.text == "Pierwsza wiadomość")
+        #expect(session.outgoingMessage?.state == .sending)
+        #expect(session.draft.isEmpty)
+        session.draft = "Nowy szkic"
+    }
+    #expect(await session.sendDraft())
+    #expect(session.outgoingMessage == nil && !session.isSending)
+    #expect(session.messages.count == 1 && session.messages.first?.text == "Pierwsza wiadomość")
+    #expect(session.draft == "Nowy szkic")
+}
+
+@MainActor @Test func aFailedLocalEchoIsNeverMarkedSentAndDoesNotEraseANewerDraft() async {
+    let client = MockClient()
+    let clock = Clock()
+    let session = CommunitySession(client: client)
+    await session.connect(name: "Gość")
+    await session.setForeground(true)
+    session.updateLocation(clock.fix)
+    client.sendFails = true
+    session.draft = "Wysyłana treść"
+    client.onSend = { session.draft = "Następna wiadomość" }
+    #expect(await session.sendDraft() == false)
+    #expect(session.messages.isEmpty && session.outgoingMessage?.state == .unconfirmed)
+    #expect(session.draft == "Następna wiadomość")
+    session.invalidateForAccountChange()
+    #expect(session.outgoingMessage == nil && session.draft.isEmpty)
+}
+
+@MainActor @Test func configurationAndBlocksOverlapOnlyAfterThePrivacyStop() async {
+    let client = MockClient()
+    let session = CommunitySession(client: client)
+    var blockedReadBeforeConfigFinished = false
+    client.onConfiguration = {
+        #expect(client.stopCount == 1)
+        // Bounded yields make the old sequential implementation fail without hanging the suite.
+        for _ in 0..<100 where client.blockReads == 0 { await Task.yield() }
+        blockedReadBeforeConfigFinished = client.blockReads == 1
+    }
+    await session.connect(name: "Gość")
+    #expect(blockedReadBeforeConfigFinished && session.phase == .ready)
+}
+
+@MainActor @Test func aServerReadBeforeTheSendReplyReplacesLocalEchoWithoutDuplicatingTheMessage() async {
+    let client = MockClient()
+    let clock = Clock()
+    let session = CommunitySession(client: client)
+    await session.connect(name: "Gość")
+    await session.setForeground(true)
+    session.updateLocation(clock.fix)
+    session.isChatOpen = true
+    session.draft = "Jedna wiadomość"
+    client.onSend = {
+        guard let pending = session.outgoingMessage else {
+            Issue.record("Local echo was missing before the send completed")
+            return
+        }
+        client.page = .init(
+            messages: [
+                .init(
+                    id: pending.id, text: pending.text,
+                    senderName: pending.name, senderID: "viewer", timestamp: pending.timestamp,
+                    expiresAt: pending.timestamp + 7_200_000)
+            ], nextCursor: nil)
+        await session.refreshMessages()
+        #expect(session.isSending && session.outgoingMessage == nil)
+        #expect(session.messages.count == 1)
+    }
+    #expect(await session.sendDraft())
+    #expect(session.messages.count == 1 && session.outgoingMessage == nil)
 }

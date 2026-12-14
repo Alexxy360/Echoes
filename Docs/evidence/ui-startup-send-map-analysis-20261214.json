@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-14",
+  "changeID": "UI-03",
+  "baseCommit": "867b0b16b8576a4135954099739cb77b390f6aee",
+  "findings": {
+    "openingError": "The fresh authorization/path observation could unconditionally invalidate an opening already started for that very state. Foreground activation could also reset an already-ready grant while the path was still empty. This produces the exact local superseded error, without proving that the user changed accounts.",
+    "loadingDesign": "UI-02 replaced the original brand screen with a spinner. Original code animated a fictitious completion over three seconds and waited 3.2 seconds regardless of readiness.",
+    "latency": "Code-path diagnosis, not live timings: native credentials are checked per dispatch; initial community connect uses visibility then stop then config and blocked. Writes traverse Cloudflare and the CloudKit repository with checkpoint verification/reservation/checkpoint advancement/record modification/settlement/advancement. UI formerly waited for the send reply before adding the message.",
+    "map": "Automatic initial camera and non-initial location observation could miss a coordinate already available on mount. A radius of 3000m is a 6000m diameter, not a 3000m screen span."
+  },
+  "changes": [
+    "Reconcile an opening against its own current scope instead of invalidating a new valid operation from delayed UI observations. Real changes and ABA returns still revoke the result. Do not refresh an already-ready grant just because the scene reactivates. Ignore errors from a superseded authorization.",
+    "Restore the original brand/coral bar as indeterminate activity, honoring Reduce Motion; no percentage and no artificial minimum launch timer.",
+    "Echo outgoing text synchronously before network completion, clear the submitted draft immediately, keep the next draft editable, show Sending then server-confirmed Sent; preserve idempotent retry and unknown outcome recovery. Recognize an exact own server message read before ACK so the local echo is not duplicated.",
+    "Overlap configuration and blocked-list reads only after privacy stop, with epoch/cancellation checks before both dispatches.",
+    "Initialize the camera from an already-available coordinate, observe the initial coordinate, center the first fix without animation and show a 3000m query circle. Manual map movement does not expand the query radius."
+  ],
+  "verification": {
+    "core": {
+      "reportedTests": 34,
+      "result": "passed",
+      "skipped": 0
+    },
+    "cloudKitPackage": {
+      "reportedTests": 932,
+      "result": "passed",
+      "hardwareOnlySkipped": 2
+    },
+    "uiInitial": {
+      "passedTests": 10,
+      "failedTests": 1,
+      "skippedTests": 0,
+      "totalTestCount": 11
+    },
+    "uiFocused": {
+      "passedTests": 2,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "totalTestCount": 2
+    },
+    "uniqueUIScenariosPassedAcrossStages": 11,
+    "singleCleanElevenTestRun": false,
+    "uiTriage": "Initial missing bar AX identifier: grouped the startup accessibility container with children contain; focused startup and held-profile tests both passed. The initial result is retained.",
+    "normalFont": true,
+    "liveBackendDuringTests": false,
+    "syntheticOnly": true,
+    "renderedMapCheck": "Camera center within250m of the synthetic query center; rendered half-width2500..4000m.",
+    "debugSimulator": "build-succeeded",
+    "debugDeviceSigned": "build-succeeded",
+    "releaseUnsigned": "build-succeeded",
+    "screenshotsInspected": [
+      "map-centered-on-query-radius",
+      "message-visible-before-server-reply",
+      "accepted-profile-loading-without-consent-flash"
+    ]
+  },
+  "iphone": {
+    "bundleID": "mpvEcho.Echo",
+    "team": "22YC9RAP4P",
+    "environment": "Development",
+    "signatureVerified": true,
+    "existingSigningAssetsOnly": true,
+    "ordinaryApplication": true,
+    "binarySHA256": "f98e3a4ccdc2d33b88b2aa9bb683190f0c6a6ed66e941b499a8683309985fb08",
+    "installed": true,
+    "noUninstall": true,
+    "launch": "success"
+  },
+  "sourceSHA256": {
+    "Echo/ChatView.swift": "d0543c4bb0755bb109b506fb87a80fabdb2b0495622d5ebb1fc79f461646a1c7",
+    "Echo/ContentView.swift": "4be583851cf1fc07652577aa0b752071e5c711cd53603038214041608b109825",
+    "Echo/Services/CommunityPreviewFixture.swift": "2b124f3d006219d60e71f4425e283fbb7833751cec3f8daf88bcdb734839de86",
+    "Echo/Services/GatewayDevelopmentRuntime.swift": "f05a0cc5ae70bbb710076d2048e673f1c355378f9b788c13c62c981795a86640",
+    "Echo/Views/GatewayAuthCheckView.swift": "c4e8d1d4ed3b9f7501d0c7b1de6fe4dc2b43e1c8d38864773621633b9cd037e8",
+    "Echo/Views/GatewayCommunityPreviewView.swift": "749f914841ad370d09ec0267ca0b13b0ae8e296fad15aa7e0971c47ba32b793e",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayCommunityBootstrap.swift": "3731b245965c91b4cc9560c3f0f06211f3ff622e8c5c70ef50ea9b9ab8028846",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayCommunityClient.swift": "69952d09d2f4717db72bb1724e761a0da30a544a03e77cb6a3870fd7302a8031",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayCommunityBootstrapTests.swift": "5f385b659583ea19c08db58f6d74e0686474b5fa0729672cb9e0d7b8d6fe7212",
+    "EchoesCore/Sources/EchoesCore/CommunitySession.swift": "9c7d50d7968c3abdd13c3ba616c56cfcc6b41f10510657a450988e47695e07fd",
+    "EchoesCore/Tests/EchoesCoreTests/SessionTests.swift": "4ed95676216145b8efdfd0020f454e961e59533eaf6f63f5639bb92f64dfa705",
+    "EchoesUITests/EchoesUITests.swift": "a2c7107250085e3535a679a4a77e0ed658579e7093c41761a81888bbc0f9410c",
+    "EchoesUITests/GatewayCommunityUITests.swift": "9f564beba3adfbbe436af400892279c74480b3f4c82a21e9103549008c0c3833"
+  },
+  "limitations": [
+    "Physical iPhone account/map/chat UI has not been manually observed after installation; OS installation and launch succeeded.",
+    "No live end-to-end network timing measurement; no numerical latency improvement promised. Backend write/checkpoint protocol was not weakened or changed.",
+    "The outbox still serializes one pending send. The next draft is editable; unresolved durable sends require recovery before a new send.",
+    "Sent means the server confirmed/read back the message, not that another user read it.",
+    "Development update only: no Production/TestFlight acceptance, new A/B trial, credentials, permissions or fees."
+  ],
+  "externalServiceChanges": false,
+  "newKeysPermissionsOrFees": false
+}

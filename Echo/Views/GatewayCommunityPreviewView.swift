@@ -50,6 +50,9 @@
                             }
                             Button("Zmień konto testowe") { Task { await fixture?.changeAccount() } }
                             Button("Zamknij sesję testową") { fixture?.invalidate() }
+                            Button("Zakończ wysyłanie testowe") {
+                                Task { await fixture?.releaseMessageSend() }
+                            }
                             Button("Zakończ opóźniony odczyt") { fixture?.releaseProfileRead() }
                             Button("Zwolnij wysyłkę zdjęcia") { Task { await fixture?.releaseOwnerUpload() } }
                             if fixture?.hasReports == true {

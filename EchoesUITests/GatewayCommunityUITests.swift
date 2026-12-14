@@ -49,6 +49,32 @@ import XCTest
         attachment.lifetime = .keepAlways
         add(attachment)
     }
+    func testMessageAppearsAsSendingBeforeReplyAndLetsUserWriteNextDraft() {
+        let app = application("send-delayed")
+        let draft = chat(app)
+        edit(app, draft, "Natychmiastowa wiadomość")
+        app.buttons["chat.send"].tap()
+        XCTAssertTrue(element(app, "chat.outgoing.text").waitForExistence(timeout: 5))
+        XCTAssertEqual(element(app, "chat.outgoing.text").label, "Natychmiastowa wiadomość")
+        XCTAssertEqual(element(app, "chat.outgoing.status").label, "Wysyłanie…")
+        XCTAssertTrue(draft.isEnabled)
+        let next = edit(app, draft, "Nowy szkic")
+        attach(app, "message-visible-before-server-reply")
+        app.buttons["Zamknij"].tap()
+        app.buttons["community.preview.actions"].tap()
+        app.buttons["Zakończ wysyłanie testowe"].tap()
+        let reopened = chat(app)
+        XCTAssertTrue(element(app, "chat.outgoing.status").waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Wysłano"].exists)
+        XCTAssertEqual(reopened.value as? String, next)
+    }
+
+    func testMapStartsAroundTheActualQueryArea() {
+        let app = application()
+        XCTAssertTrue(element(app, "map.preview.localCamera").waitForExistence(timeout: 10))
+        attach(app, "map-centered-on-query-radius")
+    }
+
     func testNativeChatSendsAndSettingsRouteToAppleDeletionFlow() {
         let app = application()
         let draft = chat(app)

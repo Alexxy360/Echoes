@@ -64,6 +64,7 @@ import UIKit
     }
 
     func invalidateCommunityOpening() { communityBootstrap.invalidate() }
+    func reconcileCommunityOpening() { communityBootstrap.reconcile() }
 
     @discardableResult func openCommunity(
         isCurrent isCurrentScreen: @escaping @MainActor () -> Bool = { true }

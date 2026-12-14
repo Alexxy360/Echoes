@@ -1,6 +1,6 @@
 # Plan migracji Echoes do CloudKit
 
-**Aktualny etap UI-02 (7 grudnia):** [uporządkowany start](evidence/ui-startup-consent-privacy-20261207.json) jest zainstalowany i uruchomiony na iPhonie. Zasady nie są ekranem ładowania, a zwykłe wejście nie używa formularza diagnostycznego. Zachowano potrzebną weryfikację sesji i osłonę podglądu wyłącznie w tle. Ręczny powrót z panelu iOS oczekuje obserwacji; wcześniejsze przekazania UI-01/01a6162 opisują poprzednie wersje.
+**Aktualny etap UI-03 (14 grudnia):** [poprawki startu, wiadomości i mapy](evidence/ui-startup-send-map-analysis-20261214.json) są zainstalowane i uruchomione na iPhonie. Naprawiono samounieważnianie bootstrapa, przywrócono pasek bez fikcyjnego minimum3,2s, dodano lokalną wiadomość „Wysyłanie…” z potwierdzeniem serwera i startową okolicę GPS3km. Weryfikacja lokalna przyjęta; pomiary i ręczny odbiór rzeczywistego UI po tej aktualizacji pozostają otwarte. Nie zmieniano backendu, zgód, kluczy lub Production; wcześniejsze przekazania opisują poprzednie wersje.
 
 Aktualizacja: **7 grudnia 2026**. **Rdzeń aplikacji działa już na CloudKit Development przez stały Cloudflare Workers Free. SDK Firebase usunięto z klienta.** Właściciel na fizycznym iPhonie potwierdził logowanie, trwały pseudonim, mapę, obecność, czat i zachowanie sesji oraz wiadomości po restarcie. Aktualny podpisany Debug 01a6162 jest zainstalowany; po ostatniej aktualizacji właściciel potwierdził mapę. [Przekazanie działającej wersji](evidence/ordinary-iphone-update-01a6162-20261207.json).
 

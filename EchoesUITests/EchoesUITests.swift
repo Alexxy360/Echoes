@@ -43,6 +43,7 @@ final class EchoesUITests: XCTestCase {
         app.launchEnvironment["ECHOES_GATEWAY_APPLICATION_UI_PREVIEW"] = "loading"
         app.launch()
         XCTAssertTrue(app.descendants(matching: .any)["gateway.entry.loading"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.descendants(matching: .any)["gateway.entry.progress"].exists)
         XCTAssertFalse(app.buttons["gateway.auth.signIn"].exists)
         XCTAssertFalse(app.buttons["onboarding.enter"].exists)
         XCTAssertFalse(app.staticTexts["Logowanie Apple"].exists)

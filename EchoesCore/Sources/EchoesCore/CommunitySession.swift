@@ -8,6 +8,17 @@ import Observation
 }
 public enum CommunityPresentationFailure: Error { case alreadyObserved }
 
+/// Local echo is not a server message. Only a verified acknowledgement promotes it to the timeline.
+public struct OutgoingCommunityMessage: Equatable, Sendable, Identifiable {
+    public enum State: Equatable, Sendable { case sending, unconfirmed }
+    public let id: String
+    public let name: String
+    public let text: String
+    public let timestamp: Double
+    public let expectedMessageID: String?
+    public var state: State
+}
+
 @MainActor
 public protocol CommunityClient {
     var serverTimeOffset: TimeInterval { get }
@@ -28,12 +39,14 @@ public protocol CommunityClient {
     func report(messageID: String, reason: String) async throws
     func deleteOwnData() async throws
     func pendingMessage() throws -> PendingCommunityMessage?
+    func outgoingMessageID(requestID: String) throws -> String?
     func forgetPendingMessage(_ expected: PendingCommunityMessage) throws
 }
 
 extension CommunityClient {
     public var serverTimeOffset: TimeInterval { 0 }
     public func pendingMessage() throws -> PendingCommunityMessage? { nil }
+    public func outgoingMessageID(requestID: String) throws -> String? { nil }
     public func forgetPendingMessage(_ expected: PendingCommunityMessage) throws {
         throw PendingMessageFailure.changed
     }
@@ -109,6 +122,7 @@ public final class CommunitySession {
     public private(set) var nextCursor: String?
     public private(set) var supportURL: URL?
     public private(set) var pendingMessage: PendingCommunityMessage?
+    public private(set) var outgoingMessage: OutgoingCommunityMessage?
     public var draft = ""
     public var errorMessage: String?
     public var statusMessage: String?
@@ -205,6 +219,7 @@ public final class CommunitySession {
         supportURL = nil
         draft = ""
         pendingMessage = nil
+        outgoingMessage = nil
         errorMessage = nil
         statusMessage = nil
         isChatOpen = false
@@ -241,9 +256,9 @@ public final class CommunitySession {
             // Privacy cleanup precedes auxiliary reads and uses the adapter's persisted stop ID.
             let currentGeneration = try await client.stopSharing()
             guard isCurrent(epoch) else { return }
-            let support = try await client.configuration()
-            guard isCurrent(epoch) else { return }
-            let blocked = try await client.blockedUsers()
+            async let supportRead = connectionConfiguration(epoch)
+            async let blockedRead = connectionBlocks(epoch)
+            let (support, blocked) = try await (supportRead, blockedRead)
             guard isCurrent(epoch) else { return }
             let pending = try client.pendingMessage()
             guard isCurrent(epoch) else { return }
@@ -273,6 +288,15 @@ public final class CommunitySession {
             lastRefresh = .distantPast
             await setSharing(false)
         }
+    }
+
+    private func connectionConfiguration(_ epoch: UUID) async throws -> URL? {
+        guard isCurrent(epoch) else { throw CancellationError() }
+        return try await client.configuration()
+    }
+    private func connectionBlocks(_ epoch: UUID) async throws -> [String] {
+        guard isCurrent(epoch) else { throw CancellationError() }
+        return try await client.blockedUsers()
     }
 
     public func updateLocation(_ fix: LocationFix?) {
@@ -467,6 +491,14 @@ public final class CommunitySession {
                     with: page.messages, now: serverNow, blocked: blockedIDs
                 ).suffix(200))
             if messages != updated { messages = updated }
+            if let outgoing = outgoingMessage, let id = outgoing.expectedMessageID,
+                messages.contains(where: {
+                    $0.id == id && $0.senderID == userID
+                        && $0.text == outgoing.text && $0.senderName == outgoing.name
+                })
+            {
+                outgoingMessage = nil
+            }
             if older || !didLoadMessages { nextCursor = page.nextCursor }
             if messages.count >= 200 { nextCursor = nil }
             didLoadMessages = true
@@ -501,14 +533,29 @@ public final class CommunitySession {
                 attempt = (UUID().uuidString, text, name, coordinate)
             }
             guard let attempt else { return false }
+            let expectedMessageID = try client.outgoingMessageID(requestID: attempt.id)
             isSending = true
-            defer { if epoch == sessionEpoch { isSending = false } }
+            let originalDraft = draft
+            outgoingMessage = .init(
+                id: attempt.id, name: attempt.name, text: attempt.text,
+                timestamp: serverNow.timeIntervalSince1970 * 1000,
+                expectedMessageID: expectedMessageID, state: .sending)
+            draft = ""
+            defer {
+                if epoch == sessionEpoch {
+                    isSending = false
+                    if outgoingMessage?.state == .sending {
+                        outgoingMessage?.state = .unconfirmed
+                        if draft.isEmpty { draft = originalDraft }
+                    }
+                }
+            }
             let sent = try await client.send(
                 text: attempt.text, name: attempt.name, coordinate: attempt.coordinate, requestID: attempt.id)
             guard isCurrent(epoch) else { return false }
-            if (try? InputValidation.message(draft)) == text { draft = "" }
             self.attempt = nil
             pendingMessage = nil
+            outgoingMessage = nil
             if area == locationEpoch, isForeground,
                 attempt.coordinate.distance(to: coordinate) < CommunityPolicy.areaRefreshDistanceMeters
             {
@@ -543,6 +590,7 @@ public final class CommunitySession {
         try client.forgetPendingMessage(expected)
         pendingMessage = nil
         attempt = nil
+        outgoingMessage = nil
     }
 
     public func block(userID: String, blocked: Bool = true) async {

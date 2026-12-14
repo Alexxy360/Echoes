@@ -151,7 +151,7 @@ struct GatewayAccountRootView: View {
         .onChange(of: runtime?.authentication.authenticatedIdentity) { _, _ in
             confirmation = nil
             presentationError = nil
-            runtime?.invalidateCommunityOpening()
+            runtime?.reconcileCommunityOpening()
             runtime?.avatarReportReviews.invalidate()
             runtime?.deletion.authenticationChanged()
         }
@@ -178,14 +178,14 @@ struct GatewayAccountRootView: View {
                 runtime?.deletion.suspend()
             } else if phase == .active {
                 Task {
-                    if path.isEmpty || runtime?.authentication.phase != .ready {
+                    if runtime?.authentication.phase != .ready {
                         await runtime?.authentication.activate()
                     }
                 }
             }
         }
         .onChange(of: path) { previous, current in
-            runtime?.invalidateCommunityOpening()
+            runtime?.reconcileCommunityOpening()
             if current.last != .photoReports { runtime?.avatarReportReviews.setForeground(false) }
             let closing = previous.compactMap(\.communityID).first
             Task {
@@ -216,6 +216,7 @@ struct GatewayAccountRootView: View {
 
     private func openCommunity(_ runtime: GatewayApplicationRuntime) async {
         guard !runtime.openingCommunity, path.isEmpty, scenePhase == .active else { return }
+        let authorization = runtime.authentication.communityAuthorization
         presentationError = nil
         do {
             let id = try await runtime.openCommunity(isCurrent: {
@@ -227,7 +228,9 @@ struct GatewayAccountRootView: View {
             }
             path = [.community(id)]
         } catch {
-            guard !Task.isCancelled, scenePhase == .active, path.isEmpty else { return }
+            guard !Task.isCancelled, scenePhase == .active, path.isEmpty,
+                runtime.authentication.communityAuthorization == authorization
+            else { return }
             presentationError = error.localizedDescription
         }
     }
@@ -414,10 +417,48 @@ struct GatewayAccountRootView: View {
 struct GatewayStartupView: View {
     var identifier = "gateway.entry.loading"
     var body: some View {
-        ProgressView("Otwieranie Echoes…")
-            .tint(.meddleTeal).foregroundStyle(.secondary)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.meddleNavy).accessibilityIdentifier(identifier)
+        ZStack {
+            Color.meddleNavy
+            RadialGradient(
+                colors: [.meddleTeal.opacity(0.2), .meddleNavy],
+                center: .center, startRadius: 5, endRadius: 300)
+            VStack {
+                Spacer()
+                Text("ECHOES").font(.system(size: 50, weight: .black, design: .monospaced))
+                    .tracking(8).foregroundStyle(.white)
+                    .shadow(color: .meddleCoral.opacity(0.8), radius: 15)
+                    .minimumScaleFactor(0.6).lineLimit(1)
+                Spacer()
+                VStack(spacing: 15) {
+                    EchoesLoadingBar().frame(width: 150, height: 4)
+                        .accessibilityIdentifier("gateway.entry.progress")
+                    Text("Otwieranie Echoes…").font(.caption2).foregroundStyle(Color.meddleTeal)
+                }.padding(.bottom, 60)
+            }.padding(.horizontal, 24)
+        }.frame(maxWidth: .infinity, maxHeight: .infinity)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier(identifier)
+    }
+}
+
+/// Indeterminate activity, not a simulated percentage or a minimum launch delay.
+private struct EchoesLoadingBar: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var advanced = false
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack(alignment: .leading) {
+                Capsule().fill(.white.opacity(0.1))
+                Capsule().fill(Color.meddleCoral).frame(width: geometry.size.width * 0.35)
+                    .offset(x: advanced ? geometry.size.width * 0.65 : 0)
+            }.clipped()
+        }
+        .accessibilityElement(children: .ignore).accessibilityLabel("Ładowanie")
+        .accessibilityValue("W toku")
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true)) { advanced = true }
+        }
     }
 }
 

@@ -27,7 +27,8 @@
         init(mode: String) throws {
             guard
                 [
-                    "happy", "pending", "profile-onboarding", "profile-offline", "profile-conflict",
+                    "happy", "pending", "send-delayed", "profile-onboarding", "profile-offline",
+                    "profile-conflict",
                     "profile-unknown", "profile-delayed", "profile-empty",
                     "profile-accepted-delayed", "profile-accepted-offline",
                     "avatar-report", "avatar-report-lost", "avatar-report-cancel-lost",
@@ -146,6 +147,7 @@
                         ? nil
                         : .init(
                             coordinate: PreviewCommunityClient.center, accuracy: 10, measuredAt: Date()))
+                if mode == "send-delayed" { await api.holdNextSend() }
                 if mode == "pending", first {
                     first = false
                     await api.loseNextSend()
@@ -175,6 +177,7 @@
         func releaseAvatarRead() async { await avatarAPI?.release() }
         func releaseOwnerUpload() async { await ownerPhotos?.api.release() }
         func releaseProfileRead() { profileDatabase.release() }
+        func releaseMessageSend() async { await api.releaseSend() }
         func close(_ id: UUID) async {
             services?.invalidateNativePresentation()
             await avatarAPI?.release()
@@ -186,6 +189,7 @@
             host.invalidate()
             services?.invalidateNativePresentation()
             services = nil
+            Task { await api.releaseSend() }
             Task { await avatarAPI?.release() }
             Task { await ownerPhotos?.api.release() }
         }
@@ -303,6 +307,14 @@
         private var visibility: [String: Int] = [:]
         private var entries: [String: ChatMessage] = [:]
         private var loseSend = false
+        private var holdSend = false
+        private var heldSend: CheckedContinuation<Void, Never>?
+        func holdNextSend() { holdSend = true }
+        func releaseSend() {
+            heldSend?.resume()
+            heldSend = nil
+            holdSend = false
+        }
         private var owner = ownerA
         func selectOwner(_ value: String) { owner = value }
         func loseNextSend() { loseSend = true }
@@ -360,6 +372,7 @@
                 }
                 result = .messages(.init(messages: messages, nextCursor: nil))
             case .send(let id, let name, let text, _):
+                if holdSend { await withCheckedContinuation { heldSend = $0 } }
                 let key = owner + id
                 let message =
                     entries[key]

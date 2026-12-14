@@ -32,6 +32,28 @@ struct ContentView: View {
     @State private var sheet: AppSheet?
     @State private var hasCentered = false
     @State private var requestedNativeAccount = false
+    @State private var previewShowsLocalCamera = false
+
+    init(
+        services: AppServices, usesNavigationStack: Bool = true,
+        presentationNotice: String? = nil, openNativeAccount: (() -> Void)? = nil
+    ) {
+        self.services = services
+        self.usesNavigationStack = usesNavigationStack
+        self.presentationNotice = presentationNotice
+        self.openNativeAccount = openNativeAccount
+        let coordinate = services.hasAcceptedPrivacy ? services.session.usableCoordinate : nil
+        _camera = State(initialValue: coordinate.map(Self.localCamera) ?? .automatic)
+        _hasCentered = State(initialValue: coordinate != nil)
+    }
+
+    private static func localCamera(_ coordinate: Coordinate) -> MapCameraPosition {
+        .region(
+            .init(
+                center: .init(latitude: coordinate.latitude, longitude: coordinate.longitude),
+                latitudinalMeters: CommunityPolicy.radiusMeters * 2.2,
+                longitudinalMeters: CommunityPolicy.radiusMeters * 2.2))
+    }
 
     var body: some View {
         Group {
@@ -45,6 +67,14 @@ struct ContentView: View {
 
     private var mapContent: some View {
         Map(position: $camera) {
+            if services.hasAcceptedPrivacy, let coordinate = services.session.usableCoordinate {
+                MapCircle(
+                    center: .init(latitude: coordinate.latitude, longitude: coordinate.longitude),
+                    radius: CommunityPolicy.radiusMeters
+                )
+                .foregroundStyle(Color.meddleTeal.opacity(0.06))
+                .stroke(Color.meddleTeal.opacity(0.6), lineWidth: 1)
+            }
             if services.hasAcceptedPrivacy && services.canUseNativeSensors { UserAnnotation() }
             ForEach(services.session.users) { user in
                 Annotation(
@@ -66,6 +96,21 @@ struct ContentView: View {
                 }
             }
         }
+        .opacity(hasCentered ? 1 : 0)
+        .background(Color.meddleNavy)
+        .onMapCameraChange { context in
+            guard presentationNotice != nil, let coordinate = services.session.usableCoordinate else {
+                return
+            }
+            let center = Coordinate(
+                latitude: context.region.center.latitude, longitude: context.region.center.longitude)
+            let edge = Coordinate(
+                latitude: center.latitude,
+                longitude: center.longitude + context.region.span.longitudeDelta / 2)
+            let halfWidth = center.distance(to: edge)
+            previewShowsLocalCamera =
+                center.distance(to: coordinate) < 250 && (2_500...4_000).contains(halfWidth)
+        }
         .mapStyle(
             .standard(
                 elevation: .flat, emphasis: .muted, pointsOfInterest: .excludingAll, showsTraffic: false)
@@ -76,6 +121,10 @@ struct ContentView: View {
                     Text(presentationNotice).font(.caption.bold())
                         .frame(maxWidth: .infinity).padding(6).background(.yellow.opacity(0.2))
                         .accessibilityIdentifier("community.preview.banner")
+                    if previewShowsLocalCamera {
+                        Text("Widok okolicy 3 km").font(.caption2)
+                            .accessibilityIdentifier("map.preview.localCamera")
+                    }
                 }
                 if services.isGatewayDevelopment {
                     Text("CloudKit Development — test kontrolowany").font(.caption)
@@ -129,6 +178,12 @@ struct ContentView: View {
                     Button("Spróbuj ponownie") { Task { await services.enter(name: services.savedName) } }
                         .buttonStyle(.borderedProminent)
                 }.background(Color.meddleNavy)
+            } else if !hasCentered {
+                ContentUnavailableView(
+                    "Czekamy na lokalizację", systemImage: "location",
+                    description: Text("Mapa pokaże Twoją okolicę po uzyskaniu aktualnej pozycji.")
+                )
+                .allowsHitTesting(false)
             }
         }
         .sheet(
@@ -184,9 +239,9 @@ struct ContentView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { Task { await services.deactivate() } }
         }
-        .onChange(of: services.session.usableCoordinate) { _, coordinate in
-            if coordinate != nil && !hasCentered {
-                centerMap()
+        .onChange(of: services.session.usableCoordinate, initial: true) { _, coordinate in
+            if let coordinate, !hasCentered {
+                camera = Self.localCamera(coordinate)
                 hasCentered = true
             }
         }
@@ -204,10 +259,7 @@ struct ContentView: View {
             services.requestLocationPermission()
             return
         }
-        let position = MapCameraPosition.region(
-            .init(
-                center: .init(latitude: coordinate.latitude, longitude: coordinate.longitude),
-                latitudinalMeters: 6_500, longitudinalMeters: 6_500))
+        let position = Self.localCamera(coordinate)
         if reduceMotion { camera = position } else { withAnimation { camera = position } }
     }
 }

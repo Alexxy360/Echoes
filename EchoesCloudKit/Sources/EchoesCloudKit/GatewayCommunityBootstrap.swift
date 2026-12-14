@@ -11,6 +11,7 @@ import Observation
     }
     public private(set) var isOpening = false
     @ObservationIgnored private var lifetime = UUID()
+    @ObservationIgnored private var openingIsCurrent: (@MainActor () -> Bool)?
     @ObservationIgnored private let upload:
         @MainActor (GatewayAvatarReviewScope) async throws -> GatewayAvatarReviewJournalEntry?
     @ObservationIgnored private let reportedPhoto:
@@ -34,6 +35,11 @@ import Observation
         self.reportedPhoto = reportedPhoto
     }
     public func invalidate() { lifetime = UUID() }
+    /// UI observations can arrive after a new opening has already started. Reconcile against
+    /// that opening's actual authorization/screen instead of cancelling a fresh valid operation.
+    public func reconcile() {
+        if let openingIsCurrent, !openingIsCurrent() { invalidate() }
+    }
     public func isCurrent(_ pending: Pending) -> Bool { pending.lifetime == lifetime }
 
     /// The caller must synchronously close its previous presentation before calling this method.
@@ -46,7 +52,11 @@ import Observation
         isOpening = true
         lifetime = UUID()
         let expected = lifetime
-        defer { isOpening = false }
+        openingIsCurrent = isCurrent
+        defer {
+            isOpening = false
+            openingIsCurrent = nil
+        }
         func check() throws {
             try Task.checkCancellation()
             guard lifetime == expected, isCurrent(), lifetime == expected else {

@@ -270,6 +270,12 @@ import Foundation
             return message
         }
     }
+    public func outgoingMessageID(requestID: String) throws -> String? {
+        let context = try bound()
+        return communityOwnedRecordName(
+            accountID: context.scope.accountID, kind: "message",
+            logicalID: requestID.lowercased())
+    }
     public func block(userID: String, blocked: Bool) async throws {
         let target = userID.lowercased()
         guard blocking[target] == nil else { throw GatewayCommunityFailure.busy }

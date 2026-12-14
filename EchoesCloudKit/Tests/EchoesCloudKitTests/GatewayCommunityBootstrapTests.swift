@@ -181,3 +181,38 @@ func communityBootstrapCancellationDoesNotReleaseSlotEarlyOrReturnMetadata(photo
     bootstrap.invalidate()
     #expect(!bootstrap.isCurrent(second))
 }
+
+@Test @MainActor func observingReadyAuthorizationDoesNotCancelItsAlreadyStartedOpening() async throws {
+    let f = try CommunityBootstrapFixture()
+    let gate = CommunityBootstrapGate()
+    let bootstrap = GatewayCommunityBootstrap(
+        upload: { _ in
+            await gate.hold()
+            return nil
+        }, reportedPhoto: { _ in nil })
+    let opening = Task { try await f.load(bootstrap) }
+    await gate.waitUntilEntered()
+    // SwiftUI can deliver the identity/path observation after the task for that new state starts.
+    bootstrap.reconcile()
+    gate.release()
+    let snapshot = try await opening.value
+    #expect(bootstrap.isCurrent(snapshot))
+}
+
+@Test @MainActor func reconcilingARealScopeChangeStillRejectsAnABAReturn() async throws {
+    let f = try CommunityBootstrapFixture()
+    let gate = CommunityBootstrapGate()
+    var current = true
+    let bootstrap = GatewayCommunityBootstrap(
+        upload: { _ in
+            await gate.hold()
+            return nil
+        }, reportedPhoto: { _ in nil })
+    let opening = Task { try await f.load(bootstrap, current: { current }) }
+    await gate.waitUntilEntered()
+    current = false
+    bootstrap.reconcile()
+    current = true
+    gate.release()
+    await #expect(throws: GatewayCommunityFailure.superseded) { try await opening.value }
+}

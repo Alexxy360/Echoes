@@ -18,9 +18,6 @@ struct ChatView: View {
                 ScrollViewReader { proxy in
                     ScrollView {
                         LazyVStack(spacing: 14) {
-                            if let pending = session.pendingMessage {
-                                PendingMessageView(session: session, pending: pending)
-                            }
                             if session.nextCursor != nil {
                                 Button("Wczytaj starsze") {
                                     Task { await session.refreshMessages(older: true) }
@@ -33,7 +30,9 @@ struct ChatView: View {
                                 ContentUnavailableView(
                                     "Czekamy na lokalizację", systemImage: "location.slash",
                                     description: Text("Kanał pojawi się po uzyskaniu aktualnej pozycji."))
-                            } else if session.didLoadMessages && session.messages.isEmpty {
+                            } else if session.didLoadMessages && session.messages.isEmpty
+                                && session.outgoingMessage == nil && session.pendingMessage == nil
+                            {
                                 ContentUnavailableView(
                                     "W okolicy jest cicho", systemImage: "bubble.left.and.bubble.right",
                                     description: Text("Możesz wysłać pierwszą wiadomość."))
@@ -59,6 +58,13 @@ struct ChatView: View {
                                     }
                                 }
                             }
+                            if let outgoing = session.outgoingMessage,
+                                session.isSending || session.pendingMessage == nil
+                            {
+                                OutgoingMessageRow(message: outgoing)
+                            } else if let pending = session.pendingMessage {
+                                PendingMessageView(session: session, pending: pending)
+                            }
                             Color.clear.frame(height: 1).id("timeline-bottom")
                         }.padding()
                     }
@@ -76,17 +82,18 @@ struct ChatView: View {
                             withAnimation { proxy.scrollTo("timeline-bottom", anchor: .bottom) }
                         }
                     }
+                    .onChange(of: session.outgoingMessage?.id) { _, id in
+                        guard id != nil else { return }
+                        atBottom = true
+                        proxy.scrollTo("timeline-bottom", anchor: .bottom)
+                    }
                 }
                 HStack(alignment: .bottom) {
                     TextField("Napisz wiadomość…", text: $session.draft, axis: .vertical)
                         .lineLimit(1...5).focused($inputFocused).textFieldStyle(.roundedBorder)
-                        .disabled(session.isSending).accessibilityIdentifier("chat.draft")
+                        .accessibilityIdentifier("chat.draft")
                     Button(action: send) {
-                        if session.isSending {
-                            ProgressView().frame(minWidth: 44, minHeight: 44)
-                        } else {
-                            Image(systemName: "paperplane.fill").frame(minWidth: 44, minHeight: 44)
-                        }
+                        Image(systemName: "paperplane.fill").frame(minWidth: 44, minHeight: 44)
                     }
                     .accessibilityLabel("Wyślij wiadomość").accessibilityIdentifier("chat.send").disabled(
                         !session.canSend || session.pendingMessage != nil)
@@ -128,12 +135,8 @@ struct ChatView: View {
         }
     }
     private func send() {
-        Task {
-            if await session.sendDraft() {
-                atBottom = true
-                inputFocused = true
-            }
-        }
+        atBottom = true
+        Task { _ = await session.sendDraft() }
     }
 }
 
@@ -155,6 +158,7 @@ private struct MessageRow: View {
                 Text(message.text).textSelection(.enabled)
                 Text(Date(timeIntervalSince1970: message.timestamp / 1000), style: .time).font(.caption2)
                     .foregroundStyle(.secondary)
+                if own { Text("Wysłano").font(.caption2).foregroundStyle(.secondary) }
             }
             .padding(12).background(
                 own ? Color.meddleCoral.opacity(0.25) : Color.white.opacity(0.08),
@@ -166,5 +170,22 @@ private struct MessageRow: View {
             }
             if !own { Spacer(minLength: 35) }
         }.accessibilityElement(children: .combine)
+    }
+}
+
+private struct OutgoingMessageRow: View {
+    let message: OutgoingCommunityMessage
+    var body: some View {
+        HStack {
+            Spacer(minLength: 35)
+            VStack(alignment: .leading, spacing: 5) {
+                Text("Ty").font(.caption.bold()).foregroundStyle(Color.meddleTeal)
+                Text(message.text).textSelection(.enabled).accessibilityIdentifier("chat.outgoing.text")
+                Text(message.state == .sending ? "Wysyłanie…" : "Nie potwierdzono wysłania")
+                    .font(.caption2).foregroundStyle(.secondary)
+                    .accessibilityIdentifier("chat.outgoing.status")
+            }.padding(12)
+                .background(Color.meddleCoral.opacity(0.18), in: RoundedRectangle(cornerRadius: 16))
+        }.accessibilityElement(children: .contain).accessibilityIdentifier("chat.outgoing")
     }
 }
