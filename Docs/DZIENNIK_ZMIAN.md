@@ -2802,3 +2802,15 @@ Zmienione pliki: `AppServices.swift`, `SettingsView.swift`, `GatewayOnboardingSt
 
 Weryfikacja: 964 testy EchoesCloudKit, w tym zachowanie i izolacja preferencji oraz równoległość obu sprawdzeń przed dostępem do bramki w zimnym starcie i przy wznowieniu. Kompilacja Release na urządzenie przeszła bez podpisu. Nie mierzono czasu uruchomienia na fizycznym iPhonie. W tym etapie nie instalowano wersji na telefonie ani nie zmieniano usługi Development.
 Test UI na działającym symulatorze (iOS 26.4) potwierdził jeden pełnoekranowy ekran startu do momentu gotowości połączenia, przejście na mapę i dostęp do zapisanego profilu.
+
+
+## AM-04 — publikacja utworu i prywatność punktu bezpośrednio w zakładce Konto
+
+Na głównym ekranie Konta pod nagłówkiem profilu są dwa wybory. Odświeżanie własnego utworu i punktu: 1, 2 lub 5 minut. Przybliżenie punktu: 1, 2, 5 lub 10 km. Domyślne wartości to minuta i 1 km. Wybory są lokalne i oddzielone według konta, tożsamości iCloud, kontenera i środowiska. Wcześniejsze odstępy sekundowe przechodzą na minutę. Usunięcie konta czyści wybór.
+
+Ustawiony odstęp obowiązuje przy regularnej publikacji z otwartej aplikacji i w tle. Zmiana trybu pracy nie przyspiesza następnego zapisu. Zmiana przybliżenia i czyszczenie muzyki mogą zostać opublikowane wcześniej z zachowaniem limitu operacji serwera. Duszek nadal zatrzymuje publikowanie. Klient pokazuje ostatnio potwierdzony utwór do 6 minut, z minutą zapasu dla trybu 5-minutowego. Publikacja w tle wciąż zależy od czasu wykonania przyznanego przez iOS, odtwarzacza, lokalizacji i sieci.
+
+Echoes zaokrągla punkt na telefonie przed wysłaniem go do bramki, zarówno na pierwszym planie, jak i w tle. Położenie pozostaje stabilne w ramach komórki siatki. Wyszukiwanie i czat korzystają z bieżącej pozycji użytkownika. Filtr okolicy nadal liczy odległość do publikowanego punktu, więc większe przybliżenie może przesunąć go poza próg 3 km odbiorcy. Dostosowano opis wprowadzenia i prywatności. Protokół bramki, schemat CloudKit i retencja obecności pozostały takie same.
+
+Zmiany obejmują `AccountTabView`, `SettingsView`, `AppServices`, `AppSidePanel`, `WelcomeView`, politykę i sesję `EchoesCore`, preferencje `GatewayOnboardingStore` oraz testy sesji, preferencji i Konta. Przeszły 42 testy EchoesCore i 964 testy EchoesCloudKit. Nie instalowano wersji na fizycznym iPhonie.
+Kompilacja Release na iOS przeszła. Dwa testy UI na iOS 26.4 potwierdziły dostępność obu wyborów na głównym ekranie Konta, zachowanie po przejściu między zakładkami, natychmiastowe ukrycie przez duszka oraz powrót do mapy.

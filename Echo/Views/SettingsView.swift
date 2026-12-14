@@ -143,24 +143,12 @@ struct SettingsView: View {
                             }.accessibilityIdentifier("settings.music.lastBackgroundPublication")
                         }
                         if services.backgroundPresenceEnabled {
-                            Picker(
-                                "Częstotliwość aktualizacji",
-                                selection: Binding(
-                                    get: { services.backgroundPresenceFrequency },
-                                    set: { services.setBackgroundPresenceFrequency($0) })
-                            ) {
-                                Text("Oszczędna · 45 s").tag(BackgroundPresenceFrequency.saver)
-                                Text("Zrównoważona · 30 s").tag(BackgroundPresenceFrequency.balanced)
-                                Text("Szybka · 15 s").tag(BackgroundPresenceFrequency.frequent)
-                            }
-                            .disabled(!canUseAccountActions || !services.canUseNativeSensors)
-                            .accessibilityIdentifier("settings.music.backgroundPresenceFrequency")
                             LabeledContent("Stan udostępniania", value: services.backgroundPresenceStatus)
                                 .font(.caption)
                                 .accessibilityIdentifier("settings.music.backgroundPresenceStatus")
                         }
                     } else {
-                        Text("Mapa pokazuje ostatnio udostępniony utwór z aplikacji Muzyka do minuty od publikacji.")
+                        Text("Mapa pokazuje ostatnio udostępniony utwór z aplikacji Muzyka.")
                             .font(.caption)
                     }
                 }.listRowBackground(Color.meddleTeal.opacity(0.10))

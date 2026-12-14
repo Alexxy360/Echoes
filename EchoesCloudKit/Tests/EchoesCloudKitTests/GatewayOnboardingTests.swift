@@ -1,3 +1,4 @@
+import EchoesCore
 import Foundation
 import Testing
 
@@ -29,18 +30,25 @@ import Testing
     first.setMusicSharingEnabled(true, for: a)
     #expect(!first.isBackgroundPresenceEnabled(for: a))
     first.setBackgroundPresenceEnabled(true, for: a)
-    #expect(first.backgroundPresenceFrequency(for: a) == .balanced)
-    first.setBackgroundPresenceFrequency(.saver, for: a)
+    #expect(first.presenceRefreshInterval(for: a) == .oneMinute)
+    #expect(first.locationPrecision(for: a) == .oneKilometer)
+    // The former 15/30/45-second options fall back to the new default.
+    preferences.set(45, forKey: "echoes.background-presence-frequency." + a.digest)
+    #expect(first.presenceRefreshInterval(for: a) == .oneMinute)
+    first.setPresenceRefreshInterval(.fiveMinutes, for: a)
+    first.setLocationPrecision(.tenKilometers, for: a)
     let reopened = GatewayOnboardingStore(preferences: preferences)
     #expect(reopened.hasAcceptedRules(for: a))
     #expect(!reopened.hasAcceptedRules(for: b))
     #expect(!reopened.hasAcceptedRules(for: otherICloud))
     #expect(!reopened.hasAcceptedRules(for: production))
     #expect(reopened.isBackgroundPresenceEnabled(for: a))
-    #expect(reopened.backgroundPresenceFrequency(for: a) == .saver)
-    #expect(reopened.backgroundPresenceFrequency(for: b) == .balanced)
-    #expect(reopened.backgroundPresenceFrequency(for: otherICloud) == .balanced)
-    #expect(reopened.backgroundPresenceFrequency(for: production) == .balanced)
+    #expect(reopened.presenceRefreshInterval(for: a) == .fiveMinutes)
+    #expect(reopened.locationPrecision(for: a) == .tenKilometers)
+    for other in [b, otherICloud, production] {
+        #expect(reopened.presenceRefreshInterval(for: other) == .oneMinute)
+        #expect(reopened.locationPrecision(for: other) == .oneKilometer)
+    }
     #expect(!reopened.isBackgroundPresenceEnabled(for: b))
     #expect(!reopened.isBackgroundPresenceEnabled(for: otherICloud))
     #expect(!reopened.isBackgroundPresenceEnabled(for: production))
@@ -54,7 +62,8 @@ import Testing
     reopened.acceptRules(for: b)
     reopened.erase(scope: a)
     #expect(!first.isBackgroundPresenceEnabled(for: a))
-    #expect(first.backgroundPresenceFrequency(for: a) == .balanced)
+    #expect(first.presenceRefreshInterval(for: a) == .oneMinute)
+    #expect(first.locationPrecision(for: a) == .oneKilometer)
     #expect(!first.isMusicSharingEnabled(for: a))
     #expect(!first.hasAcceptedRules(for: a))
     #expect(first.hasAcceptedRules(for: b))

@@ -126,7 +126,7 @@ struct AppInformationView: View {
             if usesGateway {
                 information(
                     "Przetwarzanie danych",
-                    "Dokładna pozycja trafia do pośrednika przy wyszukiwaniu okolicy i publikowaniu widoczności. Jeśli włączysz udostępnianie w tle, Echoes może przesyłać pozycję i utwór także po zablokowaniu ekranu. Do CloudKit trafia przybliżona pozycja. Wiadomości znikają z kanału po 2 godzinach."
+                    "Dokładna pozycja trafia do pośrednika, gdy korzystasz z funkcji w okolicy. Na mapie inni widzą przybliżony punkt, a jego dokładność wybierasz w zakładce Konto. Jeśli włączysz udostępnianie w tle, Echoes może przesyłać przybliżony punkt i utwór także po zablokowaniu ekranu. Wiadomości znikają z kanału po 2 godzinach."
                 )
                 information(
                     "Dostawcy usług",

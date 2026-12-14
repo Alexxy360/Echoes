@@ -4,13 +4,38 @@ public enum CommunityPolicy {
     public static let radiusMeters = 3_000.0
     public static let areaRefreshDistanceMeters = 250.0
     public static let presenceLifetime = 600.0
-    public static let sharedTrackLifetime: TimeInterval = 60
+    public static let sharedTrackLifetime = TimeInterval(PresenceRefreshInterval.fiveMinutes.rawValue) + 60
     public static let minimumPresencePublicationInterval = 5.0
     public static let messageLifetime = 7_200.0
     public static let maximumLocationAge = 60.0
     public static let maximumAccuracyMeters = 500.0
     public static let maximumNameLength = 40
     public static let maximumMessageLength = 500
+}
+
+public enum PresenceRefreshInterval: Int, CaseIterable, Sendable {
+    case oneMinute = 60
+    case twoMinutes = 120
+    case fiveMinutes = 300
+}
+
+public enum PresenceLocationPrecision: Int, CaseIterable, Sendable {
+    case oneKilometer = 1
+    case twoKilometers = 2
+    case fiveKilometers = 5
+    case tenKilometers = 10
+
+    /// Projects the point to a stable grid before the presence API rounds it again.
+    public func approximate(_ coordinate: Coordinate) -> Coordinate {
+        guard coordinate.isValid else { return coordinate }
+        let latitudeStep = Double(rawValue) / 111.195
+        let lat = max(-90, min(90, (coordinate.latitude / latitudeStep).rounded() * latitudeStep))
+        let longitudeCells = max(2, (360 * cos(lat * .pi / 180) / latitudeStep).rounded())
+        let longitudeStep = 360 / longitudeCells
+        let lon = (coordinate.longitude / longitudeStep).rounded() * longitudeStep
+        let wrapped = (lon + 540).truncatingRemainder(dividingBy: 360) - 180
+        return Coordinate(latitude: lat, longitude: wrapped)
+    }
 }
 
 public struct Coordinate: Codable, Equatable, Sendable {

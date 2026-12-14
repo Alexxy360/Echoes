@@ -39,6 +39,9 @@ private final class MockClient: CommunityClient {
     var sendFails = false
     var sendIDs: [String] = []
     var publishCount = 0
+    var publishedCoordinate: Coordinate?
+    var publishedTrack = ""
+    var nearbyCoordinate: Coordinate?
     var stopCount = 0
     var messageReads = 0
     var onPublish: (() async -> Void)?
@@ -65,6 +68,8 @@ private final class MockClient: CommunityClient {
         generation: Int
     ) async throws {
         publishCount += 1
+        publishedCoordinate = coordinate
+        publishedTrack = song
         await onPublish?()
     }
     func stopSharing() async throws -> Int {
@@ -74,6 +79,7 @@ private final class MockClient: CommunityClient {
         return result
     }
     func nearby(coordinate: Coordinate) async throws -> [NearbyProfile] {
+        nearbyCoordinate = coordinate
         await onNearby?()
         return profiles
     }
@@ -227,6 +233,68 @@ private final class Clock {
     #expect(client.publishCount == 2)
 }
 
+@MainActor @Test(arguments: PresenceRefreshInterval.allCases)
+func presenceSettingsSchedulePublicationsAndKeepExactCoordinatesForNearbyReads(
+    _ interval: PresenceRefreshInterval
+) async {
+    let client = MockClient()
+    let clock = Clock()
+    let session = CommunitySession(client: client, now: { clock.date })
+    session.configurePresence(refreshInterval: interval, locationPrecision: .tenKilometers)
+    await session.connect(name: "Gość")
+    await session.setForeground(true)
+    session.updateLocation(clock.fix)
+    session.updateTrack(title: "Pierwszy", id: "123")
+    await session.setSharing(true)
+    #expect(client.publishedCoordinate == PresenceLocationPrecision.tenKilometers.approximate(clock.fix.coordinate))
+    #expect(client.publishedCoordinate != clock.fix.coordinate)
+    #expect(client.publishedTrack == "Pierwszy")
+
+    session.updateTrack(title: "Drugi", id: "234")
+    clock.date.addTimeInterval(TimeInterval(interval.rawValue - 1))
+    session.updateLocation(clock.fix)
+    await session.tick()
+    #expect(client.publishCount == 1)
+    #expect(client.nearbyCoordinate == clock.fix.coordinate)
+    #expect(session.secondsUntilPresencePublication == 1)
+
+    clock.date.addTimeInterval(1)
+    await session.tick()
+    #expect(client.publishCount == 2)
+    #expect(client.publishedTrack == "Drugi")
+
+    session.pauseForBackground(keepingPresence: true)
+    clock.date.addTimeInterval(TimeInterval(interval.rawValue))
+    session.confirmBackgroundPresencePublication(title: "Trzeci", songID: "345", at: clock.date)
+    await session.setForeground(true)
+    session.updateLocation(clock.fix)
+    session.updateTrack(title: "Trzeci", id: "345")
+    await session.tick()
+    #expect(client.publishCount == 2)
+
+    // The preference takes effect promptly, as does clearing a track.
+    clock.date.addTimeInterval(5)
+    session.configurePresence(refreshInterval: interval, locationPrecision: .twoKilometers)
+    session.updateTrack(title: "", id: "")
+    await session.tick()
+    #expect(client.publishCount == 3)
+    #expect(client.publishedTrack == "")
+    #expect(client.publishedCoordinate == PresenceLocationPrecision.twoKilometers.approximate(clock.fix.coordinate))
+}
+
+@Test(arguments: PresenceLocationPrecision.allCases)
+func presenceApproximationProducesValidStablePointsIncludingAtDateline(_ precision: PresenceLocationPrecision) {
+    for point in [
+        Coordinate(latitude: 51.11, longitude: 17.03), Coordinate(latitude: -89.999, longitude: 179.999),
+        Coordinate(latitude: 0.001, longitude: -179.999),
+    ] {
+        let rounded = precision.approximate(point)
+        #expect(rounded.isValid)
+        #expect(point.distance(to: rounded) <= Double(precision.rawValue) * 1_000)
+        #expect(precision.approximate(rounded).distance(to: rounded) < 0.1)
+    }
+}
+
 @MainActor @Test func sharedTrackExpiresFromCacheAndLateResponsesBeforeProfileExpires() async {
     let client = MockClient()
     let clock = Clock()
@@ -242,7 +310,11 @@ private final class Clock {
     await session.refreshUsers()
     #expect(session.users == [profile])
 
-    clock.date = start.addingTimeInterval(60)
+    clock.date = start.addingTimeInterval(300)
+    session.expireCached()
+    #expect(session.users.first?.lastSong == "Utwór")
+
+    clock.date = start.addingTimeInterval(360)
     session.expireCached()
     #expect(session.users.count == 1)
     #expect(session.users.first?.lastSong == "")

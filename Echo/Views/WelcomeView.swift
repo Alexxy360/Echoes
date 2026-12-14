@@ -34,7 +34,7 @@ struct WelcomeView: View {
                     "Pozycja służy do wyszukiwania okolicy. Do serwera trafia podczas korzystania z funkcji lokalnych.",
                     systemImage: "location")
                 Label(
-                    "Twój profil pozostaje ukryty, dopóki samodzielnie nie włączysz widoczności. Publiczna pozycja jest przybliżona do około 500 m.",
+                    "Twój profil pozostaje ukryty, dopóki samodzielnie nie włączysz widoczności. Dokładność punktu widocznego dla innych możesz zmienić w zakładce Konto.",
                     systemImage: "eye.slash")
                 Label(
                     "Widoczność wygasa po 10 minutach bez odnowienia, a wiadomości po 2 godzinach. Fizyczne usuwanie może nastąpić później.",

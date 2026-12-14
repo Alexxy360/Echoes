@@ -422,6 +422,29 @@ import XCTest
     }
 
 
+    func testAccountShowsPresenceSettingsWithoutOpeningACategory() {
+        let app = application()
+        readyForWarmReturn(app)
+        selectCommunityTab(app, "Konto")
+
+        let interval = app.segmentedControls["account.presence.interval"]
+        let precision = app.segmentedControls["account.presence.precision"]
+        XCTAssertTrue(interval.waitForExistence(timeout: 5))
+        XCTAssertTrue(precision.waitForExistence(timeout: 5))
+        XCTAssertEqual(interval.buttons.allElementsBoundByIndex.map(\.label), ["1 min", "2 min", "5 min"])
+        XCTAssertEqual(precision.buttons.allElementsBoundByIndex.map(\.label), ["1 km", "2 km", "5 km", "10 km"])
+        XCTAssertTrue(interval.buttons["1 min"].isSelected)
+        XCTAssertTrue(precision.buttons["1 km"].isSelected)
+        XCTAssertTrue(interval.buttons["5 min"].isHittable && precision.buttons["10 km"].isHittable)
+        interval.buttons["5 min"].tap()
+        precision.buttons["10 km"].tap()
+
+        selectCommunityTab(app, "Mapa")
+        selectCommunityTab(app, "Konto")
+        XCTAssertTrue(interval.buttons["5 min"].isSelected)
+        XCTAssertTrue(precision.buttons["10 km"].isSelected)
+    }
+
     func testNativeTabsKeepMapQuietAndGhostControlsOnlyInAccount() {
         let app = application()
         readyForWarmReturn(app)

@@ -146,7 +146,10 @@ public final class CommunitySession {
     @ObservationIgnored private var pendingStop = false
     @ObservationIgnored private var sharesInBackground = false
     @ObservationIgnored private var track = (title: "", id: "")
-    @ObservationIgnored private var trackDirty = false
+    @ObservationIgnored private var presenceRefreshInterval: PresenceRefreshInterval?
+    @ObservationIgnored private var presenceLocationPrecision: PresenceLocationPrecision?
+    @ObservationIgnored private var presenceRevision = 0
+    @ObservationIgnored private var publishedPresenceRevision = 0
     @ObservationIgnored private var lastPublish = Date.distantPast
     @ObservationIgnored private var lastRefresh = Date.distantPast
     @ObservationIgnored private var attempt: (id: String, text: String, name: String, coordinate: Coordinate)?
@@ -194,6 +197,34 @@ public final class CommunitySession {
             - now().timeIntervalSince(lastPublish)
         guard remaining.isFinite else { return Int(CommunityPolicy.minimumPresencePublicationInterval) }
         return Int(max(0, min(CommunityPolicy.minimumPresencePublicationInterval, ceil(remaining))))
+    }
+
+    public func configurePresence(
+        refreshInterval: PresenceRefreshInterval, locationPrecision: PresenceLocationPrecision
+    ) {
+        presenceRefreshInterval = refreshInterval
+        if presenceLocationPrecision != locationPrecision {
+            presenceLocationPrecision = locationPrecision
+            presenceRevision += 1
+        }
+    }
+
+    public func publicPresenceCoordinate(for coordinate: Coordinate) -> Coordinate {
+        presenceLocationPrecision?.approximate(coordinate) ?? coordinate
+    }
+
+    public var secondsUntilPresencePublication: TimeInterval {
+        let interval = presenceRevision != publishedPresenceRevision
+            ? CommunityPolicy.minimumPresencePublicationInterval
+            : TimeInterval(presenceRefreshInterval?.rawValue ?? 30)
+        return max(0, interval - elapsed(since: lastPublish))
+    }
+
+    public func confirmBackgroundPresencePublication(title: String, songID: String, at date: Date) {
+        guard sharesInBackground else { return }
+        lastPublish = date
+        track = (title, songID)
+        publishedPresenceRevision = presenceRevision
     }
 
     public var backgroundVisibilityGeneration: Int? {
@@ -249,7 +280,8 @@ public final class CommunitySession {
         pendingStop = false
         sharesInBackground = false
         track = ("", "")
-        trackDirty = false
+        presenceRevision = 0
+        publishedPresenceRevision = 0
         generation = 0
         lastPublish = .distantPast
         lastRefresh = .distantPast
@@ -382,8 +414,10 @@ public final class CommunitySession {
 
     public func updateTrack(title: String, id: String) {
         guard track.title != title || track.id != id else { return }
+        if presenceRefreshInterval == nil || (title.isEmpty && !track.title.isEmpty) {
+            presenceRevision += 1
+        }
         track = (title, id)
-        trackDirty = true
     }
 
     public func setSharing(_ enabled: Bool) async {
@@ -419,8 +453,9 @@ public final class CommunitySession {
         do {
             let newGeneration = try await client.visibilityGeneration()
             guard isCurrent(session), epoch == visibilityEpoch, isForeground else { return }
+            let sentRevision = presenceRevision
             try await client.publish(
-                name: name, coordinate: fix.coordinate, measuredAt: fix.measuredAt,
+                name: name, coordinate: publicPresenceCoordinate(for: fix.coordinate), measuredAt: fix.measuredAt,
                 song: track.title, songID: track.id, generation: newGeneration)
             guard isCurrent(session) else { return }
             guard epoch == visibilityEpoch, isForeground else {
@@ -435,7 +470,7 @@ public final class CommunitySession {
             isSharing = true
             pendingStop = false
             lastPublish = now()
-            trackDirty = false
+            publishedPresenceRevision = sentRevision
             statusMessage = nil
         } catch {
             if isCurrent(session), epoch == visibilityEpoch { errorMessage = error.localizedDescription }
@@ -466,11 +501,7 @@ public final class CommunitySession {
             if isChatOpen { await refreshMessages() }
         }
         guard isCurrent(session) else { return }
-        if isSharing
-            && (elapsed(since: lastPublish) >= 30
-                || (trackDirty
-                    && elapsed(since: lastPublish) >= CommunityPolicy.minimumPresencePublicationInterval))
-        {
+        if isSharing, secondsUntilPresencePublication == 0 {
             await refreshPresence()
         }
     }
@@ -480,13 +511,14 @@ public final class CommunitySession {
         let epoch = visibilityEpoch
         let session = sessionEpoch
         let sentTrack = track
+        let sentRevision = presenceRevision
         do {
             try await client.publish(
-                name: name, coordinate: fix.coordinate, measuredAt: fix.measuredAt,
+                name: name, coordinate: publicPresenceCoordinate(for: fix.coordinate), measuredAt: fix.measuredAt,
                 song: sentTrack.title, songID: sentTrack.id, generation: generation)
             guard isCurrent(session), epoch == visibilityEpoch, isSharing else { return }
             lastPublish = now()
-            trackDirty = track != sentTrack
+            publishedPresenceRevision = sentRevision
         } catch {
             if isCurrent(session), epoch == visibilityEpoch {
                 statusMessage = "Nie udało się odnowić obecności. Spróbujemy ponownie."
@@ -674,7 +706,7 @@ public final class CommunitySession {
 
     public func changeName(_ value: String) throws {
         name = try InputValidation.name(value)
-        trackDirty = true
+        presenceRevision += 1
     }
 
     public func expireCached() {

@@ -25,7 +25,8 @@ final class AppServices {
     private let privateScope: PrivateAccountScope?
     private let backgroundPresenceClient: GatewayCommunityClient?
     private(set) var backgroundPresenceEnabled = false
-    private(set) var backgroundPresenceFrequency: BackgroundPresenceFrequency = .balanced
+    private(set) var presenceRefreshInterval: PresenceRefreshInterval = .oneMinute
+    private(set) var locationPrecision: PresenceLocationPrecision = .oneKilometer
     private(set) var lastBackgroundPublication: (title: String, date: Date)?
     private(set) var backgroundPresenceNotice: String?
     @ObservationIgnored private var backgroundLease: GatewayCommunityClient.BackgroundPresenceLease?
@@ -99,10 +100,6 @@ final class AppServices {
         self.onboarding = onboarding
         self.privateScope = privateScope
         self.backgroundPresenceClient = backgroundPresenceClient
-        if let onboarding, let privateScope, backgroundPresenceClient != nil {
-            backgroundPresenceEnabled = onboarding.isBackgroundPresenceEnabled(for: privateScope)
-            backgroundPresenceFrequency = onboarding.backgroundPresenceFrequency(for: privateScope)
-        }
         self.avatars = avatars
         self.avatarReports = avatarReports
         self.avatarEditorHost = avatarEditorHost
@@ -115,6 +112,12 @@ final class AppServices {
         self.nativeEnvironment = nativeEnvironment
         savedName = ""
         hasAcceptedPrivacy = false
+        if let onboarding, let privateScope {
+            backgroundPresenceEnabled = backgroundPresenceClient != nil && onboarding.isBackgroundPresenceEnabled(for: privateScope)
+            presenceRefreshInterval = onboarding.presenceRefreshInterval(for: privateScope)
+            locationPrecision = onboarding.locationPrecision(for: privateScope)
+            session.configurePresence(refreshInterval: presenceRefreshInterval, locationPrecision: locationPrecision)
+        }
     }
 
     func invalidateNativePresentation() {
@@ -233,11 +236,21 @@ final class AppServices {
         }
     }
 
-    func setBackgroundPresenceFrequency(_ frequency: BackgroundPresenceFrequency) {
-        guard supportsBackgroundPresence, canUseNativeSensors, hasAcceptedPrivacy,
-            backgroundPresenceEnabled, let onboarding, let privateScope else { return }
-        onboarding.setBackgroundPresenceFrequency(frequency, for: privateScope)
-        backgroundPresenceFrequency = frequency
+    var hasPresenceSettings: Bool { onboarding != nil && privateScope != nil }
+    var canChangePresenceSettings: Bool { isCurrent() && hasCommunityAccess() && hasAcceptedPrivacy }
+
+    func setPresenceRefreshInterval(_ interval: PresenceRefreshInterval) {
+        guard canChangePresenceSettings, let onboarding, let privateScope else { return }
+        onboarding.setPresenceRefreshInterval(interval, for: privateScope)
+        presenceRefreshInterval = interval
+        session.configurePresence(refreshInterval: interval, locationPrecision: locationPrecision)
+    }
+
+    func setLocationPrecision(_ precision: PresenceLocationPrecision) {
+        guard canChangePresenceSettings, let onboarding, let privateScope else { return }
+        onboarding.setLocationPrecision(precision, for: privateScope)
+        locationPrecision = precision
+        session.configurePresence(refreshInterval: presenceRefreshInterval, locationPrecision: precision)
     }
 
     func endBackgroundActivity() {
@@ -385,11 +398,13 @@ final class AppServices {
             let (events, wake) = AsyncStream<Void>.makeStream(bufferingPolicy: .bufferingNewest(1))
             location.backgroundLocationDidChange = { wake.yield(()) }
             music.playbackDidChange = { wake.yield(()) }
-            let firstPublicationDelay = session.sharingCooldownSeconds
+            let firstPublicationDelay = session.secondsUntilPresencePublication
             session.pauseForBackground(keepingPresence: true)
-            // Give the first write time to clear the foreground cooldown, even if the device is stationary.
-            backgroundStartTaskID = UIApplication.shared.beginBackgroundTask(withName: "Start Echoes presence") {
-                [weak self] in self?.finishBackgroundStartTask()
+            // Complete a due write through the lock transition even when the device is stationary.
+            if firstPublicationDelay <= CommunityPolicy.minimumPresencePublicationInterval {
+                backgroundStartTaskID = UIApplication.shared.beginBackgroundTask(withName: "Start Echoes presence") {
+                    [weak self] in self?.finishBackgroundStartTask()
+                }
             }
             wake.yield(())
             backgroundTask = Task { [weak self] in
@@ -418,7 +433,7 @@ final class AppServices {
 
     private func runBackgroundPresence(
         client: GatewayCommunityClient, lease: GatewayCommunityClient.BackgroundPresenceLease,
-        events: AsyncStream<Void>, wake: AsyncStream<Void>.Continuation, firstPublicationDelay: Int
+        events: AsyncStream<Void>, wake: AsyncStream<Void>.Continuation, firstPublicationDelay: TimeInterval
     ) async {
         let heartbeat = Task {
             while !Task.isCancelled {
@@ -433,8 +448,8 @@ final class AppServices {
             music.playbackDidChange = nil
             finishBackgroundStartTask()
         }
-        let publicationInterval = TimeInterval(backgroundPresenceFrequency.rawValue)
-        var nextPublish = Date().addingTimeInterval(TimeInterval(firstPublicationDelay))
+        let publicationInterval = TimeInterval(presenceRefreshInterval.rawValue)
+        var nextPublish = Date().addingTimeInterval(firstPublicationDelay)
         var signalMissingAt: Date?
         var stopReason = "Sesja udostępniania w tle wygasła"
         for await _ in events {
@@ -456,12 +471,17 @@ final class AppServices {
             signalMissingAt = nil
             guard now >= nextPublish else { continue }
             let title = music.title
+            let songID = music.songID
+            let publicFix = LocationFix(
+                coordinate: session.publicPresenceCoordinate(for: fix.coordinate),
+                accuracy: fix.accuracy, measuredAt: fix.measuredAt)
             do {
                 try await client.publishInBackground(
                     lease: lease, requestID: UUID().uuidString.lowercased(), name: session.name,
-                    fix: fix, song: title, songID: music.songID)
+                    fix: publicFix, song: title, songID: songID)
                 guard !Task.isCancelled, isCurrent() else { break }
                 let confirmedAt = Date()
+                session.confirmBackgroundPresencePublication(title: title, songID: songID, at: confirmedAt)
                 nextPublish = confirmedAt.addingTimeInterval(publicationInterval)
                 lastBackgroundPublication = (title, confirmedAt)
                 finishBackgroundStartTask()

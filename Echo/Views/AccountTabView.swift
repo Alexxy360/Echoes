@@ -54,6 +54,7 @@ struct AccountTabView: View {
                         Text("Twoje Echoes").font(.subheadline).foregroundStyle(.secondary)
                     }
                 }.padding(.vertical, 16)
+                if services.hasPresenceSettings { presenceSettings }
                 VStack(spacing: 12) {
                     ForEach(AccountCategory.allCases) { item in
                         Button {
@@ -102,6 +103,44 @@ struct AccountTabView: View {
             .onChange(of: scenePhase) { _, phase in if phase == .background { closeCategory() } }
             .onChange(of: liveReady) { _, ready in if !ready { closeCategory() } }
     }
+    private var presenceSettings: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label("Odświeżanie utworu i położenia", systemImage: "arrow.clockwise")
+                .font(.headline)
+            Picker(
+                "Odświeżanie utworu i położenia",
+                selection: Binding(get: { services.presenceRefreshInterval }, set: services.setPresenceRefreshInterval)
+            ) {
+                ForEach(PresenceRefreshInterval.allCases, id: \.self) { interval in
+                    Text("\(interval.rawValue / 60) min").tag(interval)
+                }
+            }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("account.presence.interval")
+
+            Divider().padding(.vertical, 2)
+
+            Label("Przybliżenie położenia na mapie", systemImage: "location.circle")
+                .font(.headline)
+            Picker(
+                "Przybliżenie położenia na mapie",
+                selection: Binding(get: { services.locationPrecision }, set: services.setLocationPrecision)
+            ) {
+                ForEach(PresenceLocationPrecision.allCases, id: \.self) { precision in
+                    Text("\(precision.rawValue) km").tag(precision)
+                }
+            }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("account.presence.precision")
+            Text("Im większa wartość, tym mniej dokładny jest Twój punkt na mapie.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+        .padding(18)
+        .background(Color.meddleTeal.opacity(0.09), in: RoundedRectangle(cornerRadius: 20))
+        .overlay(RoundedRectangle(cornerRadius: 20).stroke(Color.meddleTeal.opacity(0.22)))
+        .disabled(!liveReady || !services.canChangePresenceSettings)
+    }
+
     private func closeCategory() {
         requestedNativeAccount = false
         var transaction = Transaction()
