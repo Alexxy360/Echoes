@@ -121,24 +121,10 @@ struct SettingsView: View {
                 }.listRowBackground(Color.meddleTeal.opacity(0.10))
             }
             if category == nil || category == .privacy {
-                Section("Prywatność i dane") {
-                    Text(
-                        "Dane okolicy odświeżają się podczas korzystania z aplikacji. Po przejściu w tło zatrzymujemy publikowanie i próbujemy ukryć profil; bez połączenia ostatni profil wygaśnie do 10 minut."
-                    )
+                Section("Dane i konto") {
                     if services.usesGateway {
-                        Text(
-                            "Dokładna pozycja trafia do pośrednika przy wyszukiwaniu okolicy, także gdy profil jest ukryty. Do CloudKit trafia przybliżona pozycja. Wiadomości znikają z kanału po 2 godzinach."
-                        )
-                        if services.isGatewayDevelopment {
-                            Text(
-                                "Proces fizycznego kasowania i retencji zgłoszeń nadal wymaga odbioru w tym teście."
-                            )
-                            .font(.caption)
-                        }
-                        Text(
-                            "Dane są przetwarzane w CloudKit i przez pośrednika Cloudflare. Aplikacja nie korzysta z analityki ani reklam. Mapę dostarcza OpenFreeMap; dostawca map otrzymuje adres IP oraz zapytania o oglądany obszar."
-                        )
-                        .accessibilityIdentifier("settings.native.privacy")
+                        Text("Zarządzaj kontem Echoes i usuwaniem swoich danych.")
+                            .accessibilityIdentifier("settings.native.privacy")
                         Button("Konto i usuwanie danych") {
                             guard canUseAccountActions else { return }
                             openNativeAccount?()
@@ -175,20 +161,6 @@ struct SettingsView: View {
                             }.disabled(!canUseAccountActions)
                         }
                     }
-                }.listRowBackground(Color.meddleTeal.opacity(0.10))
-            }
-            if category == nil || category == .help {
-                Section("Pomoc i zasady") {
-                    Text(
-                        "Bez gróźb, nękania i spamu. Zgłoś wiadomość przez jej menu. Zgłoszenia trafiają do obsługi usługi."
-                    )
-                    if let url = services.session.supportURL { Link("Kontakt z obsługą", destination: url) }
-                    NavigationLink("Licencje i źródła mapy") {
-                        ScrollView {
-                            Text(mapLicenses).font(.caption).textSelection(.enabled).padding(20)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                        }.background(Color.meddleNavy).navigationTitle("Licencje mapy")
-                    }.accessibilityIdentifier("settings.map.licenses")
                 }.listRowBackground(Color.meddleTeal.opacity(0.10))
             }
         }
@@ -241,16 +213,6 @@ struct SettingsView: View {
                 "Ta operacja jest nieodwracalna. Pseudonim i szkic na urządzeniu także zostaną usunięte.")
         }
     }
-    private var mapLicenses: String {
-        guard let url = Bundle.main.url(forResource: "MapLicenses", withExtension: "txt"),
-            let value = try? String(contentsOf: url, encoding: .utf8)
-        else {
-            return
-                "MapLibre Native (BSD-2-Clause). Dane © OpenStreetMap contributors, © OpenMapTiles. https://openfreemap.org/"
-        }
-        return value
-    }
-
     private var canUseAccountActions: Bool { communityAccessReady && scenePhase == .active }
 
     private func closeTransientPresentations() {

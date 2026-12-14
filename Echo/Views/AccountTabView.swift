@@ -3,16 +3,15 @@ import SwiftUI
 import UIKit
 
 enum AccountCategory: String, CaseIterable, Identifiable {
-    case profile, visibility, music, privacy, blocked, help
+    case profile, visibility, music, privacy, blocked
     var id: String { rawValue }
     var title: String {
         switch self {
         case .profile: "Twój profil"
         case .visibility: "Widoczność"
         case .music: "Muzyka"
-        case .privacy: "Prywatność i dane"
+        case .privacy: "Dane i konto"
         case .blocked: "Zablokowani użytkownicy"
-        case .help: "Pomoc i zasady"
         }
     }
     var symbol: String {
@@ -22,7 +21,6 @@ enum AccountCategory: String, CaseIterable, Identifiable {
         case .music: "music.note"
         case .privacy: "lock.shield"
         case .blocked: "person.slash"
-        case .help: "questionmark.circle"
         }
     }
     var subtitle: String {
@@ -32,7 +30,6 @@ enum AccountCategory: String, CaseIterable, Identifiable {
         case .music: "Udostępnianie słuchanego utworu"
         case .privacy: "Twoje dane i zarządzanie kontem"
         case .blocked: "Zarządzaj listą blokad"
-        case .help: "Kontakt i zasady społeczności"
         }
     }
 }

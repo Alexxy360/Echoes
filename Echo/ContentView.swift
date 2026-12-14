@@ -11,10 +11,12 @@ extension Color {
 
 private enum AppSheet: Identifiable {
     case chat
+    case information(AppInformationPage)
     case profile(String)
     var id: String {
         switch self {
         case .chat: "chat"
+        case .information(let page): "information-" + page.rawValue
         case .profile(let id): "profile-" + id
         }
     }
@@ -40,6 +42,8 @@ struct ContentView: View {
     @State private var selectedTab: MainTab = .map
     @State private var retainedMapCamera: EchoMapCamera?
     @State private var previewShowsLocalCamera = false
+    @State private var showsSidePanel = false
+    @State private var showsInitialAttribution = true
     @State private var mapFailed = false
     @State private var mapRetry = UUID()
 
@@ -74,7 +78,7 @@ struct ContentView: View {
     private var mainContent: some View {
         Group {
             if !managesStartup || services.entryState == .ready {
-                tabContent
+                tabContent.accessibilityHidden(showsSidePanel)
             } else {
                 Color.meddleNavy
             }
@@ -111,9 +115,21 @@ struct ContentView: View {
                 }.background(Color.meddleNavy)
             }
         }
+        .overlay(alignment: .leading) {
+            if showsSidePanel {
+                AppSidePanel(close: { setSidePanel(false) }, select: openInformation)
+                    .transition(reduceMotion ? .opacity : .move(edge: .leading).combined(with: .opacity))
+                    .zIndex(1)
+            }
+        }
         .sheet(item: $sheet) { destination in
             VStack(spacing: 0) {
                 switch destination {
+                case .information(let page):
+                    AppInformationView(
+                        page: page, supportURL: services.session.supportURL,
+                        usesGateway: services.usesGateway,
+                        isDevelopment: services.isGatewayDevelopment)
                 case .chat:
                     ChatView(
                         session: services.session, avatars: services.avatars,
@@ -146,6 +162,17 @@ struct ContentView: View {
             Text(services.session.errorMessage ?? "")
         }
         .toolbar {
+            if !managesStartup || services.entryState == .ready {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Menu", systemImage: "line.3.horizontal") {
+                        setSidePanel(!showsSidePanel)
+                    }
+                    .labelStyle(.iconOnly)
+                    .accessibilityIdentifier("app.menu")
+                    .accessibilityValue(showsSidePanel ? "Otwarte" : "Zamknięte")
+                    .disabled(!services.hasAcceptedPrivacy || !communityAccessReady)
+                }
+            }
             if selectedTab == .map, !managesStartup || services.entryState == .ready {
                 ToolbarItem(placement: .principal) {
                     Label("ECHOES", systemImage: "waveform").labelStyle(.titleAndIcon).font(
@@ -158,11 +185,11 @@ struct ContentView: View {
                         sheet = .chat
                     }
                     .labelStyle(.iconOnly)
-                    .disabled(!services.hasAcceptedPrivacy || !communityAccessReady)
+                    .disabled(!services.hasAcceptedPrivacy || !communityAccessReady || showsSidePanel)
                     .accessibilityIdentifier("map.chat")
                     Button("Moja pozycja", systemImage: "location.fill", action: centerMap).labelStyle(
                         .iconOnly
-                    ).disabled(!services.hasAcceptedPrivacy || !communityAccessReady)
+                    ).disabled(!services.hasAcceptedPrivacy || !communityAccessReady || showsSidePanel)
 
                 }
             }
@@ -178,9 +205,22 @@ struct ContentView: View {
                 // Presented profiles are above the root privacy layer. Dismiss them on background.
                 var transaction = Transaction()
                 transaction.disablesAnimations = true
-                withTransaction(transaction) { sheet = nil }
+                withTransaction(transaction) {
+                    sheet = nil
+                    showsSidePanel = false
+                }
                 services.session.isChatOpen = false
                 if managesStartup { Task { await services.deactivate() } }
+            }
+        }
+        .onChange(of: communityAccessReady) { _, ready in
+            if !ready {
+                var transaction = Transaction()
+                transaction.disablesAnimations = true
+                withTransaction(transaction) {
+                    showsSidePanel = false
+                    sheet = nil
+                }
             }
         }
         .onChange(of: services.session.usableCoordinate, initial: true) { _, coordinate in
@@ -233,6 +273,18 @@ struct ContentView: View {
         .accessibilityIdentifier("home.rankings")
     }
 
+    private func setSidePanel(_ visible: Bool) {
+        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.22)) {
+            showsSidePanel = visible
+        }
+    }
+
+    private func openInformation(_ page: AppInformationPage) {
+        guard communityAccessReady, scenePhase == .active else { return }
+        setSidePanel(false)
+        sheet = .information(page)
+    }
+
     private func selectTab(_ tab: MainTab) {
         if tab == .map, selectedTab != .map, let retainedMapCamera {
             camera = retainedMapCamera
@@ -254,16 +306,24 @@ struct ContentView: View {
         .id(mapRetry)
         .opacity(hasCentered ? 1 : 0)
         .background(Color.meddleNavy)
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            HStack(spacing: 5) {
-                Link("OpenFreeMap", destination: URL(string: "https://openfreemap.org/")!)
-                Text("·")
-                Link("© OpenMapTiles", destination: URL(string: "https://openmaptiles.org/")!)
-                Text("·")
-                Link("© OpenStreetMap", destination: URL(string: "https://www.openstreetmap.org/copyright")!)
-            }.font(.system(size: 10)).foregroundStyle(Color.meddleTeal)
-                .padding(5).background(Color.meddleNavy.opacity(0.9))
+        .overlay(alignment: .bottomLeading) {
+            if showsInitialAttribution {
+                Button {
+                    openInformation(.mapSources)
+                } label: {
+                    Text("© OpenStreetMap contributors · © OpenMapTiles")
+                        .font(.caption2).foregroundStyle(.white)
+                        .padding(10).background(Color.meddleNavy.opacity(0.94), in: Capsule())
+                }
+                .accessibilityLabel("Źródła mapy: OpenStreetMap i OpenMapTiles")
                 .accessibilityIdentifier("map.attribution")
+                .padding(.leading, 8).padding(.bottom, 28)
+            }
+        }
+        .task {
+            guard showsInitialAttribution else { return }
+            do { try await Task.sleep(for: .seconds(5)) } catch { return }
+            showsInitialAttribution = false
         }
         .safeAreaInset(edge: .top, spacing: 0) {
             VStack(spacing: 0) {

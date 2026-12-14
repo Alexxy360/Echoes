@@ -1,0 +1,77 @@
+{
+  "stage": "UI-08",
+  "date": "2026-12-14",
+  "scope": "Panel boczny i przeniesienie informacji ogólnych poza Konto",
+  "localUI": {
+    "initial": "3/4 passed; one new scenario failed in test queries/accessibility IDs and used a fixture that intentionally invalidates on background",
+    "final": "2/2 passed after fixing inherited accessibility identifier and moving background check to ordinary-root fixture",
+    "acceptedDistinctScenarios": 5,
+    "normalTextSize": true,
+    "syntheticIdentityAndNetwork": true,
+    "realMapLibreMap": true,
+    "retainedCameraAndDraftWarmTestPassed": true,
+    "initialResult": "/private/tmp/echoes-ui08/ui.xcresult",
+    "finalResult": "/private/tmp/echoes-ui08/ui-final.xcresult"
+  },
+  "builds": {
+    "Debug": "passed",
+    "Release": "passed"
+  },
+  "deviceVerification": {
+    "signatureVerified": true,
+    "environment": "Development",
+    "bundle": "mpvEcho.Echo",
+    "team": "22YC9RAP4P",
+    "binarySHA256": "884cd336dad2c5ef68dcfa9c8837e8e2d5a79984ca478f26c2d74b8e5601d663",
+    "dylibSHA256": "e0681fdb4d7168fddc3d1c28fcfa15374175a6ba13e7920fb42bf105b6990713",
+    "licensesBundled": true,
+    "noPrivateKeyFiles": true,
+    "finalAccessibilityFixIncluded": true
+  },
+  "deviceInstall": {
+    "info": {
+      "outcome": "success"
+    },
+    "withoutUninstall": true
+  },
+  "deviceLaunch": {
+    "info": {
+      "outcome": "success"
+    },
+    "errorCode": null,
+    "errorDomain": null
+  },
+  "changes": {
+    "sideMenu": [
+      "Prywatność",
+      "Zasady społeczności",
+      "Pomoc i kontakt",
+      "Źródła i licencje mapy",
+      "O aplikacji"
+    ],
+    "accountOnly": [
+      "Profil",
+      "Widoczność",
+      "Muzyka",
+      "Dane i konto",
+      "Blokady"
+    ],
+    "initialAttributionSeconds": 5,
+    "nativeMapInformationRetained": true,
+    "supportUsesExistingOptionalURL": true,
+    "noInventedSupportAddress": true
+  },
+  "sourceSHA256": {
+    "Echo/ContentView.swift": "47635bffc80e04880918625d6a301bd9fbae1aa39be0fac9b5ac9d6f3fca8777",
+    "Echo/Views/AppSidePanel.swift": "620c77d95affe5eb88c38ee70e84197095bed34088a30bdbafa16d6f85cd14a7",
+    "Echo/Views/AccountTabView.swift": "c540a442bba717ce3fecfb9914618621672dcd9766b6929f9758b11dc7145f27",
+    "Echo/Views/SettingsView.swift": "9ca69a87e36a1f1ef4b8d1dfc6e698fdc5c48af4ef04ac0f435b69a2f5dd201b",
+    "EchoesUITests/GatewaySettingsUITests.swift": "8865f20e054e430607d9e99407295720ba9bd80a427d2f682c64c94ab504bf8e",
+    "EchoesUITests/GatewayStartupUITests.swift": "cfdbd6f7c0045219bb1484c762221ce10af131f284374fca4d82f7dd771728d3"
+  },
+  "screenshot": "ui08-side-panel.png",
+  "cloudBackendAndPermissionsUnchanged": true,
+  "privateKeysNotReadOrTransferred": true,
+  "remoteCI": "not claimed",
+  "testFlightReadiness": "outside this UI scope"
+}

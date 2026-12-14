@@ -9,19 +9,102 @@ import XCTest
         XCTAssertTrue(app.buttons["account.category.profile"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.textFields["settings.name"].exists)
         XCTAssertFalse(app.switches["account.ghost"].exists)
-        let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "echoes-account-categories"; shot.lifetime = .keepAlways; add(shot)
-        for (category, title) in [("profile", "Twój profil"), ("visibility", "Widoczność"), ("music", "Muzyka"), ("privacy", "Prywatność i dane"), ("blocked", "Zablokowani użytkownicy"), ("help", "Pomoc i zasady")] {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "echoes-account-categories"
+        shot.lifetime = .keepAlways
+        add(shot)
+        for (category, title) in [
+            ("profile", "Twój profil"), ("visibility", "Widoczność"), ("music", "Muzyka"),
+            ("privacy", "Dane i konto"), ("blocked", "Zablokowani użytkownicy"),
+        ] {
             openAccountCategory(app, category)
             XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout: 5))
-            if category == "profile" { XCTAssertTrue(app.textFields["settings.name"].exists); XCTAssertFalse(app.switches["account.ghost"].exists) }
-            if category == "visibility" { XCTAssertTrue(app.switches["account.ghost"].exists); XCTAssertFalse(app.textFields["settings.name"].exists) }
+            if category == "profile" {
+                XCTAssertTrue(app.textFields["settings.name"].exists)
+                XCTAssertFalse(app.switches["account.ghost"].exists)
+            }
+            if category == "visibility" {
+                XCTAssertTrue(app.switches["account.ghost"].exists)
+                XCTAssertFalse(app.textFields["settings.name"].exists)
+            }
             if category == "privacy" { XCTAssertTrue(app.buttons["settings.native.account"].exists) }
             app.buttons["account.category.close"].tap()
         }
         selectCommunityTab(app, "Mapa")
-        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "community.map").firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(
+            app.descendants(matching: .any).matching(identifier: "community.map").firstMatch.waitForExistence(
+                timeout: 5))
         XCTAssertEqual(app.activityIndicators.count, 0)
-        let mapShot = XCTAttachment(screenshot: app.screenshot()); mapShot.name = "echoes-original-map-style"; mapShot.lifetime = .keepAlways; add(mapShot)
+        let mapShot = XCTAttachment(screenshot: app.screenshot())
+        mapShot.name = "echoes-original-map-style"
+        mapShot.lifetime = .keepAlways
+        add(mapShot)
+    }
+
+    func testSidePanelSeparatesInformationFromAccount() {
+        let app = XCUIApplication()
+        app.launchEnvironment["ECHOES_GATEWAY_COMMUNITY_UI_PREVIEW"] = "happy"
+        app.launch()
+        let menu = app.buttons["app.menu"]
+        XCTAssertTrue(menu.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["map.attribution"].waitForNonExistence(timeout: 8))
+        for (page, title) in [
+            ("privacy", "Prywatność"), ("rules", "Zasady społeczności"), ("support", "Pomoc i kontakt"),
+            ("mapSources", "Źródła i licencje mapy"), ("about", "O aplikacji"),
+        ] {
+            menu.tap()
+            let item = app.buttons["app.menu." + page]
+            XCTAssertTrue(item.waitForExistence(timeout: 5))
+            if page == "privacy" {
+                let screenshot = XCTAttachment(screenshot: app.screenshot())
+                screenshot.name = "echoes-side-panel"
+                screenshot.lifetime = .keepAlways
+                add(screenshot)
+            }
+            item.tap()
+            XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout: 5))
+            if page == "support" {
+                XCTAssertTrue(
+                    app.staticTexts["app.support.pending"].exists
+                        || app.descendants(matching: .any).matching(identifier: "app.support.link").firstMatch
+                            .exists
+                )
+            }
+            if page == "mapSources" {
+                XCTAssertTrue(
+                    app.descendants(matching: .any).matching(
+                        NSPredicate(format: "label == %@", "© OpenStreetMap contributors")
+                    ).firstMatch.exists)
+                XCTAssertTrue(
+                    app.descendants(matching: .any).matching(
+                        NSPredicate(format: "label == %@", "© OpenMapTiles")
+                    ).firstMatch.exists)
+            }
+            app.buttons["app.information.close"].tap()
+            XCTAssertTrue(app.buttons["app.information.close"].waitForNonExistence(timeout: 5))
+        }
+        selectCommunityTab(app, "Konto")
+        XCTAssertFalse(app.buttons["account.category.help"].exists)
+        XCTAssertFalse(app.buttons["app.menu.privacy"].exists)
+        openAccountCategory(app, "privacy")
+        XCTAssertTrue(app.buttons["settings.native.account"].waitForExistence(timeout: 5))
+        XCTAssertFalse(
+            app.staticTexts.matching(
+                NSPredicate(
+                    format: "label == %@",
+                    "Dokładna pozycja trafia do pośrednika przy wyszukiwaniu okolicy, także gdy profil jest ukryty. Do CloudKit trafia przybliżona pozycja. Wiadomości znikają z kanału po 2 godzinach."
+                )
+            ).firstMatch.exists)
+        selectCommunityTab(app, "Mapa")
+        assertCommunityMapReady(app)
+        XCTAssertEqual(app.activityIndicators.count, 0)
+        XCTAssertEqual(app.buttons["app.menu"].value as? String, "Zamknięte")
+        app.buttons["app.menu"].tap()
+        if !app.buttons["app.menu.close"].waitForExistence(timeout: 5) { print(app.debugDescription) }
+        XCTAssertEqual(app.buttons["app.menu"].value as? String, "Otwarte")
+        XCTAssertTrue(app.buttons["app.menu.close"].exists)
+        app.buttons["app.menu.close"].tap()
+        XCTAssertTrue(app.buttons["app.menu.close"].waitForNonExistence(timeout: 5))
     }
 
     func testPhotoSettingsRemainReachableWithLargestAccessibilityText() {

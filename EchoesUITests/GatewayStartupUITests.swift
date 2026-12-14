@@ -377,6 +377,24 @@ import XCTest
         XCTAssertEqual(element(app, "startup.preview.draft").label, draft)
     }
 
+    func testSidePanelClosesOnWarmReturnWithoutReplacingTheMap() {
+        let app = application()
+        readyForWarmReturn(app)
+        let presentation = element(app, "startup.preview.presentation").label
+        let coldCalls = element(app, "startup.preview.coldCalls").label
+        app.buttons["app.menu"].tap()
+        XCTAssertTrue(app.buttons["app.menu.close"].waitForExistence(timeout: 5))
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        waitForLabel(app, "startup.preview.paused", "active")
+        XCTAssertTrue(app.buttons["app.menu.close"].waitForNonExistence(timeout: 5))
+        assertMapReady(app)
+        XCTAssertEqual(element(app, "startup.preview.presentation").label, presentation)
+        XCTAssertEqual(element(app, "startup.preview.coldCalls").label, coldCalls)
+        XCTAssertEqual(app.buttons["app.menu"].value as? String, "Zamknięte")
+        XCTAssertEqual(app.activityIndicators.count, 0)
+    }
+
     func testRevocationDuringHeldWarmValidationClearsDraftAndLateResponseCannotRestoreMap() {
         let app = application()
         readyForWarmReturn(app)

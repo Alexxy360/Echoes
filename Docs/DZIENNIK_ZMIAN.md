@@ -2734,3 +2734,20 @@ Weryfikacja: 6/6 testów UI, końcowe 2/2 oraz 1/1 po korekcie znacznika (normal
 Dodatkowy test dotknięcia znacznika ujawnił błędny obszar interakcji/adres dostępności natywnego widoku (1 nieudany test, 3 asercje). Dodano prawidłowe przeliczenie accessibilityFrame do współrzędnych ekranu i jawny handler dotyku; test rzeczywistego otwarcia profilu Maja, zamknięcia i powrotu do mapy przeszedł bez zmiany asercji. Pozostałe granice sesji i kamery niezmienione.
 
 Podpis, środowisko Development, osadzony framework, zgodność końcowego stylu i obecność licencji zweryfikowane. Debug zainstalowano bez odinstalowania i kasowania danych iPhone'a. Końcowe uruchomienie zablokował zablokowany ekran telefonu (10002); ręczny odbiór nowego wyglądu jest jeszcze niepotwierdzony. Nie zmieniano CloudKit, backendu, kluczy, sekretów ani płatnych usług. Zmiany PBX właściciela zachowano w working tree oddzielnie od nowych zależności w commicie. Zdalnego CI nie oznaczono jako zaliczony; gotowość TestFlight pozostaje osobnym zakresem.
+
+
+## UI-08 — panel boczny, informacje i pomoc (14 grudnia 2026)
+
+[Plan](PLAN_PANELU_BOCZNEGO.md), [wyniki i SHA](evidence/ui08-side-panel-20261214.json), [zrzut panelu](evidence/ui08-side-panel.png).
+
+Dodano menu ☰ w lewym górnym rogu na kartach aplikacji. Wysuwany panel w motywie Echoes zawiera Prywatność, Zasady społeczności, Pomoc i kontakt, Źródła i licencje mapy oraz O aplikacji z wersją pakietu. Każda pozycja otwiera własny ekran. Panel zamyka się przyciskiem, dotknięciem tła, gestem dostępności Escape oraz po przejściu w tło/utracie dostępu. Uwzględniono Reduce Motion i obszar dotyku zamknięcia 44 × 44 pt. Nie dodano żądań sieciowych do otwierania informacji.
+
+Z Konta usunięto ogólną pomoc i opis przetwarzania danych; pozostały profil, widoczność/duszek, Muzyka, blokady oraz Dane i konto z dotychczasowym przepływem zarządzania/usuwania. Przeniesiono istniejące informacje o prywatności i zasadach, nie przedstawiono ich jako nowej zatwierdzonej kompletnej polityki prawnej. Pomoc używa wyłącznie istniejącego opcjonalnego supportURL; bez adresu pokazuje uczciwą zapowiedź kontaktu. Nie podstawiono maila Apple Developer ani wymyślonego adresu.
+
+Stały dolny pasek podpisów mapy zastąpiono czytelną początkową atrybucją przez 5 s; pełne źródła i licencje są stale dostępne z menu oraz przez istniejący przycisk informacji MapLibre. Pełny plik licencji pozostaje w pakiecie. Nie zmieniano danych, dostawcy ani stylu mapy i nie dodawano oznaczeń Apple Maps. Kamera, wspólne zadania sesji, szkic i ciche odświeżanie zachowują dotychczasowych właścicieli.
+
+Weryfikacja: 5 różnych scenariuszy UI przyjętych etapami, normalna czcionka i syntetyczne konta. Początkowo 3/4: czat/routing konta, pięć kategorii i złożone wznowienie z zachowaniem rzeczywistego kadru/szkicu przeszły. Nowy test menu wykrył nadpisany identyfikator przycisku zamknięcia przez identyfikator rodzica; poprawiono grupowanie dostępności i sam przycisk. Skorygowano też zapytania testu (typ Link w SwiftUI, limit 128 znaków XCTest), a kontrolę powrotu z tła przeniesiono do pełnego korzenia aplikacji, ponieważ prosty podgląd celowo zamyka sesję przy background. Końcowe 2/2: wszystkie ekrany informacji, powrót do Konta i menu, zniknięcie początkowej atrybucji oraz wznowienie bez zastępowania mapy i ponownego bootstrapa. Nie osłabiano kontroli zachowania mapy; początkowy nieudany wynik zachowano. Debug, unsigned Release i końcowy podpis Development przeszły. Zrzut końcowego panelu obejrzano.
+
+Końcowy Debug zainstalowano na dotychczasowym iPhonie bez odinstalowania i resetu danych. Uruchomienie pakietu potwierdzone przez devicectl; ręczny odbiór wyglądu przez właściciela pozostaje niepotwierdzony.
+
+Backend, CloudKit, uprawnienia, sekrety i opłaty bez zmian. Oryginalną modyfikację PBX właściciela zachowano poza commitem. Pełne dokumenty publikacyjne i rzeczywisty adres/proces wsparcia pozostają do uzupełnienia przed wydaniem. Nie ogłoszono odbioru zdalnego CI ani gotowości TestFlight.
