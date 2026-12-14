@@ -24,7 +24,7 @@ import XCTest
         XCTAssertTrue(item.isHittable)
     }
     private func settings(_ app: XCUIApplication) -> XCUIElement {
-        selectCommunityTab(app, "Konto")
+        openAccountCategory(app, "profile")
         let field = element(app, "settings.name")
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         return field

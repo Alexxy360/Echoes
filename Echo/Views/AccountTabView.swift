@@ -2,17 +2,114 @@ import EchoesCore
 import SwiftUI
 import UIKit
 
-/// The account tab reuses the full settings form without presenting another navigation stack.
+enum AccountCategory: String, CaseIterable, Identifiable {
+    case profile, visibility, music, privacy, blocked, help
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .profile: "Twój profil"
+        case .visibility: "Widoczność"
+        case .music: "Muzyka"
+        case .privacy: "Prywatność i dane"
+        case .blocked: "Zablokowani użytkownicy"
+        case .help: "Pomoc i zasady"
+        }
+    }
+    var symbol: String {
+        switch self {
+        case .profile: "person.crop.circle"
+        case .visibility: "eye.slash"
+        case .music: "music.note"
+        case .privacy: "lock.shield"
+        case .blocked: "person.slash"
+        case .help: "questionmark.circle"
+        }
+    }
+    var subtitle: String {
+        switch self {
+        case .profile: "Pseudonim i informacje o Tobie"
+        case .visibility: "Tryb duszka i obecność na mapie"
+        case .music: "Udostępnianie słuchanego utworu"
+        case .privacy: "Twoje dane i zarządzanie kontem"
+        case .blocked: "Zarządzaj listą blokad"
+        case .help: "Kontakt i zasady społeczności"
+        }
+    }
+}
+
 struct AccountTabView: View {
+    @Environment(\.scenePhase) private var scenePhase
     let services: AppServices
     var liveReady = true
     var openNativeAccount: (() -> Void)? = nil
-
+    @State private var category: AccountCategory?
+    @State private var requestedNativeAccount = false
     var body: some View {
-        SettingsView(
-            services: services, openNativeAccount: openNativeAccount,
-            usesNavigationStack: false, showDismissButton: false, showsGhostMode: true,
-            communityAccessReady: liveReady)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 22) {
+                HStack(spacing: 16) {
+                    Text(String(services.session.name.prefix(1)).uppercased())
+                        .font(.largeTitle.bold()).foregroundStyle(Color.meddleCoral)
+                        .frame(width: 66, height: 66)
+                        .background(Color.meddleTeal.opacity(0.18), in: Circle())
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(services.session.name).font(.title2.bold())
+                        Text("Twoje Echoes").font(.subheadline).foregroundStyle(.secondary)
+                    }
+                }.padding(.vertical, 16)
+                VStack(spacing: 12) {
+                    ForEach(AccountCategory.allCases) { item in
+                        Button {
+                            category = item
+                        } label: {
+                            HStack(spacing: 14) {
+                                Image(systemName: item.symbol).font(.title3)
+                                    .foregroundStyle(Color.meddleCoral).frame(width: 32)
+                                VStack(alignment: .leading, spacing: 5) {
+                                    Text(item.title).font(.headline).foregroundStyle(.white)
+                                    Text(item.subtitle).font(.caption).foregroundStyle(.secondary)
+                                }
+                                Spacer(minLength: 4)
+                                Image(systemName: "chevron.right").font(.caption.bold())
+                                    .foregroundStyle(Color.meddleTeal)
+                            }.padding(18).frame(maxWidth: .infinity, alignment: .leading)
+                                .background(
+                                    Color.meddleTeal.opacity(0.09), in: RoundedRectangle(cornerRadius: 20)
+                                )
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 20).stroke(Color.meddleTeal.opacity(0.22)))
+                        }.buttonStyle(.plain).accessibilityIdentifier("account.category." + item.rawValue)
+                            .disabled(!liveReady)
+                    }
+                }
+            }.padding(.horizontal, 20).padding(.bottom, 20)
+        }.background(Color.meddleNavy).accessibilityIdentifier("account.home")
+            .sheet(
+                item: $category,
+                onDismiss: {
+                    if requestedNativeAccount && liveReady && scenePhase == .active {
+                        requestedNativeAccount = false
+                        openNativeAccount?()
+                    }
+                }
+            ) { destination in
+                SettingsView(
+                    services: services,
+                    openNativeAccount: openNativeAccount == nil ? nil : { requestedNativeAccount = true },
+                    showsGhostMode: true, communityAccessReady: liveReady, category: destination
+                )
+                .tint(Color.meddleCoral).preferredColorScheme(.dark)
+                .presentationBackground(Color.meddleNavy)
+                .overlay { if scenePhase == .background { Color.meddleNavy.ignoresSafeArea() } }
+            }
+            .onChange(of: scenePhase) { _, phase in if phase == .background { closeCategory() } }
+            .onChange(of: liveReady) { _, ready in if !ready { closeCategory() } }
+    }
+    private func closeCategory() {
+        requestedNativeAccount = false
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) { category = nil }
     }
 }
 
@@ -40,8 +137,10 @@ struct GhostModeSection: View {
                             Text("Aby pokazać profil, udostępnij aktualną lokalizację.").font(.caption)
                             locationAction
                         } else if services.session.sharingCooldownSeconds > 0 {
-                            Text("Widoczność będzie dostępna za \(services.session.sharingCooldownSeconds) s.")
-                                .font(.caption).accessibilityIdentifier("account.sharingCooldown")
+                            Text(
+                                "Widoczność będzie dostępna za \(services.session.sharingCooldownSeconds) s."
+                            )
+                            .font(.caption).accessibilityIdentifier("account.sharingCooldown")
                         }
                     }
                 }

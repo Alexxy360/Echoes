@@ -34,12 +34,14 @@ struct ContentView: View {
     var openNativeAccount: (() -> Void)? = nil
     var managesStartup = true
     var communityAccessReady = true
-    @State private var camera: MapCameraPosition = .automatic
+    @State private var camera: EchoMapCamera?
     @State private var sheet: AppSheet?
     @State private var hasCentered = false
     @State private var selectedTab: MainTab = .map
-    @State private var retainedMapCamera: MapCamera?
+    @State private var retainedMapCamera: EchoMapCamera?
     @State private var previewShowsLocalCamera = false
+    @State private var mapFailed = false
+    @State private var mapRetry = UUID()
 
     init(
         services: AppServices, usesNavigationStack: Bool = true,
@@ -53,17 +55,11 @@ struct ContentView: View {
         self.managesStartup = managesStartup
         self.communityAccessReady = communityAccessReady
         let coordinate = services.hasAcceptedPrivacy ? services.session.usableCoordinate : nil
-        _camera = State(initialValue: coordinate.map(Self.localCamera) ?? .automatic)
+        _camera = State(initialValue: coordinate.map(Self.localCamera))
         _hasCentered = State(initialValue: coordinate != nil)
     }
 
-    private static func localCamera(_ coordinate: Coordinate) -> MapCameraPosition {
-        .region(
-            .init(
-                center: .init(latitude: coordinate.latitude, longitude: coordinate.longitude),
-                latitudinalMeters: CommunityPolicy.radiusMeters * 2.2,
-                longitudinalMeters: CommunityPolicy.radiusMeters * 2.2))
-    }
+    private static func localCamera(_ coordinate: Coordinate) -> EchoMapCamera { .local(coordinate) }
 
     var body: some View {
         Group {
@@ -239,68 +235,36 @@ struct ContentView: View {
 
     private func selectTab(_ tab: MainTab) {
         if tab == .map, selectedTab != .map, let retainedMapCamera {
-            camera = .camera(retainedMapCamera)
+            camera = retainedMapCamera
         }
         selectedTab = tab
     }
 
     private var mapContent: some View {
-        Map(position: $camera) {
-            if services.hasAcceptedPrivacy, let coordinate = services.session.usableCoordinate {
-                MapCircle(
-                    center: .init(latitude: coordinate.latitude, longitude: coordinate.longitude),
-                    radius: CommunityPolicy.radiusMeters
-                )
-                .foregroundStyle(Color.meddleTeal.opacity(0.06))
-                .stroke(Color.meddleTeal.opacity(0.6), lineWidth: 1)
+        EchoesMapView(
+            camera: $camera, failed: $mapFailed,
+            users: communityAccessReady ? services.session.users : [],
+            coordinate: services.hasAcceptedPrivacy ? services.session.usableCoordinate : nil,
+            avatars: services.avatars, observe: observeRegion,
+            openProfile: { id in
+                guard communityAccessReady, scenePhase == .active else { return }
+                sheet = .profile(id)
             }
-            if communityAccessReady && services.hasAcceptedPrivacy && services.canUseNativeSensors {
-                UserAnnotation()
-            }
-            ForEach(services.session.users) { user in
-                Annotation(
-                    user.name,
-                    coordinate: .init(
-                        latitude: user.coordinate.latitude, longitude: user.coordinate.longitude)
-                ) {
-                    Button {
-                        sheet = .profile(user.id)
-                    } label: {
-                        MapProfileMarker(user: user, avatars: services.avatars)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(
-                        "\(user.name). \(user.lastSong.isEmpty ? "Nie udostępnia muzyki" : user.lastSong)"
-                    )
-                    .accessibilityHint("Otwiera profil i opcje blokowania")
-                    .accessibilityIdentifier("map.profile." + user.id)
-                }
-            }
-        }
-        .accessibilityIdentifier("community.map")
+        )
+        .id(mapRetry)
         .opacity(hasCentered ? 1 : 0)
         .background(Color.meddleNavy)
-        .onMapCameraChange { context in
-            retainedMapCamera = context.camera
-            #if DEBUG
-                startupCameraObservation?(context.region)
-            #endif
-            guard presentationNotice != nil, let coordinate = services.session.usableCoordinate else {
-                return
-            }
-            let center = Coordinate(
-                latitude: context.region.center.latitude, longitude: context.region.center.longitude)
-            let edge = Coordinate(
-                latitude: center.latitude,
-                longitude: center.longitude + context.region.span.longitudeDelta / 2)
-            let halfWidth = center.distance(to: edge)
-            previewShowsLocalCamera =
-                center.distance(to: coordinate) < 250 && (2_500...4_000).contains(halfWidth)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            HStack(spacing: 5) {
+                Link("OpenFreeMap", destination: URL(string: "https://openfreemap.org/")!)
+                Text("·")
+                Link("© OpenMapTiles", destination: URL(string: "https://openmaptiles.org/")!)
+                Text("·")
+                Link("© OpenStreetMap", destination: URL(string: "https://www.openstreetmap.org/copyright")!)
+            }.font(.system(size: 10)).foregroundStyle(Color.meddleTeal)
+                .padding(5).background(Color.meddleNavy.opacity(0.9))
+                .accessibilityIdentifier("map.attribution")
         }
-        .mapStyle(
-            .standard(
-                elevation: .flat, emphasis: .muted, pointsOfInterest: .excludingAll, showsTraffic: false)
-        )
         .safeAreaInset(edge: .top, spacing: 0) {
             VStack(spacing: 0) {
                 if let presentationNotice {
@@ -312,10 +276,32 @@ struct ContentView: View {
                             .accessibilityIdentifier("map.preview.localCamera")
                     }
                 }
+                if mapFailed {
+                    HStack {
+                        Text("Nie udało się wczytać mapy.")
+                        Button("Ponów") {
+                            mapFailed = false
+                            mapRetry = UUID()
+                        }
+                    }.font(.caption).padding(10).background(Color.meddleNavy)
+                }
                 MapStatusView(services: services)
             }
         }
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func observeRegion(_ region: MKCoordinateRegion) {
+        retainedMapCamera = camera
+        #if DEBUG
+            startupCameraObservation?(region)
+        #endif
+        guard presentationNotice != nil, let coordinate = services.session.usableCoordinate else { return }
+        let center = Coordinate(latitude: region.center.latitude, longitude: region.center.longitude)
+        let edge = Coordinate(
+            latitude: center.latitude, longitude: center.longitude + region.span.longitudeDelta / 2)
+        previewShowsLocalCamera =
+            center.distance(to: coordinate) < 250 && (2_500...4_000).contains(center.distance(to: edge))
     }
 
     private func runForegroundSession() async {

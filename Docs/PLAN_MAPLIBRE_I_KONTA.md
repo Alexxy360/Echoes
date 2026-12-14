@@ -12,3 +12,7 @@ Plan przyjęty 14 grudnia 2026. Baza: 1bc001e. Każdy większy etap: wpis w DZIE
 Kryterium zakończenia: działająca mapa OpenFreeMap w stylu Echoes oraz Konto bez rozwiniętych wszystkich formularzy; aktualne testy najważniejszych przepływów i commit na zdalnym repo. Brak zmian Production, płatnych usług, kluczy i rekordów testowych w chmurze. OpenFreeMap obecnie zezwala na bezpłatne użycie komercyjne, bez SLA; nie obiecujemy niezmiennej dostępności lub warunków w przyszłości.
 
 Źródła: https://openfreemap.org/quick_start/ , https://openfreemap.org/ , https://github.com/maplibre/maplibre-native , https://github.com/maplibre/maplibre-gl-native-distribution .
+
+## Wykonanie UI-07
+
+Etapy 1–6 ukończone lokalnie: MapLibre/OpenFreeMap, oryginalny styl, kategorie Konta i plan H3. 9 scenariuszy UI przyjętych etapami oraz Debug/Release; podpisany Debug zainstalowany na iPhonie. Ekran telefonu zablokował automatyczne uruchomienie. Szczegóły w DZIENNIK_ZMIAN.md i evidence/ui07-maplibre-account-20261214.json. Ręczny odbiór i zdalny CI pozostają niepotwierdzone.

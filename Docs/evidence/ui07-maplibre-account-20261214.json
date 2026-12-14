@@ -1,0 +1,138 @@
+{
+  "stage": "UI-07",
+  "date": "2026-12-14",
+  "baseCommit": "c98c6b0f1fa59b12e9284471cedc284849379ad1",
+  "sourceSHA256": {
+    "Echo/ContentView.swift": "6797307487b3e6845033f580ab401cca5aa0db58b3887e4c1cb4139fb7403f1e",
+    "Echo/Resources/EchoesMapStyle.json": "489e7518b76fa15934a3e6df947ba57591ee99e3a5fff53b8dc0d215cf974a5c",
+    "Echo/Resources/MapLicenses.txt": "aa231b18086c939e5a0eded2f381652da8fa9a834038ad2738fe9c370c980a8e",
+    "Echo/Views/AccountTabView.swift": "de1bc972473d36988f6490d753fd1771b9ed3a798517e5c938308513cc4491f5",
+    "Echo/Views/EchoesMapView.swift": "69488a99ecab47719e0a482b74298b749f5d783980f3aebbbc86753531f44dc7",
+    "Echo/Views/MapComponents.swift": "8e4bf1236741590a7ceec48be5f1646eb2285e37b4a387fffc434ef3adbde317",
+    "Echo/Views/SettingsView.swift": "06c78c8561d3f664c2df58a2734881026a96b5985eeca2f6f476b6418508c341",
+    "Echoes.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "54dc72a037db80b6f6792a534e4e35355b86f8789de7f2b977b3630efe85c4fa",
+    "EchoesUITests/EchoesUITests.swift": "10ba96c09b51e3a0e6a58a5bb4c9b56f5ec9a1f8798272537b5adf7d1213be2b",
+    "EchoesUITests/GatewayAvatarEditorUITests.swift": "c2e4f96007bb1e875e3b4f96b0317a6bf4a4f51d2a77ba04736ece4b3a2d9fd0",
+    "EchoesUITests/GatewayAvatarReportUITests.swift": "485ef44b9cb8b72ce7cf022e71ca4553d15a2b9197d283ea175da6d792291c09",
+    "EchoesUITests/GatewayCommunityUITests.swift": "bb243bd0b38e545b123b6107c33b45e62adad54544dfa7f094a97502e2b8e167",
+    "EchoesUITests/GatewayProfileUITests.swift": "c7b02df8e1c19a05e4e6ad6e23dda919166059443f916aca059adb713fa1c6b7",
+    "EchoesUITests/GatewaySettingsUITests.swift": "c6960d33f9c1dea6153c480495284cfa59bd0c9f333c049bc1f78a10c7b93154",
+    "EchoesUITests/GatewayStartupUITests.swift": "ae44e9418f61583e19f604ca6aeb313e03ba5fe2364475370569317663541c28",
+    "Echoes.xcodeproj/project.pbxproj": "2f3e8344dfb3158e0ac6df27a9c5dca72e4822e18ebd7089450898945ae45dd2"
+  },
+  "map": {
+    "sdk": "MapLibre Native 7.1.0",
+    "packageRevision": "51a47dd173ffa4218826e1631b560bb1143f528a",
+    "provider": "OpenFreeMap",
+    "style": "original locally bundled Echoes style using OpenMapTiles schema",
+    "styleHosts": [
+      "tiles.openfreemap.org"
+    ],
+    "noSdkLocationManager": true,
+    "positionFromExistingAppServices": true,
+    "actualViewportRadiusVerified": true,
+    "cameraRetainedAcrossTabsAndTwoWarmCycles": true,
+    "peerMarkersAndProfileActionsPreserved": true,
+    "routineLoadersAbsent": true,
+    "attributionVisible": true,
+    "licensesAvailableInHelp": true,
+    "providerNoSLA": true,
+    "markerActualProfileNavigationVerified": true
+  },
+  "account": {
+    "home": "six category cards",
+    "categories": [
+      "profile",
+      "visibility",
+      "music",
+      "privacy",
+      "blocked",
+      "help"
+    ],
+    "eachCategorySeparateSheet": true,
+    "ghostOnMeansHidden": true,
+    "profileAndGhostFormsNotExposedOnHome": true,
+    "scopedActionsAndBackgroundDismissalPreserved": true,
+    "photosStillControlledByExistingDisabledFlags": true
+  },
+  "h3": {
+    "implementation": "planning only",
+    "document": "Docs/H3_RANKINGI_MIAST_I_POPULARNOSC.md",
+    "newBackendDependencies": false
+  },
+  "verification": {
+    "ui": [
+      {
+        "tests": 6,
+        "passed": 6,
+        "failed": 0
+      },
+      {
+        "tests": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      {
+        "tests": 1,
+        "passed": 1,
+        "failed": 0,
+        "reason": "marker hit geometry fixed; opening actual profile and return verified"
+      }
+    ],
+    "acceptedScenarios": [
+      "EchoesUITests/testOnboardingEntersPrivatelyAndSettingsOpen",
+      "GatewayCommunityUITests/testMapStartsAroundTheActualQueryArea",
+      "GatewayCommunityUITests/testMessageAppearsAsSendingBeforeReplyAndLetsUserWriteNextDraft",
+      "GatewayCommunityUITests/testNativeChatSendsAndSettingsRouteToAppleDeletionFlow",
+      "GatewayProfileUITests/testNewPrivateNameDoesNotImportLegacyAndSurvivesNewPresentation",
+      "GatewaySettingsUITests/testAccountCategoriesKeepFormsInsideThemedScreens",
+      "GatewayStartupUITests/testNativeTabsKeepMapQuietAndGhostControlsOnlyInAccount",
+      "GatewayStartupUITests/testWarmReturnRetainsMapCameraAndDraftWhileValidationIsHeldAndOldCallbacksDrain",
+      "GatewayCommunityUITests/testMapLibreMarkerOpensProfileAndReturnsToMap"
+    ],
+    "providers": "synthetic Echoes data, actual public map tiles",
+    "font": "normal",
+    "screenshotsVisuallyInspected": [
+      "ui07-map.png",
+      "ui07-account.png"
+    ],
+    "debugSimulator": "passed",
+    "signedDeviceDebug": "passed",
+    "unsignedRelease": "passed",
+    "localCIContractTests": 26,
+    "remoteCI": "not observed",
+    "releaseLaterChanges": "only test code; no live app input changes",
+    "markerInitialFailure": {
+      "tests": 1,
+      "failedAssertions": 3,
+      "reason": "native annotation accessibility/hit frame; explicit screen-coordinate frame and tap handler fixed"
+    }
+  },
+  "device": {
+    "signatureVerified": true,
+    "environment": "Development",
+    "bundle": "mpvEcho.Echo",
+    "team": "22YC9RAP4P",
+    "binarySHA256": "688bb622f218b85828defeacbe9c27ab74d343070329075e9e3f322302f56c61",
+    "dylibSHA256": "fc5354fe2116d0dcd0268a0edbc23ea968a6262025659a4c4478b7227d8f8c4b",
+    "mapLibreFrameworkEmbedded": true,
+    "finalOriginalStyleMatches": true,
+    "licensesBundled": true,
+    "noPrivateKeysOrTrialFlags": true,
+    "installed": true,
+    "uninstalled": false,
+    "dataReset": false,
+    "launchBlockedByDeviceLock": true,
+    "manualUserAcceptance": false,
+    "markerFixIncluded": true,
+    "lastLaunchAttempt": "prior candidate blocked by locked screen; final package installed, no repeated launch"
+  },
+  "boundaries": {
+    "cloudKitSchemaOrTestRecordsChanged": false,
+    "backendOrPermissionsChanged": false,
+    "secretsOrKeysChanged": false,
+    "paidServicesStarted": false,
+    "userUncommittedProjectChangesPreservedSeparately": true,
+    "testFlightReadinessClaimed": false
+  }
+}

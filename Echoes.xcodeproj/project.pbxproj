@@ -19,6 +19,7 @@
 
 
 /* Begin PBXBuildFile section */
+        A70000000000000000000001 = {isa = PBXBuildFile; productRef = A70000000000000000000002; };
         A30000000000000000000001 = {isa = PBXBuildFile; productRef = A30000000000000000000002; };
         A10000000000000000000003 /* EchoesCore in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000013; };
 /* End PBXBuildFile section */
@@ -57,6 +58,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+                A70000000000000000000001,
                 A10000000000000000000003,
                 A30000000000000000000001,
 			);
@@ -103,6 +105,7 @@
 			);
 			name = Echoes;
 			packageProductDependencies = (
+                A70000000000000000000002,
                 A10000000000000000000013,
                 A30000000000000000000002,
 			);
@@ -135,6 +138,7 @@
 			mainGroup = FAF217C72F2ECC9400EF97EC;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+                A70000000000000000000003,
                 A10000000000000000000020,
                 A30000000000000000000003,
 			);
@@ -387,6 +391,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+        A70000000000000000000003 = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/maplibre/maplibre-gl-native-distribution"; requirement = {kind = exactVersion; version = 7.1.0; }; };
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -394,6 +399,7 @@
         A10000000000000000000020 = {isa = XCLocalSwiftPackageReference; relativePath = EchoesCore; };
 /* End XCLocalSwiftPackageReference section */
 /* Begin XCSwiftPackageProductDependency section */
+        A70000000000000000000002 = {isa = XCSwiftPackageProductDependency; package = A70000000000000000000003; productName = MapLibre; };
         A30000000000000000000002 = {isa = XCSwiftPackageProductDependency; package = A30000000000000000000003; productName = EchoesCloudKit; };
         A10000000000000000000013 = {isa = XCSwiftPackageProductDependency; package = A10000000000000000000020; productName = EchoesCore; };
 /* End XCSwiftPackageProductDependency section */

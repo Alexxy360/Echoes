@@ -300,7 +300,7 @@ import XCTest
         XCTAssertTrue(item(value, "community.preview.banner").waitForExistence(timeout: 15))
     }
     private func openRecovery(_ value: XCUIApplication) throws {
-        selectCommunityTab(value, "Konto")
+        openAccountCategory(value, "profile")
         try tap(value, "settings.avatarReport")
         XCTAssertTrue(item(value, "avatar.report.form").waitForExistence(timeout: 10))
     }

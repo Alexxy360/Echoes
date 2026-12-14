@@ -1,0 +1,441 @@
+{
+  "version": 8,
+  "name": "Echoes",
+  "metadata": {
+    "echoes:version": 1,
+    "echoes:design": "Original Echoes style for the OpenMapTiles schema"
+  },
+  "sources": {
+    "openmaptiles": {
+      "type": "vector",
+      "url": "https://tiles.openfreemap.org/planet",
+      "attribution": "© OpenStreetMap contributors · © OpenMapTiles · OpenFreeMap"
+    }
+  },
+  "glyphs": "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+  "layers": [
+    {
+      "id": "echoes-background",
+      "type": "background",
+      "paint": {
+        "background-color": "#0A1428"
+      }
+    },
+    {
+      "id": "echoes-green",
+      "type": "fill",
+      "filter": [
+        "in",
+        "class",
+        "wood",
+        "grass"
+      ],
+      "source": "openmaptiles",
+      "source-layer": "landcover",
+      "paint": {
+        "fill-color": "#102C30",
+        "fill-opacity": 0.75
+      }
+    },
+    {
+      "id": "echoes-parks",
+      "type": "fill",
+      "filter": [
+        "in",
+        "class",
+        "park",
+        "recreation_ground",
+        "cemetery"
+      ],
+      "source": "openmaptiles",
+      "source-layer": "landuse",
+      "paint": {
+        "fill-color": "#133135",
+        "fill-opacity": 0.7
+      }
+    },
+    {
+      "id": "echoes-water",
+      "type": "fill",
+      "source": "openmaptiles",
+      "source-layer": "water",
+      "paint": {
+        "fill-color": "#103647"
+      }
+    },
+    {
+      "id": "echoes-rivers",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "waterway",
+      "paint": {
+        "line-color": "#328CA0",
+        "line-opacity": 0.65,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.4,
+          14,
+          1.1,
+          18,
+          3
+        ]
+      }
+    },
+    {
+      "id": "echoes-buildings",
+      "type": "fill",
+      "minzoom": 14,
+      "source": "openmaptiles",
+      "source-layer": "building",
+      "paint": {
+        "fill-color": "#1A2B40",
+        "fill-outline-color": "#233B50",
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "echoes-paths",
+      "type": "line",
+      "filter": [
+        "in",
+        "class",
+        "path",
+        "track"
+      ],
+      "minzoom": 13,
+      "source": "openmaptiles",
+      "source-layer": "transportation",
+      "paint": {
+        "line-color": "#23394A",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.2,
+          14,
+          0.6,
+          18,
+          2
+        ],
+        "line-dasharray": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "echoes-local-roads",
+      "type": "line",
+      "filter": [
+        "in",
+        "class",
+        "minor",
+        "service"
+      ],
+      "source": "openmaptiles",
+      "source-layer": "transportation",
+      "paint": {
+        "line-color": "#2B4054",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.35,
+          14,
+          1.3,
+          18,
+          7
+        ]
+      }
+    },
+    {
+      "id": "echoes-main-roads",
+      "type": "line",
+      "filter": [
+        "in",
+        "class",
+        "primary",
+        "secondary",
+        "tertiary",
+        "trunk"
+      ],
+      "source": "openmaptiles",
+      "source-layer": "transportation",
+      "paint": {
+        "line-color": "#486376",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.6,
+          14,
+          2.1,
+          18,
+          10
+        ]
+      }
+    },
+    {
+      "id": "echoes-motorways",
+      "type": "line",
+      "filter": [
+        "==",
+        "class",
+        "motorway"
+      ],
+      "source": "openmaptiles",
+      "source-layer": "transportation",
+      "paint": {
+        "line-color": "#597889",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          1,
+          14,
+          2.7,
+          18,
+          12
+        ]
+      }
+    },
+    {
+      "id": "echoes-boundaries",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "boundary",
+      "paint": {
+        "line-color": "#4A6D7D",
+        "line-opacity": 0.45,
+        "line-width": 1,
+        "line-dasharray": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "id": "echoes-city-names",
+      "type": "symbol",
+      "minzoom": 3,
+      "source": "openmaptiles",
+      "source-layer": "place",
+      "paint": {
+        "text-color": "#C6DAE1",
+        "text-halo-color": "#0A1428",
+        "text-halo-width": 1.4
+      },
+      "filter": [
+        "in",
+        "class",
+        "city",
+        "town"
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:pl"
+          ],
+          [
+            "get",
+            "name:latin"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 15,
+        "text-max-width": 9,
+        "text-padding": 5
+      }
+    },
+    {
+      "id": "echoes-local-names",
+      "type": "symbol",
+      "minzoom": 12,
+      "source": "openmaptiles",
+      "source-layer": "place",
+      "paint": {
+        "text-color": "#8DAAB9",
+        "text-halo-color": "#0A1428",
+        "text-halo-width": 1.4
+      },
+      "filter": [
+        "in",
+        "class",
+        "suburb",
+        "neighbourhood",
+        "quarter",
+        "village"
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:pl"
+          ],
+          [
+            "get",
+            "name:latin"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 12,
+        "text-max-width": 9,
+        "text-padding": 5
+      }
+    },
+    {
+      "id": "echoes-country-names",
+      "type": "symbol",
+      "minzoom": 2,
+      "source": "openmaptiles",
+      "source-layer": "place",
+      "paint": {
+        "text-color": "#83B8C2",
+        "text-halo-color": "#0A1428",
+        "text-halo-width": 1.4
+      },
+      "filter": [
+        "==",
+        "class",
+        "country"
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:pl"
+          ],
+          [
+            "get",
+            "name:latin"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 16,
+        "text-max-width": 9,
+        "text-padding": 5
+      }
+    },
+    {
+      "id": "echoes-street-names",
+      "type": "symbol",
+      "minzoom": 14,
+      "source": "openmaptiles",
+      "source-layer": "transportation_name",
+      "paint": {
+        "text-color": "#879EAF",
+        "text-halo-color": "#0A1428",
+        "text-halo-width": 1.4
+      },
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:pl"
+          ],
+          [
+            "get",
+            "name:latin"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 11,
+        "text-max-width": 9,
+        "text-padding": 5,
+        "symbol-placement": "line"
+      }
+    },
+    {
+      "id": "echoes-water-names",
+      "type": "symbol",
+      "minzoom": 11,
+      "source": "openmaptiles",
+      "source-layer": "water_name",
+      "paint": {
+        "text-color": "#58A8B9",
+        "text-halo-color": "#0A1428",
+        "text-halo-width": 1.4
+      },
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:pl"
+          ],
+          [
+            "get",
+            "name:latin"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 12,
+        "text-max-width": 9,
+        "text-padding": 5,
+        "symbol-placement": "line"
+      }
+    }
+  ]
+}

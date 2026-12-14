@@ -16,6 +16,9 @@ struct MapProfileMarker: View {
             CommunityAvatarView(
                 avatars: avatars, reference: user.avatarReference, surface: .map,
                 name: user.name, size: 44, color: user.lastSong.isEmpty ? .gray : .meddleCoral)
+            Text(user.name).font(.caption.weight(.semibold)).foregroundStyle(.white)
+                .lineLimit(1).padding(.horizontal, 6).padding(.vertical, 2)
+                .background(Color.meddleNavy.opacity(0.8), in: Capsule())
         }
         .opacity(reduceMotion || hasAppeared ? 1 : 0)
         .scaleEffect(reduceMotion || hasAppeared ? 1 : 0.94)
@@ -99,28 +102,28 @@ struct MapStatusView: View {
     let services: AppServices
     var body: some View {
         if needsLocationAction || sharingWarning != nil {
-        VStack(spacing: 6) {
-            if needsLocationAction {
-                Text(locationExplanation).font(.subheadline)
-                if services.location.status == .denied || services.location.status == .inaccurate {
-                    Button("Otwórz ustawienia") {
-                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
-                    }
-                } else {
-                    Button(
-                        services.location.hasAuthorization
-                            ? "Odśwież lokalizację" : "Udostępnij lokalizację podczas używania"
-                    ) {
-                        services.requestLocationPermission()
+            VStack(spacing: 6) {
+                if needsLocationAction {
+                    Text(locationExplanation).font(.subheadline)
+                    if services.location.status == .denied || services.location.status == .inaccurate {
+                        Button("Otwórz ustawienia") {
+                            if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                        }
+                    } else {
+                        Button(
+                            services.location.hasAuthorization
+                                ? "Odśwież lokalizację" : "Udostępnij lokalizację podczas używania"
+                        ) {
+                            services.requestLocationPermission()
+                        }
                     }
                 }
+                if let message = sharingWarning {
+                    Text(message).font(.caption)
+                    Button("Zamknij komunikat") { services.session.statusMessage = nil }.font(.caption)
+                }
             }
-            if let message = sharingWarning {
-                Text(message).font(.caption)
-                Button("Zamknij komunikat") { services.session.statusMessage = nil }.font(.caption)
-            }
-        }
-        .frame(maxWidth: .infinity).padding(10).background(.regularMaterial)
+            .frame(maxWidth: .infinity).padding(10).background(.regularMaterial)
         }
     }
 

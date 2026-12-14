@@ -69,6 +69,19 @@ import XCTest
         XCTAssertEqual(reopened.value as? String, next)
     }
 
+    func testMapLibreMarkerOpensProfileAndReturnsToMap() {
+        let app = application()
+        let marker = app.buttons["map.profile.22222222-2222-4222-8222-222222222222"]
+        XCTAssertTrue(marker.waitForExistence(timeout: 10))
+        marker.tap()
+        XCTAssertTrue(app.navigationBars["Profil"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Maja"].exists)
+        app.buttons["Zamknij"].tap()
+        assertCommunityMapReady(app)
+        XCTAssertTrue(marker.exists)
+        XCTAssertEqual(app.activityIndicators.count, 0)
+    }
+
     func testMapStartsAroundTheActualQueryArea() {
         let app = application()
         XCTAssertTrue(element(app, "map.preview.localCamera").waitForExistence(timeout: 10))
@@ -82,7 +95,7 @@ import XCTest
         app.buttons["chat.send"].tap()
         XCTAssertTrue(app.staticTexts["Native adapter message"].waitForExistence(timeout: 5))
         closeCommunityChat(app)
-        selectCommunityTab(app, "Konto")
+        openAccountCategory(app, "privacy")
         let account = app.buttons["settings.native.account"]
         reveal(app, account)
         XCTAssertTrue(element(app, "settings.native.privacy").exists)

@@ -12,6 +12,7 @@ struct SettingsView: View {
     var showDismissButton = true
     var showsGhostMode = false
     var communityAccessReady = true
+    var category: AccountCategory? = nil
     @State private var name = ""
     @State private var musicBusy = false
     @State private var confirmDeletion = false
@@ -46,10 +47,11 @@ struct SettingsView: View {
     }
 
     private var settingsContent: some View {
-            Form {
-                if showsGhostMode {
-                    GhostModeSection(services: services, communityAccessReady: communityAccessReady)
-                }
+        Form {
+            if showsGhostMode && (category == nil || category == .visibility) {
+                GhostModeSection(services: services, communityAccessReady: communityAccessReady)
+            }
+            if category == nil || category == .profile {
                 Section("Twój profil") {
                     TextField("Pseudonim", text: $name).textContentType(.nickname)
                         .focused($nameFocused).autocorrectionDisabled()
@@ -79,28 +81,30 @@ struct SettingsView: View {
                     ).font(.caption)
                     Text("Używany pseudonim: " + services.session.name).font(.caption)
                         .accessibilityIdentifier("settings.currentName")
-                }.disabled(!canUseAccountActions)
-                if services.canEditAvatar {
-                    Section("Zdjęcie profilu") {
-                        Button("Zarządzaj swoim zdjęciem", action: openAvatar)
-                            .accessibilityIdentifier("settings.avatar")
-                        if let avatarError { Text(avatarError).foregroundStyle(Color.meddleCoral) }
-                        Text(
-                            "Zdjęcie wybierasz i wysyłasz osobno. Publikacja wymaga sprawdzenia przez obsługę i Twojego potwierdzenia."
-                        ).font(.caption)
-                    }.disabled(!canUseAccountActions)
-                }
-                if services.canReportAvatar {
-                    Section("Zgłoszenia zdjęć") {
-                        Button("Sprawdź zapisane zgłoszenie zdjęcia") {
-                            guard canUseAccountActions else { return }
-                            do { sheet = .report(try services.openAvatarReport()) } catch {
-                                avatarError = error.localizedDescription
-                            }
-                        }.accessibilityIdentifier("settings.avatarReport")
-                        if let avatarError { Text(avatarError).font(.caption).foregroundStyle(.secondary) }
-                    }.disabled(!canUseAccountActions)
-                }
+                }.listRowBackground(Color.meddleTeal.opacity(0.10)).disabled(!canUseAccountActions)
+            }
+            if services.canEditAvatar && (category == nil || category == .profile) {
+                Section("Zdjęcie profilu") {
+                    Button("Zarządzaj swoim zdjęciem", action: openAvatar)
+                        .accessibilityIdentifier("settings.avatar")
+                    if let avatarError { Text(avatarError).foregroundStyle(Color.meddleCoral) }
+                    Text(
+                        "Zdjęcie wybierasz i wysyłasz osobno. Publikacja wymaga sprawdzenia przez obsługę i Twojego potwierdzenia."
+                    ).font(.caption)
+                }.listRowBackground(Color.meddleTeal.opacity(0.10)).disabled(!canUseAccountActions)
+            }
+            if services.canReportAvatar && (category == nil || category == .profile) {
+                Section("Zgłoszenia zdjęć") {
+                    Button("Sprawdź zapisane zgłoszenie zdjęcia") {
+                        guard canUseAccountActions else { return }
+                        do { sheet = .report(try services.openAvatarReport()) } catch {
+                            avatarError = error.localizedDescription
+                        }
+                    }.accessibilityIdentifier("settings.avatarReport")
+                    if let avatarError { Text(avatarError).font(.caption).foregroundStyle(.secondary) }
+                }.listRowBackground(Color.meddleTeal.opacity(0.10)).disabled(!canUseAccountActions)
+            }
+            if category == nil || category == .music {
                 Section("Muzyka") {
                     Toggle(
                         "Udostępniaj utwór z aplikacji Muzyka",
@@ -114,7 +118,9 @@ struct SettingsView: View {
                     }
                     Text("Działa z aplikacją Muzyka. Spotify i inne odtwarzacze nie są obecnie obsługiwane.")
                         .font(.caption)
-                }
+                }.listRowBackground(Color.meddleTeal.opacity(0.10))
+            }
+            if category == nil || category == .privacy {
                 Section("Prywatność i dane") {
                     Text(
                         "Dane okolicy odświeżają się podczas korzystania z aplikacji. Po przejściu w tło zatrzymujemy publikowanie i próbujemy ukryć profil; bez połączenia ostatni profil wygaśnie do 10 minut."
@@ -130,7 +136,7 @@ struct SettingsView: View {
                             .font(.caption)
                         }
                         Text(
-                            "Dane są przetwarzane w CloudKit i przez pośrednika Cloudflare. Aplikacja nie korzysta z analityki ani reklam."
+                            "Dane są przetwarzane w CloudKit i przez pośrednika Cloudflare. Aplikacja nie korzysta z analityki ani reklam. Mapę dostarcza OpenFreeMap; dostawca map otrzymuje adres IP oraz zapytania o oglądany obszar."
                         )
                         .accessibilityIdentifier("settings.native.privacy")
                         Button("Konto i usuwanie danych") {
@@ -149,46 +155,66 @@ struct SettingsView: View {
                         Button("Usuń moje dane i konto", role: .destructive) { confirmDeletion = true }
                             .disabled(!canUseAccountActions || deleting)
                     }
-                }
-                if !services.session.blockedIDs.isEmpty {
-                    Section("Zablokowani użytkownicy") {
-                        ForEach(Array(services.session.blockedIDs).sorted(), id: \.self) { id in
-                            HStack {
-                                Text("Użytkownik \(id.prefix(6))…").font(.caption)
-                                Spacer()
-                                Button("Odblokuj") {
-                                    guard canUseAccountActions else { return }
-                                    Task {
-                                        guard services.session.isForeground else { return }
-                                        await services.session.block(userID: id, blocked: false)
-                                    }
-                                }.disabled(!canUseAccountActions)
-                            }
+                }.listRowBackground(Color.meddleTeal.opacity(0.10))
+            }
+            if category == nil || category == .blocked {
+                Section("Zablokowani użytkownicy") {
+                    if services.session.blockedIDs.isEmpty {
+                        Text("Nie blokujesz żadnych użytkowników.").foregroundStyle(.secondary)
+                    }
+                    ForEach(Array(services.session.blockedIDs).sorted(), id: \.self) { id in
+                        HStack {
+                            Text("Użytkownik \(id.prefix(6))…").font(.caption)
+                            Spacer()
+                            Button("Odblokuj") {
+                                guard canUseAccountActions else { return }
+                                Task {
+                                    guard services.session.isForeground else { return }
+                                    await services.session.block(userID: id, blocked: false)
+                                }
+                            }.disabled(!canUseAccountActions)
                         }
                     }
-                }
+                }.listRowBackground(Color.meddleTeal.opacity(0.10))
+            }
+            if category == nil || category == .help {
                 Section("Pomoc i zasady") {
                     Text(
                         "Bez gróźb, nękania i spamu. Zgłoś wiadomość przez jej menu. Zgłoszenia trafiają do obsługi usługi."
                     )
                     if let url = services.session.supportURL { Link("Kontakt z obsługą", destination: url) }
+                    NavigationLink("Licencje i źródła mapy") {
+                        ScrollView {
+                            Text(mapLicenses).font(.caption).textSelection(.enabled).padding(20)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }.background(Color.meddleNavy).navigationTitle("Licencje mapy")
+                    }.accessibilityIdentifier("settings.map.licenses")
+                }.listRowBackground(Color.meddleTeal.opacity(0.10))
+            }
+        }
+        .safeAreaInset(edge: .top) { SessionFeedback(session: services.session) }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if nameFocused {
+                KeyboardDismissControl(identifier: "settings.keyboard.hide") { nameFocused = false }
+            }
+        }
+        .scrollContentBackground(.hidden)
+        .toolbarBackground(Color.meddleNavy, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
+        .background(Color.meddleNavy)
+        .listRowSpacing(12)
+        .navigationTitle(category?.title ?? (showsGhostMode ? "Konto" : "Ustawienia"))
+        .toolbar {
+            if showDismissButton {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Gotowe") { dismiss() }.accessibilityIdentifier(
+                        category == nil ? "settings.close" : "account.category.close")
                 }
             }
-            .safeAreaInset(edge: .top) { SessionFeedback(session: services.session) }
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                if nameFocused {
-                    KeyboardDismissControl(identifier: "settings.keyboard.hide") { nameFocused = false }
-                }
-            }
-            .navigationTitle(showsGhostMode ? "Konto" : "Ustawienia")
-            .toolbar {
-                if showDismissButton {
-                    ToolbarItem(placement: .confirmationAction) { Button("Gotowe") { dismiss() } }
-                }
-            }
-            .onAppear { name = services.session.name }
-            .sheet(item: $sheet) { destination in
-                Group {
+        }
+        .onAppear { name = services.session.name }
+        .sheet(item: $sheet) { destination in
+            Group {
                 switch destination {
                 case .editor(let session):
                     AvatarEditorView(
@@ -199,22 +225,32 @@ struct SettingsView: View {
                 case .report(let session):
                     AvatarReportView(session: session).presentationDetents([.large])
                 }
-                }
-                .disabled(!canUseAccountActions)
-                .overlay {
-                    if scenePhase == .background { Color.meddleNavy.ignoresSafeArea() }
-                }
             }
-            .confirmationDialog(
-                "Usunąć Twoje konto, profil i wiadomości?", isPresented: $confirmDeletion,
-                titleVisibility: .visible
-            ) {
-                Button("Usuń moje dane", role: .destructive, action: deleteData)
-            } message: {
-                Text(
-                    "Ta operacja jest nieodwracalna. Pseudonim i szkic na urządzeniu także zostaną usunięte.")
+            .disabled(!canUseAccountActions)
+            .overlay {
+                if scenePhase == .background { Color.meddleNavy.ignoresSafeArea() }
             }
+        }
+        .confirmationDialog(
+            "Usunąć Twoje konto, profil i wiadomości?", isPresented: $confirmDeletion,
+            titleVisibility: .visible
+        ) {
+            Button("Usuń moje dane", role: .destructive, action: deleteData)
+        } message: {
+            Text(
+                "Ta operacja jest nieodwracalna. Pseudonim i szkic na urządzeniu także zostaną usunięte.")
+        }
     }
+    private var mapLicenses: String {
+        guard let url = Bundle.main.url(forResource: "MapLicenses", withExtension: "txt"),
+            let value = try? String(contentsOf: url, encoding: .utf8)
+        else {
+            return
+                "MapLibre Native (BSD-2-Clause). Dane © OpenStreetMap contributors, © OpenMapTiles. https://openfreemap.org/"
+        }
+        return value
+    }
+
     private var canUseAccountActions: Bool { communityAccessReady && scenePhase == .active }
 
     private func closeTransientPresentations() {

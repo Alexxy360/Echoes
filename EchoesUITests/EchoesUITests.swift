@@ -57,11 +57,13 @@ final class EchoesUITests: XCTestCase {
         XCTAssertTrue(enter.waitForExistence(timeout: 10))
         enter.tap()
         assertCommunityMapReady(app)
-        selectCommunityTab(app, "Konto")
+        openAccountCategory(app, "visibility")
         let ghost = app.switches["account.ghost"]
         XCTAssertTrue(ghost.waitForExistence(timeout: 5))
         XCTAssertEqual(ghost.value as? String, "1")
+        openAccountCategory(app, "profile")
         XCTAssertTrue(app.textFields["Pseudonim"].waitForExistence(timeout: 5))
+        openAccountCategory(app, "privacy")
         let deleteButton = app.buttons["Usuń moje dane i konto"]
         for _ in 0..<4 where !deleteButton.exists { app.swipeUp() }
         XCTAssertTrue(deleteButton.exists)
@@ -96,9 +98,10 @@ final class EchoesUITests: XCTestCase {
             XCTAssertLessThanOrEqual(tab.frame.maxX, window.maxX + 1)
         }
         attach(app, name: "map-large-text")
-        selectCommunityTab(app, "Konto")
+        openAccountCategory(app, "visibility")
+        XCTAssertTrue(app.switches["account.ghost"].waitForExistence(timeout: 5))
+        openAccountCategory(app, "profile")
         XCTAssertTrue(app.textFields["settings.name"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.switches["account.ghost"].exists)
     }
 
     func testGatewayApplicationMissingConfigurationFailsClosedWithoutLegacyEntry() {

@@ -5,12 +5,22 @@ import XCTest
         app.tabBars.buttons[label].firstMatch
     }
     func selectCommunityTab(_ app: XCUIApplication, _ label: String) {
+        let close = app.buttons["account.category.close"]
+        if close.exists { close.tap(); XCTAssertTrue(close.waitForNonExistence(timeout: 5)) }
         let tab = communityTab(app, label)
         XCTAssertTrue(tab.waitForExistence(timeout: 10), "Missing tab: " + label)
         let ready = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "isEnabled == true AND isHittable == true"), object: tab)
         XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 10), .completed, "Unavailable tab: " + label)
         tab.tap()
+    }
+    func openAccountCategory(_ app: XCUIApplication, _ category: String) {
+        selectCommunityTab(app, "Konto")
+        let item = app.buttons["account.category." + category]
+        for _ in 0..<6 where !item.isHittable { app.swipeUp() }
+        XCTAssertTrue(item.waitForExistence(timeout: 5) && item.isHittable)
+        item.tap()
+        XCTAssertTrue(app.buttons["account.category.close"].waitForExistence(timeout: 5))
     }
     func communityChatButton(_ app: XCUIApplication) -> XCUIElement {
         let identified = app.buttons["map.chat"].firstMatch
@@ -139,7 +149,7 @@ import XCTest
             element(app, "startup.preview.events").label,
             "authentication,bootstrapUpload,bootstrapPhoto,profile,connection")
         XCTAssertEqual(element(app, "startup.preview.stopCount").label, "Próby ukrycia: 1")
-        selectCommunityTab(app, "Konto")
+        openAccountCategory(app, "profile")
         let name = element(app, "settings.name")
         XCTAssertTrue(name.waitForExistence(timeout: 5))
         XCTAssertEqual(name.value as? String, "Zapisany profil")
@@ -311,7 +321,7 @@ import XCTest
             predicate: NSPredicate(format: "label != %@", "unavailable"), object: camera)
         XCTAssertEqual(XCTWaiter.wait(for: [observed], timeout: 10), .completed)
         let initialCamera = camera.label
-        let map = app.maps.firstMatch
+        let map = element(app, "community.map")
         XCTAssertTrue(map.waitForExistence(timeout: 5))
         map.coordinate(withNormalizedOffset: .init(dx: 0.25, dy: 0.65))
             .press(forDuration: 0.1, thenDragTo: map.coordinate(withNormalizedOffset: .init(dx: 0.65, dy: 0.65)))
@@ -415,7 +425,7 @@ import XCTest
             predicate: NSPredicate(format: "label != %@", "unavailable"), object: camera)
         XCTAssertEqual(XCTWaiter.wait(for: [observed], timeout: 10), .completed)
         let initialCamera = camera.label
-        let map = app.maps.firstMatch
+        let map = element(app, "community.map")
         map.coordinate(withNormalizedOffset: .init(dx: 0.2, dy: 0.7))
             .press(forDuration: 0.1, thenDragTo: map.coordinate(withNormalizedOffset: .init(dx: 0.6, dy: 0.7)))
         let moved = XCTNSPredicateExpectation(
@@ -429,12 +439,12 @@ import XCTest
         XCTAssertFalse(element(app, "account.ghost").exists)
         selectCommunityTab(app, "Mapa")
         let draft = writeWarmDraft(app)
-        selectCommunityTab(app, "Konto")
+        openAccountCategory(app, "visibility")
         let ghost = app.switches["account.ghost"]
         XCTAssertTrue(ghost.waitForExistence(timeout: 5))
         XCTAssertEqual(ghost.label, "Tryb duszka")
         XCTAssertEqual(ghost.value as? String, "1")
-        XCTAssertTrue(element(app, "settings.name").exists)
+        XCTAssertFalse(element(app, "settings.name").exists)
         let enabled = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isEnabled == true"), object: ghost)
         XCTAssertEqual(XCTWaiter.wait(for: [enabled], timeout: 5), .completed)
         ghost.coordinate(withNormalizedOffset: .init(dx: 0.93, dy: 0.5)).tap()
