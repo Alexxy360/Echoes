@@ -3,6 +3,8 @@ import EchoesCore
 import SwiftUI
 
 struct MapProfileMarker: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var hasAppeared = false
     let user: NearbyProfile
     var avatars: GatewayCommunityAvatarBinding? = nil
     var body: some View {
@@ -15,6 +17,16 @@ struct MapProfileMarker: View {
                 avatars: avatars, reference: user.avatarReference, surface: .map,
                 name: user.name, size: 44, color: user.lastSong.isEmpty ? .gray : .meddleCoral)
         }
+        .opacity(reduceMotion || hasAppeared ? 1 : 0)
+        .scaleEffect(reduceMotion || hasAppeared ? 1 : 0.94)
+        .onAppear {
+            guard !hasAppeared else { return }
+            if reduceMotion {
+                hasAppeared = true
+            } else {
+                withAnimation(.easeOut(duration: 0.25)) { hasAppeared = true }
+            }
+        }
     }
 }
 
@@ -22,17 +34,18 @@ struct MapControls: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let session: CommunitySession
     let openChat: () -> Void
+    var showsSharingControl = true
     var body: some View {
         Group {
             if dynamicTypeSize.isAccessibilitySize {
                 VStack(spacing: 12) {
                     OpenChatButton(session: session, action: openChat)
-                    SharingToggle(session: session)
+                    if showsSharingControl { SharingToggle(session: session) }
                 }
             } else {
                 HStack(spacing: 16) {
                     OpenChatButton(session: session, action: openChat)
-                    SharingToggle(session: session)
+                    if showsSharingControl { SharingToggle(session: session) }
                 }
             }
         }
@@ -85,8 +98,9 @@ struct MapStatusView: View {
     @Environment(\.openURL) private var openURL
     let services: AppServices
     var body: some View {
+        if needsLocationAction || sharingWarning != nil {
         VStack(spacing: 6) {
-            if services.session.phase == .ready && services.session.usableCoordinate == nil {
+            if needsLocationAction {
                 Text(locationExplanation).font(.subheadline)
                 if services.location.status == .denied || services.location.status == .inaccurate {
                     Button("Otwórz ustawienia") {
@@ -100,21 +114,33 @@ struct MapStatusView: View {
                         services.requestLocationPermission()
                     }
                 }
-            } else if services.session.isLoadingUsers && !services.session.didLoadUsers {
-                ProgressView("Szukamy osób w okolicy…")
-            } else if services.session.didLoadUsers && services.session.users.isEmpty {
-                Text("W pobliżu nie ma teraz widocznych profili.").font(.subheadline)
             }
-            if let message = services.session.statusMessage {
+            if let message = sharingWarning {
                 Text(message).font(.caption)
                 Button("Zamknij komunikat") { services.session.statusMessage = nil }.font(.caption)
             }
-            if services.session.phase == .ready {
-                Text(services.session.isSharing ? "Twój profil jest widoczny." : "Twój profil jest ukryty.")
-                    .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            }
         }
         .frame(maxWidth: .infinity).padding(10).background(.regularMaterial)
+        }
+    }
+
+    private var needsLocationAction: Bool {
+        guard services.canUseNativeSensors, services.session.phase == .ready,
+            services.session.usableCoordinate == nil
+        else { return false }
+        switch services.location.status {
+        case .denied, .inaccurate, .failed: return true
+        case .idle: return !services.location.hasAuthorization
+        case .waiting, .ready: return false
+        }
+    }
+
+    private var sharingWarning: String? {
+        guard let message = services.session.statusMessage,
+            message.hasPrefix("Zatrzymano publikowanie na tym urządzeniu.")
+                || message.hasPrefix("Nie udało się odnowić obecności.")
+        else { return nil }
+        return message
     }
 
     private var locationExplanation: String {
@@ -122,6 +148,7 @@ struct MapStatusView: View {
         case .denied: "Dostęp do lokalizacji jest wyłączony."
         case .inaccurate:
             "Pozycja jest zbyt przybliżona. Włącz Dokładną lokalizację w ustawieniach iOS."
+        case .failed: "Nie udało się ustalić lokalizacji."
         default: "Potrzebujemy aktualnej pozycji, aby pokazać Twoją okolicę."
         }
     }

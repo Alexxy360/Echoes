@@ -56,10 +56,11 @@ final class EchoesUITests: XCTestCase {
         let enter = app.buttons["onboarding.enter"]
         XCTAssertTrue(enter.waitForExistence(timeout: 10))
         enter.tap()
-        XCTAssertTrue(app.staticTexts["Twój profil jest ukryty."].waitForExistence(timeout: 10))
-        let visibility = app.switches["Widoczność na mapie"]
-        XCTAssertEqual(visibility.value as? String, "0")
-        app.buttons["Ustawienia"].tap()
+        assertCommunityMapReady(app)
+        selectCommunityTab(app, "Konto")
+        let ghost = app.switches["account.ghost"]
+        XCTAssertTrue(ghost.waitForExistence(timeout: 5))
+        XCTAssertEqual(ghost.value as? String, "1")
         XCTAssertTrue(app.textFields["Pseudonim"].waitForExistence(timeout: 5))
         let deleteButton = app.buttons["Usuń moje dane i konto"]
         for _ in 0..<4 where !deleteButton.exists { app.swipeUp() }
@@ -69,9 +70,7 @@ final class EchoesUITests: XCTestCase {
 
     func testChatSendsDraftAndKeepsNewMessageVisible() {
         let app = application()
-        let chat = app.buttons["Czat w okolicy"]
-        XCTAssertTrue(chat.waitForExistence(timeout: 10))
-        chat.tap()
+        openCommunityChat(app)
         let draft = app.descendants(matching: .any).matching(identifier: "chat.draft").firstMatch
         XCTAssertTrue(draft.waitForExistence(timeout: 5))
         draft.tap()
@@ -86,13 +85,20 @@ final class EchoesUITests: XCTestCase {
 
     func testLargeTextKeepsPrimaryNavigationUsable() {
         let app = application(largeText: true)
-        XCTAssertTrue(app.buttons["Czat w okolicy"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.buttons["Czat w okolicy"].isHittable)
-        XCTAssertTrue(app.buttons["Ustawienia"].isHittable)
-        let controls = app.otherElements["map.controls"]
-        XCTAssertTrue(controls.exists)
-        XCTAssertLessThan(controls.frame.height, app.windows.firstMatch.frame.height * 0.45)
+        assertCommunityMapReady(app)
+        let window = app.windows.firstMatch.frame
+        let tabBar = app.tabBars.firstMatch
+        XCTAssertLessThan(tabBar.frame.height, window.height * 0.45)
+        for label in ["Dom", "Mapa", "Konto"] {
+            let tab = communityTab(app, label)
+            XCTAssertTrue(tab.isHittable)
+            XCTAssertGreaterThanOrEqual(tab.frame.minX, window.minX)
+            XCTAssertLessThanOrEqual(tab.frame.maxX, window.maxX + 1)
+        }
         attach(app, name: "map-large-text")
+        selectCommunityTab(app, "Konto")
+        XCTAssertTrue(app.textFields["settings.name"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.switches["account.ghost"].exists)
     }
 
     func testGatewayApplicationMissingConfigurationFailsClosedWithoutLegacyEntry() {
@@ -106,7 +112,7 @@ final class EchoesUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Echoes"].exists)
         XCTAssertTrue(app.staticTexts["Logowanie jest niedostępne w tej wersji aplikacji."].exists)
         XCTAssertFalse(app.buttons["gateway.auth.signIn"].exists)
-        XCTAssertFalse(app.buttons["Czat w okolicy"].exists)
+        XCTAssertFalse(communityTab(app, "Dom").exists)
         XCTAssertFalse(
             app.staticTexts[
                 "Ten test wymaga przygotowanej konfiguracji Development. Żadne dane logowania nie są teraz wysyłane."
@@ -122,7 +128,7 @@ final class EchoesUITests: XCTestCase {
                 timeout: 10))
         XCTAssertTrue(app.navigationBars["Echoes"].exists)
         XCTAssertFalse(app.buttons["gateway.auth.signIn"].exists)
-        XCTAssertFalse(app.buttons["Czat w okolicy"].exists)
+        XCTAssertFalse(communityTab(app, "Dom").exists)
         XCTAssertFalse(app.buttons["onboarding.enter"].exists)
         attach(app, name: "ordinary-account-unconfigured")
     }
@@ -140,7 +146,7 @@ final class EchoesUITests: XCTestCase {
                 "Ten test wymaga przygotowanej konfiguracji Development. Żadne dane logowania nie są teraz wysyłane."
             ].exists)
         XCTAssertFalse(app.buttons["gateway.auth.signIn"].exists)
-        XCTAssertFalse(app.buttons["Czat w okolicy"].exists)
+        XCTAssertFalse(communityTab(app, "Dom").exists)
         attach(app, name: "account-development-unconfigured")
     }
 
@@ -153,8 +159,7 @@ final class EchoesUITests: XCTestCase {
 
     func testSendErrorKeepsDraftAndShowsFeedbackInsideChat() {
         let app = application(failSend: true)
-        XCTAssertTrue(app.buttons["Czat w okolicy"].waitForExistence(timeout: 10))
-        app.buttons["Czat w okolicy"].tap()
+        openCommunityChat(app)
         let draft = app.descendants(matching: .any).matching(identifier: "chat.draft").firstMatch
         XCTAssertTrue(draft.waitForExistence(timeout: 5))
         draft.tap()

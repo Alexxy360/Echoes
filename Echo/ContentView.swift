@@ -10,16 +10,17 @@ extension Color {
 }
 
 private enum AppSheet: Identifiable {
-    case chat, settings
+    case chat
     case profile(String)
     var id: String {
         switch self {
         case .chat: "chat"
-        case .settings: "settings"
         case .profile(let id): "profile-" + id
         }
     }
 }
+
+private enum MainTab: Hashable { case home, map, account }
 
 struct ContentView: View {
     @Environment(\.scenePhase) private var scenePhase
@@ -36,7 +37,8 @@ struct ContentView: View {
     @State private var camera: MapCameraPosition = .automatic
     @State private var sheet: AppSheet?
     @State private var hasCentered = false
-    @State private var requestedNativeAccount = false
+    @State private var selectedTab: MainTab = .map
+    @State private var retainedMapCamera: MapCamera?
     @State private var previewShowsLocalCamera = false
 
     init(
@@ -66,11 +68,180 @@ struct ContentView: View {
     var body: some View {
         Group {
             if usesNavigationStack {
-                NavigationStack { mapContent }
+                NavigationStack { mainContent }
             } else {
-                mapContent
+                mainContent
             }
         }.tint(.meddleCoral).preferredColorScheme(.dark)
+    }
+
+    private var mainContent: some View {
+        Group {
+            if !managesStartup || services.entryState == .ready {
+                tabContent
+            } else {
+                Color.meddleNavy
+            }
+        }
+        .disabled(!services.hasAcceptedPrivacy || !communityAccessReady)
+        .overlay {
+            if managesStartup, services.entryState == .loading {
+                ProgressView("Wczytywanie profilu…").frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Color.meddleNavy).accessibilityIdentifier("profile.loading")
+            } else if managesStartup, services.entryState == .profileUnavailable {
+                ContentUnavailableView {
+                    Label("Nie udało się wczytać profilu", systemImage: "wifi.exclamationmark")
+                } description: {
+                    Text(
+                        services.privateProfile?.errorMessage ?? "Sprawdź połączenie i spróbuj ponownie."
+                    )
+                    .accessibilityIdentifier("profile.error")
+                } actions: {
+                    Button("Spróbuj ponownie") { Task { await services.prepareProfile(force: true) } }
+                        .buttonStyle(.borderedProminent).accessibilityIdentifier("profile.refresh")
+                }.background(Color.meddleNavy)
+            } else if managesStartup, services.entryState == .needsConsent {
+                WelcomeView(services: services)
+            } else if managesStartup, services.session.phase == .connecting {
+                ProgressView("Łączenie…").padding(24).background(.regularMaterial)
+            } else if managesStartup, services.session.phase == .failed {
+                ContentUnavailableView {
+                    Label("Brak połączenia", systemImage: "wifi.exclamationmark")
+                } description: {
+                    Text("Sprawdź połączenie i spróbuj ponownie.")
+                } actions: {
+                    Button("Spróbuj ponownie") { Task { await services.enter(name: services.savedName) } }
+                        .buttonStyle(.borderedProminent)
+                }.background(Color.meddleNavy)
+            }
+        }
+        .sheet(item: $sheet) { destination in
+            VStack(spacing: 0) {
+                switch destination {
+                case .chat:
+                    ChatView(
+                        session: services.session, avatars: services.avatars,
+                        showsLoadingState: false,
+                        isActive: communityAccessReady && scenePhase == .active)
+                case .profile(let id):
+                    UserProfileView(
+                        userID: id, session: services.session, avatars: services.avatars,
+                        reportServices: services)
+                }
+                if let presentationNotice {
+                    Text("Dane syntetyczne").font(.caption).frame(maxWidth: .infinity)
+                        .padding(6).background(.yellow.opacity(0.2))
+                        .accessibilityLabel(presentationNotice)
+                        .accessibilityIdentifier("community.preview.sheetBanner")
+                }
+            }
+            .overlay {
+                if scenePhase == .background { Color.meddleNavy.ignoresSafeArea() }
+            }
+        }
+        .alert(
+            "Nie udało się wykonać operacji",
+            isPresented: Binding(
+                get: { communityAccessReady && services.session.errorMessage != nil && sheet == nil },
+                set: { if !$0 { services.session.errorMessage = nil } })
+        ) {
+            Button("OK") { services.session.errorMessage = nil }
+        } message: {
+            Text(services.session.errorMessage ?? "")
+        }
+        .toolbar {
+            if selectedTab == .map, !managesStartup || services.entryState == .ready {
+                ToolbarItem(placement: .principal) {
+                    Label("ECHOES", systemImage: "waveform").labelStyle(.titleAndIcon).font(
+                        .headline.monospaced()
+                    ).foregroundStyle(
+                        Color.meddleTeal)
+                }
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    Button("Czat w okolicy", systemImage: "bubble.left.and.bubble.right") {
+                        sheet = .chat
+                    }
+                    .labelStyle(.iconOnly)
+                    .disabled(!services.hasAcceptedPrivacy || !communityAccessReady)
+                    .accessibilityIdentifier("map.chat")
+                    Button("Moja pozycja", systemImage: "location.fill", action: centerMap).labelStyle(
+                        .iconOnly
+                    ).disabled(!services.hasAcceptedPrivacy || !communityAccessReady)
+
+                }
+            }
+        }
+        .navigationTitle(selectedTab == .account ? "Konto" : selectedTab == .home ? "Dom" : "")
+        .navigationBarTitleDisplayMode(.inline)
+        .task { if managesStartup { await services.prepareProfile() } }
+        .task(id: communityAccessReady && services.hasAcceptedPrivacy && scenePhase == .active) {
+            await runForegroundSession()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background {
+                // Presented profiles are above the root privacy layer. Dismiss them on background.
+                var transaction = Transaction()
+                transaction.disablesAnimations = true
+                withTransaction(transaction) { sheet = nil }
+                services.session.isChatOpen = false
+                if managesStartup { Task { await services.deactivate() } }
+            }
+        }
+        .onChange(of: services.session.usableCoordinate, initial: true) { _, coordinate in
+            if let coordinate, !hasCentered {
+                camera = Self.localCamera(coordinate)
+                hasCentered = true
+            }
+        }
+    }
+
+    private var tabContent: some View {
+        TabView(selection: Binding(get: { selectedTab }, set: selectTab)) {
+            Tab(value: MainTab.home) {
+                homeContent
+            } label: {
+                Label("Dom", systemImage: "house.fill").accessibilityIdentifier("app.tab.home")
+            }
+            Tab(value: MainTab.map) {
+                mapContent
+            } label: {
+                Label("Mapa", systemImage: "map.fill").accessibilityIdentifier("app.tab.map")
+            }
+            Tab(value: MainTab.account) {
+                AccountTabView(
+                    services: services, liveReady: communityAccessReady,
+                    openNativeAccount: openNativeAccount == nil
+                        ? nil
+                        : {
+                            guard communityAccessReady, scenePhase == .active else { return }
+                            openNativeAccount?()
+                        })
+            } label: {
+                Label("Konto", systemImage: "person.crop.circle.fill")
+                    .accessibilityIdentifier("app.tab.account")
+            }
+        }
+        .background(Color.meddleNavy)
+    }
+
+    private var homeContent: some View {
+        ContentUnavailableView {
+            Label("Rankingi", systemImage: "chart.bar.fill")
+        } description: {
+            Text("Tu pojawią się rankingi piosenek z Polski i ze świata.")
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.meddleNavy)
+        .navigationTitle("Dom")
+        .navigationBarTitleDisplayMode(.inline)
+        .accessibilityIdentifier("home.rankings")
+    }
+
+    private func selectTab(_ tab: MainTab) {
+        if tab == .map, selectedTab != .map, let retainedMapCamera {
+            camera = .camera(retainedMapCamera)
+        }
+        selectedTab = tab
     }
 
     private var mapContent: some View {
@@ -106,9 +277,11 @@ struct ContentView: View {
                 }
             }
         }
+        .accessibilityIdentifier("community.map")
         .opacity(hasCentered ? 1 : 0)
         .background(Color.meddleNavy)
         .onMapCameraChange { context in
+            retainedMapCamera = context.camera
             #if DEBUG
                 startupCameraObservation?(context.region)
             #endif
@@ -139,146 +312,10 @@ struct ContentView: View {
                             .accessibilityIdentifier("map.preview.localCamera")
                     }
                 }
-                if services.isGatewayDevelopment {
-                    Text("CloudKit Development — test kontrolowany").font(.caption)
-                        .frame(maxWidth: .infinity).padding(6).background(.regularMaterial)
-                        .accessibilityIdentifier("community.development.banner")
-                }
                 MapStatusView(services: services)
             }
         }
-        .safeAreaInset(edge: .bottom) {
-            MapControls(session: services.session, openChat: { sheet = .chat })
-                .disabled(!communityAccessReady)
-        }
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                Label("ECHOES", systemImage: "waveform").labelStyle(.titleAndIcon).font(
-                    .headline.monospaced()
-                ).foregroundStyle(
-                    Color.meddleTeal)
-            }
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                Button("Moja pozycja", systemImage: "location.fill", action: centerMap).labelStyle(
-                    .iconOnly
-                ).disabled(!services.hasAcceptedPrivacy || !communityAccessReady)
-                Button("Ustawienia", systemImage: "gearshape") { sheet = .settings }.labelStyle(.iconOnly)
-                    .disabled(!services.hasAcceptedPrivacy || !communityAccessReady)
-            }
-        }
-        .overlay(alignment: .topLeading) {
-            if !communityAccessReady && scenePhase == .active {
-                ProgressView("Odświeżanie…").font(.caption)
-                    .padding(10).background(.regularMaterial, in: Capsule())
-                    .padding(12).accessibilityIdentifier("community.resume.refreshing")
-            }
-        }
-        .overlay {
-            if managesStartup, services.entryState == .loading {
-                ProgressView("Wczytywanie profilu…").frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Color.meddleNavy).accessibilityIdentifier("profile.loading")
-            } else if managesStartup, services.entryState == .profileUnavailable {
-                ContentUnavailableView {
-                    Label("Nie udało się wczytać profilu", systemImage: "wifi.exclamationmark")
-                } description: {
-                    Text(services.privateProfile?.errorMessage ?? "Sprawdź połączenie i spróbuj ponownie.")
-                        .accessibilityIdentifier("profile.error")
-                } actions: {
-                    Button("Spróbuj ponownie") { Task { await services.prepareProfile(force: true) } }
-                        .buttonStyle(.borderedProminent).accessibilityIdentifier("profile.refresh")
-                }.background(Color.meddleNavy)
-            } else if managesStartup, services.entryState == .needsConsent {
-                WelcomeView(services: services)
-            } else if managesStartup, services.session.phase == .connecting {
-                ProgressView("Łączenie…").padding(24).background(.regularMaterial)
-            } else if managesStartup, services.session.phase == .failed {
-                ContentUnavailableView {
-                    Label("Brak połączenia", systemImage: "wifi.exclamationmark")
-                } description: {
-                    Text("Sprawdź połączenie i spróbuj ponownie.")
-                } actions: {
-                    Button("Spróbuj ponownie") { Task { await services.enter(name: services.savedName) } }
-                        .buttonStyle(.borderedProminent)
-                }.background(Color.meddleNavy)
-            } else if !hasCentered {
-                ContentUnavailableView(
-                    "Czekamy na lokalizację", systemImage: "location",
-                    description: Text("Mapa pokaże Twoją okolicę po uzyskaniu aktualnej pozycji.")
-                )
-                .allowsHitTesting(false)
-            }
-        }
-        .sheet(
-            item: $sheet,
-            onDismiss: {
-                if requestedNativeAccount, communityAccessReady, scenePhase == .active {
-                    requestedNativeAccount = false
-                    openNativeAccount?()
-                }
-            }
-        ) { destination in
-            VStack(spacing: 0) {
-                Group {
-                    switch destination {
-                    case .chat: ChatView(session: services.session, avatars: services.avatars)
-                    case .settings:
-                        SettingsView(
-                            services: services,
-                            openNativeAccount: openNativeAccount == nil
-                                ? nil
-                                : {
-                                    requestedNativeAccount = true
-                                })
-                    case .profile(let id):
-                        UserProfileView(
-                            userID: id, session: services.session, avatars: services.avatars,
-                            reportServices: services)
-                    }
-                }.frame(maxWidth: .infinity, maxHeight: .infinity)
-                if let presentationNotice {
-                    Text("Dane syntetyczne").font(.caption).frame(maxWidth: .infinity)
-                        .padding(6).background(.yellow.opacity(0.2))
-                        .accessibilityLabel(presentationNotice)
-                        .accessibilityIdentifier("community.preview.sheetBanner")
-                }
-            }
-            .overlay {
-                if scenePhase == .background { Color.meddleNavy.ignoresSafeArea() }
-            }
-        }
         .navigationBarTitleDisplayMode(.inline)
-        .alert(
-            "Nie udało się wykonać operacji",
-            isPresented: Binding(
-                get: { communityAccessReady && services.session.errorMessage != nil && sheet == nil },
-                set: { if !$0 { services.session.errorMessage = nil } })
-        ) {
-            Button("OK") { services.session.errorMessage = nil }
-        } message: {
-            Text(services.session.errorMessage ?? "")
-        }
-        .task { if managesStartup { await services.prepareProfile() } }
-        .task(id: communityAccessReady && services.hasAcceptedPrivacy && scenePhase == .active) {
-            await runForegroundSession()
-        }
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .background {
-                // Presented sheets are above the root privacy layer. Cover them while dismissing
-                // and clear navigation requests first, so onDismiss cannot open an old account.
-                requestedNativeAccount = false
-                var transaction = Transaction()
-                transaction.disablesAnimations = true
-                withTransaction(transaction) { sheet = nil }
-                services.session.isChatOpen = false
-                if managesStartup { Task { await services.deactivate() } }
-            }
-        }
-        .onChange(of: services.session.usableCoordinate, initial: true) { _, coordinate in
-            if let coordinate, !hasCentered {
-                camera = Self.localCamera(coordinate)
-                hasCentered = true
-            }
-        }
     }
 
     private func runForegroundSession() async {

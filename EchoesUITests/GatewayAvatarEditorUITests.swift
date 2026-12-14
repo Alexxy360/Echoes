@@ -136,7 +136,7 @@ import XCTest
     }
     private func tap(_ app: XCUIApplication, _ id: String) { visibleButton(app, id).tap() }
     private func open(_ app: XCUIApplication) {
-        app.buttons["Ustawienia"].tap()
+        selectCommunityTab(app, "Konto")
         tap(app, "settings.avatar")
         XCTAssertTrue(element(app, "avatar.editor.previewNotice").waitForExistence(timeout: 10))
         let sample = visibleElement(app, "avatar.editor.sample")

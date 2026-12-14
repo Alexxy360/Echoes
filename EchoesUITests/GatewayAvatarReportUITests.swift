@@ -249,16 +249,17 @@ import XCTest
         XCTAssertEqual(app.state, .runningForeground)
         // Cleanup is not a restart scenario. Dismiss only the fixture's current sheets,
         // then erase its exact synthetic journal through the existing fixture action.
-        for title in ["Potwierdzenie", "Zgłoś zdjęcie", "Profil", "Ustawienia"] {
+        for title in ["Potwierdzenie", "Zgłoś zdjęcie", "Profil"] {
             let navigation = app.navigationBars[title]
             if navigation.exists {
-                let button = navigation.buttons[title == "Ustawienia" ? "Gotowe" : "Zamknij"]
+                let button = navigation.buttons["Zamknij"]
                 if button.exists {
                     button.tap()
                     XCTAssertTrue(navigation.waitForNonExistence(timeout: 5))
                 }
             }
         }
+        selectCommunityTab(app, "Mapa")
         app.buttons["community.preview.actions"].tap()
         let button = app.buttons["avatar.report.preview.cleanup"]
         guard button.waitForExistence(timeout: 5), button.isHittable else {
@@ -299,7 +300,7 @@ import XCTest
         XCTAssertTrue(item(value, "community.preview.banner").waitForExistence(timeout: 15))
     }
     private func openRecovery(_ value: XCUIApplication) throws {
-        value.buttons["Ustawienia"].tap()
+        selectCommunityTab(value, "Konto")
         try tap(value, "settings.avatarReport")
         XCTAssertTrue(item(value, "avatar.report.form").waitForExistence(timeout: 10))
     }
@@ -311,7 +312,7 @@ import XCTest
     }
     private func returnToMap(_ value: XCUIApplication) throws {
         value.navigationBars["Zgłoś zdjęcie"].buttons["Zamknij"].tap()
-        value.navigationBars["Ustawienia"].buttons["Gotowe"].tap()
+        selectCommunityTab(value, "Mapa")
         XCTAssertTrue(item(value, "community.preview.banner").waitForExistence(timeout: 5))
     }
     func testLostSubmissionACKRestartsAndRecoversFromSettingsWithoutNewPhotoOrSecondSubmission() throws {

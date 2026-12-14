@@ -5,8 +5,13 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     let services: AppServices
     var openNativeAccount: (() -> Void)? = nil
+    var usesNavigationStack = true
+    var showDismissButton = true
+    var showsGhostMode = false
+    var communityAccessReady = true
     @State private var name = ""
     @State private var musicBusy = false
     @State private var confirmDeletion = false
@@ -25,8 +30,26 @@ struct SettingsView: View {
     @State private var avatarError: String?
     @FocusState private var nameFocused: Bool
     var body: some View {
-        NavigationStack {
+        Group {
+            if usesNavigationStack {
+                NavigationStack { settingsContent }
+            } else {
+                settingsContent
+            }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background { closeTransientPresentations() }
+        }
+        .onChange(of: communityAccessReady) { _, ready in
+            if !ready { closeTransientPresentations() }
+        }
+    }
+
+    private var settingsContent: some View {
             Form {
+                if showsGhostMode {
+                    GhostModeSection(services: services, communityAccessReady: communityAccessReady)
+                }
                 Section("Twój profil") {
                     TextField("Pseudonim", text: $name).textContentType(.nickname)
                         .focused($nameFocused).autocorrectionDisabled()
@@ -34,6 +57,7 @@ struct SettingsView: View {
                         .disabled(services.isUpdatingName || (services.privateProfile?.isBusy ?? false))
                         .accessibilityIdentifier("settings.name")
                     Button("Zapisz pseudonim") {
+                        guard canUseAccountActions else { return }
                         let draft = name
                         Task { _ = await services.saveName(draft) }
                     }.disabled(
@@ -48,10 +72,14 @@ struct SettingsView: View {
                     } else if services.usesGateway {
                         Text("Pseudonim jest lokalny do zamknięcia mapy.").font(.caption)
                     }
-                    Text("Nazwa nie jest unikalna. Widoczność włączasz osobno na mapie.").font(.caption)
+                    Text(
+                        showsGhostMode
+                            ? "Nazwa nie jest unikalna. Widocznością zarządzasz w Trybie duszka."
+                            : "Nazwa nie jest unikalna. Widoczność włączasz osobno na mapie."
+                    ).font(.caption)
                     Text("Używany pseudonim: " + services.session.name).font(.caption)
                         .accessibilityIdentifier("settings.currentName")
-                }
+                }.disabled(!canUseAccountActions)
                 if services.canEditAvatar {
                     Section("Zdjęcie profilu") {
                         Button("Zarządzaj swoim zdjęciem", action: openAvatar)
@@ -60,23 +88,24 @@ struct SettingsView: View {
                         Text(
                             "Zdjęcie wybierasz i wysyłasz osobno. Publikacja wymaga sprawdzenia przez obsługę i Twojego potwierdzenia."
                         ).font(.caption)
-                    }
+                    }.disabled(!canUseAccountActions)
                 }
                 if services.canReportAvatar {
                     Section("Zgłoszenia zdjęć") {
                         Button("Sprawdź zapisane zgłoszenie zdjęcia") {
+                            guard canUseAccountActions else { return }
                             do { sheet = .report(try services.openAvatarReport()) } catch {
                                 avatarError = error.localizedDescription
                             }
                         }.accessibilityIdentifier("settings.avatarReport")
                         if let avatarError { Text(avatarError).font(.caption).foregroundStyle(.secondary) }
-                    }
+                    }.disabled(!canUseAccountActions)
                 }
                 Section("Muzyka") {
                     Toggle(
                         "Udostępniaj utwór z aplikacji Muzyka",
                         isOn: Binding(get: { services.music.isEnabled }, set: changeMusic)
-                    ).disabled(musicBusy || !services.canUseNativeSensors)
+                    ).disabled(!canUseAccountActions || musicBusy || !services.canUseNativeSensors)
                     if services.music.authorization == .denied || services.music.authorization == .restricted
                     {
                         Text(
@@ -105,9 +134,10 @@ struct SettingsView: View {
                         )
                         .accessibilityIdentifier("settings.native.privacy")
                         Button("Konto i usuwanie danych") {
+                            guard canUseAccountActions else { return }
                             openNativeAccount?()
-                            dismiss()
-                        }.disabled(openNativeAccount == nil).accessibilityIdentifier(
+                            if showDismissButton { dismiss() }
+                        }.disabled(!canUseAccountActions || openNativeAccount == nil).accessibilityIdentifier(
                             "settings.native.account")
                     } else {
                         Text(
@@ -117,7 +147,7 @@ struct SettingsView: View {
                             "Dane demonstracyjne nie są wysyłane do serwera."
                         )
                         Button("Usuń moje dane i konto", role: .destructive) { confirmDeletion = true }
-                            .disabled(deleting)
+                            .disabled(!canUseAccountActions || deleting)
                     }
                 }
                 if !services.session.blockedIDs.isEmpty {
@@ -127,8 +157,12 @@ struct SettingsView: View {
                                 Text("Użytkownik \(id.prefix(6))…").font(.caption)
                                 Spacer()
                                 Button("Odblokuj") {
-                                    Task { await services.session.block(userID: id, blocked: false) }
-                                }
+                                    guard canUseAccountActions else { return }
+                                    Task {
+                                        guard services.session.isForeground else { return }
+                                        await services.session.block(userID: id, blocked: false)
+                                    }
+                                }.disabled(!canUseAccountActions)
                             }
                         }
                     }
@@ -146,12 +180,15 @@ struct SettingsView: View {
                     KeyboardDismissControl(identifier: "settings.keyboard.hide") { nameFocused = false }
                 }
             }
-            .navigationTitle("Ustawienia")
+            .navigationTitle(showsGhostMode ? "Konto" : "Ustawienia")
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button("Gotowe") { dismiss() } }
+                if showDismissButton {
+                    ToolbarItem(placement: .confirmationAction) { Button("Gotowe") { dismiss() } }
+                }
             }
             .onAppear { name = services.session.name }
             .sheet(item: $sheet) { destination in
+                Group {
                 switch destination {
                 case .editor(let session):
                     AvatarEditorView(
@@ -161,6 +198,11 @@ struct SettingsView: View {
                     .presentationDetents([.large])
                 case .report(let session):
                     AvatarReportView(session: session).presentationDetents([.large])
+                }
+                }
+                .disabled(!canUseAccountActions)
+                .overlay {
+                    if scenePhase == .background { Color.meddleNavy.ignoresSafeArea() }
                 }
             }
             .confirmationDialog(
@@ -172,14 +214,28 @@ struct SettingsView: View {
                 Text(
                     "Ta operacja jest nieodwracalna. Pseudonim i szkic na urządzeniu także zostaną usunięte.")
             }
-        }
     }
+    private var canUseAccountActions: Bool { communityAccessReady && scenePhase == .active }
+
+    private func closeTransientPresentations() {
+        switch sheet {
+        case .editor(let session): session.close()
+        case .report(let session): session.close()
+        case nil: break
+        }
+        confirmDeletion = false
+        nameFocused = false
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) { sheet = nil }
+    }
+
     private func changeMusic(_ enabled: Bool) {
         if !enabled {
             services.music.disable()
             return
         }
-        guard services.canUseNativeSensors else { return }
+        guard canUseAccountActions, services.canUseNativeSensors else { return }
         musicBusy = true
         Task {
             guard services.canUseNativeSensors else {
@@ -191,17 +247,19 @@ struct SettingsView: View {
         }
     }
     private func openAvatar() {
+        guard canUseAccountActions else { return }
         do {
             sheet = .editor(try services.openAvatarEditor())
             avatarError = nil
         } catch { avatarError = "Nie udało się otworzyć edytora zdjęcia. Sprawdź logowanie." }
     }
     private func deleteData() {
+        guard canUseAccountActions else { return }
         deleting = true
         Task {
             await services.deleteOwnData()
             deleting = false
-            if !services.hasAcceptedPrivacy { dismiss() }
+            if showDismissButton, !services.hasAcceptedPrivacy { dismiss() }
         }
     }
 }

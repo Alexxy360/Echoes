@@ -8,8 +8,7 @@ import XCTest
             "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL",
         ]
         app.launch()
-        XCTAssertTrue(app.buttons["Ustawienia"].waitForExistence(timeout: 15))
-        app.buttons["Ustawienia"].tap()
+        selectCommunityTab(app, "Konto")
         let avatar = app.buttons["settings.avatar"]
         for _ in 0..<9 where !avatar.exists || !avatar.isHittable { app.swipeUp() }
         XCTAssertTrue(avatar.isHittable)
@@ -28,8 +27,7 @@ import XCTest
             "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL",
         ]
         app.launch()
-        XCTAssertTrue(app.buttons["Ustawienia"].waitForExistence(timeout: 15))
-        app.buttons["Ustawienia"].tap()
+        selectCommunityTab(app, "Konto")
         let name = app.textFields["settings.name"]
         XCTAssertTrue(name.waitForExistence(timeout: 5))
         let original = name.value as? String

@@ -37,8 +37,6 @@
                             VStack(alignment: .trailing, spacing: 4) {
                                 Text(fixture.gates.stage.rawValue)
                                     .accessibilityIdentifier("startup.preview.stage")
-                                Button("Dalej") { fixture.gates.advance() }
-                                    .accessibilityIdentifier("startup.preview.advance")
                                 Text(fixture.gates.events.joined(separator: ","))
                                     .accessibilityIdentifier("startup.preview.events")
                                 Text(fixture.gates.lifecycle.joined(separator: ",") + ":" + fixture.authenticationPhase)
@@ -49,16 +47,6 @@
                                     .accessibilityIdentifier("startup.preview.stopCount")
                                 Text(fixture.stats.stopRetryUsedFreshIdentity ? "Nowa próba ukrycia" : "Pierwsza próba ukrycia")
                                     .accessibilityIdentifier("startup.preview.stopIdentity")
-                                Menu("Test powrotu") {
-                                    Button("Wstrzymaj kolejną walidację") { fixture.resumeGate.arm() }
-                                        .accessibilityIdentifier("startup.preview.resume.arm")
-                                    Button("Zwolnij najstarszą walidację") { fixture.resumeGate.releaseOldest() }
-                                        .accessibilityIdentifier("startup.preview.resume.release")
-                                    Button("Unieważnij poświadczenie testowe") { fixture.revokeIdentity() }
-                                        .accessibilityIdentifier("startup.preview.identity.revoke")
-                                    Button("Zmień cicho tożsamość iCloud") { fixture.changeCloudIdentity() }
-                                        .accessibilityIdentifier("startup.preview.identity.changeCloud")
-                                }.accessibilityIdentifier("startup.preview.resume.actions")
                                 Text("Walidacje").accessibilityLabel(fixture.resumeGate.summary)
                                     .accessibilityIdentifier("startup.preview.resume.state")
                                 Text("Prezentacja").accessibilityLabel(fixture.presentationID)
@@ -75,9 +63,30 @@
                                     .accessibilityIdentifier("startup.preview.draft")
                                 Text("Kamera mapy").accessibilityLabel(fixture.stats.cameraSummary)
                                     .accessibilityIdentifier("startup.preview.camera")
+                                Text("Publikacje").accessibilityLabel(String(fixture.stats.publishCount))
+                                    .accessibilityIdentifier("startup.preview.publishCount")
                             }
                             .font(.caption2).padding(6).background(.ultraThinMaterial)
                             .padding(.top, 4).padding(.trailing, 4)
+                            .allowsHitTesting(false)
+                        }
+                        .overlay(alignment: .topLeading) {
+                            HStack(spacing: 8) {
+                                Button("Dalej") { fixture.gates.advance() }
+                                    .accessibilityIdentifier("startup.preview.advance")
+                                Menu("Test powrotu") {
+                                    Button("Wstrzymaj kolejną walidację") { fixture.resumeGate.arm() }
+                                        .accessibilityIdentifier("startup.preview.resume.arm")
+                                    Button("Zwolnij najstarszą walidację") { fixture.resumeGate.releaseOldest() }
+                                        .accessibilityIdentifier("startup.preview.resume.release")
+                                    Button("Unieważnij poświadczenie testowe") { fixture.revokeIdentity() }
+                                        .accessibilityIdentifier("startup.preview.identity.revoke")
+                                    Button("Zmień cicho tożsamość iCloud") { fixture.changeCloudIdentity() }
+                                        .accessibilityIdentifier("startup.preview.identity.changeCloud")
+                                }.accessibilityIdentifier("startup.preview.resume.actions")
+                            }
+                            .font(.caption2).buttonStyle(.bordered).controlSize(.mini)
+                            .padding(.top, 4).padding(.leading, 10)
                         }
                 } else {
                     ContentUnavailableView("Podgląd niedostępny", systemImage: "exclamationmark.triangle")
@@ -157,6 +166,7 @@
         var configurationReads = 0
         var blockedReads = 0
         var communityRequests = 0
+        var publishCount = 0
         var cameraRegion: MKCoordinateRegion?
         var sourceCallSummary: String {
             "availability=\(cloudAvailabilityReads);identity=\(cloudIdentityReads);apple=\(appleReads);status=\(gatewayStatusReads)"
@@ -468,13 +478,24 @@
                 guard previous == generation else { throw GatewayCommunityFailure.stale }
                 generation += 1
                 value = .publication(id: presenceID(), generation: generation, visible: false)
+            case .publish(_, _, _, _, _, _, let expected):
+                guard expected == generation else { throw GatewayCommunityFailure.stale }
+                await MainActor.run { stats.publishCount += 1 }
+                value = .publication(id: presenceID(), generation: generation, visible: true)
             case .configuration:
                 await MainActor.run { stats.configurationReads += 1 }
                 value = .configuration(supportURL: nil)
             case .blocked:
                 await MainActor.run { stats.blockedReads += 1 }
                 value = .blocked([])
-            case .nearby: value = .nearby([])
+            case .nearby:
+                value = .nearby([
+                    .init(
+                        id: "71000000-0000-4000-8000-000000000002", name: "Maja",
+                        coordinate: .init(latitude: 51.112, longitude: 17.034),
+                        lastSong: "Echoes", appleMusicID: "",
+                        expiresAt: Date().addingTimeInterval(600).timeIntervalSince1970 * 1000)
+                ])
             case .messages: value = .messages(.init(messages: [], nextCursor: nil))
             case .profile: value = .profile(nil)
             default: throw GatewayFailure.configuration

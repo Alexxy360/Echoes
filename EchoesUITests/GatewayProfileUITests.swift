@@ -24,9 +24,7 @@ import XCTest
         XCTAssertTrue(item.isHittable)
     }
     private func settings(_ app: XCUIApplication) -> XCUIElement {
-        XCTAssertTrue(app.buttons["Ustawienia"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.buttons["Ustawienia"].isEnabled)
-        app.buttons["Ustawienia"].tap()
+        selectCommunityTab(app, "Konto")
         let field = element(app, "settings.name")
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         return field
@@ -43,8 +41,10 @@ import XCTest
         return result
     }
     private func closeAndReopen(_ app: XCUIApplication) {
-        app.buttons["community.preview.actions"].tap()
-        app.buttons["Zamknij sesję testową"].tap()
+        let close = app.buttons["community.preview.close"]
+        XCTAssertTrue(close.waitForExistence(timeout: 5))
+        XCTAssertTrue(close.isHittable)
+        close.tap()
         XCTAssertTrue(element(app, "community.preview.closed").waitForExistence(timeout: 5))
         app.buttons["Otwórz nową sesję testową"].tap()
     }
@@ -71,7 +71,7 @@ import XCTest
         let name = settings(app)
         XCTAssertEqual(name.value as? String, "NowyProfil")
         XCTAssertTrue(element(app, "profile.loaded").label.contains("NowyProfil"))
-        app.buttons["Gotowe"].tap()
+        selectCommunityTab(app, "Mapa")
         closeAndReopen(app)
         let restored = settings(app)
         XCTAssertEqual(restored.value as? String, "NowyProfil")
@@ -85,17 +85,18 @@ import XCTest
         let enter = app.buttons["onboarding.enter"]
         reveal(app, enter)
         enter.tap()
-        XCTAssertTrue(app.staticTexts["Twój profil jest ukryty."].waitForExistence(timeout: 10))
+        assertCommunityMapReady(app)
         closeAndReopen(app)
-        XCTAssertTrue(app.staticTexts["Twój profil jest ukryty."].waitForExistence(timeout: 10))
+        assertCommunityMapReady(app)
         XCTAssertFalse(enter.exists)
         XCTAssertEqual(settings(app).value as? String, "Zapisany pseudonim")
-        app.buttons["Gotowe"].tap()
-        app.buttons["community.preview.actions"].tap()
-        app.buttons["Zmień konto testowe"].tap()
+        selectCommunityTab(app, "Mapa")
+        let changeAccount = app.buttons["community.preview.changeAccount"]
+        XCTAssertTrue(changeAccount.waitForExistence(timeout: 5))
+        changeAccount.tap()
         XCTAssertTrue(element(app, "profile.loaded").waitForExistence(timeout: 10))
         XCTAssertTrue(element(app, "profile.loaded").label.contains("Pseudonim konta B"))
-        XCTAssertFalse(app.buttons["Ustawienia"].isEnabled)
+        XCTAssertFalse(communityTab(app, "Konto").exists && communityTab(app, "Konto").isEnabled)
         reveal(app, enter)
         XCTAssertTrue(enter.isEnabled)
     }
@@ -105,7 +106,7 @@ import XCTest
         let error = element(app, "profile.error")
         XCTAssertTrue(error.waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["onboarding.enter"].exists)
-        XCTAssertFalse(app.buttons["Ustawienia"].isEnabled)
+        XCTAssertFalse(communityTab(app, "Konto").exists && communityTab(app, "Konto").isEnabled)
         let refresh = app.buttons["profile.refresh"]
         reveal(app, refresh)
         refresh.tap()
@@ -117,7 +118,7 @@ import XCTest
         XCTAssertTrue(enter.isEnabled)
         attach(app, "profile-offline-reloaded")
         enter.tap()
-        XCTAssertTrue(app.staticTexts["Twój profil jest ukryty."].waitForExistence(timeout: 10))
+        assertCommunityMapReady(app)
     }
     func testAcceptedRulesNeverAppearWhileSavedProfileIsStillLoading() {
         let app = application("profile-accepted-delayed")
@@ -127,7 +128,7 @@ import XCTest
         attach(app, "accepted-profile-loading-without-consent-flash")
         app.buttons["community.preview.actions"].tap()
         app.buttons["Zakończ opóźniony odczyt"].tap()
-        XCTAssertTrue(app.staticTexts["Twój profil jest ukryty."].waitForExistence(timeout: 10))
+        assertCommunityMapReady(app)
         XCTAssertFalse(element(app, "onboarding.enter").exists)
         XCTAssertEqual(settings(app).value as? String, "Zapisany pseudonim")
     }
@@ -139,7 +140,7 @@ import XCTest
         XCTAssertFalse(element(app, "onboarding.name").exists)
         attach(app, "accepted-profile-offline-without-consent")
         app.buttons["profile.refresh"].tap()
-        XCTAssertTrue(app.staticTexts["Twój profil jest ukryty."].waitForExistence(timeout: 10))
+        assertCommunityMapReady(app)
         XCTAssertFalse(element(app, "onboarding.enter").exists)
         XCTAssertEqual(settings(app).value as? String, "Zapisany pseudonim")
     }
@@ -223,7 +224,7 @@ import XCTest
         XCTAssertGreaterThanOrEqual(enter.frame.minX, 0)
         attach(app, "profile-onboarding-large-text")
         enter.tap()
-        XCTAssertTrue(app.staticTexts["Twój profil jest ukryty."].waitForExistence(timeout: 10))
+        assertCommunityMapReady(app)
     }
 
     func testLargestTextCanDismissOnboardingKeyboardWithoutChangingPrivateName() {

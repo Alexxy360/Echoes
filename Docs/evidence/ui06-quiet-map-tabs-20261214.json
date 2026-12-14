@@ -1,0 +1,151 @@
+{
+  "stage": "UI-06",
+  "date": "2026-12-14",
+  "baseCommit": "ca2670b20484344b3aec02f6b014dc02856d196b",
+  "sourceSHA256": {
+    "Echo/ChatView.swift": "2c4605f7dd32aea62c2b7fc9567d204ee6e2c94a0a803fe0e0a15dd5ec65a37c",
+    "Echo/ContentView.swift": "a8b68bedc5edaf750c891519dc2a961ec6276c5271c70cc16b4dd3afd3b80f2a",
+    "Echo/Views/MapComponents.swift": "14adb05dcef85637f863ddf831591e03053daaa1c9f5a9b7a4c257631bbce409",
+    "Echo/Views/SettingsView.swift": "886b9d7f110b34b8611aa698996b6b584ce8f502ae2953f114e46a3b9c400a78",
+    "EchoesUITests/EchoesUITests.swift": "ed418b099814e0df4e9aefa2fc0166229e70fabd824e4f8994beb4b518620d83",
+    "EchoesUITests/GatewayAvatarEditorUITests.swift": "c708db96c51dee206ef747ab8a15095b9f942ba4384b19e740721f4f321cdd42",
+    "EchoesUITests/GatewayAvatarReportUITests.swift": "393a8351ebc75aea3c5d55c1118d90547c6c99a30d51c00ccbd24226942ab22f",
+    "EchoesUITests/GatewayAvatarUITests.swift": "085064e2e078280266ef4b679d11d44e7979e7c95fc399c7f23f746413c5228c",
+    "EchoesUITests/GatewayCommunityUITests.swift": "661e5b0c370b90cc2877b629ca4a5a2ee0a27d7b8f39b0f83b382c44d4714e02",
+    "EchoesUITests/GatewayProfileUITests.swift": "0d0b679458a788b75040a66fade30e15df65148965b15e2dc2c2f00e24c346d9",
+    "EchoesUITests/GatewaySettingsUITests.swift": "aa1e298df36dacd85dde399eb86b4c0a7dc0d4e4050dc3c4cfd19250b58f58f6",
+    "Echo/Services/GatewayStartupPreviewFixture.swift": "e5326adee2054124bbd8a9efe3f70cb76b2db17769d2d045aff2d14525768565",
+    "EchoesUITests/GatewayStartupUITests.swift": "e8b941d89d5ef84fbb399cccdb1b0c6d6465738ca86e7fd209b4c4149e7e37a8",
+    "Echo/Views/AccountTabView.swift": "da2a18279f848491aafa3af1abe60d255c5c1bbb2ef06a028db27bcca3d6bc5b",
+    "Echo/Views/GatewayCommunityPreviewView.swift": "f3cf78949d1202b55ff794db24235873585ae2517d7ed6c32af040b03d55eb42"
+  },
+  "behavior": {
+    "mainMapRoutineLoadingRemoved": true,
+    "coldStartupProgressPreserved": true,
+    "actionableLocationFailuresAndErrorsRetained": true,
+    "markerAppearanceSeconds": 0.25,
+    "reduceMotionSupported": true,
+    "bottomTabs": [
+      "Dom",
+      "Mapa",
+      "Konto"
+    ],
+    "initialTab": "Mapa",
+    "homeReservedForPolandAndWorldRankings": true,
+    "rankingsDataImplemented": false,
+    "chatAccess": "Map toolbar sheet",
+    "settingsAndGhostModeInAccount": true,
+    "ghostOnMeansHidden": true,
+    "serverAcknowledgementsAndPublicationGuardsPreserved": true,
+    "actualMapCameraRetainedAcrossTabsAndWarmReturn": true,
+    "draftRetained": true,
+    "sharedSessionTasksOutsideTabs": true,
+    "coldSetupDoesNotConstructTabBar": true,
+    "accountTransientSheetsClosedOnBackgroundOrAccessLoss": true
+  },
+  "verification": {
+    "ui": {
+      "uniqueScenariosAccepted": 9,
+      "acceptedScenarios": [
+        "GatewayCommunityUITests/testAccountChangeClearsOldDraftAndStartsHidden",
+        "GatewayCommunityUITests/testMessageAppearsAsSendingBeforeReplyAndLetsUserWriteNextDraft",
+        "GatewayCommunityUITests/testNativeChatSendsAndSettingsRouteToAppleDeletionFlow",
+        "GatewayCommunityUITests/testPendingRetryKeepsEditedNewDraft",
+        "GatewayProfileUITests/testAcceptedRulesDoNotRepeatButAnotherAccountMustAcceptItsOwnRules",
+        "GatewayProfileUITests/testNewPrivateNameDoesNotImportLegacyAndSurvivesNewPresentation",
+        "GatewayStartupUITests/testNativeTabsKeepMapQuietAndGhostControlsOnlyInAccount",
+        "GatewayStartupUITests/testRevocationDuringHeldWarmValidationClearsDraftAndLateResponseCannotRestoreMap",
+        "GatewayStartupUITests/testWarmReturnRetainsMapCameraAndDraftWhileValidationIsHeldAndOldCallbacksDrain"
+      ],
+      "providers": "synthetic",
+      "font": "normal",
+      "runHistory": [
+        {
+          "name": "initial tab/chat run",
+          "result": "cancelled after user clarified Home is for rankings"
+        },
+        {
+          "name": "initial Map-chat smoke",
+          "result": "cancelled after missing toolbar was measured; toolbar moved to shared navigation owner"
+        },
+        {
+          "name": "ui-smoke",
+          "tests": 2,
+          "passed": 1,
+          "failedTests": 1,
+          "reason": "startup fixture diagnostics intercepted toolbar taps"
+        },
+        {
+          "name": "ui-acceptance",
+          "tests": 8,
+          "passed": 5,
+          "failedTests": 3,
+          "failedAssertions": 6,
+          "reasons": [
+            "native tab-bar accessibility did not inherit disabled state during consent",
+            "test Menu close item did not receive tap after tab switch",
+            "automation tapped switch row instead of thumb"
+          ]
+        },
+        {
+          "name": "ui-corrected",
+          "tests": 3,
+          "passed": 2,
+          "failedTests": 1,
+          "reason": "native tab bar was still exposed by accessibilityHidden; cold setup now omits TabView structurally"
+        },
+        {
+          "name": "ui-consent-final",
+          "tests": 1,
+          "passed": 0,
+          "failedTests": 1,
+          "reason": "native Menu account-change item did not receive tap; replaced by direct DEBUG control with identical action"
+        },
+        {
+          "name": "ui-consent-delivery",
+          "tests": 1,
+          "passed": 1,
+          "failedTests": 0
+        }
+      ],
+      "assertionsRetained": true,
+      "wholeUITestSuiteNotRepeated": true,
+      "unchangedWarmLogicNotRepeatedForColdOnlyGuard": true
+    },
+    "builds": {
+      "debugSimulator": "passed",
+      "signedDeviceDebug": "passed",
+      "unsignedRelease": "passed"
+    },
+    "localCIContractTests": {
+      "passed": 26,
+      "failed": 0
+    },
+    "remoteCI": "not checked"
+  },
+  "device": {
+    "signatureVerified": true,
+    "team": "22YC9RAP4P",
+    "environment": "Development",
+    "bundle": "mpvEcho.Echo",
+    "binarySHA256": "b5d902ee7d142e0b2420aa2def196be83041c17ffef68e2fda798609236c8c43",
+    "debugDylibSHA256": "661e821a895827a0d27bb5bb0b3cb4d1f57110de7811c13908d50444f0bd48b1",
+    "noTrialFlagsOrPrivateKeys": true,
+    "installed": true,
+    "ordinaryLaunchSucceeded": false,
+    "finalLaunchBlockedByDeviceLock": true,
+    "previousCandidateOrdinaryLaunchSucceeded": true,
+    "uninstalled": false,
+    "dataReset": false,
+    "manualUserAcceptanceOfNewTabs": false
+  },
+  "boundaries": {
+    "backendChanged": false,
+    "cloudKitDataOrSchemaChangedByTests": false,
+    "newAppleKeysOrPermissions": false,
+    "cloudflareTokensOrSecretsChanged": false,
+    "newFees": false,
+    "userProjectPBXPreserved": true,
+    "testFlightReadinessClaimed": false
+  }
+}

@@ -57,7 +57,7 @@ import XCTest
         loaded(avatar, app: app)
         attach(app, "avatar-profile-loaded-A")
         app.buttons["Zamknij"].tap()
-        app.buttons["Czat w okolicy"].tap()
+        openCommunityChat(app)
         XCTAssertTrue(app.staticTexts["Zdjęcie w czacie"].waitForExistence(timeout: 10))
         let message = element(app, "community.avatar.message")
         XCTAssertTrue(message.waitForExistence(timeout: 5))

@@ -12,7 +12,7 @@ import XCTest
         }
         app.launch()
         XCTAssertTrue(element(app, "community.preview.banner").waitForExistence(timeout: 10))
-        let openChat = app.buttons["Czat w okolicy"]
+        let openChat = communityChatButton(app)
         XCTAssertTrue(openChat.waitForExistence(timeout: 10))
         let ready = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "isEnabled == true AND isHittable == true"), object: openChat)
@@ -23,7 +23,7 @@ import XCTest
         app.descendants(matching: .any).matching(identifier: id).firstMatch
     }
     private func chat(_ app: XCUIApplication) -> XCUIElement {
-        app.buttons["Czat w okolicy"].tap()
+        openCommunityChat(app)
         let draft = element(app, "chat.draft")
         XCTAssertTrue(draft.waitForExistence(timeout: 5))
         return draft
@@ -60,7 +60,7 @@ import XCTest
         XCTAssertTrue(draft.isEnabled)
         let next = edit(app, draft, "Nowy szkic")
         attach(app, "message-visible-before-server-reply")
-        app.buttons["Zamknij"].tap()
+        closeCommunityChat(app)
         app.buttons["community.preview.actions"].tap()
         app.buttons["Zakończ wysyłanie testowe"].tap()
         let reopened = chat(app)
@@ -81,8 +81,8 @@ import XCTest
         edit(app, draft, "Native adapter message")
         app.buttons["chat.send"].tap()
         XCTAssertTrue(app.staticTexts["Native adapter message"].waitForExistence(timeout: 5))
-        app.buttons["Zamknij"].tap()
-        app.buttons["Ustawienia"].tap()
+        closeCommunityChat(app)
+        selectCommunityTab(app, "Konto")
         let account = app.buttons["settings.native.account"]
         reveal(app, account)
         XCTAssertTrue(element(app, "settings.native.privacy").exists)
@@ -136,10 +136,10 @@ import XCTest
         let app = application("pending")
         let draft = chat(app)
         edit(app, draft, "Previous account private draft")
-        app.buttons["Zamknij"].tap()
+        closeCommunityChat(app)
         app.buttons["community.preview.actions"].tap()
         app.buttons["Zmień konto testowe"].tap()
-        XCTAssertTrue(app.staticTexts["Twój profil jest ukryty."].waitForExistence(timeout: 10))
+        assertCommunityMapReady(app)
         let nextDraft = chat(app)
         XCTAssertFalse(element(app, "chat.pending.text").exists)
         XCTAssertFalse((nextDraft.value as? String ?? "").contains("Previous account private draft"))
@@ -155,7 +155,7 @@ import XCTest
         XCTAssertTrue(element(app, "community.preview.closed").waitForExistence(timeout: 10))
         XCTAssertFalse(element(app, "chat.draft").exists)
         app.buttons["Otwórz nową sesję testową"].tap()
-        XCTAssertTrue(app.buttons["Czat w okolicy"].waitForExistence(timeout: 10))
+        assertCommunityMapReady(app)
         let nextDraft = chat(app)
         XCTAssertNotEqual(nextDraft.value as? String, "Private before background")
         attach(app, "community-background-new-session")

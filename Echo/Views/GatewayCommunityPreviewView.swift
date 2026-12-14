@@ -91,6 +91,28 @@
                     }.font(.caption).padding(6)
                 }
             }
+            .overlay(alignment: .bottomLeading) {
+                if let fixture, fixture.host.presentation != nil,
+                    fixture.services?.hasAcceptedPrivacy == true
+                {
+                    Button("Zamknij podgląd", systemImage: "xmark.circle") { fixture.invalidate() }
+                        .accessibilityIdentifier("community.preview.close")
+                        .font(.caption2).buttonStyle(.bordered).controlSize(.small)
+                        .padding(.leading, 12).padding(.bottom, 90)
+                }
+            }
+            .overlay(alignment: .bottomTrailing) {
+                if let fixture, fixture.host.presentation != nil,
+                    fixture.services?.hasAcceptedPrivacy == true
+                {
+                    Button("Zmień tożsamość podglądu", systemImage: "person.2") {
+                        Task { await fixture.changeAccount() }
+                    }
+                    .accessibilityIdentifier("community.preview.changeAccount")
+                    .font(.caption2).buttonStyle(.bordered).controlSize(.small)
+                    .padding(.trailing, 12).padding(.bottom, 90)
+                }
+            }
             .task {
                 guard fixture == nil, !failed else { return }
                 do {
