@@ -10,7 +10,6 @@ struct SettingsView: View {
     var openNativeAccount: (() -> Void)? = nil
     var usesNavigationStack = true
     var showDismissButton = true
-    var showsGhostMode = false
     var communityAccessReady = true
     var category: AccountCategory? = nil
     @State private var name = ""
@@ -48,9 +47,6 @@ struct SettingsView: View {
 
     private var settingsContent: some View {
         Form {
-            if showsGhostMode && (category == nil || category == .visibility) {
-                GhostModeSection(services: services, communityAccessReady: communityAccessReady)
-            }
             if category == nil || category == .profile {
                 Section("Twój profil") {
                     TextField("Pseudonim", text: $name).textContentType(.nickname)
@@ -74,11 +70,8 @@ struct SettingsView: View {
                     } else if services.usesGateway {
                         Text("Pseudonim jest lokalny do zamknięcia mapy.").font(.caption)
                     }
-                    Text(
-                        showsGhostMode
-                            ? "Nazwa nie jest unikalna. Widocznością zarządzasz w Trybie duszka."
-                            : "Nazwa nie jest unikalna. Widoczność włączasz osobno na mapie."
-                    ).font(.caption)
+                    Text("Nazwa nie jest unikalna. Widocznością zarządzasz w Trybie duszka w zakładce Konto.")
+                        .font(.caption)
                     Text("Używany pseudonim: " + services.session.name).font(.caption)
                         .accessibilityIdentifier("settings.currentName")
                 }.listRowBackground(Color.meddleTeal.opacity(0.10)).disabled(!canUseAccountActions)
@@ -208,7 +201,7 @@ struct SettingsView: View {
         .toolbarBackground(.visible, for: .navigationBar)
         .background(Color.meddleNavy)
         .listRowSpacing(12)
-        .navigationTitle(category?.title ?? (showsGhostMode ? "Konto" : "Ustawienia"))
+        .navigationTitle(category?.title ?? "Ustawienia")
         .toolbar {
             if showDismissButton {
                 ToolbarItem(placement: .confirmationAction) {

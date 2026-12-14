@@ -3,12 +3,11 @@ import SwiftUI
 import UIKit
 
 enum AccountCategory: String, CaseIterable, Identifiable {
-    case profile, visibility, music, privacy, blocked
+    case profile, music, privacy, blocked
     var id: String { rawValue }
     var title: String {
         switch self {
         case .profile: "Twój profil"
-        case .visibility: "Widoczność"
         case .music: "Muzyka"
         case .privacy: "Dane i konto"
         case .blocked: "Zablokowani użytkownicy"
@@ -17,7 +16,6 @@ enum AccountCategory: String, CaseIterable, Identifiable {
     var symbol: String {
         switch self {
         case .profile: "person.crop.circle"
-        case .visibility: "eye.slash"
         case .music: "music.note"
         case .privacy: "lock.shield"
         case .blocked: "person.slash"
@@ -26,7 +24,6 @@ enum AccountCategory: String, CaseIterable, Identifiable {
     var subtitle: String {
         switch self {
         case .profile: "Pseudonim i informacje o Tobie"
-        case .visibility: "Tryb duszka i obecność na mapie"
         case .music: "Udostępnianie słuchanego utworu"
         case .privacy: "Twoje dane i zarządzanie kontem"
         case .blocked: "Zarządzaj listą blokad"
@@ -54,7 +51,7 @@ struct AccountTabView: View {
                         Text("Twoje Echoes").font(.subheadline).foregroundStyle(.secondary)
                     }
                 }.padding(.vertical, 16)
-                if services.hasPresenceSettings { presenceSettings }
+                visibilitySettings
                 VStack(spacing: 12) {
                     ForEach(AccountCategory.allCases) { item in
                         Button {
@@ -94,7 +91,7 @@ struct AccountTabView: View {
                 SettingsView(
                     services: services,
                     openNativeAccount: openNativeAccount == nil ? nil : { requestedNativeAccount = true },
-                    showsGhostMode: true, communityAccessReady: liveReady, category: destination
+                    communityAccessReady: liveReady, category: destination
                 )
                 .tint(Color.meddleCoral).preferredColorScheme(.dark)
                 .presentationBackground(Color.meddleNavy)
@@ -103,6 +100,19 @@ struct AccountTabView: View {
             .onChange(of: scenePhase) { _, phase in if phase == .background { closeCategory() } }
             .onChange(of: liveReady) { _, ready in if !ready { closeCategory() } }
     }
+    private var visibilitySettings: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            GhostModeControl(services: services, communityAccessReady: liveReady)
+            if services.hasPresenceSettings {
+                Divider().padding(.vertical, 2)
+                presenceSettings
+            }
+        }
+        .padding(18)
+        .background(Color.meddleTeal.opacity(0.09), in: RoundedRectangle(cornerRadius: 20))
+        .overlay(RoundedRectangle(cornerRadius: 20).stroke(Color.meddleTeal.opacity(0.22)))
+    }
+
     private var presenceSettings: some View {
         VStack(alignment: .leading, spacing: 12) {
             Label("Odświeżanie utworu i położenia", systemImage: "arrow.clockwise")
@@ -135,9 +145,6 @@ struct AccountTabView: View {
             Text("Im większa wartość, tym mniej dokładny jest Twój punkt na mapie.")
                 .font(.caption).foregroundStyle(.secondary)
         }
-        .padding(18)
-        .background(Color.meddleTeal.opacity(0.09), in: RoundedRectangle(cornerRadius: 20))
-        .overlay(RoundedRectangle(cornerRadius: 20).stroke(Color.meddleTeal.opacity(0.22)))
         .disabled(!liveReady || !services.canChangePresenceSettings)
     }
 
@@ -149,44 +156,40 @@ struct AccountTabView: View {
     }
 }
 
-struct GhostModeSection: View {
+private struct GhostModeControl: View {
     @Environment(\.openURL) private var openURL
     let services: AppServices
-    var communityAccessReady = true
+    let communityAccessReady: Bool
 
     var body: some View {
-        Section {
-            TimelineView(.periodic(from: .now, by: 1)) { _ in
-                VStack(alignment: .leading, spacing: 10) {
-                    Toggle(
-                        "Tryb duszka",
-                        isOn: Binding(get: { !services.session.isSharing }, set: changeGhostMode)
-                    )
-                    .accessibilityIdentifier("account.ghost")
-                    .disabled(!services.session.isSharing && !canPublish)
+        TimelineView(.periodic(from: .now, by: 1)) { _ in
+            VStack(alignment: .leading, spacing: 8) {
+                Toggle(
+                    "Tryb duszka",
+                    isOn: Binding(get: { !services.session.isSharing }, set: changeGhostMode)
+                )
+                .font(.headline)
+                .accessibilityIdentifier("account.ghost")
+                .disabled(!services.session.isSharing && !canPublish)
 
-                    if services.session.isChangingVisibility {
-                        Button("Ukryj profil") { changeGhostMode(true) }
-                            .accessibilityIdentifier("account.ghostMode.hide")
-                    } else if !services.session.isSharing, communityAccessReady {
-                        if services.session.usableCoordinate == nil {
-                            Text("Aby pokazać profil, udostępnij aktualną lokalizację.").font(.caption)
-                            locationAction
-                        } else if services.session.sharingCooldownSeconds > 0 {
-                            Text(
-                                "Widoczność będzie dostępna za \(services.session.sharingCooldownSeconds) s."
-                            )
-                            .font(.caption).accessibilityIdentifier("account.sharingCooldown")
-                        }
+                Text("Ukrywa Twój profil na mapie. Jeśli serwer nie potwierdzi ukrycia, punkt może pozostać widoczny do 10 minut.")
+                    .font(.caption).foregroundStyle(.secondary)
+
+                if services.session.isChangingVisibility {
+                    Button("Ukryj profil") { changeGhostMode(true) }
+                        .accessibilityIdentifier("account.ghostMode.hide")
+                } else if !services.session.isSharing, communityAccessReady {
+                    if services.session.usableCoordinate == nil {
+                        Text("Aby pokazać profil, udostępnij aktualną lokalizację.").font(.caption)
+                        locationAction
+                    } else if services.session.sharingCooldownSeconds > 0 {
+                        Text(
+                            "Widoczność będzie dostępna za \(services.session.sharingCooldownSeconds) s."
+                        )
+                        .font(.caption).accessibilityIdentifier("account.sharingCooldown")
                     }
                 }
             }
-        } header: {
-            Text("Widoczność")
-        } footer: {
-            Text(
-                "Włączony tryb duszka zatrzymuje publikowanie Twojego profilu. Nadal możesz przeglądać okolicę i korzystać z czatu. Jeśli serwer nie potwierdzi ukrycia, ostatni profil może pozostać widoczny do 10 minut."
-            )
         }
     }
 

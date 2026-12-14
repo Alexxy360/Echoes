@@ -57,7 +57,7 @@ final class EchoesUITests: XCTestCase {
         XCTAssertTrue(enter.waitForExistence(timeout: 10))
         enter.tap()
         assertCommunityMapReady(app)
-        openAccountCategory(app, "visibility")
+        selectCommunityTab(app, "Konto")
         let ghost = app.switches["account.ghost"]
         XCTAssertTrue(ghost.waitForExistence(timeout: 5))
         XCTAssertEqual(ghost.value as? String, "1")
@@ -98,7 +98,7 @@ final class EchoesUITests: XCTestCase {
             XCTAssertLessThanOrEqual(tab.frame.maxX, window.maxX + 1)
         }
         attach(app, name: "map-large-text")
-        openAccountCategory(app, "visibility")
+        selectCommunityTab(app, "Konto")
         XCTAssertTrue(app.switches["account.ghost"].waitForExistence(timeout: 5))
         openAccountCategory(app, "profile")
         XCTAssertTrue(app.textFields["settings.name"].waitForExistence(timeout: 5))

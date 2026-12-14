@@ -2814,3 +2814,11 @@ Echoes zaokrągla punkt na telefonie przed wysłaniem go do bramki, zarówno na 
 
 Zmiany obejmują `AccountTabView`, `SettingsView`, `AppServices`, `AppSidePanel`, `WelcomeView`, politykę i sesję `EchoesCore`, preferencje `GatewayOnboardingStore` oraz testy sesji, preferencji i Konta. Przeszły 42 testy EchoesCore i 964 testy EchoesCloudKit. Nie instalowano wersji na fizycznym iPhonie.
 Kompilacja Release na iOS przeszła. Dwa testy UI na iOS 26.4 potwierdziły dostępność obu wyborów na głównym ekranie Konta, zachowanie po przejściu między zakładkami, natychmiastowe ukrycie przez duszka oraz powrót do mapy.
+
+
+## AM-05 — Tryb duszka nad ustawieniami mapy w zakładce Konto (15 grudnia 2026)
+
+Przeniesiono istniejący przełącznik z osobnej kategorii „Widoczność” na główny ekran Konta, nad odświeżanie utworu i położenia. Usunięto pustą kategorię. Przełącznik nadal używa dotychczasowych reguł widoczności. Pod nim można zobaczyć informację o braku lokalizacji, odczekaniu po ostatniej publikacji lub możliwości ukrycia profilu w trakcie publikowania. Pozostałe kategorie Konta nadal otwierają osobne arkusze.
+
+Zmiany obejmują `AccountTabView`, `SettingsView` i dopasowanie istniejących testów UI. Podpisany pakiet Debug 3 zainstalowano bez odinstalowania aplikacji na iPhonie 15 Pro i potwierdzono jego uruchomienie.
+Trzy lokalne testy UI na iOS 26.4 potwierdziły kolejność przełącznika i ustawień, włączenie widoczności i natychmiastowe ukrycie oraz dostęp do arkuszy kategorii. Test arkusza przeszedł po dopasowaniu asercji do przełącznika widocznego dla testu pod arkuszem, którego użytkownik nie może wtedy dotknąć.

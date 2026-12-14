@@ -427,10 +427,13 @@ import XCTest
         readyForWarmReturn(app)
         selectCommunityTab(app, "Konto")
 
+        let ghost = app.switches["account.ghost"]
         let interval = app.segmentedControls["account.presence.interval"]
         let precision = app.segmentedControls["account.presence.precision"]
         XCTAssertTrue(interval.waitForExistence(timeout: 5))
         XCTAssertTrue(precision.waitForExistence(timeout: 5))
+        XCTAssertTrue(ghost.isHittable)
+        XCTAssertLessThan(ghost.frame.maxY, interval.frame.minY)
         XCTAssertEqual(interval.buttons.allElementsBoundByIndex.map(\.label), ["1 min", "2 min", "5 min"])
         XCTAssertEqual(precision.buttons.allElementsBoundByIndex.map(\.label), ["1 km", "2 km", "5 km", "10 km"])
         XCTAssertTrue(interval.buttons["1 min"].isSelected)
@@ -480,7 +483,7 @@ import XCTest
         XCTAssertFalse(element(app, "account.ghost").exists)
         selectCommunityTab(app, "Mapa")
         let draft = writeWarmDraft(app)
-        openAccountCategory(app, "visibility")
+        selectCommunityTab(app, "Konto")
         let ghost = app.switches["account.ghost"]
         XCTAssertTrue(ghost.waitForExistence(timeout: 5))
         XCTAssertEqual(ghost.label, "Tryb duszka")

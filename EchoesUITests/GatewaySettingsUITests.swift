@@ -8,24 +8,21 @@ import XCTest
         selectCommunityTab(app, "Konto")
         XCTAssertTrue(app.buttons["account.category.profile"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.textFields["settings.name"].exists)
-        XCTAssertFalse(app.switches["account.ghost"].exists)
+        XCTAssertTrue(app.switches["account.ghost"].isHittable)
+        XCTAssertFalse(app.buttons["account.category.visibility"].exists)
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = "echoes-account-categories"
         shot.lifetime = .keepAlways
         add(shot)
         for (category, title) in [
-            ("profile", "Twój profil"), ("visibility", "Widoczność"), ("music", "Muzyka"),
+            ("profile", "Twój profil"), ("music", "Muzyka"),
             ("privacy", "Dane i konto"), ("blocked", "Zablokowani użytkownicy"),
         ] {
             openAccountCategory(app, category)
             XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout: 5))
             if category == "profile" {
                 XCTAssertTrue(app.textFields["settings.name"].exists)
-                XCTAssertFalse(app.switches["account.ghost"].exists)
-            }
-            if category == "visibility" {
-                XCTAssertTrue(app.switches["account.ghost"].exists)
-                XCTAssertFalse(app.textFields["settings.name"].exists)
+                XCTAssertFalse(app.switches["account.ghost"].isHittable)
             }
             if category == "privacy" { XCTAssertTrue(app.buttons["settings.native.account"].exists) }
             app.buttons["account.category.close"].tap()
