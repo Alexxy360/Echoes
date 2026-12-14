@@ -142,10 +142,10 @@ struct SettingsView: View {
                                 }
                             }.accessibilityIdentifier("settings.music.lastBackgroundPublication")
                         }
-                        if services.backgroundPresenceEnabled, services.session.isSharing, services.music.isEnabled,
-                            !services.location.backgroundUpdatesEnabled {
-                            Text("Udostępnianie w tle czeka na aktualny utwór, położenie i połączenie z serwerem.")
-                                .font(.caption).foregroundStyle(.secondary)
+                        if services.backgroundPresenceEnabled {
+                            LabeledContent("Stan udostępniania", value: services.backgroundPresenceStatus)
+                                .font(.caption)
+                                .accessibilityIdentifier("settings.music.backgroundPresenceStatus")
                         }
                     } else {
                         Text("Mapa pokazuje ostatnio udostępniony utwór z aplikacji Muzyka do minuty od publikacji.")

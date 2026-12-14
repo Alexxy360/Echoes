@@ -9,6 +9,7 @@ final class MusicService {
     private(set) var title = ""
     private(set) var songID = ""
     private(set) var authorization = MPMediaLibrary.authorizationStatus()
+    @ObservationIgnored var playbackDidChange: (() -> Void)?
     private var observing = false
     private var generation = UUID()
 
@@ -62,7 +63,10 @@ final class MusicService {
         songID = ""
     }
 
-    @objc private func playerChanged(_ notification: Notification) { refresh() }
+    @objc private func playerChanged(_ notification: Notification) {
+        refresh()
+        playbackDidChange?()
+    }
 
     func refresh() {
         guard isEnabled else { return }

@@ -11,6 +11,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     private(set) var location: CLLocation?
     private var isActive = false
     private(set) var backgroundUpdatesEnabled = false
+    @ObservationIgnored var backgroundLocationDidChange: (() -> Void)?
     private var lastRequest = Date.distantPast
 
     override init() {
@@ -102,6 +103,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
             setBackgroundUpdates(false)
             location = nil
             status = .denied
+            backgroundLocationDidChange?()
         case .authorizedWhenInUse, .authorizedAlways:
             if isActive { resume() }
         default: break
@@ -121,6 +123,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         }
         location = latest
         status = .ready
+        if backgroundUpdatesEnabled { backgroundLocationDidChange?() }
     }
 
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
