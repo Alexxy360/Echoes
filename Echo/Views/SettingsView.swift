@@ -116,6 +116,12 @@ struct SettingsView: View {
                             "Dostęp do biblioteki muzycznej jest wyłączony. Możesz zmienić go w ustawieniach iOS."
                         ).font(.caption)
                     }
+                    if services.music.isEnabled {
+                        LabeledContent(
+                            "Wykryty utwór",
+                            value: services.music.title.isEmpty ? "Brak" : services.music.title
+                        ).accessibilityIdentifier("settings.music.detectedTrack")
+                    }
                     if services.supportsBackgroundPresence {
                         Toggle(
                             "Udostępniaj w tle",

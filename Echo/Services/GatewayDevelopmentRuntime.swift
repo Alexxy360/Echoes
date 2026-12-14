@@ -8,6 +8,7 @@ import UIKit
 /// native identity sources. Ordinary AppServices remains separate until the accepted cutover.
 @MainActor private final class GatewayCommunityInvalidationRelay {
     weak var host: GatewayCommunityHost?
+    weak var runtime: GatewayApplicationRuntime?
     weak var services: AppServices?
     weak var avatarEditor: GatewayAvatarEditorHost?
     weak var avatars: GatewayCommunityAvatarHost?
@@ -149,15 +150,17 @@ import UIKit
     }
 
     /// Keep a ready map's ownership and camera while closing access before the next await.
-    /// An incomplete startup or any hard identity/lock event continues to use full invalidation.
-    func pauseReadyCommunity(_ id: UUID) -> Bool {
+    /// During protected-data loss only an already armed background presence can retain the map.
+    func pauseReadyCommunity(_ id: UUID, requiresBackgroundPresence: Bool = false) -> Bool {
         guard communityPresentationID == id, community.isCurrent(id),
             let services = communityServices, services.hasAcceptedPrivacy,
             services.session.phase == .ready
         else { return false }
         // Snapshot a pending send from its local journal before closing the live grant.
         // This synchronous MainActor boundary cannot interleave another dispatch.
-        services.pauseForBackground()
+        let alreadyInBackground = services.hasActiveBackgroundPresence
+        guard services.pauseForBackground(requiresPresence: requiresBackgroundPresence) else { return false }
+        if alreadyInBackground, authentication.isCommunityAccessPaused { return true }
         community.presentation?.domain.client.pauseRequests()
         guard authentication.pauseCommunityAccess() else { return false }
         avatarReports.invalidate()
@@ -166,6 +169,11 @@ import UIKit
         avatarReportReviews.setForeground(false)
         return true
     }
+    private func pausePresenceForProtectedDataLoss() -> Bool {
+        guard let id = communityPresentationID else { return false }
+        return pauseReadyCommunity(id, requiresBackgroundPresence: true)
+    }
+
     /// Startup owns the presentation until profile and privacy cleanup finish. The map is mounted later.
     func prepareCommunity(id: UUID) async {
         guard communityPresentationID == id, community.isCurrent(id), let services = communityServices else {
@@ -242,6 +250,7 @@ import UIKit
             apple: providers.apple, authorizer: providers.authorizer,
             isEnabled: { activation.isActive() }, now: providers.now,
             notificationCenter: providers.notificationCenter,
+            prepareForProtectedDataLoss: { relay.runtime?.pausePresenceForProtectedDataLoss() == true },
             clearDomainState: { relay.host?.invalidate() })
         authentication = auth
         let account = CloudKitAccountSession(source: providers.deletionCloudKit)
@@ -383,6 +392,7 @@ import UIKit
                         try communityStorage.remove(scope: journalScope)
                     })
             }, isEnabled: { activation.isActive() }, notificationCenter: providers.notificationCenter)
+        relay.runtime = self
     }
 }
 

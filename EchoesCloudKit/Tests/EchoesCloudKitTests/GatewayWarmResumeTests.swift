@@ -128,7 +128,10 @@ private actor WarmAPI: GatewayAuthenticationAPI {
     }
     func cancel() {}
 }
-@MainActor private final class WarmPolicy { var invalidations = 0 }
+@MainActor private final class WarmPolicy {
+    var invalidations = 0
+    var keepBackgroundPresence = false
+}
 @MainActor private struct WarmFixture {
     let clock = WarmClock()
     let storage = WarmStorage()
@@ -145,7 +148,8 @@ private actor WarmAPI: GatewayAuthenticationAPI {
         let session = GatewaySessionController(api: api, storage: storage, now: { [clock] in clock.now() })
         host = GatewaySignInHost(api: api, session: session, cloudKitAccount: .init(source: cloud),
             apple: apple, authorizer: authorizer, isEnabled: { true }, now: { [clock] in clock.now() },
-            notificationCenter: center, clearDomainState: { [policy] in policy.invalidations += 1 })
+            notificationCenter: center, prepareForProtectedDataLoss: { [policy] in policy.keepBackgroundPresence },
+            clearDomainState: { [policy] in policy.invalidations += 1 })
     }
     func signIn() async { await host.activate(); await host.signIn() }
 }
@@ -168,6 +172,34 @@ private actor WarmAPI: GatewayAuthenticationAPI {
     await #expect(throws: GatewayFailure.superseded) { try await f.host.authorizePrivateWrite(scope) }
     #expect(f.host.communityPresentationAuthorization == grant)
     f.host.stop()
+}
+
+@Test @MainActor func protectedDataLossRetainsOnlyAnExplicitlyPreparedPublicationSession() async throws {
+    let f = WarmFixture()
+    await f.signIn()
+    let grant = try #require(f.host.communityAuthorization)
+    let scope = try #require(f.host.privateDataScope(configuration: f.configuration))
+    f.policy.keepBackgroundPresence = true
+    #expect(f.host.pauseCommunityAccess())
+    f.host.protectedDataWillBecomeUnavailable()
+    #expect(f.host.communityPresentationAuthorization == grant)
+    #expect(f.host.communityAuthorization == nil)
+    await #expect(throws: GatewayFailure.signInRequired) { try await f.host.accessToken() }
+    await #expect(throws: GatewayFailure.superseded) { try await f.host.authorizePrivateWrite(scope) }
+    f.center.post(name: .CKAccountChanged, object: nil)
+    #expect(f.host.communityPresentationAuthorization == nil)
+}
+
+@Test @MainActor func protectedDataLossStillInvalidatesInteractiveAndUnarmedSessions() async throws {
+    for optedIn in [false, true] {
+        let f = WarmFixture()
+        await f.signIn()
+        #expect(f.host.communityAuthorization != nil)
+        f.policy.keepBackgroundPresence = optedIn
+        if !optedIn { #expect(f.host.pauseCommunityAccess()) }
+        f.host.protectedDataWillBecomeUnavailable()
+        #expect(f.host.phase == .suspended && f.host.communityPresentationAuthorization == nil)
+    }
 }
 
 @Test @MainActor func warmResumeKeepsGrantAndNativeRevisionUntilSameAccountIsFullyValidated() async throws {

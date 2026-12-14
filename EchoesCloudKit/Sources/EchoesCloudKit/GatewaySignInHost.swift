@@ -39,6 +39,7 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
     @ObservationIgnored private let authorizer: any AppleGatewayAuthorizer
     @ObservationIgnored private let isEnabled: @MainActor () -> Bool
     @ObservationIgnored private let now: @Sendable () -> Date
+    @ObservationIgnored private let prepareForProtectedDataLoss: @MainActor () -> Bool
     @ObservationIgnored private let clearDomainState: @MainActor () -> Void
     @ObservationIgnored private let notificationCenter: NotificationCenter
     @ObservationIgnored private var observers: GatewayIdentityObservers?
@@ -57,6 +58,7 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
         cloudKitAccount: CloudKitAccountSession, apple: any AppleGatewayIdentitySource,
         authorizer: any AppleGatewayAuthorizer, isEnabled: @escaping @MainActor () -> Bool,
         now: @escaping @Sendable () -> Date = { Date() }, notificationCenter: NotificationCenter = .default,
+        prepareForProtectedDataLoss: @escaping @MainActor () -> Bool = { false },
         clearDomainState: @escaping @MainActor () -> Void
     ) {
         self.api = api
@@ -67,6 +69,7 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
         self.isEnabled = isEnabled
         self.now = now
         self.notificationCenter = notificationCenter
+        self.prepareForProtectedDataLoss = prepareForProtectedDataLoss
         self.clearDomainState = clearDomainState
     }
 
@@ -549,6 +552,14 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
         resetCandidate = nil
         canResetSessions = false
     }
+    func protectedDataWillBecomeUnavailable() {
+        // The owner must close interactive requests synchronously before retaining the presentation.
+        if prepareForProtectedDataLoss(), !foreground, isCommunityAccessPaused, retainedIdentity != nil {
+            return
+        }
+        suspend()
+    }
+
     private func startMonitoring() {
         guard observers == nil else { return }
         let tokens = [
@@ -563,7 +574,7 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
                 forName: UIApplication.protectedDataWillBecomeUnavailableNotification,
                 object: nil, queue: .main
             ) { [weak self] _ in
-                MainActor.assumeIsolated { self?.suspend() }
+                MainActor.assumeIsolated { self?.protectedDataWillBecomeUnavailable() }
             }
             observers = GatewayIdentityObservers(center: notificationCenter, tokens: tokens + [locked])
         #else

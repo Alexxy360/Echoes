@@ -332,18 +332,20 @@ final class AppServices {
         await session.setForeground(false)
     }
 
+    var hasActiveBackgroundPresence: Bool { backgroundTask?.isCancelled == false && !session.isForeground }
+
     /// Close interactive work even when a presence-only lease can continue.
-    func pauseForBackground() {
+    @discardableResult func pauseForBackground(requiresPresence: Bool = false) -> Bool {
+        if hasActiveBackgroundPresence { return true }
+        music.refresh()
+        let lease = eligibleBackgroundLease
+        if requiresPresence, lease == nil { return false }
         avatarReports?.invalidate(ownerID: reportOwnerID)
         activeAvatarEditor?.close()
         activeAvatarEditor = nil
         privateProfile?.pauseRequestsKeepingCache()
         isUpdatingName = false
-        music.refresh()
-        if session.isForeground, backgroundPresenceEnabled, location.backgroundUpdatesEnabled,
-            music.isEnabled, !music.title.isEmpty, let lease = backgroundLease, let backgroundPresenceClient,
-            min(lease.expiresAt, backgroundTrialDeadline).timeIntervalSinceNow > 30,
-            session.backgroundVisibilityGeneration == lease.generation {
+        if let lease, let backgroundPresenceClient {
             session.pauseForBackground(keepingPresence: true)
             backgroundTask = Task { [weak self] in
                 await self?.runBackgroundPresence(client: backgroundPresenceClient, lease: lease)
@@ -354,6 +356,15 @@ final class AppServices {
             location.pause()
             session.pauseForBackground()
         }
+        return true
+    }
+
+    private var eligibleBackgroundLease: GatewayCommunityClient.BackgroundPresenceLease? {
+        guard session.isForeground, backgroundPresenceEnabled, location.backgroundUpdatesEnabled,
+            music.isEnabled, !music.title.isEmpty, let lease = backgroundLease, backgroundPresenceClient != nil,
+            min(lease.expiresAt, backgroundTrialDeadline).timeIntervalSinceNow > 30,
+            session.backgroundVisibilityGeneration == lease.generation else { return nil }
+        return lease
     }
 
     private func runBackgroundPresence(
