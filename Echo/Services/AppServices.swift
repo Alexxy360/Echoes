@@ -25,6 +25,7 @@ final class AppServices {
     private let privateScope: PrivateAccountScope?
     private let backgroundPresenceClient: GatewayCommunityClient?
     private(set) var backgroundPresenceEnabled = false
+    private(set) var backgroundPresenceFrequency: BackgroundPresenceFrequency = .balanced
     private(set) var lastBackgroundPublication: (title: String, date: Date)?
     private(set) var backgroundPresenceNotice: String?
     @ObservationIgnored private var backgroundLease: GatewayCommunityClient.BackgroundPresenceLease?
@@ -100,6 +101,7 @@ final class AppServices {
         self.backgroundPresenceClient = backgroundPresenceClient
         if let onboarding, let privateScope, backgroundPresenceClient != nil {
             backgroundPresenceEnabled = onboarding.isBackgroundPresenceEnabled(for: privateScope)
+            backgroundPresenceFrequency = onboarding.backgroundPresenceFrequency(for: privateScope)
         }
         self.avatars = avatars
         self.avatarReports = avatarReports
@@ -229,6 +231,13 @@ final class AppServices {
             lastBackgroundPublication = nil
             disarmBackgroundPresence()
         }
+    }
+
+    func setBackgroundPresenceFrequency(_ frequency: BackgroundPresenceFrequency) {
+        guard supportsBackgroundPresence, canUseNativeSensors, hasAcceptedPrivacy,
+            backgroundPresenceEnabled, let onboarding, let privateScope else { return }
+        onboarding.setBackgroundPresenceFrequency(frequency, for: privateScope)
+        backgroundPresenceFrequency = frequency
     }
 
     func endBackgroundActivity() {
@@ -424,6 +433,7 @@ final class AppServices {
             music.playbackDidChange = nil
             finishBackgroundStartTask()
         }
+        let publicationInterval = TimeInterval(backgroundPresenceFrequency.rawValue)
         var nextPublish = Date().addingTimeInterval(TimeInterval(firstPublicationDelay))
         var signalMissingAt: Date?
         var stopReason = "Sesja udostępniania w tle wygasła"
@@ -452,7 +462,7 @@ final class AppServices {
                     fix: fix, song: title, songID: music.songID)
                 guard !Task.isCancelled, isCurrent() else { break }
                 let confirmedAt = Date()
-                nextPublish = confirmedAt.addingTimeInterval(30)
+                nextPublish = confirmedAt.addingTimeInterval(publicationInterval)
                 lastBackgroundPublication = (title, confirmedAt)
                 finishBackgroundStartTask()
             } catch let failure as GatewayCommunityFailure {

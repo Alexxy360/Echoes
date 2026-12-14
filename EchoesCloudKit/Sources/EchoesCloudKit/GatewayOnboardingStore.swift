@@ -1,5 +1,11 @@
 import Foundation
 
+public enum BackgroundPresenceFrequency: Int, CaseIterable, Sendable {
+    case saver = 45
+    case balanced = 30
+    case frequent = 15
+}
+
 /// Device-local rules receipt and sharing choice, scoped to the verified Echoes account,
 /// iCloud identity, container and environment. A new rules version requires explicit acceptance.
 @MainActor public final class GatewayOnboardingStore {
@@ -34,7 +40,14 @@ import Foundation
             preferences.removeObject(forKey: backgroundKey(scope))
         }
     }
+    public func backgroundPresenceFrequency(for scope: PrivateAccountScope) -> BackgroundPresenceFrequency {
+        BackgroundPresenceFrequency(rawValue: preferences.integer(forKey: frequencyKey(scope))) ?? .balanced
+    }
+    public func setBackgroundPresenceFrequency(_ frequency: BackgroundPresenceFrequency, for scope: PrivateAccountScope) {
+        preferences.set(frequency.rawValue, forKey: frequencyKey(scope))
+    }
     public func erase(scope: PrivateAccountScope) {
+        preferences.removeObject(forKey: frequencyKey(scope))
         preferences.removeObject(forKey: backgroundKey(scope))
         preferences.removeObject(forKey: key(scope))
         preferences.removeObject(forKey: musicKey(scope))
@@ -43,5 +56,8 @@ import Foundation
     private func musicKey(_ scope: PrivateAccountScope) -> String { "echoes.music-sharing." + scope.digest }
     private func backgroundKey(_ scope: PrivateAccountScope) -> String {
         "echoes.background-presence." + scope.digest
+    }
+    private func frequencyKey(_ scope: PrivateAccountScope) -> String {
+        "echoes.background-presence-frequency." + scope.digest
     }
 }

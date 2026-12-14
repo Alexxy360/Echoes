@@ -87,8 +87,8 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
         errorMessage = nil
         do {
             try await waitForBarrier(operation)
-            let name = try await cloudIdentity(operation)
             guard let saved = try await session.storedIdentity() else {
+                _ = try await cloudIdentity(operation)
                 try check(operation)
                 phase = .signedOut
                 // A foreground refresh cannot resolve a failed interactive sign-in without a
@@ -96,10 +96,13 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
                 errorMessage = previousError
                 return
             }
-            try await checkApple(saved.appleUserID, operation: operation)
+            async let appleCheck: Void = checkApple(saved.appleUserID, operation: operation)
+            let name = try await cloudIdentity(operation)
+            let revision = cloudKitAccount.identityRevision
+            try await appleCheck
+            try check(operation, cloudRevision: revision)
             let binding = try GatewayIdentityBinding(appleUserID: saved.appleUserID, cloudKitRecordName: name)
             guard binding == saved else { throw GatewayFailure.accountMismatch }
-            let revision = cloudKitAccount.identityRevision
             try await session.restore(verifiedBinding: binding)
             try check(operation, cloudRevision: revision)
             if case .ready(let identifier) = await session.state {
@@ -383,11 +386,12 @@ public final class GatewaySignInHost: GatewayAvatarAuthorizationSource {
             guard let saved = try await session.storedIdentity() else { throw GatewayFailure.signInRequired }
             try check(operation, cloudRevision: revision)
             guard saved == retained.identity.binding else { throw GatewayFailure.accountMismatch }
+            async let appleCheck: Void = checkApple(saved.appleUserID, operation: operation)
             let sameUser = await cloudKitAccount.revalidateSameUser(expectedRecordName: name)
             try check(operation)
             guard sameUser else { throw GatewayFailure.accountMismatch }
+            try await appleCheck
             try check(operation, cloudRevision: revision)
-            try await checkApple(saved.appleUserID, operation: operation)
             try await session.restore(verifiedBinding: saved)
             try check(operation, cloudRevision: revision)
             let restored = await session.state

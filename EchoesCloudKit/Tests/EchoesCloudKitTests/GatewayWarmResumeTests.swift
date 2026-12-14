@@ -9,7 +9,7 @@ private let warmNow = Date(timeIntervalSince1970: 1_800_000_000)
 private let warmAccountID = "40000000-0000-4000-8000-000000000001"
 
 @MainActor private final class WarmEvent {
-    private var signaled = false
+    private(set) var signaled = false
     private var waiters: [CheckedContinuation<Void, Never>] = []
     func signal() {
         guard !signaled else { return }
@@ -152,6 +152,39 @@ private actor WarmAPI: GatewayAuthenticationAPI {
             clearDomainState: { [policy] in policy.invalidations += 1 })
     }
     func signIn() async { await host.activate(); await host.signIn() }
+}
+
+@Test(arguments: [false, true])
+@MainActor func restoredSessionsCheckAppleAndICloudConcurrentlyBeforeGatewayAccess(_ warm: Bool) async throws {
+    let f = WarmFixture()
+    await f.signIn()
+    let previousStatusCalls = await f.api.statuses
+    if warm {
+        #expect(f.host.pauseCommunityAccess())
+    } else {
+        f.host.suspend()
+    }
+
+    let cloudGate = WarmGate()
+    let appleGate = WarmGate()
+    f.cloud.nextAvailabilityGate = cloudGate
+    f.apple.nextGate = appleGate
+    let opening = Task { await f.host.activate() }
+    await cloudGate.entered.wait()
+    let deadline = ContinuousClock.now.advanced(by: .seconds(2))
+    while !appleGate.entered.signaled, ContinuousClock.now < deadline {
+        try await Task.sleep(for: .milliseconds(5))
+    }
+    #expect(appleGate.entered.signaled)
+    #expect(f.host.communityAuthorization == nil)
+    #expect(await f.api.statuses == previousStatusCalls)
+
+    cloudGate.released.signal()
+    appleGate.released.signal()
+    await opening.value
+    #expect(f.host.communityAuthorization != nil)
+    #expect(await f.api.statuses == previousStatusCalls + 1)
+    f.host.stop()
 }
 
 @Test @MainActor func warmPauseRetainsOnlyPresentationScopeAndBlocksEveryAccessBoundary() async throws {

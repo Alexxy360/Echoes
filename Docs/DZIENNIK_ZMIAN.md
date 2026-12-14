@@ -2790,3 +2790,15 @@ AM-02b inicjuje przetwarzanie również po zdarzeniach lokalizacji i odtwarzacza
 W krótkiej próbie AM-02b po 25 sekundach blokady użytkownik widział utwór z radia oraz stan „Profil ukryty”. Brak potwierdzenia publikacji. AM-02c usuwa natychmiastowy ponowny odczyt odtwarzacza z decyzji podejmowanej na granicy blokady. Gotowa sesja korzysta ze stanu przygotowanego na pierwszym planie, a faktyczną dostępność utworu potwierdza w nowej pętli z ograniczoną tolerancją chwilowego braku próbki. Echoes pokazuje oddzielny powód, gdy widoczna sesja nie była gotowa na przejście w tło. Podpisany Debug AM-02c skompilowano i zainstalowano na iPhonie. Weryfikacja rzeczywistej publikacji podczas blokady po tej zmianie jest nadal otwarta.
 
 Odbiór AM-02c (15 grudnia 2026). Na iPhonie 15 Pro użytkownik potwierdził, że kolejny utwór z bezpłatnego radia w aplikacji Muzyka zaczął grać po zablokowaniu ekranu. Po odblokowaniu pole „Ostatnio wysłano w tle” pokazało ten utwór z godziną 23:59, co potwierdza odebranie nowego utworu przez bramkę Development podczas pracy w tle. W tej próbie nie obserwowano mapy z drugiego konta.
+
+
+## AM-03 — częstotliwość publikacji w tle i szybsze przywracanie sesji (15 grudnia 2026)
+
+W `Konto → Muzyka`, po włączeniu udostępniania w tle, dodano wybór odstępu między publikacjami: 45 s, 30 s (domyślnie) lub 15 s. Echoes zapamiętuje wybór lokalnie w zakresie konta, tożsamości iCloud, kontenera i środowiska. Usunięcie konta usuwa również wybór. Odstęp liczy się od ostatniej potwierdzonej publikacji i zależy od czasu wykonania przyznanego przez iOS, świeżości sygnałów i dostępności sieci. Najdłuższa opcja zostawia zapas przed wygaśnięciem tytułu na mapie po 60 s.
+
+Przy otwarciu z zapisaną sesją oraz wznowieniu po pauzie sprawdzenia Apple i iCloud przebiegają równolegle. Dostęp do bramki nadal wymaga powodzenia obu sprawdzeń i zgodności zapisanego konta. Zachowano wczytanie prywatnego profilu i potwierdzenie wymaganych operacji bramki przed wejściem na mapę.
+
+Zmienione pliki: `AppServices.swift`, `SettingsView.swift`, `GatewayOnboardingStore.swift`, `GatewaySignInHost.swift` oraz `GatewayOnboardingTests.swift` i `GatewayWarmResumeTests.swift`.
+
+Weryfikacja: 964 testy EchoesCloudKit, w tym zachowanie i izolacja preferencji oraz równoległość obu sprawdzeń przed dostępem do bramki w zimnym starcie i przy wznowieniu. Kompilacja Release na urządzenie przeszła bez podpisu. Nie mierzono czasu uruchomienia na fizycznym iPhonie. W tym etapie nie instalowano wersji na telefonie ani nie zmieniano usługi Development.
+Test UI na działającym symulatorze (iOS 26.4) potwierdził jeden pełnoekranowy ekran startu do momentu gotowości połączenia, przejście na mapę i dostęp do zapisanego profilu.
