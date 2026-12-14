@@ -9,6 +9,13 @@ import Foundation
         let lease: String
         let requestEpoch: UUID
     }
+    public struct BackgroundPresenceLease: Sendable {
+        fileprivate let token: GatewaySecret
+        fileprivate let authorization: GatewayCommunityAuthorization
+        public let generation: Int
+        public let expiresAt: Date
+    }
+
     private let api: any GatewayCommunityAPI
     private let configuration: GatewayConfiguration
     private let cloudKit: CloudKitConfiguration
@@ -156,6 +163,54 @@ import Foundation
         }
         return url
     }
+    public func prepareBackgroundPresence(generation: Int) async throws -> BackgroundPresenceLease {
+        let context = try bound()
+        let reply = try await dispatch(.backgroundPresenceLease(generation: generation), context: context)
+        guard case .backgroundPresenceLease(let token, let expiresAt) = reply.value else {
+            throw GatewayCommunityFailure.invalidResponse
+        }
+        // Use the server's reported remaining lifetime with the device's local clock.
+        return .init(
+            token: token, authorization: context.authorization, generation: generation,
+            expiresAt: now().addingTimeInterval(expiresAt.timeIntervalSince(reply.serverTime)))
+    }
+
+    public func publishInBackground(
+        lease: BackgroundPresenceLease, requestID: String, name: String, fix: LocationFix,
+        song: String, songID: String
+    ) async throws {
+        guard fix.isUsable(at: now()), !song.isEmpty else { throw GatewayCommunityFailure.invalidInput }
+        try await dispatchBackgroundPresence(
+            .publish(
+                requestID: requestID, name: name, coordinate: fix.coordinate, measuredAt: fix.measuredAt,
+                song: song, songID: songID, generation: lease.generation),
+            lease: lease, visible: true)
+    }
+
+    public func stopInBackground(lease: BackgroundPresenceLease, requestID: String) async throws {
+        try await dispatchBackgroundPresence(
+            .stop(requestID: requestID, generation: lease.generation), lease: lease, visible: false)
+    }
+
+    private func dispatchBackgroundPresence(
+        _ operation: GatewayCommunityOperation, lease: BackgroundPresenceLease, visible: Bool
+    ) async throws {
+        func checkLease() throws {
+            try Task.checkCancellation()
+            guard context?.authorization == lease.authorization,
+                authorization.communityPresentationAuthorization == lease.authorization,
+                now() < lease.expiresAt else { throw GatewayFailure.superseded }
+        }
+        try checkLease()
+        let reply = try await api.performBackgroundPresence(operation, token: lease.token)
+        try checkLease()
+        guard case .publication(let id, let generation, let published) = reply.value,
+            published == visible, generation == lease.generation + (visible ? 0 : 1),
+            id == communityOwnedRecordName(
+                accountID: lease.authorization.identity.accountID, kind: "presence", logicalID: "singleton")
+        else { throw GatewayCommunityFailure.invalidResponse }
+    }
+
     public func visibilityGeneration() async throws -> Int {
         let context = try bound()
         let epoch = visibilityEpoch

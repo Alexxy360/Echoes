@@ -2,7 +2,8 @@ import { CommunityError, CommunityCursor, communityPolicy as policy, objectField
   communityCoordinate, moderationPhrases, moderateText, supportAddress, distanceMeters, messageName, laterMessage, beforeCursor } from "./community-domain.mjs";
 import { inputHash, normalizePublicInput } from "./public-record-schema.mjs";
 
-export const communityActions = Object.freeze(["config", "visibility", "publish", "stop", "nearby", "messages", "send", "block", "block/state", "blocked", "report", "profile", "profile/save"]);
+export const communityActions = Object.freeze(["config", "visibility", "publish", "stop", "nearby", "messages", "send", "block", "block/state", "blocked", "report", "profile", "profile/save",
+  "presence/lease", "presence/publish", "presence/stop"]);
 /** Functional server boundary. Finalizers run synchronously AFTER the outer remote checkpoint. */
 export class CommunityCoordinator {
   #state; #authentication; #repository; #clock; #cursor; #phrases; #support; #avatars;
@@ -28,9 +29,31 @@ export class CommunityCoordinator {
     text: item.input.text, timestamp: item.context.createdAt, expiresAt: item.record.fields.expiresAt.value }; }
   async prepare(action, body, { accessToken, signal } = {}) {
     if (!communityActions.includes(action)) throw new CommunityError("COMMUNITY_INPUT");
-    const accountID = this.#identity(accessToken, undefined, signal).accountID;
-    const check = () => this.#identity(accessToken, accountID, signal);
+    const background = action === "presence/publish" || action === "presence/stop";
+    const visibilityGeneration = background ? body?.generation : undefined;
+    if (background && (!Number.isSafeInteger(visibilityGeneration) || visibilityGeneration < 0)) throw new CommunityError("COMMUNITY_INPUT");
+    const authorize = expected => {
+      if (!background) return this.#identity(accessToken, expected, signal);
+      if (signal?.aborted) throw new CommunityError();
+      const identity = this.#authentication.authorizeBackgroundPresence(accessToken, visibilityGeneration);
+      if (expected !== undefined && identity.accountID !== expected) throw new CommunityError("COMMUNITY_STALE");
+      this.#state.assertActive(identity.accountID);
+      return identity;
+    };
+    const accountID = authorize().accountID;
+    const check = () => authorize(accountID);
     const result = build => () => { check(); return { ...build(), serverTime: this.#clock() }; };
+    if (action === "presence/lease") {
+      objectFields(body, ["generation"]);
+      if (!Number.isSafeInteger(body.generation) || body.generation < 0) throw new CommunityError("COMMUNITY_INPUT");
+      this.#state.assertVisiblePresence(accountID, body.generation);
+      const lease = await this.#authentication.issueBackgroundPresence(accessToken, body.generation);
+      return result(() => {
+        this.#state.assertVisiblePresence(accountID, body.generation);
+        return lease;
+      });
+    }
+    if (background) action = action.slice("presence/".length);
     if (action === "config") {
       objectFields(body, []); return result(() => ({ radiusMeters: policy.radius, presenceLifetimeSeconds: 600,
         messageLifetimeSeconds: 7200, messagePageSize: policy.pageSize, supportURL: this.#support }));
@@ -75,13 +98,15 @@ export class CommunityCoordinator {
         input = { targetID: body.accountID, blocked: body.blocked }; logicalID = body.accountID;
       }
       communityUUID(body.requestID);
+      if (background && action === "publish" && !input.song) throw new CommunityError("COMMUNITY_INPUT");
       const normalized = normalizePublicInput(kind, input, this.#clock()), hash = inputHash(normalized);
       if (action === "stop") intent = await this.#state.stop(accountID, body.requestID, body.generation, hash);
       else intent = await this.#state.begin({ accountID, kind, logicalID, requestID: body.requestID, payloadHash: hash,
         generation: body.generation, active: action === "block" ? body.blocked : true });
       const permit = () => { check(); this.#state.assertCurrent(intent); };
       const receipt = await this.#repository[kind === "presence" || kind === "block" ? "writeLatest" : "write"]({
-        accessToken, kind, logicalID, requestID: body.requestID, input, signal, authorizeMutation: permit });
+        accessToken, kind, logicalID, requestID: body.requestID, input, signal, authorizeMutation: permit,
+        backgroundPresenceGeneration: visibilityGeneration });
       permit(); await this.#state.finish(intent);
       return result(() => { permit(); return { id: receipt.recordName, ...(kind === "presence" ? { generation: intent.generation, visible: !!intent.active } : {}),
         ...(kind === "block" ? { generation: intent.generation, blocked: !!intent.active } : {}),

@@ -98,6 +98,7 @@ private actor ClientAPI: GatewayCommunityAPI {
         let value: GatewayCommunityValue
         var lose = false
         switch op {
+        case .backgroundPresenceLease: throw GatewayCommunityFailure.unavailable
         case .configuration: value = .configuration(supportURL: nil)
         case .visibility: value = .generation(visibility[owner] ?? 0)
         case .stop(let id, let previous):

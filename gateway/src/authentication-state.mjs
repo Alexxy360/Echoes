@@ -62,6 +62,8 @@ const schema = [
     account_id TEXT PRIMARY KEY, credential_id TEXT NOT NULL, verified_at INTEGER NOT NULL,
     revision INTEGER NOT NULL, check_lease_id TEXT, check_started_at INTEGER,
     reauth_required INTEGER NOT NULL DEFAULT 0)`,
+  `CREATE TABLE IF NOT EXISTS auth_background_presence_v1 (
+    grant_id TEXT PRIMARY KEY, token_hash TEXT NOT NULL, visibility_generation INTEGER NOT NULL, expires_at INTEGER NOT NULL)`,
   ...deletionSchema,
   ...sessionResetSchema,
 ];
@@ -325,6 +327,49 @@ export class AuthenticationState {
   authorize(sessionToken) {
     const hash = this.#tokenHash(sessionToken), now = this.#now();
     return this.#transaction(() => this.#activeSession(hash, now));
+  }
+
+  async issueBackgroundPresence(sessionToken, visibilityGeneration) {
+    const hash = this.#tokenHash(sessionToken), now = this.#now();
+    if (!Number.isSafeInteger(visibilityGeneration) || visibilityGeneration < 0) throw new AuthenticationStateError("INVALID_SESSION");
+    const grantID = sessionToken.slice(0, 36);
+    const token = grantID + "." + randomBytes(32).toString("base64url");
+    const expiresAt = this.#transaction(() => {
+      const session = this.#activeSession(hash, now);
+      const grant = this.#backgroundPresenceParent(grantID, now);
+      if (grant.account_id !== session.accountID) throw new AuthenticationStateError("INVALID_SESSION");
+      const expiry = Math.min(now + 2 * 60 * 60 * 1000, grant.expires_at);
+      this.#storage.sql.exec(`INSERT INTO auth_background_presence_v1 (grant_id,token_hash,visibility_generation,expires_at)
+        VALUES (?,?,?,?) ON CONFLICT(grant_id) DO UPDATE SET token_hash=excluded.token_hash,
+        visibility_generation=excluded.visibility_generation,expires_at=excluded.expires_at`,
+      grantID, this.#tokenHash(token, "background-presence"), visibilityGeneration, expiry);
+      return expiry;
+    });
+    await this.#durable();
+    this.authorizeBackgroundPresence(token, visibilityGeneration);
+    return { token, expiresAt };
+  }
+
+  #backgroundPresenceParent(grantID, now) {
+    const parent = this.#rows(`SELECT g.account_id,g.expires_at FROM auth_renewal_grants_v1 g
+      JOIN auth_accounts_v1 a ON a.account_id=g.account_id
+      JOIN auth_apple_state_v1 p ON p.account_id=g.account_id
+      WHERE g.grant_id=? AND g.expires_at>? AND g.state IN ('active','claimed') AND g.generation=a.generation
+      AND a.disabled=0 AND p.reauth_required=0`, grantID, now)[0];
+    if (!parent) throw new AuthenticationStateError("INVALID_SESSION");
+    return parent;
+  }
+
+  authorizeBackgroundPresence(token, visibilityGeneration) {
+    const hash = this.#tokenHash(token, "background-presence"), now = this.#now();
+    return this.#transaction(() => {
+      const grantID = token.slice(0, 36);
+      const row = this.#rows(`SELECT expires_at FROM auth_background_presence_v1
+        WHERE grant_id=? AND token_hash=? AND visibility_generation=? AND expires_at>?`,
+      grantID, hash, visibilityGeneration, now)[0];
+      if (!row) throw new AuthenticationStateError("INVALID_SESSION");
+      return { accountID: this.#backgroundPresenceParent(grantID, now).account_id };
+    });
   }
 
   /** Only the fresh, verified Apple deletion flow may call this, including for a blocked account. */
@@ -634,6 +679,9 @@ export async function purgeAuthenticationStorage(storage, clock = Date.now) {
       storage.sql.exec(`DELETE FROM auth_renewal_grants_v1 WHERE grant_id IN
         (SELECT grant_id FROM auth_renewal_grants_v1 g WHERE expires_at<=? OR NOT EXISTS
           (SELECT 1 FROM auth_accounts_v1 a WHERE a.account_id=g.account_id AND a.generation=g.generation AND a.disabled=0) LIMIT 100)`, now);
+      storage.sql.exec(`DELETE FROM auth_background_presence_v1 WHERE grant_id IN
+        (SELECT grant_id FROM auth_background_presence_v1 b WHERE expires_at<=? OR NOT EXISTS
+          (SELECT 1 FROM auth_renewal_grants_v1 g WHERE g.grant_id=b.grant_id) LIMIT 100)`, now);
       storage.sql.exec(`DELETE FROM auth_credential_reservations_v1 WHERE reservation_id IN
         (SELECT reservation_id FROM auth_credential_reservations_v1 WHERE expires_at<=? LIMIT 100)`, now);
       // Retention is local erasure, not a claim that Apple's authorization was revoked.

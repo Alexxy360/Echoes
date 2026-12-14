@@ -30,6 +30,7 @@ public enum GatewayCommunityFailure: Error, Equatable, Sendable, LocalizedError 
 /// Closed operations, not a JSON/proxy escape hatch. Identifiers use lowercase UUIDs.
 public enum GatewayCommunityOperation: Codable, Equatable, Sendable {
     case configuration, visibility, blocked, profile
+    case backgroundPresenceLease(generation: Int)
     case publish(
         requestID: String, name: String, coordinate: Coordinate, measuredAt: Date,
         song: String, songID: String, generation: Int)
@@ -47,6 +48,7 @@ public enum GatewayCommunityOperation: Codable, Equatable, Sendable {
         switch self {
         case .configuration: action = "config"
         case .visibility: action = "visibility"
+        case .backgroundPresenceLease: action = "presence/lease"
         case .blocked: action = "blocked"
         case .profile: action = "profile"
         case .publish: action = "publish"
@@ -91,6 +93,7 @@ public enum GatewayCommunityOperation: Codable, Equatable, Sendable {
         let fields: [String: Any]
         switch self {
         case .configuration, .visibility, .blocked, .profile: fields = [:]
+        case .backgroundPresenceLease(let version): fields = ["generation": try generation(version)]
         case .publish(
             let id, let displayName, let position, let measuredAt, let song, let songID, let version):
             let milliseconds = measuredAt.timeIntervalSince1970 * 1000
@@ -173,6 +176,7 @@ public enum GatewayCommunityValue: Sendable {
     case receipt(String)
     case blockState(generation: Int, blocked: Bool)
     case accepted
+    case backgroundPresenceLease(token: GatewaySecret, expiresAt: Date)
     case profile(GatewayPublicProfile?)
     case savedProfile(GatewayPublicProfile)
 }
@@ -188,6 +192,23 @@ public protocol GatewayCommunityAPI: Sendable {
     var origin: String { get }
     func perform(_ operation: GatewayCommunityOperation, token: GatewaySecret) async throws
         -> GatewayCommunityReply
+    func performBackgroundPresence(_ operation: GatewayCommunityOperation, token: GatewaySecret)
+        async throws -> GatewayCommunityReply
+}
+extension GatewayCommunityAPI {
+    public func performBackgroundPresence(_ operation: GatewayCommunityOperation, token: GatewaySecret)
+        async throws -> GatewayCommunityReply
+    {
+        throw GatewayCommunityFailure.unavailable
+    }
+}
+
+private func validCommunityBearer(_ value: String) -> Bool {
+    value.utf8.count == 80 && gatewayUUID(String(value.prefix(36)))
+        && value.dropFirst(36).first == "."
+        && value.suffix(43).utf8.allSatisfy {
+            (48...57).contains($0) || (65...90).contains($0) || (97...122).contains($0) || $0 == 45 || $0 == 95
+        }
 }
 
 func communityRecordName(_ value: String, kind: String) -> Bool {
@@ -273,15 +294,25 @@ public struct GatewayCommunityHTTPClient: GatewayCommunityAPI {
     public func perform(_ operation: GatewayCommunityOperation, token: GatewaySecret) async throws
         -> GatewayCommunityReply
     {
-        guard token.value.utf8.count == 80, gatewayUUID(String(token.value.prefix(36))),
-            token.value.dropFirst(36).first == ".",
-            token.value.suffix(43).utf8.allSatisfy({
-                (48...57).contains($0) || (65...90).contains($0) || (97...122).contains($0) || $0 == 45
-                    || $0 == 95
-            })
-        else { throw GatewayCommunityFailure.invalidInput }
+        try await perform(operation, token: token, path: operation.path)
+    }
+    public func performBackgroundPresence(_ operation: GatewayCommunityOperation, token: GatewaySecret)
+        async throws -> GatewayCommunityReply
+    {
+        let path: String
+        switch operation {
+        case .publish: path = "/v1/community/presence/publish"
+        case .stop: path = "/v1/community/presence/stop"
+        default: throw GatewayCommunityFailure.invalidInput
+        }
+        return try await perform(operation, token: token, path: path)
+    }
+    private func perform(_ operation: GatewayCommunityOperation, token: GatewaySecret, path: String)
+        async throws -> GatewayCommunityReply
+    {
+        guard validCommunityBearer(token.value) else { throw GatewayCommunityFailure.invalidInput }
         if Task.isCancelled { throw GatewayFailure.cancelled }
-        var request = URLRequest(url: configuration.origin.appendingPathComponent(operation.path))
+        var request = URLRequest(url: configuration.origin.appendingPathComponent(path))
         configuration.bindEnvironment(to: &request)
         request.httpMethod = "POST"
         request.httpBody = try operation.encodedBody()
@@ -394,6 +425,7 @@ public struct GatewayCommunityHTTPClient: GatewayCommunityAPI {
             removedIDs: [String]?, accountIDs: [String]?
         let users: [Person]?, messages: [Message]?, message: Message?, profile: Profile?, name: String?,
             revision: String?
+        let token: String?, expiresAt: Double?
     }
     private func decode(_ operation: GatewayCommunityOperation, data: Data) throws -> GatewayCommunityReply {
         let body = try JSONDecoder().decode(Body.self, from: data)
@@ -445,6 +477,14 @@ public struct GatewayCommunityHTTPClient: GatewayCommunityAPI {
         case .visibility:
             try fields(["generation"])
             value = .generation(try generation())
+        case .backgroundPresenceLease:
+            try fields(["token", "expiresAt"])
+            guard let token = body.token, validCommunityBearer(token),
+                let expiry = body.expiresAt, expiry.isFinite, expiry.rounded() == expiry,
+                expiry > body.serverTime, expiry <= body.serverTime + 7_200_000
+            else { throw GatewayCommunityFailure.invalidResponse }
+            value = .backgroundPresenceLease(
+                token: try GatewaySecret(token), expiresAt: Date(timeIntervalSince1970: expiry / 1000))
         case .publish, .stop:
             try fields(["id", "generation", "visible"])
             guard let id = body.id, communityRecordName(id, kind: "presence"), let visible = body.visible
@@ -570,6 +610,14 @@ public struct ActivatedGatewayCommunityAPI: GatewayCommunityAPI {
     {
         guard activation.isActive(at: now()) else { throw GatewayFailure.configuration }
         let result = try await api.perform(operation, token: token)
+        guard activation.isActive(at: now()) else { throw GatewayFailure.configuration }
+        return result
+    }
+    public func performBackgroundPresence(_ operation: GatewayCommunityOperation, token: GatewaySecret)
+        async throws -> GatewayCommunityReply
+    {
+        guard activation.isActive(at: now()) else { throw GatewayFailure.configuration }
+        let result = try await api.performBackgroundPresence(operation, token: token)
         guard activation.isActive(at: now()) else { throw GatewayFailure.configuration }
         return result
     }

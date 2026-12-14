@@ -69,6 +69,80 @@ test("visibility stop advances generation, removes content, is idempotent and re
   } finally { f.close(); }
 });
 
+test("background presence lease is limited to the visible generation, outlives access, and cannot read or send", async () => {
+  const f = await setup();
+  try {
+    const author = await f.session("background");
+    await assert.rejects(() => f.call(author, "presence/lease", { generation: 0 }), code("COMMUNITY_STALE"));
+    await f.call(author, "publish", f.publishBody());
+    const lease = await f.call(author, "presence/lease", { generation: 0 });
+    const background = { sessionToken: lease.token };
+    assert.notEqual(lease.token, author.sessionToken);
+    for (const [action, body] of [
+      ["nearby", { coordinate: center }],
+      ["send", f.sendBody()],
+      ["publish", f.publishBody()],
+      ["presence/lease", { generation: 0 }],
+      ["presence/publish", { ...f.publishBody(1), song: "test" }],
+    ]) {
+      await assert.rejects(() => f.call(background, action, body), code("INVALID_SESSION"));
+    }
+    await assert.rejects(() => f.call(author, "presence/publish", { ...f.publishBody(), song: "test" }), code("INVALID_SESSION"));
+    f.advance(10 * 60 * 1000 + 1);
+    await assert.rejects(() => f.call(author, "visibility"), code("INVALID_SESSION"));
+    await assert.rejects(() => f.call(background, "presence/publish", f.publishBody()), code("COMMUNITY_INPUT"));
+    await f.call(background, "presence/publish", { ...f.publishBody(), song: "Drugi utwór", songID: "123" });
+    assert.equal(f.model.records.values().next().value.fields.song.value, "Drugi utwór");
+
+    const stop = { requestID: randomUUID(), generation: 0 };
+    assert.equal((await f.call(background, "presence/stop", stop)).visible, false);
+    assert.equal((await f.call(background, "presence/stop", stop)).generation, 1);
+    await assert.rejects(() => f.call(background, "presence/publish",
+      { ...f.publishBody(), song: "Po ukryciu" }), code("COMMUNITY_STALE"));
+    f.advance(2 * 60 * 60 * 1000);
+    await assert.rejects(() => f.call(background, "presence/stop", stop), code("INVALID_SESSION"));
+  } finally { f.close(); }
+});
+
+test("background presence routes exchange only the scoped bearer over the closed HTTP interface", async () => {
+  const f = await setup();
+  try {
+    const author = await f.session("http");
+    await f.call(author, "publish", f.publishBody());
+    const handler = createGatewayHTTPHandler({ authentication: f.state, login: { login() {} },
+      renewal: { renew() {} }, sessionReset: { reset() {} }, community: f.community,
+      isCommunityEnabled: () => true, limits: new GatewayLimits(f.storage, { clock: f.clock }),
+      scheduleMaintenance: async () => {}, isEnabled: () => true, checkpoint: f.checkpoint });
+    const post = (action, data, token = author.sessionToken) => handler(
+      new Request("https://echoes-authority.internal/v1/community/" + action, {
+        method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+        body: JSON.stringify(data),
+      }), hash("background-network"));
+    const response = await post("presence/lease", { generation: 0 });
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("Cache-Control"), "no-store");
+    const { token, expiresAt } = await response.json();
+    assert.ok(expiresAt > f.clock());
+    f.advance(5000);
+    const publish = { ...f.publishBody(), song: "Utwór" };
+    assert.equal((await post("presence/publish", publish)).status, 401);
+    assert.equal((await post("publish", publish, token)).status, 401);
+    assert.equal((await post("presence/publish", publish, token)).status, 200);
+  } finally { f.close(); }
+});
+
+test("logout revokes the existing background presence lease before it can publish again", async () => {
+  const f = await setup();
+  try {
+    const author = await f.session("logout");
+    await f.call(author, "publish", f.publishBody());
+    const lease = await f.call(author, "presence/lease", { generation: 0 });
+    await f.state.revokeSession(author.sessionToken);
+    await assert.rejects(() => f.call({ sessionToken: lease.token }, "presence/publish",
+      { ...f.publishBody(), song: "Po wylogowaniu" }), code("INVALID_SESSION"));
+  } finally { f.close(); }
+});
+
 for (const phase of ["before", "after"]) test(`stop wins over an in-flight publish paused ${phase} CloudKit applies it`, async () => {
   const f = await setup();
   try {

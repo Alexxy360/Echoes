@@ -121,12 +121,12 @@ struct AppInformationView: View {
         case .privacy:
             information(
                 "Lokalizacja i widoczność",
-                "Dane okolicy odświeżają się podczas korzystania z aplikacji. Po przejściu w tło zatrzymujemy publikowanie i próbujemy ukryć profil; bez połączenia ostatni profil wygaśnie do 10 minut."
+                "Dane okolicy odświeżają się podczas korzystania z aplikacji. Jeśli włączysz udostępnianie w tle, widoczny profil może odświeżać położenie i utwór także przy zablokowanym ekranie. Po zakończeniu udostępniania bez połączenia ostatni profil wygaśnie do 10 minut."
             )
             if usesGateway {
                 information(
                     "Przetwarzanie danych",
-                    "Dokładna pozycja trafia do pośrednika przy wyszukiwaniu okolicy, także gdy profil jest ukryty. Do CloudKit trafia przybliżona pozycja. Wiadomości znikają z kanału po 2 godzinach."
+                    "Dokładna pozycja trafia do pośrednika przy wyszukiwaniu okolicy i publikowaniu widoczności. Jeśli włączysz udostępnianie w tle, Echoes może przesyłać pozycję i utwór także po zablokowaniu ekranu. Do CloudKit trafia przybliżona pozycja. Wiadomości znikają z kanału po 2 godzinach."
                 )
                 information(
                     "Dostawcy usług",

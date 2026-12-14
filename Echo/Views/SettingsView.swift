@@ -116,9 +116,35 @@ struct SettingsView: View {
                             "Dostęp do biblioteki muzycznej jest wyłączony. Możesz zmienić go w ustawieniach iOS."
                         ).font(.caption)
                     }
-                    Text(
-                        "Widoczny profil może pokazywać ostatnio udostępniony utwór z aplikacji Muzyka. Po przejściu w tło mapa może pokazywać ten utwór do minuty od jego publikacji."
-                    ).font(.caption)
+                    if services.supportsBackgroundPresence {
+                        Toggle(
+                            "Udostępniaj w tle",
+                            isOn: Binding(
+                                get: { services.backgroundPresenceEnabled },
+                                set: { services.setBackgroundPresence($0) })
+                        )
+                        .disabled(!canUseAccountActions || !services.canUseNativeSensors)
+                        .accessibilityIdentifier("settings.music.backgroundPresence")
+                        Text(
+                            "Gdy Twój profil jest widoczny i gra muzyka, Echoes może odświeżać utwór i położenie po zablokowaniu ekranu. iOS pokazuje użycie lokalizacji. Tryb duszka i zatrzymanie muzyki kończą publikowanie w tle."
+                        ).font(.caption).foregroundStyle(.secondary)
+                        if services.backgroundPresenceEnabled, let publication = services.lastBackgroundPublication {
+                            LabeledContent("Ostatnio wysłano w tle") {
+                                VStack(alignment: .trailing, spacing: 3) {
+                                    Text(publication.title)
+                                    Text(publication.date, style: .time).font(.caption)
+                                }
+                            }.accessibilityIdentifier("settings.music.lastBackgroundPublication")
+                        }
+                        if services.backgroundPresenceEnabled, services.session.isSharing, services.music.isEnabled,
+                            !services.location.backgroundUpdatesEnabled {
+                            Text("Udostępnianie w tle czeka na aktualny utwór, położenie i połączenie z serwerem.")
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                    } else {
+                        Text("Mapa pokazuje ostatnio udostępniony utwór z aplikacji Muzyka do minuty od publikacji.")
+                            .font(.caption)
+                    }
                 }.listRowBackground(Color.meddleTeal.opacity(0.10))
             }
             if category == nil || category == .privacy {

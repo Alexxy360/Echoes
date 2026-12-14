@@ -100,6 +100,13 @@ export class CommunityState {
     });
     await this.#durable(); this.assertActive(accountID);
   }
+  assertVisiblePresence(accountID, generation) {
+    this.#tx(() => {
+      const account = this.#account(accountID), presence = this.#row(accountID, "presence", "singleton");
+      if (account.generation !== generation || presence?.generation !== generation ||
+          presence.ready !== 1 || presence.active !== 1 || presence.hidden !== 0) throw new CommunityError("COMMUNITY_STALE");
+    });
+  }
   async stop(accountID, requestID, generation, payloadHash) {
     communityUUID(requestID);
     const intent = this.#tx(() => {

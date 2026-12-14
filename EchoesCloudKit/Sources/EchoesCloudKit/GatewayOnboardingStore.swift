@@ -24,10 +24,24 @@ import Foundation
             preferences.removeObject(forKey: musicKey(scope))
         }
     }
+    public func isBackgroundPresenceEnabled(for scope: PrivateAccountScope) -> Bool {
+        preferences.bool(forKey: backgroundKey(scope))
+    }
+    public func setBackgroundPresenceEnabled(_ enabled: Bool, for scope: PrivateAccountScope) {
+        if enabled {
+            preferences.set(true, forKey: backgroundKey(scope))
+        } else {
+            preferences.removeObject(forKey: backgroundKey(scope))
+        }
+    }
     public func erase(scope: PrivateAccountScope) {
+        preferences.removeObject(forKey: backgroundKey(scope))
         preferences.removeObject(forKey: key(scope))
         preferences.removeObject(forKey: musicKey(scope))
     }
     private func key(_ scope: PrivateAccountScope) -> String { "echoes.rules." + scope.digest }
     private func musicKey(_ scope: PrivateAccountScope) -> String { "echoes.music-sharing." + scope.digest }
+    private func backgroundKey(_ scope: PrivateAccountScope) -> String {
+        "echoes.background-presence." + scope.digest
+    }
 }

@@ -24,8 +24,10 @@ export class CloudKitPublicRepository {
   }
   prepareBootstrap() { return this.#registry.prepareBootstrap(); }
   #check(signal) { if (signal?.aborted) throw new PublicRecordError(); }
-  #authorize(accessToken, expectedID) {
-    const identity = this.#authentication.authorize(accessToken);
+  #authorize(accessToken, expectedID, backgroundPresenceGeneration) {
+    const identity = backgroundPresenceGeneration === undefined ?
+      this.#authentication.authorize(accessToken) :
+      this.#authentication.authorizeBackgroundPresence(accessToken, backgroundPresenceGeneration);
     if (expectedID !== undefined && identity.accountID !== expectedID) throw new PublicRecordError("PUBLIC_SCOPE");
     return identity;
   }
@@ -34,9 +36,14 @@ export class CloudKitPublicRepository {
     return this.#write(value, true);
   }
   write(value) { return this.#write(value, false); }
-  async #write({ accessToken, kind, logicalID, requestID, input, expectedTag = null, signal, authorizeMutation = () => {} } = {}, latest) {
+  async #write({ accessToken, kind, logicalID, requestID, input, expectedTag = null, signal,
+    backgroundPresenceGeneration, authorizeMutation = () => {} } = {}, latest) {
     this.#check(signal);
-    if (typeof authorizeMutation !== "function") throw new PublicRecordError("PUBLIC_INPUT");
+    if (typeof authorizeMutation !== "function" ||
+        backgroundPresenceGeneration !== undefined && (!latest || kind !== "presence" || logicalID !== "singleton")) {
+      throw new PublicRecordError("PUBLIC_INPUT");
+    }
+    const authorize = expected => this.#authorize(accessToken, expected, backgroundPresenceGeneration);
     const permit = () => {
       this.#check(signal); const allowed = authorizeMutation();
       if (kind === "avatarreport") {
@@ -45,16 +52,16 @@ export class CloudKitPublicRepository {
       }
     };
     permit();
-    const identity = this.#authorize(accessToken), fields = normalizePublicInput(kind, input, this.#clock());
+    const identity = authorize(), fields = normalizePublicInput(kind, input, this.#clock());
     if (["message", "report", "avatarreport"].includes(kind) && (logicalID !== requestID || expectedTag !== null) ||
         kind === "block" && logicalID !== fields.targetID) throw new PublicRecordError("PUBLIC_INPUT");
     await this.#checkpoint.verify({ signal });
-    permit(); this.#authorize(accessToken, identity.accountID);
+    permit(); authorize(identity.accountID);
     if (latest) {
       const known = this.#registry.owned(identity.accountID, kind, logicalID);
       const name = recordIdentity(identity.accountID, kind, logicalID).recordName;
       const found = (await this.#client.lookup([name], { signal })).get(name);
-      permit(); this.#authorize(accessToken, identity.accountID);
+      permit(); authorize(identity.accountID);
       if (found?.serverErrorCode === "NOT_FOUND") expectedTag = null;
       else {
         if (found?.serverErrorCode) throw providerFailure(found);
@@ -70,27 +77,27 @@ export class CloudKitPublicRepository {
     }
     const context = await this.#registry[latest ? "reserveLatest" : "reserve"]({ accountID: identity.accountID, kind, logicalID,
       requestID, payloadHash: inputHash(fields), expectedTag });
-    permit(); this.#authorize(accessToken, context.accountID);
+    permit(); authorize(context.accountID);
     await this.#checkpoint.advance({ signal });
-    permit(); this.#authorize(accessToken, context.accountID);
+    permit(); authorize(context.accountID);
     const current = this.#registry.assertMutationCurrent(context), expectedFields = liveFields(context, fields);
     if (current.phase === "settled") return this.#receipt(current, expectedFields);
     const operation = { operationType: expectedTag === null ? "create" : "replace", record: {
       recordName: context.recordName, recordType: context.recordType, fields: expectedFields,
       ...(expectedTag === null ? {} : { recordChangeTag: expectedTag }) } };
     let record = (await this.#client.modify([operation], { signal })).get(context.recordName);
-    permit(); this.#authorize(accessToken, context.accountID);
+    permit(); authorize(context.accountID);
     if (["EXISTS", "CONFLICT"].includes(record?.serverErrorCode)) {
       // Explicit retry of the SAME immutable operation may reconcile an already committed write.
       record = (await this.#client.lookup([context.recordName], { signal })).get(context.recordName);
-      permit(); this.#authorize(accessToken, context.accountID);
+      permit(); authorize(context.accountID);
     }
     if (record?.serverErrorCode) throw providerFailure(record);
     checkScope(record, context);
     if (!matchesFields(record.fields, expectedFields)) throw new PublicRecordError("PUBLIC_CONFLICT");
     const saved = await this.#registry.settle(context, record.recordChangeTag);
     await this.#checkpoint.advance({ signal });
-    permit(); this.#authorize(accessToken, saved.accountID);
+    permit(); authorize(saved.accountID);
     return this.#receipt(this.#registry.assertMutationCurrent(saved), expectedFields);
   }
   /** Own immutable photo-report receipt only. Never creates/rewrites report content or returns its fields. */

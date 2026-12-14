@@ -70,6 +70,7 @@ import UIKit
     func reconcileCommunityOpening() { communityBootstrap.reconcile() }
 
     @discardableResult func openCommunity(
+        supportsBackgroundPresence: Bool = false,
         isCurrent isCurrentScreen: @escaping @MainActor () -> Bool = { true }
     ) async throws -> UUID {
         guard !openingCommunity else { throw GatewayAvatarReviewFailure.busy }
@@ -132,6 +133,7 @@ import UIKit
             nativeSession: presentation.domain.session,
             nativeEnvironment: configuration.environment,
             privateProfile: profile, onboarding: onboarding, privateScope: scope,
+            backgroundPresenceClient: supportsBackgroundPresence ? presentation.domain.client : nil,
             avatars: avatarBinding,
             avatarEditorHost: Self.avatarFeaturesEnabled ? avatarEditor : nil,
             avatarReports: Self.avatarFeaturesEnabled ? avatarReports : nil,

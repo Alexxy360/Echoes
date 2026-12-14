@@ -13,13 +13,21 @@ private let pausePosition = Coordinate(latitude: 51.11, longitude: 17.03)
 @MainActor private final class PauseJournalStorage: GatewayCommunityJournalStorage {
     var data: [String: Data] = [:]
     var writes = 0
-    func read(scope: GatewayCommunityScope) throws -> Data? { data[scope.digest] }
+    var isLocked = false
+    func read(scope: GatewayCommunityScope) throws -> Data? {
+        guard !isLocked else { throw GatewayCommunityFailure.storage }
+        return data[scope.digest]
+    }
     func write(_ value: Data, scope: GatewayCommunityScope) throws { writes += 1; data[scope.digest] = value }
     func remove(scope: GatewayCommunityScope) throws { data.removeValue(forKey: scope.digest) }
 }
 
 @MainActor private final class PauseAuthorization: GatewayCommunityAuthorizationSource {
     var communityAuthorization: GatewayCommunityAuthorization?
+    var retainedAuthorization: GatewayCommunityAuthorization?
+    var communityPresentationAuthorization: GatewayCommunityAuthorization? {
+        communityAuthorization ?? retainedAuthorization
+    }
     var holdToken = false
     var tokenWaiter: CheckedContinuation<Void, Never>?
     var rejections = 0
@@ -71,6 +79,9 @@ private actor PauseCommunityAPI: GatewayCommunityAPI {
         }
         if let failure { throw failure }
         switch operation {
+        case .backgroundPresenceLease:
+            return .init(serverTime: pauseDate, value: .backgroundPresenceLease(
+                token: try GatewaySecret("scoped"), expiresAt: pauseDate.addingTimeInterval(3600)))
         case .nearby: return .init(serverTime: pauseDate, value: .nearby([]))
         case .send(let id, let name, let text, _):
             let time = pauseDate.timeIntervalSince1970 * 1000
@@ -80,6 +91,22 @@ private actor PauseCommunityAPI: GatewayCommunityAPI {
         default: throw GatewayCommunityFailure.unavailable
         }
     }
+
+    func performBackgroundPresence(_ operation: GatewayCommunityOperation, token: GatewaySecret)
+        async throws -> GatewayCommunityReply
+    {
+        guard token == (try GatewaySecret("scoped")) else { throw GatewayFailure.signInRequired }
+        let generation: Int, visible: Bool
+        switch operation {
+        case .publish(_, _, _, _, _, _, let expected): generation = expected; visible = true
+        case .stop(_, let previous): generation = previous + 1; visible = false
+        default: throw GatewayCommunityFailure.invalidInput
+        }
+        operations.append(operation)
+        return .init(serverTime: pauseDate, value: .publication(
+            id: communityOwnedRecordName(accountID: pauseOwner, kind: "presence", logicalID: "singleton"),
+            generation: generation, visible: visible))
+    }
 }
 
 @MainActor private func pauseClient(
@@ -88,6 +115,32 @@ private actor PauseCommunityAPI: GatewayCommunityAPI {
     try .init(api: api, configuration: .init(origin: URL(string: api.origin)!),
         cloudKit: .init(containerIdentifier: "iCloud.mpvEcho.Echo", environment: .development),
         authorization: source, storage: storage, coordinate: { pausePosition }, now: { pauseDate })
+}
+
+@Test @MainActor func backgroundLeaseWorksWithLockedJournalAndFailsAfterAccountInvalidation() async throws {
+    let source = try PauseAuthorization(), storage = PauseJournalStorage(), api = PauseCommunityAPI()
+    let client = try pauseClient(source: source, storage: storage, api: api)
+    _ = try await client.connect()
+    let lease = try await client.prepareBackgroundPresence(generation: 5)
+    let durableData = storage.data
+    source.retainedAuthorization = source.communityAuthorization
+    source.communityAuthorization = nil
+    client.pauseRequests()
+    storage.isLocked = true
+    let fix = LocationFix(coordinate: pausePosition, accuracy: 10, measuredAt: pauseDate)
+    try await client.publishInBackground(
+        lease: lease, requestID: pauseRequestID, name: "Maja", fix: fix, song: "Utwór", songID: "123")
+    try await client.stopInBackground(lease: lease, requestID: UUID().uuidString.lowercased())
+    #expect(storage.data == durableData)
+    await #expect(throws: GatewayCommunityFailure.superseded) {
+        try await client.nearby(coordinate: pausePosition)
+    }
+    source.retainedAuthorization = nil
+    await #expect(throws: GatewayFailure.superseded) {
+        try await client.publishInBackground(
+            lease: lease, requestID: pauseRequestID, name: "Maja", fix: fix, song: "Utwór", songID: "123")
+    }
+    #expect(await api.captured().count == 3)
 }
 
 @Test @MainActor func warmPauseRejectsTheOldTokenBeforeDispatchWithoutOpeningAnotherJournalLease() async throws {

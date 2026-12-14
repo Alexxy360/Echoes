@@ -3,6 +3,7 @@ import EchoesCloudKit
 import EchoesCore
 import Observation
 import SwiftUI
+import UIKit
 
 @MainActor
 @Observable
@@ -22,6 +23,24 @@ final class AppServices {
     private let preferences: UserDefaults?
     private let onboarding: GatewayOnboardingStore?
     private let privateScope: PrivateAccountScope?
+    private let backgroundPresenceClient: GatewayCommunityClient?
+    private(set) var backgroundPresenceEnabled = false
+    private(set) var lastBackgroundPublication: (title: String, date: Date)?
+    @ObservationIgnored private var backgroundLease: GatewayCommunityClient.BackgroundPresenceLease?
+    @ObservationIgnored private var backgroundTask: Task<Void, Never>?
+    @ObservationIgnored private var nextBackgroundLeaseAttempt = Date.distantPast
+    @ObservationIgnored private var backgroundStopTaskID = UIBackgroundTaskIdentifier.invalid
+    #if DEBUG
+        @ObservationIgnored private let backgroundTrialDeadline: Date = {
+            guard let raw = ProcessInfo.processInfo.environment["ECHOES_BACKGROUND_PRESENCE_DEADLINE"] else {
+                return .distantFuture
+            }
+            guard let timestamp = TimeInterval(raw), timestamp.isFinite else { return .distantPast }
+            return Date(timeIntervalSince1970: timestamp)
+        }()
+    #else
+        private let backgroundTrialDeadline = Date.distantFuture
+    #endif
     private let demo: Bool
     let nativeEnvironment: CloudKitConfiguration.Environment?
     var usesGateway: Bool { nativeEnvironment != nil }
@@ -45,6 +64,7 @@ final class AppServices {
         self.preferences = preferences
         onboarding = nil
         privateScope = nil
+        backgroundPresenceClient = nil
         self.demo = demo
         nativeEnvironment = nil
         isCurrent = { true }
@@ -62,6 +82,7 @@ final class AppServices {
         privateProfile: PrivateProfileStore? = nil,
         onboarding: GatewayOnboardingStore? = nil,
         privateScope: PrivateAccountScope? = nil,
+        backgroundPresenceClient: GatewayCommunityClient? = nil,
         avatars: GatewayCommunityAvatarBinding? = nil,
         avatarEditorHost: GatewayAvatarEditorHost? = nil,
         avatarReports: GatewayAvatarReportPresenter? = nil,
@@ -74,6 +95,10 @@ final class AppServices {
         self.privateProfile = privateProfile
         self.onboarding = onboarding
         self.privateScope = privateScope
+        self.backgroundPresenceClient = backgroundPresenceClient
+        if let onboarding, let privateScope, backgroundPresenceClient != nil {
+            backgroundPresenceEnabled = onboarding.isBackgroundPresenceEnabled(for: privateScope)
+        }
         self.avatars = avatars
         self.avatarReports = avatarReports
         self.avatarEditorHost = avatarEditorHost
@@ -98,6 +123,10 @@ final class AppServices {
         isPreparingProfile = false
         privateProfile?.clearCache()
         isUpdatingName = false
+        endBackgroundActivity()
+        backgroundTask = nil
+        lastBackgroundPublication = nil
+        disarmBackgroundPresence()
         location.reset()
         music.disable()
         savedName = ""
@@ -168,9 +197,70 @@ final class AppServices {
             }
         } else {
             music.disable()
+            disarmBackgroundPresence()
         }
         saveMusicSharingPreference(music.isEnabled)
         session.updateTrack(title: music.title, id: music.songID)
+    }
+
+    var supportsBackgroundPresence: Bool { backgroundPresenceClient != nil && !demo }
+
+    func setBackgroundPresence(_ enabled: Bool) {
+        guard supportsBackgroundPresence, canUseNativeSensors, hasAcceptedPrivacy,
+            let onboarding, let privateScope else { return }
+        backgroundPresenceEnabled = enabled
+        onboarding.setBackgroundPresenceEnabled(enabled, for: privateScope)
+        nextBackgroundLeaseAttempt = .distantPast
+        if !enabled {
+            lastBackgroundPublication = nil
+            disarmBackgroundPresence()
+        }
+    }
+
+    func endBackgroundActivity() {
+        guard let backgroundTask else { return }
+        backgroundTask.cancel()
+        location.pause()
+        finishBackgroundStopTask()
+    }
+
+    private func finishBackgroundStopTask() {
+        guard backgroundStopTaskID != .invalid else { return }
+        let identifier = backgroundStopTaskID
+        backgroundStopTaskID = .invalid
+        UIApplication.shared.endBackgroundTask(identifier)
+    }
+
+    private func disarmBackgroundPresence() {
+        backgroundLease = nil
+        location.setBackgroundUpdates(false)
+    }
+
+    private func prepareBackgroundPresenceIfNeeded() async {
+        guard backgroundPresenceEnabled, music.isEnabled, !music.title.isEmpty,
+            Date() < backgroundTrialDeadline, location.hasAuthorization, location.coordinate != nil, let backgroundPresenceClient,
+            let generation = session.backgroundVisibilityGeneration, session.isForeground else {
+            disarmBackgroundPresence()
+            return
+        }
+        if let backgroundLease, backgroundLease.generation == generation,
+            backgroundLease.expiresAt.timeIntervalSinceNow > 35 {
+            location.setBackgroundUpdates(true)
+            return
+        }
+        guard Date() >= nextBackgroundLeaseAttempt else { return }
+        nextBackgroundLeaseAttempt = Date().addingTimeInterval(30)
+        disarmBackgroundPresence()
+        do {
+            let lease = try await backgroundPresenceClient.prepareBackgroundPresence(generation: generation)
+            guard !Task.isCancelled, isCurrent(), hasCommunityAccess(), session.isForeground,
+                backgroundPresenceEnabled, music.isEnabled, !music.title.isEmpty,
+                session.backgroundVisibilityGeneration == generation else { return }
+            backgroundLease = lease
+            location.setBackgroundUpdates(true)
+        } catch {
+            // Foreground sharing continues if the server doesn't issue a background lease.
+        }
     }
 
     func requestLocationPermission() {
@@ -216,6 +306,12 @@ final class AppServices {
 
     func activate() async {
         guard isCurrent(), hasCommunityAccess(), !Task.isCancelled else { return }
+        if let backgroundTask {
+            endBackgroundActivity()
+            await backgroundTask.value
+            guard isCurrent(), hasCommunityAccess(), !Task.isCancelled else { return }
+            self.backgroundTask = nil
+        }
         if hasAcceptedPrivacy, canUseNativeSensors, musicSharingPreference {
             music.restore()
         }
@@ -236,36 +332,108 @@ final class AppServices {
         await session.setForeground(false)
     }
 
-    /// A warm pause preserves account-owned cache, but fences pending work and stops sensors.
-    /// The parent must reopen native authorization before activate/run can be called again.
+    /// Close interactive work even when a presence-only lease can continue.
     func pauseForBackground() {
         avatarReports?.invalidate(ownerID: reportOwnerID)
         activeAvatarEditor?.close()
         activeAvatarEditor = nil
-        location.pause()
         privateProfile?.pauseRequestsKeepingCache()
         isUpdatingName = false
-        session.pauseForBackground()
+        music.refresh()
+        if session.isForeground, backgroundPresenceEnabled, location.backgroundUpdatesEnabled,
+            music.isEnabled, !music.title.isEmpty, let lease = backgroundLease, let backgroundPresenceClient,
+            min(lease.expiresAt, backgroundTrialDeadline).timeIntervalSinceNow > 30,
+            session.backgroundVisibilityGeneration == lease.generation {
+            session.pauseForBackground(keepingPresence: true)
+            backgroundTask = Task { [weak self] in
+                await self?.runBackgroundPresence(client: backgroundPresenceClient, lease: lease)
+            }
+        } else {
+            endBackgroundActivity()
+            disarmBackgroundPresence()
+            location.pause()
+            session.pauseForBackground()
+        }
+    }
+
+    private func runBackgroundPresence(
+        client: GatewayCommunityClient, lease: GatewayCommunityClient.BackgroundPresenceLease
+    ) async {
+        var nextPublish = Date.distantPast
+        while !Task.isCancelled, isCurrent(), session.backgroundVisibilityGeneration == lease.generation,
+            min(lease.expiresAt, backgroundTrialDeadline).timeIntervalSinceNow > 25 {
+            music.refresh()
+            guard music.isEnabled, !music.title.isEmpty, location.hasAuthorization,
+                let fix = currentLocationFix, fix.isUsable(at: Date()) else { break }
+            if Date() >= nextPublish {
+                nextPublish = Date().addingTimeInterval(30)
+                let title = music.title
+                do {
+                    try await client.publishInBackground(
+                        lease: lease, requestID: UUID().uuidString.lowercased(), name: session.name,
+                        fix: fix, song: title, songID: music.songID)
+                    if !Task.isCancelled, isCurrent() {
+                        lastBackgroundPublication = (title, Date())
+                    }
+                } catch let failure as GatewayCommunityFailure {
+                    // A recent foreground write may still be inside the normal presence cooldown.
+                    guard case .limited(let retryAfter) = failure else { break }
+                    nextPublish = Date().addingTimeInterval(TimeInterval(max(5, retryAfter ?? 30)))
+                } catch { break }
+            }
+            do { try await Task.sleep(for: .seconds(5)) } catch { break }
+        }
+        guard !Task.isCancelled, isCurrent(), session.backgroundVisibilityGeneration == lease.generation else {
+            return
+        }
+        backgroundStopTaskID = UIApplication.shared.beginBackgroundTask(withName: "Hide Echoes presence") {
+            [weak self] in
+            self?.backgroundTask?.cancel()
+            self?.finishBackgroundStopTask()
+        }
+        defer { finishBackgroundStopTask() }
+        location.pause()
+        // Queue the normal foreground stop before attempting the background stop. If iOS suspends
+        // or cancels that attempt, the existing foreground path still reconciles visibility.
+        session.queueBackgroundPresenceStop()
+        do {
+            try await client.stopInBackground(lease: lease, requestID: UUID().uuidString.lowercased())
+            if !Task.isCancelled, isCurrent(), !session.isForeground {
+                session.confirmBackgroundPresenceStopped()
+            }
+        } catch {}
+        if !Task.isCancelled {
+            backgroundTask = nil
+            backgroundLease = nil
+        }
+    }
+
+    private var currentLocationFix: LocationFix? {
+        location.location.map {
+            .init(
+                coordinate: .init(latitude: $0.coordinate.latitude, longitude: $0.coordinate.longitude),
+                accuracy: $0.horizontalAccuracy, measuredAt: $0.timestamp)
+        }
     }
 
     func run() async {
         guard hasAcceptedPrivacy, isCurrent(), hasCommunityAccess() else { return }
         while !Task.isCancelled, isCurrent(), hasCommunityAccess() {
+            if Date() >= backgroundTrialDeadline, session.isSharing {
+                await session.setSharing(false)
+                guard !Task.isCancelled, isCurrent(), hasCommunityAccess() else { return }
+            }
             if let simulatedCoordinate {
                 session.updateLocation(
                     .init(coordinate: simulatedCoordinate, accuracy: 10, measuredAt: Date()))
             } else {
                 location.refreshIfNeeded()
-                session.updateLocation(
-                    location.location.map {
-                        .init(
-                            coordinate: .init(
-                                latitude: $0.coordinate.latitude, longitude: $0.coordinate.longitude),
-                            accuracy: $0.horizontalAccuracy, measuredAt: $0.timestamp)
-                    })
+                session.updateLocation(currentLocationFix)
             }
             session.updateTrack(title: music.title, id: music.songID)
             await session.tick()
+            guard !Task.isCancelled, isCurrent(), hasCommunityAccess() else { return }
+            await prepareBackgroundPresenceIfNeeded()
             do { try await Task.sleep(for: .seconds(1)) } catch { break }
         }
     }

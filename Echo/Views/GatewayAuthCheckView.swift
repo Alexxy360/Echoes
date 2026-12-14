@@ -349,7 +349,8 @@ struct GatewayAccountRootView: View {
         presentationError = nil
         do {
             let id = try await startupWork.run(isCurrent: current) {
-                let id = try await runtime.openCommunity(isCurrent: current)
+                let id = try await runtime.openCommunity(
+                    supportsBackgroundPresence: isOrdinary, isCurrent: current)
                 if isOrdinary { await runtime.prepareCommunity(id: id) }
                 return id
             }
@@ -400,6 +401,7 @@ struct GatewayAccountRootView: View {
     }
 
     private func sceneChanged(_ phase: ScenePhase) {
+        if phase == .active { runtime?.communityServices?.endBackgroundActivity() }
         if phase != .active {
             authenticationActivationEpoch = UUID()
             if startupWork.isRunning {

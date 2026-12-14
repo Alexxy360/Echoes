@@ -10,6 +10,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     private(set) var status: Status = .idle
     private(set) var location: CLLocation?
     private var isActive = false
+    private(set) var backgroundUpdatesEnabled = false
     private var lastRequest = Date.distantPast
 
     override init() {
@@ -18,7 +19,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
         manager.distanceFilter = 50
         manager.pausesLocationUpdatesAutomatically = true
-        // Foreground only; permission requests are initiated by a visible user action.
+        // Permission requests are initiated by a visible user action.
     }
 
     var coordinate: Coordinate? {
@@ -58,9 +59,20 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         }
     }
 
+    func setBackgroundUpdates(_ enabled: Bool) {
+        let enabled = enabled && isActive && hasAuthorization
+        guard backgroundUpdatesEnabled != enabled else { return }
+        backgroundUpdatesEnabled = enabled
+        manager.showsBackgroundLocationIndicator = enabled
+        manager.allowsBackgroundLocationUpdates = enabled
+        manager.pausesLocationUpdatesAutomatically = !enabled
+        manager.distanceFilter = enabled ? kCLDistanceFilterNone : 50
+    }
+
     func pause() {
         isActive = false
         manager.stopUpdatingLocation()
+        setBackgroundUpdates(false)
     }
 
     func reset() {
@@ -70,7 +82,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     }
 
     func refreshIfNeeded() {
-        guard isActive,
+        guard isActive, !backgroundUpdatesEnabled,
             [.authorizedWhenInUse, .authorizedAlways].contains(manager.authorizationStatus),
             Date().timeIntervalSince(lastRequest) >= 15
         else { return }
@@ -87,6 +99,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         switch manager.authorizationStatus {
         case .denied, .restricted:
             self.manager.stopUpdatingLocation()
+            setBackgroundUpdates(false)
             location = nil
             status = .denied
         case .authorizedWhenInUse, .authorizedAlways:

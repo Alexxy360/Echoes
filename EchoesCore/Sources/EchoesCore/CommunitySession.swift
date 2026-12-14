@@ -144,6 +144,7 @@ public final class CommunitySession {
     @ObservationIgnored private var locationEpoch = 0
     @ObservationIgnored private var previousArea: Coordinate?
     @ObservationIgnored private var pendingStop = false
+    @ObservationIgnored private var sharesInBackground = false
     @ObservationIgnored private var track = (title: "", id: "")
     @ObservationIgnored private var trackDirty = false
     @ObservationIgnored private var lastPublish = Date.distantPast
@@ -195,6 +196,24 @@ public final class CommunitySession {
         return Int(max(0, min(CommunityPolicy.minimumPresencePublicationInterval, ceil(remaining))))
     }
 
+    public var backgroundVisibilityGeneration: Int? {
+        guard phase == .ready, isSharing, !isChangingVisibility, !pendingStop,
+            isForeground || sharesInBackground else { return nil }
+        return generation
+    }
+
+    public func queueBackgroundPresenceStop() {
+        guard sharesInBackground else { return }
+        sharesInBackground = false
+        isSharing = false
+        pendingStop = true
+    }
+
+    public func confirmBackgroundPresenceStopped() {
+        guard !isForeground, !isSharing else { return }
+        pendingStop = false
+    }
+
     /// Synchronous boundary used before changing native accounts or closing their foreground UI.
     public func invalidateForAccountChange() {
         sessionEpoch = UUID()
@@ -228,6 +247,7 @@ public final class CommunitySession {
         hasUsableLocation = false
         previousArea = nil
         pendingStop = false
+        sharesInBackground = false
         track = ("", "")
         trackDirty = false
         generation = 0
@@ -239,13 +259,14 @@ public final class CommunitySession {
 
     /// Preserve this domain's own state while native identity is revalidated on foreground return.
     /// The host closes request authorization separately; no network operation starts here.
-    public func pauseForBackground() {
-        pendingStop = pendingStop || isSharing || isChangingVisibility
+    public func pauseForBackground(keepingPresence: Bool = false) {
+        sharesInBackground = keepingPresence && backgroundVisibilityGeneration != nil
+        pendingStop = pendingStop || (!sharesInBackground && (isSharing || isChangingVisibility))
         sessionEpoch = UUID()
         visibilityEpoch += 1
         locationEpoch += 1
         isForeground = false
-        isSharing = false
+        isSharing = sharesInBackground
         isChangingVisibility = false
         isSending = false
         isLoadingMessages = false
@@ -313,6 +334,7 @@ public final class CommunitySession {
     }
 
     public func setForeground(_ active: Bool) async {
+        sharesInBackground = false
         isForeground = active
         if !active {
             locationEpoch += 1

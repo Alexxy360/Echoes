@@ -13,6 +13,10 @@
 		<key>origin</key>
 		<string>https://echoes-lifecycle-development.2rnd2bt6rd.workers.dev</string>
 	</dict>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+	</array>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>

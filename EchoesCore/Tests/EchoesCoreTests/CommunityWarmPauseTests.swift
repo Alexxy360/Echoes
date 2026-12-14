@@ -99,6 +99,30 @@ private let warmFix = LocationFix(coordinate: warmPosition, accuracy: 10, measur
     #expect(!session.isSharing && session.phase == .ready)
 }
 
+@Test @MainActor func optedInBackgroundPresencePreservesVisibilityAndFencesForegroundActions() async {
+    let client = WarmSessionClient(), session = await readyWarmSession(client)
+    await session.setSharing(true)
+    let generation = session.backgroundVisibilityGeneration
+    #expect(generation != nil && generation == client.generation)
+    session.pauseForBackground(keepingPresence: true)
+    #expect(session.isSharing && !session.isForeground && session.backgroundVisibilityGeneration == generation)
+    let before = client.events
+    session.updateLocation(warmFix)
+    await session.refreshUsers()
+    session.draft = "Test"
+    #expect(!(await session.sendDraft()))
+    await session.tick()
+    #expect(client.events == before)
+
+    // If the background HTTP stop fails or is interrupted, foreground visibility cleanup still runs.
+    session.queueBackgroundPresenceStop()
+    #expect(!session.isSharing && session.backgroundVisibilityGeneration == nil)
+    await session.setForeground(true)
+    await session.tick()
+    #expect(client.events.dropFirst(before.count).first == "stop")
+    #expect(client.events.filter { $0 == "publish" }.count == 1)
+}
+
 @Test @MainActor func aLatePublicationCannotRestoreSharingAfterWarmPause() async {
     let client = WarmSessionClient(), session = await readyWarmSession(client)
     client.holdPublish = true

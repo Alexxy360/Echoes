@@ -335,6 +335,7 @@
             let time = now.timeIntervalSince1970 * 1000
             let result: GatewayCommunityValue
             switch op {
+            case .backgroundPresenceLease: throw GatewayCommunityFailure.unavailable
             case .configuration: result = .configuration(supportURL: nil)
             case .visibility: result = .generation(visibility[owner] ?? 0)
             case .stop(_, let generation):

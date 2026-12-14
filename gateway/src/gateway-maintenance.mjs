@@ -84,6 +84,7 @@ export class GatewayMaintenance {
     retentionSchedule = this.#retentionSchedule(retention);
     const timedTables = ["auth_challenges_v1", "auth_sessions_v1", "auth_issue_budget_v1", "auth_renewal_grants_v1",
       "auth_refresh_credentials_v1", "auth_credential_reservations_v1", "gateway_windows_v1", "gateway_daily_v1"];
+    if (sqlTableCount(this.#storage, ["auth_background_presence_v1"])) timedTables.push("auth_background_presence_v1");
     if (sqlTableCount(this.#storage, ["avatar_review_receipts_v1"])) timedTables.push("avatar_review_receipts_v1");
     const timedRows = timedTables.some(table => this.#storage.sql.exec(`SELECT 1 FROM ${table} LIMIT 1`).toArray().length > 0);
     const receipts = this.#storage.sql.exec("SELECT 1 FROM auth_account_deletions_v1 WHERE completed_at IS NOT NULL LIMIT 1").toArray().length > 0;
