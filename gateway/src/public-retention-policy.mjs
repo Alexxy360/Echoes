@@ -1,4 +1,4 @@
-import { PublicRecordError, digest, fieldValues, publicRecordTypes } from "./public-record-schema.mjs";
+import { PublicRecordError, digest, fieldValues, matchesFields, publicRecordTypes } from "./public-record-schema.mjs";
 import { avatarRetirementSchema } from "./avatar-retirement-state.mjs";
 
 export const publicRetentionLifetimes = Object.freeze({ presence: 600000, message: 7200000, report: 2592000000, avatarreport: 2592000000 });
@@ -24,6 +24,13 @@ export function publicRetentionIntentKey(context) {
 export function expiredPublicFields(context) {
   return fieldValues({ schemaVersion: 1, ownerKey: context.ownerKey, erased: 1,
     retentionKey: publicRetentionIntentKey(context) });
+}
+
+/** Shape only. Reusing an earlier fence also requires its exact durable predecessor change tag. */
+export function matchesContentFreeRetentionFence(fields, context) {
+  const key = fields?.retentionKey?.value;
+  return typeof key === "string" && /^[a-f0-9]{64}$/.test(key) && matchesFields(fields,
+    fieldValues({ schemaVersion: 1, ownerKey: context.ownerKey, erased: 1, retentionKey: key }));
 }
 
 export const publicRetentionSchema = Object.freeze([

@@ -7,9 +7,8 @@ import { syntheticPublicKeyConfiguration } from "./support/public-record-fixture
 import { sqliteSnapshot } from "./support/sqlite-snapshot.mjs";
 import { avatarWorker } from "./support/workerd-image-harness.mjs";
 for (const photo of [false, true]) test((photo ? "photo" : "message") + " retirement through actual workerd edge Runtime DO SQL survives recreation and blocks a delayed decision", { timeout: 30000 }, async t => {
-  const f = photo ? await avatarReportReviewStateFixture(t) : await reportReviewFixture(t, { startAt: Date.now() }); let worker;
+  const f = photo ? await avatarReportReviewStateFixture(t, { startAt: Date.now() }) : await reportReviewFixture(t, { startAt: Date.now() }); let worker;
   try {
-    if (photo) f.advance(Math.max(0, Date.now() - f.clock()));
     const operator = photo ? await f.session("synthetic.photo.report.operator") : f.operator;
     const foreign = photo ? await f.session("synthetic.reader") : f.author;
     worker = await avatarWorker({ reportEntry: !photo });

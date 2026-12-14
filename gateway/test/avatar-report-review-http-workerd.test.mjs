@@ -8,10 +8,9 @@ import { syntheticPublicKeyConfiguration } from "./support/public-record-fixture
 import { generateKeyPairSync } from "node:crypto";
 
 test("real local workerd carries framed photo-report HTTP through edge Runtime authority and durable exact decision recovery", { timeout: 30000 }, async t => {
-  const f = await avatarReportReviewStateFixture(t); let worker;
+  // Align wall-clock alarm fixtures before creating sessions, photo and report lifetimes.
+  const f = await avatarReportReviewStateFixture(t, { startAt: Date.now() }); let worker;
   try {
-    // Real alarms use wall time: keep this explicit synthetic clock and session validity aligned.
-    f.advance(Math.max(0, Date.now() - f.clock()));
     const operator = await f.session("synthetic.photo.report.operator"), foreign = await f.session("synthetic.reader");
     worker = await avatarWorker();
     const input = { synthetic: "echoes-owned-photo-report-review-v1", http: true, signInPrivateKeyPEM: generateKeyPairSync("ec", { namedCurve: "prime256v1" }).privateKey.export({ type: "pkcs8", format: "pem" }), now: f.clock(), operatorID: f.operator.accountID, operatorToken: operator.sessionToken,

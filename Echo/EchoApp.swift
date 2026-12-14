@@ -37,7 +37,9 @@ struct EchoApp: App {
                 _services = State(initialValue: AppServices.inactive())
                 return
             }
-            if ProcessInfo.processInfo.environment["ECHOES_GATEWAY_APPLICATION_UI_PREVIEW"] != nil {
+            if ProcessInfo.processInfo.environment["ECHOES_GATEWAY_STARTUP_UI_PREVIEW"] != nil
+                || ProcessInfo.processInfo.environment["ECHOES_GATEWAY_APPLICATION_UI_PREVIEW"] != nil
+            {
                 _services = State(initialValue: AppServices.inactive())
                 return
             }
@@ -71,6 +73,10 @@ struct EchoApp: App {
                     CloudKitACLProbeView()
                 } else if Self.isCloudKitACLOwnerControlPreview {
                     CloudKitACLOwnerControlView()
+                } else if let startupPreview = ProcessInfo.processInfo.environment[
+                    "ECHOES_GATEWAY_STARTUP_UI_PREVIEW"]
+                {
+                    GatewayStartupPreviewView(mode: startupPreview)
                 } else if let entryPreview = ProcessInfo.processInfo.environment[
                     "ECHOES_GATEWAY_APPLICATION_UI_PREVIEW"]
                 {

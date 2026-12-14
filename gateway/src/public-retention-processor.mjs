@@ -1,6 +1,6 @@
 import { PublicRecordError, plain, matchesFields, fieldValues, validTag } from "./public-record-schema.mjs";
 import { avatarReportCancellationFields } from "./avatar-report-cancellation.mjs";
-import { expiredPublicFields } from "./public-retention-policy.mjs";
+import { expiredPublicFields, matchesContentFreeRetentionFence } from "./public-retention-policy.mjs";
 
 function fenceFields(lease) {
   return lease.cancellationKey === undefined ? expiredPublicFields(lease.context) : avatarReportCancellationFields(lease.context, lease.cancellationKey);
@@ -85,6 +85,8 @@ export class CloudKitPublicRetentionProcessor {
           scopedRecord(record, context);
           const liveMetadata = fieldValues({ schemaVersion: 1, ownerKey: context.ownerKey, erased: 0 });
           if (!matchesFields(record.fields, liveMetadata) && !matchesFields(record.fields, fields) &&
+              !(context.kind === "presence" && this.#registry.isPendingPresencePredecessorFence(context, record.recordChangeTag) &&
+                matchesContentFreeRetentionFence(record.fields, context)) &&
               !(lease.cancellationKey !== undefined && matchesFields(record.fields, expiredPublicFields(context)))) throw new PublicRecordError("PUBLIC_SCOPE");
           return { operationType: "replace", record: { recordName: context.recordName,
             recordType: context.recordType, recordChangeTag: record.recordChangeTag, fields } };

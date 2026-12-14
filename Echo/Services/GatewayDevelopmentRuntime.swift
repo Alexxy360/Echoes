@@ -1,4 +1,5 @@
 import EchoesCloudKit
+import EchoesCore
 import Foundation
 import Observation
 import UIKit
@@ -52,7 +53,9 @@ import UIKit
     private let relay: GatewayCommunityInvalidationRelay
     private let profileConfiguration: CloudKitConfiguration
     private let gatewayConfiguration: GatewayConfiguration
-    private let onboarding = GatewayOnboardingStore()
+    private let onboarding: GatewayOnboardingStore
+    private let makeProfileDatabase: GatewayRuntimeProviders.ProfileFactory
+    private let simulatedCoordinate: Coordinate?
 
     /// Close the old community domain synchronously before the report panel starts a new lease.
     func prepareReportReview() {
@@ -105,9 +108,7 @@ import UIKit
             try await auth.authorizePrivateWrite(requested)
             guard current() else { throw PrivateDataFailure.invalidScope }
         }
-        let database = NativePrivateProfileDatabase(
-            configuration: configuration,
-            account: auth.cloudKitAccount, authorizeWrite: authorize)
+        let database = makeProfileDatabase(configuration, auth.cloudKitAccount, authorize)
         let profile = PrivateProfileStore(
             account: auth.cloudKitAccount,
             scope: { current() ? scope : nil }, database: database, authorizeRead: authorize)
@@ -134,12 +135,29 @@ import UIKit
             avatars: avatarBinding,
             avatarEditorHost: Self.avatarFeaturesEnabled ? avatarEditor : nil,
             avatarReports: Self.avatarFeaturesEnabled ? avatarReports : nil,
-            isCurrent: current)
+            simulatedCoordinate: simulatedCoordinate, isCurrent: current)
         relay.services = services
         communityServices = services
         communityPresentationID = id
         return id
     }
+    /// Startup owns the presentation until profile and privacy cleanup finish. The map is mounted later.
+    func prepareCommunity(id: UUID) async {
+        guard communityPresentationID == id, community.isCurrent(id), let services = communityServices else {
+            return
+        }
+        await services.prepareProfile()
+        guard communityPresentationID == id, community.isCurrent(id), !Task.isCancelled else {
+            return
+        }
+        if services.hasAcceptedPrivacy {
+            await services.prepareConnectionForPresentation()
+            guard communityPresentationID == id, community.isCurrent(id), !Task.isCancelled else {
+                return
+            }
+        }
+    }
+
     /// The parent may disappear between async return and its navigation handoff.
     func discardCommunity(_ id: UUID) {
         guard communityPresentationID == id else { return }
@@ -169,9 +187,13 @@ import UIKit
         try self.init(activation: .application(application), anchor: anchor)
     }
 
-    private init(
+    private convenience init(
         activation: GatewayRuntimeActivation, anchor: @escaping @MainActor () -> UIWindow?
     ) throws {
+        try self.init(activation: activation, providers: .native(activation: activation, anchor: anchor))
+    }
+
+    init(activation: GatewayRuntimeActivation, providers: GatewayRuntimeProviders) throws {
         #if DEBUG
             try activation.validateBuildConfiguration(isDebug: true)
         #else
@@ -180,39 +202,32 @@ import UIKit
         let avatarsEnabled = Self.avatarFeaturesEnabled
         profileConfiguration = activation.cloudKit
         gatewayConfiguration = activation.configuration
-        let client = GatewayHTTPClient(configuration: activation.configuration)
-        let authenticationAPI = try ActivatedGatewayAuthenticationAPI(api: client, activation: activation)
-        let deletionAPI = try ActivatedGatewayAccountDeletionAPI(api: client, activation: activation)
+        onboarding = providers.onboarding
+        makeProfileDatabase = providers.makeProfileDatabase
+        simulatedCoordinate = providers.simulatedCoordinate
+        let authenticationAPI = providers.authenticationAPI
+        let deletionAPI = providers.deletionAPI
         let session = GatewaySessionController(
-            api: authenticationAPI,
-            storage: KeychainGatewaySessionStorage(configuration: activation.configuration))
+            api: authenticationAPI, storage: providers.sessionStorage, now: providers.now)
         let relay = GatewayCommunityInvalidationRelay()
         self.relay = relay
         let auth = GatewaySignInHost(
             api: authenticationAPI, session: session,
-            cloudKitAccount: .init(
-                source: NativeCloudKitAccountSource(configuration: activation.cloudKit)),
-            apple: NativeAppleGatewayIdentitySource(),
-            authorizer: NativeAppleGatewayAuthorizer(anchor: anchor),
-            isEnabled: { activation.isActive() }, clearDomainState: { relay.host?.invalidate() })
+            cloudKitAccount: .init(source: providers.cloudKit),
+            apple: providers.apple, authorizer: providers.authorizer,
+            isEnabled: { activation.isActive() }, now: providers.now,
+            notificationCenter: providers.notificationCenter,
+            clearDomainState: { relay.host?.invalidate() })
         authentication = auth
-        let account = CloudKitAccountSession(
-            source: NativeCloudKitAccountSource(configuration: activation.cloudKit))
-        let storage = KeychainGatewayDeletionStorage(
-            configuration: activation.configuration, cloudKit: activation.cloudKit)
-        let cachesRoot = try FileManager.default.url(
-            for: .cachesDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-        let local = try GatewayLocalAccountData(root: cachesRoot)
-        let avatarCache = try GatewayAvatarCache(root: cachesRoot)
+        let account = CloudKitAccountSession(source: providers.deletionCloudKit)
+        let storage = providers.deletionStorage
+        let local = try GatewayLocalAccountData(root: providers.cachesRoot)
+        let avatarCache = try GatewayAvatarCache(root: providers.cachesRoot, clock: providers.now)
         self.avatarCache = avatarCache
-        let supportRoot = try FileManager.default.url(
-            for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-        let avatarUploads = try GatewayAvatarUploadJournal(root: supportRoot)
+        let avatarUploads = try GatewayAvatarUploadJournal(root: providers.supportRoot, clock: providers.now)
         self.avatarUploads = avatarUploads
         avatarOwner = try GatewayAvatarOwnerController(
-            api: GatewayAvatarMutationHTTPClient(
-                configuration: activation.configuration,
-                isEnabled: { activation.isActive() && avatarsEnabled }),
+            api: providers.avatarMutationAPI,
             configuration: activation.configuration, cloudKit: activation.cloudKit,
             authorization: auth, journal: avatarUploads,
             isEnabled: { activation.isActive() && avatarsEnabled },
@@ -220,28 +235,22 @@ import UIKit
         avatarEditor = try GatewayAvatarEditorHost(
             controller: avatarOwner, cloudKit: activation.cloudKit, authorization: auth,
             ownerPreview: GatewayAvatarOwnerPreviewHost(
-                api: GatewayAvatarOwnerPreviewHTTPClient(
-                    configuration: activation.configuration,
-                    isEnabled: { activation.isActive() && avatarsEnabled }),
+                api: providers.avatarPreviewAPI,
                 configuration: activation.configuration, cloudKit: activation.cloudKit,
                 authorization: auth,
                 isEnabled: { activation.isActive() && avatarsEnabled }),
             isEnabled: { activation.isActive() && avatarsEnabled })
         relay.avatarEditor = avatarEditor
         avatars = try GatewayCommunityAvatarHost(
-            api: GatewayAvatarHTTPClient(
-                configuration: activation.configuration,
-                isEnabled: { activation.isActive() && avatarsEnabled }),
+            api: providers.avatarReadAPI,
             configuration: activation.configuration, cloudKit: activation.cloudKit,
             authorization: auth, cache: avatarCache, isEnabled: { activation.isActive() && avatarsEnabled })
         relay.avatars = avatars
         let reviewJournal = GatewayAvatarReviewJournal(
-            storage: KeychainGatewayAvatarReviewJournalStorage())
+            storage: providers.avatarReviewStorage)
         avatarReviewJournal = reviewJournal
         let reviews = try GatewayAvatarReviewHost(
-            api: GatewayAvatarReviewHTTPClient(
-                configuration: activation.configuration,
-                isEnabled: { activation.isActive() && avatarsEnabled }),
+            api: providers.avatarReviewAPI,
             configuration: activation.configuration, cloudKit: activation.cloudKit,
             authorization: auth, journal: reviewJournal,
             isEnabled: { activation.isActive() && avatarsEnabled },
@@ -249,60 +258,52 @@ import UIKit
         avatarReviews = reviews
         relay.avatarReviews = reviews
         let reportJournal = GatewayReportReviewJournal(
-            storage: KeychainGatewayReportReviewJournalStorage())
+            storage: providers.reportReviewStorage)
         reportReviewJournal = reportJournal
         let reports = try GatewayReportReviewHost(
-            api: GatewayReportReviewHTTPClient(
-                configuration: activation.configuration, isEnabled: { activation.isActive() }),
+            api: providers.reportReviewAPI,
             configuration: activation.configuration, cloudKit: activation.cloudKit,
             authorization: auth, journal: reportJournal, isEnabled: { activation.isActive() })
         reportReviews = reports
         relay.reportReviews = reports
         let photoReviewJournal = GatewayAvatarReportReviewJournal(
-            storage: KeychainGatewayAvatarReportReviewJournalStorage())
+            storage: providers.avatarReportReviewStorage)
         avatarReportReviewJournal = photoReviewJournal
         let photoReviews = try GatewayAvatarReportReviewHost(
-            api: GatewayAvatarReportReviewHTTPClient(
-                configuration: activation.configuration,
-                isEnabled: { activation.isActive() && avatarsEnabled }),
+            api: providers.avatarReportReviewAPI,
             configuration: activation.configuration, cloudKit: activation.cloudKit,
             authorization: auth, journal: photoReviewJournal,
             isEnabled: { activation.isActive() && avatarsEnabled },
             publicationChanged: { [weak avatars = self.avatars] in avatars?.observeModeration($0) })
         avatarReportReviews = photoReviews
         relay.avatarReportReviews = photoReviews
-        let bootstrap = GatewayCommunityBootstrap(
+        let bootstrap = providers.bootstrap ?? GatewayCommunityBootstrap(
             upload: reviewJournal, reportedPhoto: photoReviewJournal)
         communityBootstrap = bootstrap
         relay.bootstrap = bootstrap
         let photoJournal = GatewayAvatarReportJournal(
-            storage: KeychainGatewayAvatarReportJournalStorage())
+            storage: providers.avatarReportStorage)
         avatarReportJournal = photoJournal
         let photoReports = GatewayAvatarReportPresenter(
             host: try GatewayAvatarReportHost(
-                api: GatewayAvatarReportHTTPClient(
-                    configuration: activation.configuration,
-                    isEnabled: { activation.isActive() && avatarsEnabled }),
+                api: providers.avatarReportAPI,
                 configuration: activation.configuration, cloudKit: activation.cloudKit,
                 authorization: auth, journal: photoJournal,
                 isEnabled: { activation.isActive() && avatarsEnabled },
                 canCancel: { activation.isActive() && avatarsEnabled }))
         avatarReports = photoReports
         relay.avatarReports = photoReports
-        let communityStorage = KeychainGatewayCommunityJournalStorage()
-        let communityAPI = try ActivatedGatewayCommunityAPI(
-            api: GatewayCommunityHTTPClient(configuration: activation.configuration),
-            activation: activation)
+        let communityStorage = providers.communityStorage
+        let communityAPI = providers.communityAPI
         community = GatewayCommunityHost(
             api: communityAPI, configuration: activation.configuration, cloudKit: activation.cloudKit,
             authorization: auth, storage: communityStorage, isEnabled: { activation.isActive() },
-            clearLocalState: { relay.clearServices() })
+            clearLocalState: { relay.clearServices() }, now: providers.now)
         relay.host = community
         let onboarding = self.onboarding
         deletion = GatewayDeletionHost(
             api: deletionAPI, cloudKitAccount: account,
-            apple: NativeAppleGatewayIdentitySource(),
-            authorizer: NativeAppleGatewayAuthorizer(anchor: anchor),
+            apple: providers.apple, authorizer: providers.deletionAuthorizer,
             currentAuthentication: { auth.authenticatedIdentity },
             resumeBindings: { name in
                 try GatewayDeletionController.resumeBindings(
@@ -311,9 +312,7 @@ import UIKit
             },
             makeController: { binding in
                 // Erasure-only dependency.
-                let database = NativePrivateProfileDatabase(
-                    configuration: activation.cloudKit, account: account,
-                    authorizeWrite: { _ in throw PrivateDataFailure.accountDeleted })
+                let database = providers.makePrivateCleanup(activation.cloudKit, account)
                 return GatewayDeletionController(
                     configuration: activation.cloudKit, binding: binding,
                     api: deletionAPI, storage: storage, account: account, cleanup: database,
@@ -358,7 +357,7 @@ import UIKit
                         )
                         try communityStorage.remove(scope: journalScope)
                     })
-            }, isEnabled: { activation.isActive() })
+            }, isEnabled: { activation.isActive() }, notificationCenter: providers.notificationCenter)
     }
 }
 

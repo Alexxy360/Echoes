@@ -637,6 +637,23 @@ export class PublicRecordRegistry {
         retention.intent_key === publicRetentionIntentKey(context) && retention.fence_tag === tag;
     });
   }
+  /** reserveLatest keeps the last settled tag while its replacement is pending. If that exact
+   * version is still a content-free retention fence, a failed replacement did not consume it.
+   * The caller must separately verify its complete owner-bound fence fields; a shape alone is not proof.
+   */
+  isPendingPresencePredecessorFence(context, tag) {
+    if (!validTag(tag)) return false;
+    return this.#tx(() => {
+      const current = this.#context(this.#row(context?.recordName));
+      this.#active(current.accountID);
+      const retention = this.#retention(current);
+      return current.kind === "presence" && current.phase === "pending" && current.accountID === context.accountID &&
+        current.requestID === context.requestID && current.payloadHash === context.payloadHash &&
+        current.generation === context.generation && current.startedAt === context.startedAt && current.startedAt <= this.#now() &&
+        current.expectedTag === tag && current.recordTag === tag &&
+        ["pending", "fencing"].includes(retention?.state) && retention.intent_key === publicRetentionIntentKey(context);
+    });
+  }
   /** Caller must first verify exact content-free CloudKit fields and change tag. */
   async completeRetention(lease, recordTag) {
     if (!validTag(recordTag)) throw new PublicRecordError("PUBLIC_RESPONSE");

@@ -28,6 +28,7 @@ struct ContentView: View {
     var usesNavigationStack = true
     var presentationNotice: String? = nil
     var openNativeAccount: (() -> Void)? = nil
+    var managesStartup = true
     @State private var camera: MapCameraPosition = .automatic
     @State private var sheet: AppSheet?
     @State private var hasCentered = false
@@ -36,12 +37,14 @@ struct ContentView: View {
 
     init(
         services: AppServices, usesNavigationStack: Bool = true,
-        presentationNotice: String? = nil, openNativeAccount: (() -> Void)? = nil
+        presentationNotice: String? = nil, openNativeAccount: (() -> Void)? = nil,
+        managesStartup: Bool = true
     ) {
         self.services = services
         self.usesNavigationStack = usesNavigationStack
         self.presentationNotice = presentationNotice
         self.openNativeAccount = openNativeAccount
+        self.managesStartup = managesStartup
         let coordinate = services.hasAcceptedPrivacy ? services.session.usableCoordinate : nil
         _camera = State(initialValue: coordinate.map(Self.localCamera) ?? .automatic)
         _hasCentered = State(initialValue: coordinate != nil)
@@ -153,9 +156,10 @@ struct ContentView: View {
             }
         }
         .overlay {
-            if services.entryState == .loading {
-                GatewayStartupView(identifier: "profile.loading")
-            } else if services.entryState == .profileUnavailable {
+            if managesStartup, services.entryState == .loading {
+                ProgressView("Wczytywanie profilu…").frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Color.meddleNavy).accessibilityIdentifier("profile.loading")
+            } else if managesStartup, services.entryState == .profileUnavailable {
                 ContentUnavailableView {
                     Label("Nie udało się wczytać profilu", systemImage: "wifi.exclamationmark")
                 } description: {
@@ -165,11 +169,11 @@ struct ContentView: View {
                     Button("Spróbuj ponownie") { Task { await services.prepareProfile(force: true) } }
                         .buttonStyle(.borderedProminent).accessibilityIdentifier("profile.refresh")
                 }.background(Color.meddleNavy)
-            } else if services.entryState == .needsConsent {
+            } else if managesStartup, services.entryState == .needsConsent {
                 WelcomeView(services: services)
-            } else if services.session.phase == .connecting {
-                GatewayStartupView()
-            } else if services.session.phase == .failed {
+            } else if managesStartup, services.session.phase == .connecting {
+                ProgressView("Łączenie…").padding(24).background(.regularMaterial)
+            } else if managesStartup, services.session.phase == .failed {
                 ContentUnavailableView {
                     Label("Brak połączenia", systemImage: "wifi.exclamationmark")
                 } description: {
@@ -232,7 +236,7 @@ struct ContentView: View {
         } message: {
             Text(services.session.errorMessage ?? "")
         }
-        .task { await services.prepareProfile() }
+        .task { if managesStartup { await services.prepareProfile() } }
         .task(id: services.hasAcceptedPrivacy && scenePhase == .active) {
             await runForegroundSession()
         }

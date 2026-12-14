@@ -1,0 +1,149 @@
+{
+  "stage": "UI-04",
+  "date": "2026-12-14",
+  "baseCommit": "0fddc230b535676642dbb6fe0273093fe0b60711",
+  "scope": [
+    "single ordinary account-root startup",
+    "runtime/scene activation race",
+    "PUBLIC_ERASED presence-retention predecessor recovery",
+    "synthetic integration tests and safe diagnostics"
+  ],
+  "sourceSHA256": {
+    "Echo/ContentView.swift": "9ffb3096865a58a5409bf3723c31a6d2ee0607f20fcbe4035e808d709686f111",
+    "Echo/EchoApp.swift": "20ce59eb5d8d9bb70654916e80ad5ccdd7242f677c7efe4c325ce19ebeac4ca9",
+    "Echo/Services/AppServices.swift": "57eae486d33cee04332113dfb961c4b266cda14a0b44cebf1ef2cda3164ec4b1",
+    "Echo/Services/GatewayDevelopmentRuntime.swift": "1288cef2762a1101d6ca01b79bd7361fd00f56cad66e2723d0fcb7ebb331697f",
+    "Echo/Services/GatewayRuntimeProviders.swift": "b8a3b4731291a37ab89dd1907cdaca698ebb99e195ff0d1c9d2342b8728be73e",
+    "Echo/Services/GatewayStartupPreviewFixture.swift": "b6c6671b5daea26b9b1e5c974da12dabde8165adf093446b1bd0e6c68ff9fa77",
+    "Echo/Views/GatewayAuthCheckView.swift": "47a14e90170f06ee631dc1b028f199b2b9ca65abe45dc086bf386f49cbbf9a4e",
+    "Echo/Views/WelcomeView.swift": "45a88e60dcda7515b5bfc4a5aff5b5738cfdcb27c355091d47203fce44afc116",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayCommunityAPI.swift": "fef439277aa0385657eb32099daa6398c9dbeba883376be2aa815b36955590c5",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayCommunityBootstrap.swift": "d437588c8079184bdfbde3606372c4dbf7ae1b702701dd17e05ae0f27d2ae6ac",
+    "EchoesCloudKit/Sources/EchoesCloudKit/GatewayStartupWork.swift": "b79ceb72f1f39a06b1df9ebfeae8039a128badf84b7c4bc35ffd2f9afd96d6ba",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayCommunityHTTPDiagnosticTests.swift": "b2e9ce53be8f481bd601f2f98fcd64eae998fddf041bed88434f9ef9e2022b25",
+    "EchoesCloudKit/Tests/EchoesCloudKitTests/GatewayStartupWorkTests.swift": "56c559b3b9dd10d2a6f8af0c3078b0bdd5fb980a3a35ce7f075deb77c5d2c956",
+    "EchoesUITests/GatewayStartupUITests.swift": "a97860da191c46ccf8b28a1aa954a2a6dc972e1b4ac864a3be54c213de6aafee",
+    "gateway/src/public-record-registry.mjs": "cc30079f64d84fb43374fee0c89be882de04aef288b655f93e512889181f43b0",
+    "gateway/src/public-record-repository.mjs": "2337f0693e50803f0220da6e05b9d75e716ff944ff1ad9ed17d9d0ddf3544c85",
+    "gateway/src/public-retention-policy.mjs": "7b49ea2ead73cfbd813a1f5039349a82b5d8932b0e2c34380185eaac0b592b7c",
+    "gateway/src/public-retention-processor.mjs": "c898d2f59268896146abd827b95e99a0779a748c705e29f1fe2f6fd21e1ab18d",
+    "gateway/test/avatar-report-review-http-workerd.test.mjs": "c1c49bd8bb1d00910a3a3779a046ededf6d9aef297daa05f5fb240ab8336fb2c",
+    "gateway/test/community-stale-recovery-regression.test.mjs": "dd98fb7891a7cae4ce7e902441912930c35fe89b9cab8784cd924e4668fa00f6",
+    "gateway/test/moderation-retirement-workerd.test.mjs": "06b6d878b78b7bf5d864effb66b9aac0563ab50af39f06f4bf1799f2b00b9793",
+    "gateway/test/support/avatar-publication-fixture.mjs": "ff1fe997c6f517d2691af27d2082dd5c0c87d23b3a8a8b118969857a9a71bc81"
+  },
+  "validation": {
+    "cloudKitSwift": {
+      "reportedTests": 943,
+      "failures": 0,
+      "physicalDataProtectionSkips": 2
+    },
+    "actualRootUI": {
+      "finalTests": 6,
+      "passed": 6,
+      "failed": 0,
+      "normalFont": true,
+      "syntheticProvidersOnly": true,
+      "initialRun": {
+        "passed": 3,
+        "failed": 3,
+        "reason": "runtime availability/active scene race before auth gate; fixed at root"
+      }
+    },
+    "gateway": {
+      "node": "24.22.3",
+      "finalTests": 1134,
+      "passed": 1134,
+      "failed": 0,
+      "skipped": 0,
+      "newRegressionCases": 14,
+      "initialFull": {
+        "passed": 1132,
+        "failed": 2,
+        "unchangedMainReproducedBoth": true,
+        "reason": "photo workerd fixtures moved clock after report/session creation, beyond report TTL; only fixture clock aligned before creation"
+      }
+    },
+    "debugSimulator": "passed",
+    "signedDebugDevice": "passed",
+    "unsignedRelease": "passed"
+  },
+  "liveDiagnosis": {
+    "safeError": {
+      "operation": "/v1/community/stop",
+      "status": 409,
+      "code": "PUBLIC_ERASED"
+    },
+    "maintenanceBefore": {
+      "providerAttempts": 46,
+      "retentionAttempts": 46,
+      "retentionDailyLimit": 180,
+      "observedUTC": "2026-12-14T17:03:00Z"
+    },
+    "queueBefore": {
+      "kind": "presence",
+      "phase": "pending",
+      "state": "fencing",
+      "records": 1,
+      "pendingOnPriorTag": 1
+    },
+    "queueAfter": {
+      "kind": "presence",
+      "phase": "settled",
+      "state": "fenced",
+      "records": 1,
+      "pendingOnPriorTag": 0,
+      "lease": null
+    },
+    "directDatabaseEdits": false,
+    "userContentRead": false,
+    "provedHistoricalFailure": "consistent live state + natural deterministic failure reproduction; remote recovery accepted only exact durable predecessor proof"
+  },
+  "deployment": {
+    "target": "echoes-lifecycle-development",
+    "cloudKitEnvironment": "development",
+    "uploadedAtUTC": "2026-12-14T17:22:52.495583+00:00",
+    "modules": {
+      "index.mjs": "32f12def31565d7d97abd81e2543bf731e60068b2a64bc8be07b70bc86ca57d2",
+      "jpeg_decoder.wasm": "a7c4b12169817e779ff4af137981393ae924944e167ad1bd95747c9199162d3e",
+      "jpeg_encoder.wasm": "414534c47e59f8b0bd0d8b1a2cd325400611521b98315e02cb00a2a93d7bd448"
+    },
+    "beforeModuleSHA256": "5fd763187b833f3abb256ea606601a077a0cf650dbe51b3b25b4321392e7f431",
+    "all36BindingsUnchanged": true,
+    "existingFiveSecretsPreservedByType": true,
+    "namespaceUnchanged": true,
+    "routeUnchanged": true,
+    "compatibilityAndUsageUnchanged": true,
+    "privateKeysReadOrTransferred": false,
+    "migrations": false,
+    "deploymentTokenExpiresOn": "2026-12-14T17:40:00Z",
+    "versionID": null,
+    "etag": "c2f9b9f8e81c07d972f9459086a2e623275941b86b95d7c962820b5b83fce33c",
+    "deploymentID": "068578dcbf3948c2b1de3fb77014e892"
+  },
+  "temporaryToken": {
+    "revoked": true,
+    "verificationHTTPStatus": 401,
+    "verifiedAtUTC": "2026-12-14T17:24:47.617821+00:00",
+    "privateLocalTokenRemoved": true
+  },
+  "device": {
+    "signatureVerified": true,
+    "environment": "Development",
+    "binarySHA256": "8521ee6d764eab8ad6134ae0a00188a01f8ce27de2952b675285a90eb2dc2c1b",
+    "noTrialFlagsOrPrivateKeys": true,
+    "installed": true,
+    "ordinaryLaunch": "blocked by locked iPhone; manual UI confirmation requested",
+    "uninstalled": false,
+    "dataReset": false
+  },
+  "limits": {
+    "cloudKitProductionChanged": false,
+    "applePermissionsChanged": false,
+    "privateKeysReadOrTransferred": false,
+    "paidPlanEnabled": false,
+    "photosEnabled": false,
+    "testFlightReadinessClaimed": false,
+    "userPBXPreserved": true
+  }
+}

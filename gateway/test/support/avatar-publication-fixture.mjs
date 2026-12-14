@@ -14,7 +14,10 @@ import { AvatarPublicationCoordinator } from "../../src/avatar-publication-coord
 import { digest } from "../../src/public-record-schema.mjs";
 
 export async function avatarPublicationFixture(options = {}) {
-  const f = await publicFixture(options), social = new CommunityState(f.storage, { clock: f.clock }), sourceBytes = await avatarImage();
+  const { startAt, ...storageOptions } = options;
+  const f = await publicFixture(storageOptions);
+  if (startAt !== undefined) f.advance(startAt - f.clock());
+  const social = new CommunityState(f.storage, { clock: f.clock }), sourceBytes = await avatarImage();
   let session = await f.session(), enabled = true, operatorEnabled = true, assetHook, recordHook;
   const operatorID = randomUUID(), key = syntheticPublicKeyConfiguration(), grants = new Map(), assetCalls = [], uploadedBytes = new Map();
   const normalizer = new AvatarNormalizer({ ...await avatarCodecs(), isEnabled: () => enabled });

@@ -2,7 +2,7 @@ import { PublicRecordError, recordIdentity, normalizePublicInput, inputHash, liv
   matchesFields, plain, validTag } from "./public-record-schema.mjs";
 import { avatarReportCancellationFields } from "./avatar-report-cancellation.mjs";
 import { communityPolicy } from "./community-domain.mjs";
-import { expiredPublicFields } from "./public-retention-policy.mjs";
+import { expiredPublicFields, matchesContentFreeRetentionFence } from "./public-retention-policy.mjs";
 
 function providerFailure(record) {
   if (["EXISTS", "CONFLICT", "NOT_FOUND"].includes(record?.serverErrorCode)) return new PublicRecordError("PUBLIC_CONFLICT");
@@ -60,9 +60,11 @@ export class CloudKitPublicRepository {
         if (found?.serverErrorCode) throw providerFailure(found);
         if (!known) throw new PublicRecordError("PUBLIC_SCOPE");
         checkScope(found, known);
-        if (found.fields.erased.value !== 0 && !(kind === "presence" &&
+        if (found.fields.erased.value !== 0 && !(kind === "presence" && (
             this.#registry.isConfirmedRetentionFence(known, found.recordChangeTag) &&
-            matchesFields(found.fields, expiredPublicFields(known)))) throw new PublicRecordError("PUBLIC_ERASED");
+            matchesFields(found.fields, expiredPublicFields(known)) ||
+            this.#registry.isPendingPresencePredecessorFence(known, found.recordChangeTag) &&
+            matchesContentFreeRetentionFence(found.fields, known)))) throw new PublicRecordError("PUBLIC_ERASED");
         expectedTag = found.recordChangeTag;
       }
     }

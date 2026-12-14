@@ -4,6 +4,7 @@ import SwiftUI
 
 struct WelcomeView: View {
     let services: AppServices
+    var enterAction: (@MainActor (String) async -> Void)? = nil
     @State private var name = ""
     @State private var isEntering = false
     @FocusState private var nameFocused: Bool
@@ -86,7 +87,11 @@ struct WelcomeView: View {
     private func enter() {
         isEntering = true
         Task {
-            await services.enter(name: enteringName)
+            if let enterAction {
+                await enterAction(enteringName)
+            } else {
+                await services.enter(name: enteringName)
+            }
             isEntering = false
         }
     }

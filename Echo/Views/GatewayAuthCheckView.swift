@@ -1,22 +1,37 @@
 import AuthenticationServices
 import EchoesCloudKit
+import EchoesCore
 import SwiftUI
 import UIKit
 
-/// Shared account navigation. The build and bundled configuration select the credential recipient.
+/// Owns the entire entry lifetime. Startup is a single layer above navigation, never a map overlay.
 struct GatewayAccountRootView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var runtime: GatewayApplicationRuntime?
     @State private var path: [Destination] = []
     @State private var anchor = GatewayPresentationWindow()
+    @State private var startupWork = GatewayStartupWork()
+    @State private var preparedCommunityID: UUID?
+    @State private var readyCommunityID: UUID?
     @State private var configurationFailed = false
     @State private var confirmation: SessionConfirmation?
     @State private var presentationError: String?
     private let isDevelopmentInterface: Bool
+    private let makeRuntimeOverride: (@MainActor () async throws -> GatewayApplicationRuntime)?
 
-    init() { isDevelopmentInterface = false }
+    init() {
+        isDevelopmentInterface = false
+        makeRuntimeOverride = nil
+    }
     #if DEBUG
-        fileprivate init(development: Bool) { isDevelopmentInterface = development }
+        fileprivate init(development: Bool) {
+            isDevelopmentInterface = development
+            makeRuntimeOverride = nil
+        }
+        init(makeRuntime: @escaping @MainActor () async throws -> GatewayApplicationRuntime) {
+            isDevelopmentInterface = false
+            makeRuntimeOverride = makeRuntime
+        }
     #endif
 
     private var isAuthenticationTrial: Bool {
@@ -26,7 +41,6 @@ struct GatewayAccountRootView: View {
             false
         #endif
     }
-
     private var isLifecycleTrial: Bool {
         #if DEBUG
             isAuthenticationTrial
@@ -35,101 +49,91 @@ struct GatewayAccountRootView: View {
             false
         #endif
     }
-
+    private var isOrdinary: Bool { !isDevelopmentInterface && !isLifecycleTrial }
     private var trialDescription: String {
-        guard isDevelopmentInterface else {
-            return "Zaloguj się kontem Apple, aby korzystać ze swojego profilu, mapy i czatu w okolicy."
-        }
         if isAuthenticationTrial {
             return "Kontrolowana próba logowania i sesji. Potwierdź logowanie w arkuszu Apple."
         }
-        if isLifecycleTrial {
-            return "Kontrolowana próba sesji i usunięcia konta."
+        if isLifecycleTrial { return "Kontrolowana próba sesji i usunięcia konta." }
+        return "Narzędzia diagnostyczne CloudKit Development."
+    }
+
+    private var preparedServices: AppServices? {
+        guard let runtime, let id = preparedCommunityID,
+            runtime.communityPresentationID == id, runtime.community.isCurrent(id)
+        else { return nil }
+        return runtime.communityServices
+    }
+    private var mapIsReady: Bool {
+        guard let id = preparedCommunityID, readyCommunityID == id, let services = preparedServices else {
+            return false
         }
-        return
-            "Kontrolowany test Development. Mapa i czat używają nowego adaptera; zwykła wersja aplikacji nie jest jeszcze przełączona."
+        return services.hasAcceptedPrivacy && services.session.phase == .ready
+    }
+    private var showsStartup: Bool {
+        guard isOrdinary, path.isEmpty, !configurationFailed else { return false }
+        guard let runtime else { return true }
+        switch runtime.authentication.phase {
+        case .suspended, .checking, .signingIn, .signingOut, .resettingSessions: return true
+        case .ready:
+            if presentationError != nil { return false }
+            guard let services = preparedServices else { return true }
+            switch services.entryState {
+            case .loading: return true
+            case .profileUnavailable, .needsConsent: return false
+            case .ready: return !mapIsReady && services.session.phase != .failed
+            }
+        case .signedOut, .unavailable: return false
+        }
     }
 
     var body: some View {
-        NavigationStack(path: $path) {
-            Group {
-                if configurationFailed {
-                    GatewayAuthUnavailableView(isDevelopment: isDevelopmentInterface)
-                } else if let runtime {
-                    if isDevelopmentInterface || isLifecycleTrial {
-                        accountForm(runtime)
+        ZStack {
+            Color.meddleNavy.ignoresSafeArea()
+            NavigationStack(path: $path) {
+                Group {
+                    if configurationFailed {
+                        GatewayAuthUnavailableView(isDevelopment: isDevelopmentInterface)
+                    } else if let runtime {
+                        if isOrdinary { ordinaryEntry(runtime) } else { accountForm(runtime) }
                     } else {
-                        ordinaryEntry(runtime)
+                        Color.meddleNavy
                     }
-                } else {
-                    GatewayStartupView()
+                }
+                .navigationTitle(isDevelopmentInterface ? "Logowanie — Development" : "")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar(isOrdinary && !mapIsReady ? .hidden : .visible, for: .navigationBar)
+                .navigationDestination(for: Destination.self) { destination in
+                    destinationView(destination).toolbar(.visible, for: .navigationBar)
                 }
             }
-            .navigationTitle(isDevelopmentInterface ? "Logowanie — Development" : "Echoes")
-            .navigationDestination(for: Destination.self) { destination in
-                if let runtime, !isAuthenticationTrial,
-                    !isLifecycleTrial || destination == .deletion
-                {
-                    switch destination {
-                    case .reports:
-                        ReportReviewView(
-                            host: runtime.reportReviews, isCurrent: { path.last == .reports },
-                            beforeOpening: { runtime.prepareReportReview() })
-                    case .photoReports:
-                        AvatarReportReviewView(
-                            host: runtime.avatarReportReviews, isCurrent: { path.last == .photoReports },
-                            beforeOpening: { runtime.prepareReportReview() })
-                    case .moderation:
-                        AvatarReviewView(
-                            host: runtime.avatarReviews, isCurrent: { path.last == .moderation },
-                            beforeOpening: { runtime.prepareReportReview() })
-                    case .account:
-                        accountForm(runtime).navigationTitle("Konto")
-                    case .deletion: GatewayAccountDeletionView(host: runtime.deletion)
-                    case .community(let id):
-                        if runtime.community.isCurrent(id), runtime.communityPresentationID == id,
-                            let services = runtime.communityServices
-                        {
-                            ContentView(
-                                services: services, usesNavigationStack: false,
-                                openNativeAccount: {
-                                    guard runtime.community.isCurrent(id) else { return }
-                                    path = isDevelopmentInterface ? [.deletion] : [.account]
-                                }
-                            ).id(id)
-                                .navigationBarBackButtonHidden(!isDevelopmentInterface)
-                        } else {
-                            ContentUnavailableView("Sesja została zamknięta", systemImage: "lock")
-                        }
-                    }
-                }
+            .accessibilityHidden(showsStartup)
+            .allowsHitTesting(!showsStartup)
+            if showsStartup {
+                GatewayStartupView().ignoresSafeArea().zIndex(1)
             }
         }
-        .preferredColorScheme(isDevelopmentInterface ? nil : .dark)
-        .tint(.meddleCoral)
+        .preferredColorScheme(isDevelopmentInterface ? nil : .dark).tint(.meddleCoral)
         .background(GatewayWindowReader(anchor: anchor).frame(width: 0, height: 0))
         .confirmationDialog(
             confirmation?.title ?? "",
             isPresented: Binding(
-                get: { confirmation != nil },
-                set: { if !$0 { confirmation = nil } }), titleVisibility: .visible,
-            presenting: confirmation
+                get: { confirmation != nil }, set: { if !$0 { confirmation = nil } }),
+            titleVisibility: .visible, presenting: confirmation
         ) { action in
             Button(action.button, role: .destructive) {
                 Task {
                     guard let host = runtime?.authentication else { return }
                     switch action {
-                    case .logoutAll(let expectedAccountID):
-                        guard host.accountID == expectedAccountID, host.phase == .ready else {
-                            return
-                        }
+                    case .logoutAll(let account):
+                        guard host.accountID == account, host.phase == .ready else { return }
                         await host.signOut(allDevices: true)
                     case .reset: await host.resetSessions()
                     }
                 }
             }
-        } message: { action in
-            Text(action.message)
+        } message: {
+            Text($0.message)
         }
         .onChange(of: runtime?.authentication.canResetSessions) { _, canReset in
             if canReset != true, confirmation == .reset { confirmation = nil }
@@ -142,8 +146,15 @@ struct GatewayAccountRootView: View {
             }
         }
         .task(id: automaticCommunityRequest) {
-            guard automaticCommunityRequest != nil, presentationError == nil, let runtime else { return }
+            guard automaticCommunityRequest != nil, let runtime else { return }
             await openCommunity(runtime)
+        }
+        .onChange(of: authenticationActivationTarget, initial: true) { _, target in
+            guard target != nil, let host = runtime?.authentication, host.phase != .ready else { return }
+            // Observe runtime availability AND the current scene together. The async factory may
+            // finish after the active transition; its captured View must not decide activation.
+            // Keep this caller independent of inactive transitions caused by native Apple sheets.
+            Task { await host.activate() }
         }
         .onChange(of: runtime?.authentication.phase) { _, phase in
             if phase == .signedOut, path == [.account] { path = [] }
@@ -157,49 +168,20 @@ struct GatewayAccountRootView: View {
         }
         .onChange(of: runtime?.authentication.accountID) { _, accountID in
             guard isDevelopmentInterface, isLifecycleTrial, let accountID, UUID(uuidString: accountID) != nil
-            else {
-                return
-            }
-            // This non-secret test identifier binds operator cleanup to the phone's actual login.
-            // Capture only this prefixed line locally; never write Apple credentials or tokens.
-            FileHandle.standardOutput.write(
-                Data("ECHOES_GATEWAY_AUTH_TRIAL accountID=\(accountID)\n".utf8))
+            else { return }
+            FileHandle.standardOutput.write(Data("ECHOES_GATEWAY_AUTH_TRIAL accountID=\(accountID)\n".utf8))
         }
         .onChange(of: runtime?.community.presentation?.id) { _, id in
-            if id == nil, path.contains(where: { $0.communityID != nil }) { path = [] }
-        }
-        .onChange(of: scenePhase) { _, phase in
-            if phase != .active {
-                runtime?.invalidateCommunityOpening()
-                runtime?.avatarReportReviews.setForeground(false)
-            }
-            if phase == .background {
-                runtime?.authentication.suspend()
-                runtime?.deletion.suspend()
-            } else if phase == .active {
-                Task {
-                    if runtime?.authentication.phase != .ready {
-                        await runtime?.authentication.activate()
-                    }
-                }
+            if id == nil {
+                preparedCommunityID = nil
+                readyCommunityID = nil
+                if path.contains(where: { $0.communityID != nil }) { path = [] }
             }
         }
-        .onChange(of: path) { previous, current in
-            runtime?.reconcileCommunityOpening()
-            if current.last != .photoReports { runtime?.avatarReportReviews.setForeground(false) }
-            let closing = previous.compactMap(\.communityID).first
-            Task {
-                if let closing, !current.contains(.community(closing)) {
-                    await runtime?.closeCommunity(closing)
-                }
-                // A forced close already carries an authentication error. Restoring immediately
-                // would clear that error and silently return to "Zalogowano" after a failed save.
-                if isDevelopmentInterface, path.isEmpty, current.isEmpty {
-                    await runtime?.authentication.refreshAfterNavigation()
-                }
-            }
-        }
+        .onChange(of: scenePhase) { _, phase in sceneChanged(phase) }
+        .onChange(of: path) { previous, current in pathChanged(previous: previous, current: current) }
         .onDisappear {
+            startupWork.invalidate()
             runtime?.invalidateCommunityOpening()
             runtime?.avatarReportReviews.setForeground(false)
             runtime?.authentication.stop()
@@ -207,61 +189,207 @@ struct GatewayAccountRootView: View {
         }
     }
 
-    private var automaticCommunityRequest: GatewayCommunityAuthorization? {
-        guard !isDevelopmentInterface, !isLifecycleTrial, scenePhase == .active, path.isEmpty else {
-            return nil
-        }
-        return runtime?.authentication.communityAuthorization
-    }
-
-    private func openCommunity(_ runtime: GatewayApplicationRuntime) async {
-        guard !runtime.openingCommunity, path.isEmpty, scenePhase == .active else { return }
-        let authorization = runtime.authentication.communityAuthorization
-        presentationError = nil
-        do {
-            let id = try await runtime.openCommunity(isCurrent: {
-                scenePhase == .active && path.isEmpty
-            })
-            guard !Task.isCancelled, scenePhase == .active, path.isEmpty else {
-                runtime.discardCommunity(id)
-                return
+    @ViewBuilder private func destinationView(_ destination: Destination) -> some View {
+        if let runtime, !isAuthenticationTrial, !isLifecycleTrial || destination == .deletion {
+            switch destination {
+            case .reports:
+                ReportReviewView(
+                    host: runtime.reportReviews, isCurrent: { path.last == .reports },
+                    beforeOpening: { runtime.prepareReportReview() })
+            case .photoReports:
+                AvatarReportReviewView(
+                    host: runtime.avatarReportReviews, isCurrent: { path.last == .photoReports },
+                    beforeOpening: { runtime.prepareReportReview() })
+            case .moderation:
+                AvatarReviewView(
+                    host: runtime.avatarReviews, isCurrent: { path.last == .moderation },
+                    beforeOpening: { runtime.prepareReportReview() })
+            case .account: accountForm(runtime).navigationTitle("Konto")
+            case .deletion: GatewayAccountDeletionView(host: runtime.deletion)
+            case .community(let id):
+                if runtime.community.isCurrent(id), runtime.communityPresentationID == id,
+                    let services = runtime.communityServices
+                {
+                    ContentView(
+                        services: services, usesNavigationStack: false,
+                        openNativeAccount: { path = [.deletion] }
+                    ).id(id)
+                } else {
+                    ContentUnavailableView("Sesja została zamknięta", systemImage: "lock")
+                }
             }
-            path = [.community(id)]
-        } catch {
-            guard !Task.isCancelled, scenePhase == .active, path.isEmpty,
-                runtime.authentication.communityAuthorization == authorization
-            else { return }
-            presentationError = error.localizedDescription
         }
     }
 
     @ViewBuilder private func ordinaryEntry(_ runtime: GatewayApplicationRuntime) -> some View {
         let host = runtime.authentication
         switch host.phase {
-        case .suspended, .checking, .signingOut, .resettingSessions:
-            GatewayStartupView()
+        case .suspended, .checking, .signingOut, .resettingSessions: Color.meddleNavy
         case .ready:
-            if let presentationError {
-                ContentUnavailableView {
-                    Label("Nie udało się otworzyć okolicy", systemImage: "wifi.exclamationmark")
-                } description: {
-                    Text(presentationError).accessibilityIdentifier("gateway.auth.error")
-                } actions: {
-                    Button("Spróbuj ponownie") { Task { await openCommunity(runtime) } }
-                        .buttonStyle(.borderedProminent).accessibilityIdentifier("gateway.auth.community")
+            if let error = presentationError {
+                startupFailure(
+                    "Nie udało się otworzyć okolicy", error: error, identifier: "gateway.auth.community")
+            } else if let services = preparedServices, let id = preparedCommunityID {
+                switch services.entryState {
+                case .loading: Color.meddleNavy
+                case .profileUnavailable:
+                    startupFailure(
+                        "Nie udało się wczytać profilu", error: services.privateProfile?.errorMessage,
+                        identifier: "profile.refresh")
+                case .needsConsent:
+                    WelcomeView(
+                        services: services,
+                        enterAction: { name in await finishConsent(name, services: services, id: id) })
+                case .ready:
+                    if mapIsReady {
+                        ContentView(
+                            services: services, usesNavigationStack: false,
+                            openNativeAccount: {
+                                guard runtime.community.isCurrent(id) else { return }
+                                path = [.account]
+                            },
+                            managesStartup: false
+                        ).id(id)
+                    } else if services.session.phase == .failed {
+                        startupFailure(
+                            "Nie udało się połączyć z okolicą", error: services.session.errorMessage,
+                            identifier: "gateway.entry.retryConnection")
+                    } else {
+                        Color.meddleNavy
+                    }
                 }
             } else {
-                GatewayStartupView()
+                Color.meddleNavy
             }
         case .signedOut, .unavailable, .signingIn:
             GatewaySignInWelcomeView(
                 anchor: anchor, isBusy: host.isBusy, errorMessage: host.errorMessage,
-                canResetSessions: host.canResetSessions,
-                resetCompleted: host.resetCompleted, logoutUnconfirmed: host.logoutUnconfirmed,
-                signIn: { Task { await host.signIn() } },
-                retry: { Task { await host.activate() } },
-                reset: { confirmation = .reset },
-                openDeletion: { path = [.deletion] })
+                canResetSessions: host.canResetSessions, resetCompleted: host.resetCompleted,
+                logoutUnconfirmed: host.logoutUnconfirmed,
+                signIn: { Task { await host.signIn() } }, retry: { Task { await host.activate() } },
+                reset: { confirmation = .reset }, openDeletion: { path = [.deletion] })
+        }
+    }
+
+    private func startupFailure(_ title: String, error: String?, identifier: String) -> some View {
+        ContentUnavailableView {
+            Label(title, systemImage: "wifi.exclamationmark")
+        } description: {
+            Text(error ?? "Sprawdź połączenie i spróbuj ponownie.")
+                .accessibilityIdentifier(
+                    identifier == "profile.refresh" ? "profile.error" : "gateway.entry.connectionError")
+        } actions: {
+            Button("Spróbuj ponownie", action: retryStartup).buttonStyle(.borderedProminent)
+                .accessibilityIdentifier(identifier)
+        }.background(Color.meddleNavy)
+    }
+
+    private var automaticCommunityRequest: GatewayCommunityAuthorization? {
+        guard isOrdinary, scenePhase == .active, path.isEmpty,
+            preparedCommunityID == nil, presentationError == nil
+        else { return nil }
+        return runtime?.authentication.communityAuthorization
+    }
+
+    private var authenticationActivationTarget: ObjectIdentifier? {
+        guard scenePhase == .active, let runtime else { return nil }
+        return ObjectIdentifier(runtime)
+    }
+
+    private func openCommunity(_ runtime: GatewayApplicationRuntime) async {
+        guard path.isEmpty, scenePhase == .active,
+            let authorization = runtime.authentication.communityAuthorization
+        else { return }
+        let current: @MainActor () -> Bool = {
+            scenePhase == .active && path.isEmpty
+                && runtime.authentication.communityAuthorization == authorization
+        }
+        presentationError = nil
+        do {
+            let id = try await startupWork.run(isCurrent: current) {
+                let id = try await runtime.openCommunity(isCurrent: current)
+                if isOrdinary { await runtime.prepareCommunity(id: id) }
+                return id
+            }
+            guard current(), runtime.community.isCurrent(id) else { return }
+            if isOrdinary {
+                preparedCommunityID = id
+                if runtime.communityServices?.hasAcceptedPrivacy == true,
+                    runtime.communityServices?.session.phase == .ready
+                {
+                    readyCommunityID = id
+                }
+            } else {
+                path = [.community(id)]
+            }
+        } catch is CancellationError {
+            // A replacement waits for this provider to drain before constructing a new domain.
+        } catch {
+            guard current(), !Task.isCancelled else { return }
+            presentationError = error.localizedDescription
+        }
+    }
+
+    private func finishConsent(_ name: String, services: AppServices, id: UUID) async {
+        guard let runtime, let authorization = runtime.authentication.communityAuthorization else { return }
+        let current: @MainActor () -> Bool = {
+            scenePhase == .active && path.isEmpty && preparedCommunityID == id
+                && runtime.community.isCurrent(id)
+                && runtime.authentication.communityAuthorization == authorization
+        }
+        do {
+            let connected = try await startupWork.run(isCurrent: current) {
+                guard await services.acceptRulesAndSaveName(name: name) else { return false }
+                await services.prepareConnectionForPresentation()
+                return services.session.phase == .ready
+            }
+            if connected, current() { readyCommunityID = id }
+        } catch is CancellationError {} catch {
+            if current() { presentationError = error.localizedDescription }
+        }
+    }
+
+    private func retryStartup() {
+        startupWork.invalidate()
+        if let id = runtime?.communityPresentationID { runtime?.discardCommunity(id) }
+        preparedCommunityID = nil
+        readyCommunityID = nil
+        presentationError = nil
+    }
+
+    private func sceneChanged(_ phase: ScenePhase) {
+        if phase != .active {
+            if startupWork.isRunning {
+                startupWork.invalidate()
+                preparedCommunityID = nil
+                readyCommunityID = nil
+            }
+            runtime?.invalidateCommunityOpening()
+            runtime?.avatarReportReviews.setForeground(false)
+        }
+        if phase == .background {
+            preparedCommunityID = nil
+            readyCommunityID = nil
+            runtime?.authentication.suspend()
+            runtime?.deletion.suspend()
+        }
+    }
+
+    private func pathChanged(previous: [Destination], current: [Destination]) {
+        runtime?.reconcileCommunityOpening()
+        if current.last != .photoReports { runtime?.avatarReportReviews.setForeground(false) }
+        var closing = previous.compactMap(\.communityID).first
+        if isOrdinary, previous.isEmpty, !current.isEmpty {
+            closing = preparedCommunityID ?? runtime?.communityPresentationID
+            preparedCommunityID = nil
+            readyCommunityID = nil
+            startupWork.invalidate()
+        }
+        Task {
+            if let closing, !current.contains(.community(closing)) { await runtime?.closeCommunity(closing) }
+            if isDevelopmentInterface, path.isEmpty, current.isEmpty {
+                await runtime?.authentication.refreshAfterNavigation()
+            }
         }
     }
 
@@ -403,9 +531,13 @@ struct GatewayAccountRootView: View {
     private func prepare() async {
         guard runtime == nil, !configurationFailed else { return }
         do {
-            let current = try makeRuntime()
+            let current: GatewayApplicationRuntime
+            if let makeRuntimeOverride {
+                current = try await makeRuntimeOverride()
+            } else {
+                current = try makeRuntime()
+            }
             runtime = current
-            if scenePhase == .active { await current.authentication.activate() }
         } catch {
             configurationFailed = true
             FileHandle.standardOutput.write(Data("ECHOES_GATEWAY_AUTH_CHECK state=unconfigured\n".utf8))

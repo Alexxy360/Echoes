@@ -211,20 +211,64 @@ func communityCursor(_ value: String) -> Bool {
         }
 }
 
+/// Content-free failure metadata. Unknown server text is replaced with a fixed code.
+public struct GatewayCommunityHTTPDiagnostic: Equatable, Sendable {
+    public enum Code: String, CaseIterable, Sendable {
+        case unknown = "UNKNOWN"
+        case invalidSession = "INVALID_SESSION"
+        case reauthenticationRequired = "REAUTH_REQUIRED"
+        case accountDisabled = "ACCOUNT_DISABLED"
+        case deletionInProgress = "DELETION_IN_PROGRESS"
+        case communityInput = "COMMUNITY_INPUT"
+        case communityStale = "COMMUNITY_STALE"
+        case communityNotFound = "COMMUNITY_NOT_FOUND"
+        case communityRateLimited = "COMMUNITY_RATE_LIMITED"
+        case communityCapacity = "COMMUNITY_CAPACITY"
+        case communityTextRejected = "COMMUNITY_TEXT_REJECTED"
+        case communityUnavailable = "COMMUNITY_UNAVAILABLE"
+        case communityCursor = "COMMUNITY_CURSOR"
+        case publicInput = "PUBLIC_INPUT"
+        case publicConflict = "PUBLIC_CONFLICT"
+        case publicPending = "PUBLIC_PENDING"
+        case publicErased = "PUBLIC_ERASED"
+        case publicLimit = "PUBLIC_LIMIT"
+        case publicThrottled = "PUBLIC_THROTTLED"
+        case publicUnavailable = "PUBLIC_UNAVAILABLE"
+        case publicResponse = "PUBLIC_RESPONSE"
+        case publicScope = "PUBLIC_SCOPE"
+        case publicRegistryUnverified = "PUBLIC_REGISTRY_UNVERIFIED"
+        case rateLimited = "RATE_LIMITED"
+        case capacityLimited = "CAPACITY_LIMITED"
+        case limitUnavailable = "LIMIT_UNAVAILABLE"
+        case featureDisabled = "FEATURE_DISABLED"
+        case gatewayDisabled = "GATEWAY_DISABLED"
+        case stateUnavailable = "STATE_UNAVAILABLE"
+        case invalidRequest = "INVALID_REQUEST"
+        case unavailable = "UNAVAILABLE"
+    }
+    /// A fixed path selected by the operation enum, without associated request values.
+    public let operationPath: String
+    public let status: Int
+    public let code: Code
+}
+
 /// Separate typed client and response cap; auth/deletion keep their existing 32 KiB boundary.
 public struct GatewayCommunityHTTPClient: GatewayCommunityAPI {
     private let configuration: GatewayConfiguration
     private let transport: any GatewayHTTPTransport
     private let now: @Sendable () -> Date
+    private let diagnostic: @Sendable (GatewayCommunityHTTPDiagnostic) -> Void
     public var origin: String { configuration.origin.absoluteString }
     public init(
         configuration: GatewayConfiguration,
         transport: any GatewayHTTPTransport = NativeGatewayTransport.community(),
-        now: @escaping @Sendable () -> Date = { Date() }
+        now: @escaping @Sendable () -> Date = { Date() },
+        diagnostic: @escaping @Sendable (GatewayCommunityHTTPDiagnostic) -> Void = { _ in }
     ) {
         self.configuration = configuration
         self.transport = transport
         self.now = now
+        self.diagnostic = diagnostic
     }
     public func perform(_ operation: GatewayCommunityOperation, token: GatewaySecret) async throws
         -> GatewayCommunityReply
@@ -255,12 +299,14 @@ public struct GatewayCommunityHTTPClient: GatewayCommunityAPI {
         guard response.body.count <= 262_144,
             type == "application/json" || type == "application/json;charset=utf-8"
         else { throw GatewayCommunityFailure.invalidResponse }
-        guard response.status == 200 else { throw try failure(response) }
+        guard response.status == 200 else { throw try failure(response, operation: operation) }
         do { return try decode(operation, data: response.body) } catch {
             throw GatewayCommunityFailure.invalidResponse
         }
     }
-    private func failure(_ response: GatewayHTTPResponse) throws -> any Error {
+    private func failure(_ response: GatewayHTTPResponse, operation: GatewayCommunityOperation) throws
+        -> any Error
+    {
         struct Body: Decodable {
             let protocolVersion: Int
             let error: String
@@ -268,6 +314,9 @@ public struct GatewayCommunityHTTPClient: GatewayCommunityAPI {
         guard (400...599).contains(response.status),
             let value = try? JSONDecoder().decode(Body.self, from: response.body), value.protocolVersion == 1
         else { throw GatewayCommunityFailure.invalidResponse }
+        diagnostic(.init(
+            operationPath: operation.path, status: response.status,
+            code: GatewayCommunityHTTPDiagnostic.Code(rawValue: value.error) ?? .unknown))
         let retry: Int? = response.retryAfter.flatMap { raw in
             guard (1...6).contains(raw.utf8.count), raw.utf8.allSatisfy({ (48...57).contains($0) }),
                 let seconds = Int(raw), seconds <= 86_400

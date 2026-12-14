@@ -24,7 +24,7 @@ import Observation
             upload: { try await upload.peek(scope: $0) },
             reportedPhoto: { try await reportedPhoto.peek(scope: $0) })
     }
-    init(
+    public init(
         upload:
             @escaping @MainActor (GatewayAvatarReviewScope) async throws -> GatewayAvatarReviewJournalEntry?,
         reportedPhoto:

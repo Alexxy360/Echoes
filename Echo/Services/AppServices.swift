@@ -144,14 +144,19 @@ final class AppServices {
     }
 
     func enter(name: String) async {
-        guard canEnterProfile, !Task.isCancelled else { return }
+        guard await acceptRulesAndSaveName(name: name) else { return }
+        await session.connect(name: savedName)
+    }
+
+    @discardableResult func acceptRulesAndSaveName(name: String) async -> Bool {
+        guard canEnterProfile, !Task.isCancelled else { return false }
         isUpdatingName = true
         defer { isUpdatingName = false }
         do {
             let validated = try InputValidation.name(name)
             if let privateProfile, privateProfile.profile?.displayName != validated {
                 guard await privateProfile.save(displayName: validated), isCurrent(), !Task.isCancelled else {
-                    return
+                    return false
                 }
             }
             preferences?.set(validated, forKey: "userName")
@@ -159,8 +164,19 @@ final class AppServices {
             if let onboarding, let privateScope { onboarding.acceptRules(for: privateScope) }
             savedName = validated
             hasAcceptedPrivacy = true
-            await session.connect(name: validated)
-        } catch { session.errorMessage = error.localizedDescription }
+            return true
+        } catch {
+            session.errorMessage = error.localizedDescription
+            return false
+        }
+    }
+
+    /// Parent startup owns connection preparation. Sensors start only when the ready map appears.
+    func prepareConnectionForPresentation() async {
+        guard hasAcceptedPrivacy, isCurrent(), !Task.isCancelled else { return }
+        await session.setForeground(true)
+        guard isCurrent(), !Task.isCancelled else { return }
+        if session.phase == .idle { await session.connect(name: savedName) }
     }
 
     func activate() async {
