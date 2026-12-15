@@ -53,6 +53,8 @@ import { AvatarReportError } from "./avatar-report-domain.mjs";
 import { avatarReportPaths, avatarReportAdmission, avatarReportDeadline, avatarReportHeaders, avatarReportReadInput,
   avatarReportInput, avatarReportEdgeResponse, avatarReportHTTPError } from "./avatar-report-http.mjs";
 
+import { sqlTableCount } from "./sqlite-schema.mjs";
+
 export const authorityName = defaultGatewayAuthorityName;
 /** Object identity is a trusted deployment boundary, including before SQL initialization/alarms. */
 export function isGatewayAuthorityObject(env, objectID) {
@@ -118,7 +120,7 @@ function keyMap(json) {
   return value;
 }
 function hasRegistryCheckpoint(storage) {
-  return storage.sql.exec("SELECT name FROM sqlite_master WHERE type='table' AND name='public_registry_checkpoint_v1'").toArray().length > 0 &&
+  return sqlTableCount(storage, ["public_registry_checkpoint_v1"]) === 1 &&
     storage.sql.exec("SELECT singleton FROM public_registry_checkpoint_v1 WHERE singleton=1").toArray().length > 0;
 }
 
@@ -213,7 +215,7 @@ export function createGatewayRuntime(storage, env, { clock = Date.now, fetchImpl
         retentionProcessor = new CloudKitPublicRetentionProcessor({ registry, client, checkpoint, clock, isEnabled: isRetentionEnabled });
       }
       publicRecords = new CloudKitPublicRepository({ authentication, clock, registry, client, checkpoint });
-      if (config.communityEnabled || storage.sql.exec("SELECT name FROM sqlite_master WHERE type='table' AND name='community_accounts_v1'").toArray().length) communityState = new CommunityState(storage, { clock });
+      if (config.communityEnabled || sqlTableCount(storage, ["community_accounts_v1"])) communityState = new CommunityState(storage, { clock });
       const avatarPolicy = config.avatarReadEnabled || config.avatarUploadEnabled || config.avatarReviewEnabled || config.avatarOwnerPreviewEnabled || config.avatarReportEnabled || config.avatarReportReviewEnabled ? new AvatarPolicyState(storage, { registry, clock }) : undefined;
       if (avatarPolicy) avatarWithdrawal = new AvatarPublicationCoordinator({ state: avatarPolicy, authentication, communityState,
         profileRepository: publicRecords, checkpoint, isEnabled: isAvatarWithdrawalEnabled, withdrawalOnly: true });

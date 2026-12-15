@@ -5,6 +5,7 @@ import { avatarDescriptor, avatarDescriptorHash } from "./avatar-record-schema.m
 import { avatarReviewSchema, avatarReviewerKey } from "./avatar-review-state.mjs";
 import { markAvatarRetired } from "./avatar-retirement-state.mjs";
 import { avatarSelectionDeadline, avatarSelectionLifetimeMilliseconds, migrateAvatarSelectionExpiry, expireAvatarSelection } from "./avatar-selection-expiry.mjs";
+import { sqlTableCount } from "./sqlite-schema.mjs";
 
 const codes = new Set(["AVATAR_INPUT", "AVATAR_STALE", "AVATAR_PENDING", "AVATAR_REJECTED", "AVATAR_RATE", "AVATAR_CAPACITY", "AVATAR_SCOPE", "AVATAR_UNAVAILABLE"]);
 export class AvatarPolicyError extends Error {
@@ -39,7 +40,7 @@ export class AvatarPolicyState {
         typeof registry?.owned !== "function" || typeof registry.readable !== "function" || typeof clock !== "function") throw new AvatarPolicyError();
     this.#storage = storage; this.#registry = registry; this.#clock = clock;
     this.#tx(() => {
-      if (!this.#rows("SELECT name FROM sqlite_master WHERE type='table' AND name='community_accounts_v1'").length) throw new AvatarPolicyError();
+      if (!sqlTableCount(storage, ["community_accounts_v1"])) throw new AvatarPolicyError();
       for (const sql of avatarPolicySchema) storage.sql.exec(sql);
       migrateAvatarSelectionExpiry(storage);
     });

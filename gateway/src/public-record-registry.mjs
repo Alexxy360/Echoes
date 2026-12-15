@@ -5,6 +5,7 @@ import { publicRetentionDeadline, publicRetentionIntentKey, publicRetentionLease
 import { avatarReportCancellationKey, avatarReportCancellationFields } from "./avatar-report-cancellation.mjs";
 import { avatarRetirementDeadline, backfillAvatarRetirements, needsAvatarRetirementBackfill, expireAvatarTransferReceipts } from "./avatar-retirement-state.mjs";
 import { migrateAvatarSelectionExpiry, avatarSelectionExpirySchedule } from "./avatar-selection-expiry.mjs";
+import { sqlTableCount } from "./sqlite-schema.mjs";
 
 const schema = [
   `CREATE TABLE IF NOT EXISTS public_records_v1 (
@@ -37,8 +38,8 @@ export class PublicRecordRegistry {
         typeof storage.sync !== "function" || typeof clock !== "function") throw new PublicRecordError();
     this.#storage = storage; this.#clock = clock;
     this.#tx(() => {
-      const existed = this.#rows("SELECT name FROM sqlite_master WHERE type='table' AND name='public_records_v1'").length;
-      if (existed && !this.#rows("SELECT name FROM sqlite_master WHERE type='table' AND name='avatar_asset_transfers_v1'").length &&
+      const existed = sqlTableCount(storage, ["public_records_v1"]);
+      if (existed && !sqlTableCount(storage, ["avatar_asset_transfers_v1"]) &&
           this.#rows("SELECT record_name FROM public_records_v1 WHERE kind='avatar' LIMIT 1").length) throw new PublicRecordError("PUBLIC_REGISTRY_UNVERIFIED");
       for (const statement of [...schema, ...publicRetentionSchema]) storage.sql.exec(statement);
       const cancellationColumns = new Set(this.#rows("PRAGMA table_info(public_records_v1)").map(row => row.name));

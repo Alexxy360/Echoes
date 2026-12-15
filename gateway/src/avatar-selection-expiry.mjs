@@ -7,7 +7,7 @@ const invalid = () => new PublicRecordError("PUBLIC_REGISTRY_UNVERIFIED");
 const id = value => typeof value === "string" && publicUUID.test(value);
 const time = value => Number.isSafeInteger(value) && value >= 0 && Number.isSafeInteger(value + avatarSelectionLifetimeMilliseconds);
 export function migrateAvatarSelectionExpiry(storage) {
-  if (!rows(storage, "SELECT name FROM sqlite_master WHERE type='table' AND name='avatar_profiles_v1'").length) return;
+  if (!sqlTableCount(storage, ["avatar_profiles_v1"])) return;
   const columns = new Set(rows(storage, "PRAGMA table_info(avatar_profiles_v1)").map(row => row.name));
   for (const [name, type] of [["expired_at", "INTEGER"], ["expired_review_revision", "TEXT"]]) {
     if (!columns.has(name)) storage.sql.exec(`ALTER TABLE avatar_profiles_v1 ADD COLUMN ${name} ${type}`);

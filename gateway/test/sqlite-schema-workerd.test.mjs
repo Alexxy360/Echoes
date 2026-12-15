@@ -17,6 +17,21 @@ test("actual local workerd keeps idle maintenance with retention below100 SQL re
   } finally { await worker.stop(); }
 });
 
+test("actual workerd meters cold application startup and the retention alarm on an existing SQLite authority", { timeout: 30000 }, async () => {
+  const worker = await avatarWorker({ metadataEntry: true });
+  try {
+    const response = await fetch(worker.origin + "/cold-maintenance");
+    assert.equal(response.status, 200, await response.clone().text());
+    const result = await response.json();
+    assert.ok(result.schemaObjects >= 90, JSON.stringify(result));
+    assert.equal(result.schemaProbeRowsRead, 0);
+    assert.equal(result.providerRequests, 0);
+    assert.equal(result.nextAlarm, result.expectedAlarm);
+    assert.ok(result.startupRowsRead + result.alarmRowsRead < 250, JSON.stringify(result));
+    console.log("Cold startup and retention alarm SQL: " + JSON.stringify(result));
+  } finally { await worker.stop(); }
+});
+
 test("actual workerd meters shared-network application admission for two clients over one synthetic hour", { timeout: 30000 }, async () => {
   const worker = await avatarWorker({ metadataEntry: true });
   try {
