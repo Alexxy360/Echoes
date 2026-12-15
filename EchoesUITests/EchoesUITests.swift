@@ -112,7 +112,7 @@ final class EchoesUITests: XCTestCase {
         XCTAssertTrue(
             app.staticTexts.matching(identifier: "gateway.auth.unconfigured").firstMatch.waitForExistence(
                 timeout: 10))
-        XCTAssertTrue(app.navigationBars["Echoes"].exists)
+        XCTAssertFalse(app.navigationBars["Echoes"].exists)
         XCTAssertTrue(app.staticTexts["Logowanie jest niedostępne w tej wersji aplikacji."].exists)
         XCTAssertFalse(app.buttons["gateway.auth.signIn"].exists)
         XCTAssertFalse(communityTab(app, "Dom").exists)
@@ -129,7 +129,7 @@ final class EchoesUITests: XCTestCase {
         XCTAssertTrue(
             app.staticTexts.matching(identifier: "gateway.auth.unconfigured").firstMatch.waitForExistence(
                 timeout: 10))
-        XCTAssertTrue(app.navigationBars["Echoes"].exists)
+        XCTAssertFalse(app.navigationBars["Echoes"].exists)
         XCTAssertFalse(app.buttons["gateway.auth.signIn"].exists)
         XCTAssertFalse(communityTab(app, "Dom").exists)
         XCTAssertFalse(app.buttons["onboarding.enter"].exists)

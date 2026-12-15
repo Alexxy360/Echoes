@@ -1,3 +1,4 @@
+import { sqlTableCount } from "./sqlite-schema.mjs";
 import { PublicRecordError, publicUUID, recordIdentity } from "./public-record-schema.mjs";
 
 export const avatarSelectionLifetimeMilliseconds = 7 * 86400000;
@@ -36,7 +37,7 @@ export function currentAvatarSelection(storage, accountID) {
   return { profile, job };
 }
 function hasPolicy(storage) {
-  const count = rows(storage, "SELECT name FROM sqlite_master WHERE type='table' AND name IN ('avatar_profiles_v1','avatar_jobs_v1')").length;
+  const count = sqlTableCount(storage, ["avatar_profiles_v1", "avatar_jobs_v1"]);
   if (count !== 0 && count !== 2) throw invalid(); return count === 2;
 }
 const pendingSelections = `FROM avatar_profiles_v1 p JOIN avatar_jobs_v1 j ON j.account_id=p.account_id

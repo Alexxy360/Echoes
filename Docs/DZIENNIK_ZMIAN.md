@@ -2822,3 +2822,10 @@ Przeniesiono istniejący przełącznik z osobnej kategorii „Widoczność” na
 
 Zmiany obejmują `AccountTabView`, `SettingsView` i dopasowanie istniejących testów UI. Podpisany pakiet Debug 3 zainstalowano bez odinstalowania aplikacji na iPhonie 15 Pro i potwierdzono jego uruchomienie.
 Trzy lokalne testy UI na iOS 26.4 potwierdziły kolejność przełącznika i ustawień, włączenie widoczności i natychmiastowe ukrycie oraz dostęp do arkuszy kategorii. Test arkusza przeszedł po dopasowaniu asercji do przełącznika widocznego dla testu pod arkuszem, którego użytkownik nie może wtedy dotknąć.
+
+
+## R-10 — regresja i przygotowanie TestFlight (15 grudnia 2026)
+
+W dwóch sprawdzeniach tabel wywoływanych przez retencję użyto istniejącego odczytu metadanych SQLite. Zachowano odmowę przy częściowym schemacie. Test alarmu obejmuje od teraz retencję i wykazuje 53 odczyty w miejsce 453. Z testów pełnoekranowego logowania usunięto oczekiwanie starego nagłówka. Przeszło 1137 testów bramki, 1006 testów Swift, 34 testy narzędzi i 12 różnych scenariuszy UI. Wyniki przed poprawkami zachowano.
+
+Przygotowano archiwum iOS, nieaktywny pakiet osobnej bramki Production oraz opcje eksportu. Cloudflare w Development działa na Free. Eksport dystrybucyjny zgłosił brak profilu App Store. Poprawka retencji pozostaje w kodzie i przygotowanej paczce. [Wyniki, dochodzenie i kolejne operacje](PRZYGOTOWANIE_TESTFLIGHT_2026-12-15.md).

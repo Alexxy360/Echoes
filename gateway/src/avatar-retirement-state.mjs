@@ -12,9 +12,9 @@ const rows = (storage, sql, ...args) => storage.sql.exec(sql, ...args).toArray()
 const unavailable = () => new PublicRecordError("PUBLIC_REGISTRY_UNVERIFIED");
 const validTime = time => Number.isSafeInteger(time) && time >= 0 && Number.isSafeInteger(time + avatarRetirementGraceMilliseconds);
 function hasPolicy(storage) {
-  const names = rows(storage, "SELECT name FROM sqlite_master WHERE type='table' AND name IN ('avatar_jobs_v1','avatar_profiles_v1')");
-  if (names.length !== 0 && names.length !== 2) throw unavailable();
-  return names.length === 2;
+  const count = sqlTableCount(storage, ["avatar_jobs_v1", "avatar_profiles_v1"]);
+  if (count !== 0 && count !== 2) throw unavailable();
+  return count === 2;
 }
 
 /** Same transaction as select/clear. No provider IO or arbitrary asset URL, and no deadline renewal. */

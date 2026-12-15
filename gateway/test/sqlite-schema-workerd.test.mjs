@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { avatarWorker } from "./support/workerd-image-harness.mjs";
 
-test("actual local workerd keeps idle maintenance SQL reads below100 and reads schema without billed scans", { timeout: 30000 }, async () => {
+test("actual local workerd keeps idle maintenance with retention below100 SQL reads and reads schema without billed scans", { timeout: 30000 }, async () => {
   const worker = await avatarWorker({ metadataEntry: true });
   try {
     const response = await fetch(worker.origin);
@@ -13,6 +13,7 @@ test("actual local workerd keeps idle maintenance SQL reads below100 and reads s
     assert.equal(result.metadataRowsRead, 0); assert.equal(result.metadataRowsWritten, 0);
     assert.ok(result.alarmRowsRead < 100, JSON.stringify(result));
     assert.equal(result.nextAlarm, result.expectedAlarm);
+    console.log("Idle SQL reads with retention: " + result.alarmRowsRead);
   } finally { await worker.stop(); }
 });
 

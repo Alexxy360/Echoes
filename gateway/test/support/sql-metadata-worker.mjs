@@ -43,13 +43,17 @@ export class MetadataAuthority extends DurableObject {
     }
     new AuthenticationState(storage, { clock, renewalProofs: new RenewalProofs({ activeKeyID: "synthetic",
       keys: { synthetic: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" } }) });
-    new PublicRecordRegistry(storage, { clock });
+    const registry = new PublicRecordRegistry(storage, { clock });
     const limits = new GatewayLimits(storage, { clock }), deletions = new AccountDeletionState(storage, { clock });
     const maintenance = new GatewayMaintenance(storage, { clock, limits, deletions });
     storage.sql.exec("INSERT INTO gateway_daily_v1(day,requests,heavy) VALUES(?,1,0)", Math.floor(now / 86400000));
     try {
       metering = true;
-      await maintenance.alarm();
+      await maintenance.alarm({ retention: {
+        prepare: () => registry.backfillRetention(),
+        schedule: () => registry.retentionSchedule(),
+        step() { throw new Error("An idle database has no records due for retention."); },
+      } });
       const alarmRowsRead = operations.reduce((sum, op) => sum + op.read, 0), nextAlarm = await storage.getAlarm();
       operations.length = 0;
       const count = sqlTableCount(storage, ["auth_sessions_v1", "auth_accounts_v1", "missing_table"]);
