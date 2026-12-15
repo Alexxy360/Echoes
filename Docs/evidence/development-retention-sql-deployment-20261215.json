@@ -1,0 +1,73 @@
+{
+  "commit": "9b5f5e4",
+  "target": "echoes-lifecycle-development",
+  "plan": "Workers Free",
+  "deployment": {
+    "previousVersionPrefix": "1eaa895e",
+    "activeVersionPrefix": "fdca801c",
+    "activeObservedAtUtc": "2026-12-15T19:40:34.942Z",
+    "beforeModuleSHA256": "62745fc357215314190aa169fb38630dce9145433cdbc4492e8371f9d32342c6",
+    "afterModuleSHA256": "96bb9af30d66c74c28dca0485e39036afed5915f576e5686b6b1749b5a965458",
+    "verifiedAfterEditorReload": true,
+    "healthHttpStatus": 200,
+    "cloudKitEnvironment": "development",
+    "secretBindingsObserved": 5,
+    "dashboardGatewayEnvironment": "development",
+    "dashboardCloudKitEnvironment": "development",
+    "method": "Cloudflare Quick Edit, same Worker and SQLite class",
+    "previousModuleVerifiedInEditor": true
+  },
+  "baseline": {
+    "minutesUtc": [
+      "2026-12-15T19:14:00Z",
+      "2026-12-15T19:15:00Z",
+      "2026-12-15T19:16:00Z"
+    ],
+    "reads": [
+      1200,
+      1200,
+      1200
+    ],
+    "writes": [
+      1,
+      1,
+      1
+    ],
+    "alarmInvocations": [
+      1,
+      1,
+      1
+    ],
+    "httpInvocations": [
+      0,
+      0,
+      0
+    ]
+  },
+  "after": {
+    "minutesUtc": [
+      "2026-12-15T19:45:00Z",
+      "2026-12-15T19:46:00Z",
+      "2026-12-15T19:47:00Z"
+    ],
+    "reads": [
+      493,
+      493,
+      493
+    ],
+    "additionalObservedMinuteUtc": "2026-12-15T19:43:00Z",
+    "additionalObservedReads": 493,
+    "requestTypeDashboardLast30Minutes": {
+      "alarm": 29,
+      "http": 0,
+      "rpc": 0
+    },
+    "observedAtUtc": "2026-12-15T19:49:16.936Z"
+  },
+  "comparison": {
+    "totalBefore": 3600,
+    "totalAfter": 1479,
+    "percentFewer": 58.9167,
+    "scope": "Equal three-minute idle windows from Cloudflare Durable Objects metrics, excluding the deployment minute and incomplete final buckets. Not a 24-hour or peak-traffic capacity measurement."
+  }
+}

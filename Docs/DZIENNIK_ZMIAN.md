@@ -2829,3 +2829,10 @@ Trzy lokalne testy UI na iOS 26.4 potwierdziły kolejność przełącznika i ust
 W dwóch sprawdzeniach tabel wywoływanych przez retencję użyto istniejącego odczytu metadanych SQLite. Zachowano odmowę przy częściowym schemacie. Test alarmu obejmuje od teraz retencję i wykazuje 53 odczyty w miejsce 453. Z testów pełnoekranowego logowania usunięto oczekiwanie starego nagłówka. Przeszło 1137 testów bramki, 1006 testów Swift, 34 testy narzędzi i 12 różnych scenariuszy UI. Wyniki przed poprawkami zachowano.
 
 Przygotowano archiwum iOS, nieaktywny pakiet osobnej bramki Production oraz opcje eksportu. Cloudflare w Development działa na Free. Eksport dystrybucyjny zgłosił brak profilu App Store. Poprawka retencji pozostaje w kodzie i przygotowanej paczce. [Wyniki, dochodzenie i kolejne operacje](PRZYGOTOWANIE_TESTFLIGHT_2026-12-15.md).
+
+
+## R-10 — metryki Development po wdrożeniu tańszej retencji (15 grudnia 2026)
+
+Wdrożono poprawkę sprawdzania tabel na istniejącym `echoes-lifecycle-development` w Cloudflare Workers Free. Aktywna wersja `fdca801c` zastąpiła `1eaa895e`. Po ponownym otwarciu edytora potwierdzono sumę SHA-256 modułu zgodną z przygotowaną poprawką. Panel pokazywał trasę, pięć zaszyfrowanych wiązań oraz środowisko Development. Publiczne `/health` zwróciło 200 i protokół 1.
+
+W trzech pełnych minutach 20:14–20:16 panel Durable Objects pokazał 3600 odczytów, po 1200 na minutę. W trzech pełnych minutach 20:45–20:47 pokazał 1479 odczytów, po 493 na minutę. Spadek wyniósł 58,9%. Próbka po wdrożeniu obejmowała wywołania alarmu bez HTTP i RPC w widocznym ruchomym oknie. Pomiar produkcji ruchu użytkowników i pełnej doby pozostaje odrębny. [Dowód wdrożenia i próbki minutowe](evidence/development-retention-sql-deployment-20261215.json).
