@@ -50,6 +50,8 @@ Utworzono jeden checkpoint pustego rejestru. Odczyt z CloudKit potwierdził zgod
 
 Xcode przesłał Echoes 1.0, build 2 do App Store Connect. O 13:18:59 czasu polskiego zwrócił `Upload succeeded` oraz `EXPORT SUCCEEDED` i potwierdził rozpoczęcie przetwarzania przez Apple. Opcje zachowały numer 2 i wyłączyły ograniczenie „TestFlight Internal Only”, aby można było później wybrać ten sam build do zgłoszenia w App Store. Na tym etapie nie wysłano zaproszeń ani zgłoszenia do App Review.
 
+Po przetworzeniu Apple pokazało [build 2](https://appstoreconnect.apple.com/teams/3f4c3b35-57cf-4a39-89eb-4c46c7edf49d/apps/6848108925/testflight/ios/685a402f-e193-4e1f-95c4-e8c4582b4cbe) ze statusem `Missing Compliance`. Pakiet korzysta z mechanizmów systemowych iOS. W podpisanej binarce potwierdzono powiązania z CryptoKit i Security, a w dołączonym MapLibre powiązania z NSURLSession oraz Security. Odczyt symboli MapLibre i przegląd zależności pakietu nie wykazały dodatkowej implementacji szyfrowania. W podpisanym `Info.plist` brakuje klucza `ITSAppUsesNonExemptEncryption`, dlatego panel wymaga odpowiedzi. Przygotowano odpowiedź „None of the algorithms mentioned above”, odnoszącą się do algorytmów poza systemem Apple. Zapis czeka na decyzję właściciela. [Dokumentacja Apple](https://developer.apple.com/help/app-store-connect/reference/app-information/export-compliance-documentation-for-encryption).
+
 ## 15 grudnia — wcześniejsza regresja i przygotowanie
 
 15 grudnia 2026. Archiwum iOS powstało z czystego commitu `2a3a44a`. Poprawki z tej sesji dotyczą bramki i testów UI. Źródła aplikacji w archiwum odpowiadają najnowszym źródłom iOS.
