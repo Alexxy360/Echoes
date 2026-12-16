@@ -20,6 +20,14 @@ Sumy SHA-256 lokalnych plików:
 | Eksport `Echoes.ipa` | `d03347ece6e4310d8339364c793d7df49b0a4e1bfdc86ef66f2fe1a613a2ccbb` |
 | Pakiet nieaktywnej bramki Production | `918f0164ca0c1667ed5548bc5a98caec9c9aed49833e79e5f60dcefd9bff7200` |
 
+## 16 grudnia — podpisany kandydat z adresem wydania
+
+Lokalny kandydat Echoes 1.0, build 2 ma adres `https://echoes-community-production.2rnd2bt6rd.workers.dev` zapisany w podpisanym `Info.plist`. Weryfikacja archiwum i lokalnego eksportu potwierdziła podpis dystrybucyjny, Sign in with Apple, CloudKit Production i właściwy build. Adres jest zaplanowany w osobnej usłudze, której działanie trzeba jeszcze potwierdzić. Plik IPA ma SHA-256 `6e56ad7d4026541261dd0c20a5760f6083518a618f9a8ec778fa2648464a2168`. Przeszło 19 istniejących lokalnych testów izolacji bramki. Pierwszy przebieg bez prawa nasłuchu lokalnego zatrzymał trzy testy workerd przed ich wykonaniem. Po uruchomieniu z uprawnieniami do lokalnego portu cały zestaw przeszedł.
+
+Zakres przygotowanego Workera obejmuje własne SQLite, oddzielną nazwę checkpointu, trzy moduły i ustawienia Production z wyłączonymi funkcjami. Lokalnie powstała para klucza CloudKit Production, oczekująca na decyzję o rejestracji. Prywatne dane klucza pozostają poza repozytorium i poza Cloudflare.
+
+Signed-in App Store Connect nie ma jeszcze rekordu Echoes. Próba otwarcia formularza New App wyświetliła `Agreement Update` wskazujące zaktualizowaną Paid Applications Agreement. W Business Free Apps Agreement jest aktywna, a Paid Apps Agreement ma status `Active (New Agreement Available)`. Dalsza decyzja o umowie należy do właściciela konta. Aplikacji nie przesłano do Apple.
+
 ## 15 grudnia — wcześniejsza regresja i przygotowanie
 
 15 grudnia 2026. Archiwum iOS powstało z czystego commitu `2a3a44a`. Poprawki z tej sesji dotyczą bramki i testów UI. Źródła aplikacji w archiwum odpowiadają najnowszym źródłom iOS.

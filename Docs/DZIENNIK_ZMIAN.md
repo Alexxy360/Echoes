@@ -2909,3 +2909,8 @@ Pobrano świeże eksporty obu środowisk, porównano wspólny `Users`, prawa typ
 ## R-10 — wdrożenie schematu CloudKit Production (16 grudnia 2026)
 
 W zatwierdzonym kontenerze `iCloud.mpvEcho.Echo` zespołu `22YC9RAP4P` konsola Apple zwróciła „Changes Deployed”. Świeży eksport Production ma SHA-256 `64a263225972b9b9bd2c1956a9d4b4101e53e3ddd12f4c8dfc587db50aa2ac06` i jest identyczny ze sprawdzonym Development. Przyjęto 13 typów, 41 indeksów i dwie role. Pola i prawa oraz istniejący `Users` porównano po wdrożeniu. Zakres obejmował definicje, bez operacji na rekordach, nowych kluczy, przypisywania ról, opłat i wysłania buildu. [Wynik w przygotowaniu TestFlight](PRZYGOTOWANIE_TESTFLIGHT_2026-12-15.md#16-grudnia--profil-podpis-i-eksport-lokalny).
+
+
+## R-10 — kandydat z docelowym adresem i preflight App Store Connect (16 grudnia 2026)
+
+Podpisany build 2 i jego lokalny IPA z konfiguracją Production przeszły weryfikację podpisu i ustawień. Przygotowano dokładne metadane odrębnej bramki z SQLite i zestawem wyłączonych flag. Przeszło 19 lokalnych testów izolacji. App Store Connect wyświetlił komunikat o aktualizacji Paid Apps Agreement przy tworzeniu rekordu Echoes. Rekord i działanie bramki pozostają do potwierdzenia. [Pakiet i ustalenia](PRZYGOTOWANIE_TESTFLIGHT_2026-12-15.md#16-grudnia--podpisany-kandydat-z-adresem-wydania).
