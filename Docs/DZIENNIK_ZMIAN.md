@@ -2858,3 +2858,10 @@ Lokalne testy HTTP przeszły 32 z 32, w tym jednorazowa próba z docelowym adres
 Usunięto stary backend Firebase, reguły i indeksy Firestore, ustawienia emulatora i jego testy. Workflow sprawdza bramkę CloudKit i istniejące zadania iOS. W głównym manifeście npm zachowano Prettier, a z lockfile usunięto drzewo narzędzi Firebase. Poprzedni kod i konfiguracja są w commicie `112f401`. Lokalny `GoogleService-Info.plist` przeniesiono do Kosza macOS; ignorowanie w Git i wykluczenie z paczki Xcode chronią też starsze kopie robocze.
 
 Przeszło 1138 testów bramki i 34 testy narzędzi. Sprawdzono zgodność głównego manifestu i lockfile oraz brak wywołań starego backendu w CI. W tym etapie sprzątanie objęło repozytorium i Maca. Projekt Google Cloud wymaga osobnego sprawdzenia zasobów.
+
+
+## CK-06 — wyłączenie starego projektu Firebase (16 grudnia 2026)
+
+Po potwierdzeniu właściciela wyłączono projekt `echoes-1935a` w Google Cloud. Konsola potwierdziła wyłączenie projektu „Echoes” i wyznaczyła trwałe usunięcie po 15 stycznia 2027. Operację przeprowadzono bez eksportu danych. W aktualnej aplikacji i bramce źródła oraz konfiguracja zależą od CloudKit i Cloudflare. Stary backend i emulator usunięto z gałęzi w commicie `7a37ccd`.
+
+Po wyłączeniu aktywna bramka Echoes Development zwróciła HTTP 200, stan `ok` i protokół 1. Sprawdzenie obejmowało endpoint `/health`. [Cykl usuwania projektów Google Cloud](https://docs.cloud.google.com/resource-manager/docs/delete-restore-projects).

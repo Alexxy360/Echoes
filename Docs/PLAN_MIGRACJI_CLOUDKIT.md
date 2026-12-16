@@ -16,7 +16,7 @@
 
 Aktualizacja: **7 grudnia 2026**. **Rdzeń aplikacji działa już na CloudKit Development przez stały Cloudflare Workers Free. SDK Firebase usunięto z klienta.** Właściciel na fizycznym iPhonie potwierdził logowanie, trwały pseudonim, mapę, obecność, czat i zachowanie sesji oraz wiadomości po restarcie. Aktualny podpisany Debug 01a6162 jest zainstalowany; po ostatniej aktualizacji właściciel potwierdził mapę. [Przekazanie działającej wersji](evidence/ordinary-iphone-update-01a6162-20261207.json).
 
-Zdjęcia profilowe są odłożone i wyłączone na polecenie właściciela. Starej bazy Firebase nie usunięto. Stała usługa Development i jej pięć istniejących sekretów pozostają aktywne zgodnie z przyjętą zgodą; można korzystać z aplikacji bez podłączenia Maca. [Publiczna trasa health odpowiada 200](evidence/ordinary-development-health-20261207.json); jest to odczyt dostępności endpointu, a nie nowy test konta, CloudKit lub wszystkich funkcji.
+Zdjęcia profilowe są odłożone i wyłączone na polecenie właściciela. Dawny projekt Firebase `echoes-1935a` wyłączono 16 grudnia 2026. Google wyznaczył usunięcie po 15 stycznia 2027. Stała usługa Development i jej pięć istniejących sekretów pozostają aktywne zgodnie z przyjętą zgodą; można korzystać z aplikacji bez podłączenia Maca. [Publiczna trasa health odpowiada 200](evidence/ordinary-development-health-20261207.json); jest to odczyt dostępności endpointu, a nie nowy test konta, CloudKit lub wszystkich funkcji.
 
 **Odebrane części:** [bezpośredni SDK dwóch zwykłych kont](evidence/native-acl-ab-observation-development-result-20261207.json), [pełne query i stronicowanie](evidence/full-query-coarse-index-development-result-20261207.json), [rzeczywista retencja obecności 10 min i wiadomości 2 h](evidence/ordinary-development-real-retention-result-20261207.json), wcześniejszy rzeczywisty cykl logowania/odnowienia/usuwania konta oraz rdzeń zwykłej aplikacji na iPhonie. Nie powtarzać tych prób jako zastępstwa brakującego odbioru.
 
@@ -224,7 +224,7 @@ Powiązany postęp CK-02h: przygotowano lokalny sterownik usunięcia konta, bez 
 
 ### CK-06 — odłączenie Firebase
 
-16 grudnia 2026 usunięto stary backend, konfigurację Firestore i testy emulatora z bieżącej gałęzi oraz CI. Kod i konfiguracja są dostępne w poprzednim commicie `112f401`. Regresja CI korzysta z bramki CloudKit i istniejących testów iOS. Los dawnego projektu Google Cloud pozostaje odrębną decyzją.
+16 grudnia 2026 usunięto stary backend, konfigurację Firestore i testy emulatora z bieżącej gałęzi oraz CI. Kod i konfiguracja są dostępne w poprzednim commicie `112f401`. Regresja CI korzysta z bramki CloudKit i istniejących testów iOS. Tego samego dnia Google potwierdził wyłączenie starego projektu `echoes-1935a` po zgodzie właściciela. Projekt oczekuje na trwałe usunięcie po 15 stycznia 2027.
 
 [Audyt konkretnych miejsc przełączenia z2grudnia](PRZELACZENIE_KLIENTA_I_ODLACZENIE_FIREBASE.md):2pliki importujące Firebase,3produkty SDK,13pinów, osobne ograniczenia Development/Release i podpisy. Nie wdrożono jeszcze R-09; zachowane kryteria odbioru poniżej.
 
