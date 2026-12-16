@@ -479,6 +479,8 @@ import XCTest
         let presentation = element(app, "startup.preview.presentation").label
         selectCommunityTab(app, "Dom")
         XCTAssertTrue(element(app, "home.rankings").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Polska · Dzisiaj"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Utwór testowy"].exists)
         XCTAssertFalse(element(app, "chat.draft").exists)
         XCTAssertFalse(element(app, "account.ghost").exists)
         selectCommunityTab(app, "Mapa")

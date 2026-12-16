@@ -47,6 +47,7 @@ final class AppServices {
     #endif
     private let demo: Bool
     let nativeEnvironment: CloudKitConfiguration.Environment?
+    let musicCharts: MusicChartsClient?
     var usesGateway: Bool { nativeEnvironment != nil }
     var isGatewayDevelopment: Bool { nativeEnvironment == .development }
     private let isCurrent: @MainActor () -> Bool
@@ -71,6 +72,7 @@ final class AppServices {
         backgroundPresenceClient = nil
         self.demo = demo
         nativeEnvironment = nil
+        musicCharts = nil
         isCurrent = { true }
         hasCommunityAccess = { true }
         simulatedCoordinate = demo ? PreviewCommunityClient.center : nil
@@ -83,6 +85,7 @@ final class AppServices {
     init(
         nativeSession: CommunitySession,
         nativeEnvironment: CloudKitConfiguration.Environment = .development,
+        musicCharts: MusicChartsClient? = nil,
         privateProfile: PrivateProfileStore? = nil,
         onboarding: GatewayOnboardingStore? = nil,
         privateScope: PrivateAccountScope? = nil,
@@ -110,6 +113,7 @@ final class AppServices {
         self.isCurrent = isCurrent
         hasCommunityAccess = canAccessCommunity ?? isCurrent
         self.nativeEnvironment = nativeEnvironment
+        self.musicCharts = musicCharts
         savedName = ""
         hasAcceptedPrivacy = false
         if let onboarding, let privateScope {

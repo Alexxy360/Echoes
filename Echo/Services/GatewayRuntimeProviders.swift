@@ -13,6 +13,7 @@ import UIKit
     let authenticationAPI: any GatewayAuthenticationAPI
     let deletionAPI: any GatewayAccountDeletionAPI
     let communityAPI: any GatewayCommunityAPI
+    let musicCharts: MusicChartsClient?
     let avatarMutationAPI: any GatewayAvatarMutationAPI
     let avatarPreviewAPI: any GatewayAvatarOwnerPreviewAPI
     let avatarReadAPI: any GatewayAvatarReadAPI
@@ -64,6 +65,7 @@ import UIKit
                             "ECHOES_COMMUNITY_HTTP operation=\(event.operationPath) status=\(event.status) code=\(event.code.rawValue)\n".utf8))
                     #endif
                 }), activation: activation),
+            musicCharts: MusicChartsClient(origin: configuration.origin),
             avatarMutationAPI: GatewayAvatarMutationHTTPClient(
                 configuration: configuration, isEnabled: { activation.isActive() && avatars }),
             avatarPreviewAPI: GatewayAvatarOwnerPreviewHTTPClient(

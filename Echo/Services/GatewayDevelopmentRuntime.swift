@@ -54,6 +54,7 @@ import UIKit
     private let relay: GatewayCommunityInvalidationRelay
     private let profileConfiguration: CloudKitConfiguration
     private let gatewayConfiguration: GatewayConfiguration
+    private let musicCharts: MusicChartsClient?
     private let onboarding: GatewayOnboardingStore
     private let makeProfileDatabase: GatewayRuntimeProviders.ProfileFactory
     private let simulatedCoordinate: Coordinate?
@@ -133,6 +134,7 @@ import UIKit
         let services = AppServices(
             nativeSession: presentation.domain.session,
             nativeEnvironment: configuration.environment,
+            musicCharts: musicCharts,
             privateProfile: profile, onboarding: onboarding, privateScope: scope,
             backgroundPresenceClient: supportsBackgroundPresence ? presentation.domain.client : nil,
             avatars: avatarBinding,
@@ -235,6 +237,7 @@ import UIKit
         let avatarsEnabled = Self.avatarFeaturesEnabled
         profileConfiguration = activation.cloudKit
         gatewayConfiguration = activation.configuration
+        musicCharts = providers.musicCharts
         onboarding = providers.onboarding
         makeProfileDatabase = providers.makeProfileDatabase
         simulatedCoordinate = providers.simulatedCoordinate

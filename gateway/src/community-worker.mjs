@@ -2,8 +2,16 @@ import { DurableObject } from "cloudflare:workers";
 import { activeGatewayConfiguration, createGatewayRuntime, createGatewayLocalMaintenance,
   forwardGatewayRequest, handleAuthorityRequest, isGatewayAuthorityObject } from "./gateway-runtime.mjs";
 import { createWorkerAvatarNormalizer } from "./avatar-codecs-workerd.mjs";
+import { musicChartsPath, musicChartsResponse } from "./music-charts.mjs";
 
-export default { fetch: forwardGatewayRequest };
+export default {
+  fetch(request, env) {
+    if (new URL(request.url).pathname === musicChartsPath && env.MUSIC_CHARTS_ENABLED === "1") {
+      return musicChartsResponse(request, env);
+    }
+    return forwardGatewayRequest(request, env);
+  },
+};
 
 export class CommunityAuthority extends DurableObject {
   #runtime;

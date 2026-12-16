@@ -250,7 +250,7 @@ struct ContentView: View {
     private var tabContent: some View {
         TabView(selection: Binding(get: { selectedTab }, set: selectTab)) {
             Tab(value: MainTab.home) {
-                homeContent
+                MusicChartsView(client: services.musicCharts, isActive: selectedTab == .home && scenePhase == .active)
             } label: {
                 Label("Dom", systemImage: "house.fill").accessibilityIdentifier("app.tab.home")
             }
@@ -274,19 +274,6 @@ struct ContentView: View {
             }
         }
         .background(Color.meddleNavy)
-    }
-
-    private var homeContent: some View {
-        ContentUnavailableView {
-            Label("Rankingi", systemImage: "chart.bar.fill")
-        } description: {
-            Text("Tu pojawią się rankingi piosenek z Polski i ze świata.")
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.meddleNavy)
-        .navigationTitle("Dom")
-        .navigationBarTitleDisplayMode(.inline)
-        .accessibilityIdentifier("home.rankings")
     }
 
     private func setSidePanel(_ visible: Bool) {

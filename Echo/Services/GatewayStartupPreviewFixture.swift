@@ -286,6 +286,7 @@
                 })
             let providers = GatewayRuntimeProviders(
                 authenticationAPI: api, deletionAPI: unavailable, communityAPI: api,
+                musicCharts: MusicChartsClient(origin: activation.configuration.origin, transport: StartupMusicCharts()),
                 avatarMutationAPI: unavailable, avatarPreviewAPI: unavailable, avatarReadAPI: unavailable,
                 avatarReviewAPI: unavailable, reportReviewAPI: unavailable,
                 avatarReportReviewAPI: unavailable, avatarReportAPI: unavailable,
@@ -305,6 +306,18 @@
             runtime = current
             gates.note("runtimeCreated")
             return current
+        }
+    }
+
+    private struct StartupMusicCharts: GatewayHTTPTransport {
+        nonisolated func send(_ request: URLRequest) async throws -> GatewayHTTPResponse {
+            guard request.url?.path == "/v1/music-charts" else { throw URLError(.badURL) }
+            let body = Data("""
+                {"countryCode":"PL","today":{"source":"Źródło testowe","url":"https://example.invalid",
+                "songs":[{"id":"test-1","title":"Utwór testowy","artist":"Wykonawca testowy","url":"https://example.invalid/test-1"}]},
+                "thisMonth":null,"world":null}
+                """.utf8)
+            return .init(status: 200, contentType: "application/json", retryAfter: nil, body: body)
         }
     }
 
