@@ -54,6 +54,7 @@ import { avatarReportPaths, avatarReportAdmission, avatarReportDeadline, avatarR
   avatarReportInput, avatarReportEdgeResponse, avatarReportHTTPError } from "./avatar-report-http.mjs";
 
 import { sqlTableCount } from "./sqlite-schema.mjs";
+import { createDevelopmentMapPresence } from "./development-map-presence.mjs";
 
 export const authorityName = defaultGatewayAuthorityName;
 /** Object identity is a trusted deployment boundary, including before SQL initialization/alarms. */
@@ -221,6 +222,7 @@ export function createGatewayRuntime(storage, env, { clock = Date.now, fetchImpl
         profileRepository: publicRecords, checkpoint, isEnabled: isAvatarWithdrawalEnabled, withdrawalOnly: true });
       const avatarReferences = config.avatarReadEnabled ? new CommunityAvatarReferences({ avatarPolicy, communityState, clock, isEnabled: isAvatarReadEnabled }) : undefined;
       if (config.communityEnabled) community = new CommunityCoordinator({ state: communityState, authentication, repository: publicRecords, avatarReferences,
+        developmentMap: createDevelopmentMapPresence({ configuration: config, manifest: env.DEVELOPMENT_MAP_PRESENCE_JSON, client, storage, clock }),
         clock, cursorSecret: env.REQUEST_BUDGET_KEY, phrasesJSON: env.COMMUNITY_BLOCKED_PHRASES_JSON ?? "[]", supportURL: env.COMMUNITY_SUPPORT_URL ?? "" });
       if (config.avatarReportEnabled) avatarReports = new AvatarReportCoordinator({ authentication, communityState, avatarPolicy,
         repository: publicRecords, registry, client, checkpoint, clock, isEnabled: isAvatarReportEnabled, canSubmit: isAvatarReadEnabled, canCancel: isAvatarReportCancelEnabled });

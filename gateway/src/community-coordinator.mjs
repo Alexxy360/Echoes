@@ -6,12 +6,12 @@ export const communityActions = Object.freeze(["config", "visibility", "publish"
   "presence/lease", "presence/publish", "presence/stop"]);
 /** Functional server boundary. Finalizers run synchronously AFTER the outer remote checkpoint. */
 export class CommunityCoordinator {
-  #state; #authentication; #repository; #clock; #cursor; #phrases; #support; #avatars;
-  constructor({ state, authentication, repository, avatarReferences, cursorSecret, clock = Date.now, phrasesJSON = "[]", supportURL = "" } = {}) {
+  #state; #authentication; #repository; #clock; #cursor; #phrases; #support; #avatars; #developmentMap;
+  constructor({ state, authentication, repository, avatarReferences, developmentMap, cursorSecret, clock = Date.now, phrasesJSON = "[]", supportURL = "" } = {}) {
     if (typeof state?.begin !== "function" || typeof authentication?.authorize !== "function" || typeof repository?.beginRead !== "function") throw new CommunityError();
     if (avatarReferences !== undefined && typeof avatarReferences?.prepare !== "function") throw new CommunityError();
     this.#state = state; this.#authentication = authentication; this.#repository = repository; this.#clock = clock;
-    this.#avatars = avatarReferences;
+    this.#avatars = avatarReferences; this.#developmentMap = developmentMap;
     this.#cursor = new CommunityCursor(cursorSecret, { clock }); this.#phrases = moderationPhrases(phrasesJSON); this.#support = supportAddress(supportURL);
   }
   #identity(token, accountID, signal) {
@@ -95,6 +95,7 @@ export class CommunityCoordinator {
         input = { name: this.#text(body.name, 40), text: this.#text(body.text, 500), ...communityCoordinate(body.coordinate) }; logicalID = body.requestID;
       } else {
         objectFields(body, ["requestID", "accountID", "blocked", "generation"]); communityUUID(body.accountID);
+        if (this.#developmentMap?.contains(body.accountID)) throw new CommunityError("COMMUNITY_INPUT");
         input = { targetID: body.accountID, blocked: body.blocked }; logicalID = body.accountID;
       }
       communityUUID(body.requestID);
@@ -132,21 +133,27 @@ export class CommunityCoordinator {
       objectFields(body, ["coordinate"]); const coordinate = communityCoordinate(body.coordinate);
       await this.#state.admitRead(accountID, "nearby");
       const lease = await this.#repository.beginRead({ accessToken, signal }), cutoff = this.#clock(), found = new Map();
+      const testCandidates = this.#developmentMap?.active(accountID) ? new Set() : undefined;
       let marker = null, pages = 0;
       do {
         if (++pages > policy.maximumPages) throw new CommunityError("COMMUNITY_CAPACITY");
         const page = await lease.candidates({ kind: "presence", coordinate, cutoff, marker }); marker = page.marker;
+        if (testCandidates) for (const name of page.records.keys()) testCandidates.add(name);
         for (const item of await lease.lookup([...page.records.keys()], "presence")) found.set(item.context.recordName, item);
       } while (marker !== null);
       const selected = [...found.values()].filter(item => item.context.accountID !== accountID && this.#readable(lease, item, coordinate))
         .sort((a, b) => Math.round(distanceMeters(coordinate, a.input)) - Math.round(distanceMeters(coordinate, b.input)) || a.context.accountID.localeCompare(b.context.accountID)).slice(0, 100);
       const avatars = await this.#avatars?.prepare({ lease, ownerIDs: [...new Set(selected.map(item => item.context.accountID))], coordinate,
         presenceItems: new Map(selected.map(item => [item.context.accountID, item])) });
+      const fixtureUsers = testCandidates
+        ? await this.#developmentMap.nearby(accountID, coordinate, testCandidates, this.#state.blocked(accountID), signal)
+        : [];
       return result(() => ({ users: selected.filter(item => this.#readable(lease, item, coordinate))
         .map(item => ({ id: item.context.accountID, name: item.input.name, latitude: item.input.latitude, longitude: item.input.longitude,
           song: item.input.song, songID: item.input.songID, updatedAt: item.context.startedAt, expiresAt: item.record.fields.expiresAt.value,
           ...(avatars ? { avatarVersionID: avatars(item.context.accountID) } : {}),
           distanceMeters: Math.round(distanceMeters(coordinate, item.input)) }))
+        .concat(fixtureUsers.length && this.#developmentMap.active(accountID) ? fixtureUsers : [])
         .sort((a, b) => a.distanceMeters - b.distanceMeters || a.id.localeCompare(b.id)).slice(0, 100) }));
     }
     objectFields(body, ["coordinate"], ["cursor", "knownIDs"]);

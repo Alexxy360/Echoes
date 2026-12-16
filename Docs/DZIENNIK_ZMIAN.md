@@ -2874,3 +2874,12 @@ W menu bocznym dodano przełącznik „Pokaż profile testowe”. Pokazuje czter
 Dwa testy UI na iOS 26.4 przeszły, w tym pojawienie się pinezek, otwarcie profilu i ukrycie pinezek. Debug 4 zainstalowano bez odinstalowania aplikacji na iPhonie 15 Pro i potwierdzono uruchomienie pakietu. Release skompilował się, a identyfikatory przełącznika i ekranu testowego nie występują w jego binarce. Zrzut z symulatora pokazuje częściowe nakładanie etykiet w gęstym układzie.
 
 Test przez rzeczywisty handler HTTP opublikował trzy syntetyczne profile w lokalnej bramce z modelem CloudKit. Odczyt zwrócił dwie pinezki w promieniu 3 km i zachował rozróżnienie profili z utworem i bez niego. Trzeci profil pozostał poza wynikiem. Przeszło 1139 testów bramki. W tej próbie nie zapisywano profili w działającym CloudKit Development.
+
+
+## Profile testowe ze zwykłego odczytu mapy w Development (16 grudnia 2026)
+
+Przygotowano jednorazową próbę, w której iPhone używa swojego zwykłego konta i endpointu `POST /v1/community/nearby`. Cztery fikcyjne pinezki zapisuje operator jako rekordy obecności w CloudKit Development. Włączają je wyłącznie jawna konfiguracja konkretnego inwentarza, pojedyncze aktywne konto Development i limit 10 minut. Bramka potwierdza pełną zgodność rekordów z inwentarzem i stosuje zwykły filtr 3 km. Rekordy nie tworzą kont logowania ani wpisów w rejestrze użytkowników. Przełącznik lokalnego podglądu Debug działa niezależnie.
+
+Dodano ograniczone narzędzie do przygotowania inwentarza, potwierdzenia zapisu i usunięcia tylko własnych rekordów na podstawie aktualnych tagów CloudKit. Potwierdzono próg odległości, wygaśnięcie, odrzucenie zmienionego rekordu, wymóg sesji i zamknięcie próby przy drugim aktywnym koncie. Pełny zestaw bramki przeszedł 1140 testów.
+
+Zgodny ze sprawdzoną kompilacją moduł wdrożono na `echoes-lifecycle-development` w Workers Free jako wersję `1833bec3` przed czasowym włączeniem inwentarza. `/health` zwróciło 200. CloudKit Development potwierdził zapis i ponowny odczyt czterech rekordów. Zwykłe zapytanie regionalne od punktu publicznego w Nysie zwróciło trzy pinezki, wszystkie w promieniu 3 km. Czwarta pozostała poza wynikiem.
