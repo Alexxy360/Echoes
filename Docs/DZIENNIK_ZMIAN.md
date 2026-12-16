@@ -2929,3 +2929,8 @@ Wdrożono zatwierdzoną konfigurację i pięć sekretów do odrębnego Workera n
 ## R-10 — przesłanie buildu 2 do TestFlight (16 grudnia 2026)
 
 Xcode zwrócił potwierdzenie „Upload succeeded” dla podpisanego Echoes 1.0, build 2. Apple rozpoczęło przetwarzanie. Wysyłka zachowuje możliwość późniejszego zgłoszenia tego buildu do App Store. Zakres kończy się przesłaniem bez zaproszeń i App Review. [Wynik przesłania](PRZYGOTOWANIE_TESTFLIGHT_2026-12-15.md#16-grudnia--wysłanie-build-2-do-testflight).
+
+
+## R-10 — deklaracja szyfrowania i wewnętrzna grupa TestFlight (16 grudnia 2026)
+
+Zapisano zatwierdzoną deklarację szyfrowania dla Echoes 1.0, build 2. Utworzono grupę „Echoes – testy wewnętrzne” z ręczną dystrybucją i przypisano dokładnie build 2. Apple potwierdziło `Ready to Test`. Zapisano i odczytano ponownie polską notatkę testową z adresem pomocy. Grupa była pusta w chwili weryfikacji. [Przygotowanie TestFlight](PRZYGOTOWANIE_TESTFLIGHT_2026-12-15.md#16-grudnia--gotowość-buildu-2-do-testów-wewnętrznych).
