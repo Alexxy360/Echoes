@@ -2919,3 +2919,13 @@ Podpisany build 2 i jego lokalny IPA z konfiguracją Production przeszły weryfi
 ## R-10 — rekord Echoes i wdrożenie nieaktywnej bramki Production (16 grudnia 2026)
 
 App Store Connect ma rekord Echoes z pustą zakładką TestFlight. Apple przyjęło klucz CloudKit Production i podpisany odczyt wskazanego checkpointu zwrócił `NOT_FOUND`. Workers Free ma osobną usługę i oddzielne SQLite. Odczyt zwrotny potwierdził trzy moduły wdrożenia. Flagi, trasy i podglądy są wyłączone, a ograniczony token wdrożeniowy został unieważniony. Sekrety pozostają lokalne. Do użycia podpisanego buildu przez testerów potrzebne jest jeszcze uruchomienie i sprawdzenie bramki. [Przygotowanie TestFlight](PRZYGOTOWANIE_TESTFLIGHT_2026-12-15.md#16-grudnia--rekord-aplikacji-i-oddzielna-bramka-production).
+
+
+## R-10 — uruchomienie bramki Production (16 grudnia 2026)
+
+Wdrożono zatwierdzoną konfigurację i pięć sekretów do odrębnego Workera na Free. Po pierwszym HTTP 503 skrócono identyfikator klucza odnowienia i potwierdzono poprawny pełny lokalny start. Apple odrzuciło pierwszy zapis, a podpisana tożsamość obu kluczy potwierdziła właściciela. Tylko temu kontu przyznano rolę Production. Utworzono i potwierdzono jeden checkpoint, `/health` i wyzwanie Apple zwróciły 200, a nagłówek Development został odrzucony z 409. SQLite potwierdziło przyjęcie checkpointu, zero kont i treści. Token wdrożeniowy unieważniono. [Wynik aktywacji](PRZYGOTOWANIE_TESTFLIGHT_2026-12-15.md#16-grudnia--działająca-bramka-production).
+
+
+## R-10 — przesłanie buildu 2 do TestFlight (16 grudnia 2026)
+
+Xcode zwrócił potwierdzenie „Upload succeeded” dla podpisanego Echoes 1.0, build 2. Apple rozpoczęło przetwarzanie. Wysyłka zachowuje możliwość późniejszego zgłoszenia tego buildu do App Store. Zakres kończy się przesłaniem bez zaproszeń i App Review. [Wynik przesłania](PRZYGOTOWANIE_TESTFLIGHT_2026-12-15.md#16-grudnia--wysłanie-build-2-do-testflight).

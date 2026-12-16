@@ -38,6 +38,18 @@ Na Workers Free utworzono `echoes-community-production` z nowym namespace SQLite
 
 Podpisany build wskazuje na adres nowej bramki. Gotowość dla testerów wymaga uruchomienia tej trasy, potwierdzenia zapisu i odczytu checkpointu oraz przejścia do wyzwania Apple. Wysyłka podpisanego buildu do TestFlight jest zatwierdzona po pomyślnej weryfikacji bramki. Zdjęcia, zaproszenia dla testerów i zgłoszenie do App Review są poza tym etapem.
 
+## 16 grudnia — działająca bramka Production
+
+W odrębnym Workerze na Free zapisano pięć zatwierdzonych sekretów. Odczyt ustawień potwierdził tryb Production, istniejące oddzielne SQLite i wyłączone podglądy oraz zdjęcia. Pierwsze wyzwanie zwróciło `GATEWAY_DISABLED` przed inicjalizacją SQLite. Identyfikator klucza odnowienia przekraczał limit 16 znaków. Trasę wyłączono, a poprawkę samej nazwy przy zachowaniu tego samego materiału klucza sprawdzono na pełnym lokalnym starcie z pustym SQLite. Ponowne wyzwanie zwróciło spodziewane `PUBLIC_REGISTRY_UNVERIFIED` przed inicjalizacją checkpointu.
+
+Data Studio potwierdziło właściwe wdrożenie i zero kont oraz rekordów społecznościowych. Ograniczony token wdrożeniowy otrzymał HTTP 403 od API SQL, więc odczyt wykonano w panelu tej konkretnej instancji. CloudKit początkowo odrzuciło zapis `ACCESS_DENIED`. Podpisane odczyty `users/caller` wskazały tego samego właściciela kluczy Development i Production. W publicznej bazie Production przypisano wyłącznie temu kontu istniejącą rolę `EchoesCommunityService`.
+
+Utworzono jeden checkpoint pustego rejestru. Odczyt z CloudKit potwierdził zgodność wartości i tagu. Bramka potwierdziła `/health` HTTP 200, odrzuciła nagłówek Development kodem HTTP 409 i zwróciła poprawne wyzwanie logowania w Production z HTTP 200. Jego obsługa oznaczyła checkpoint jako potwierdzony w SQLite. Liczniki kont i treści pozostały na zero. Jest to odbiór infrastruktury i pierwszej fazy logowania. Pełny przebieg z kontem Apple, mapą i czatem pozostaje do sprawdzenia w becie. Tymczasowy token wdrożeniowy unieważniono i usunięto jego lokalny plik. Trasa bramki Production działa na Workers Free.
+
+## 16 grudnia — wysłanie build 2 do TestFlight
+
+Xcode przesłał Echoes 1.0, build 2 do App Store Connect. O 13:18:59 czasu polskiego zwrócił `Upload succeeded` oraz `EXPORT SUCCEEDED` i potwierdził rozpoczęcie przetwarzania przez Apple. Opcje zachowały numer 2 i wyłączyły ograniczenie „TestFlight Internal Only”, aby można było później wybrać ten sam build do zgłoszenia w App Store. Na tym etapie nie wysłano zaproszeń ani zgłoszenia do App Review.
+
 ## 15 grudnia — wcześniejsza regresja i przygotowanie
 
 15 grudnia 2026. Archiwum iOS powstało z czystego commitu `2a3a44a`. Poprawki z tej sesji dotyczą bramki i testów UI. Źródła aplikacji w archiwum odpowiadają najnowszym źródłom iOS.
