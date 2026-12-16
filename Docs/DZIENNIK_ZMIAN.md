@@ -2899,3 +2899,8 @@ W zapisie i odczycie CloudKit potwierdzono cztery rekordy. Osobny odczyt nową l
 ## R-10 — podpis i lokalny eksport App Store Connect (16 grudnia 2026)
 
 Apple utworzyło profil App Store Connect dla `mpvEcho.Echo` z istniejącym certyfikatem. Podpisane archiwum 1.0, build 1 i lokalny eksport IPA z `c85cebd` przeszły weryfikację podpisu, profilu, uprawnień CloudKit Production i Sign in with Apple oraz zgodności dSYM. Konfiguracja bramki w podpisanym artefakcie pozostaje nieaktywna. Nowy oddzielny pakiet Cloudflare Production z adresem wsparcia przeszedł lokalny test z wyłączonym logowaniem i zablokowanym ruchem wychodzącym. Aktualne schematy w konsoli pozostają do odczytu po zalogowaniu. Bez przesłania buildu, zmian stanu CloudKit Production, aktywacji trasy lub opłat. [Sprawdzenie i sumy artefaktów](PRZYGOTOWANIE_TESTFLIGHT_2026-12-15.md#16-grudnia--profil-podpis-i-eksport-lokalny).
+
+
+## R-10 — porównanie rzeczywistych schematów CloudKit (16 grudnia 2026)
+
+Pobrano świeże eksporty obu środowisk, porównano wspólny `Users`, prawa typów Echoes i wymagane indeksy. Development odpowiada zatwierdzonej wersji z 6 grudnia, Production zawiera tylko `Users`. Podgląd Apple obejmuje 13 typów, 41 indeksów i dwie role. [Zakres i sumy kontrolne](PRZYGOTOWANIE_TESTFLIGHT_2026-12-15.md#16-grudnia--profil-podpis-i-eksport-lokalny).
