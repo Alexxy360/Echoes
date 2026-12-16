@@ -2865,3 +2865,12 @@ Przeszło 1138 testów bramki i 34 testy narzędzi. Sprawdzono zgodność głów
 Po potwierdzeniu właściciela wyłączono projekt `echoes-1935a` w Google Cloud. Konsola potwierdziła wyłączenie projektu „Echoes” i wyznaczyła trwałe usunięcie po 15 stycznia 2027. Operację przeprowadzono bez eksportu danych. W aktualnej aplikacji i bramce źródła oraz konfiguracja zależą od CloudKit i Cloudflare. Stary backend i emulator usunięto z gałęzi w commicie `7a37ccd`.
 
 Po wyłączeniu aktywna bramka Echoes Development zwróciła HTTP 200, stan `ok` i protokół 1. Sprawdzenie obejmowało endpoint `/health`. [Cykl usuwania projektów Google Cloud](https://docs.cloud.google.com/resource-manager/docs/delete-restore-projects).
+
+
+## Profile testowe na mapie w Debug (16 grudnia 2026)
+
+W menu bocznym dodano przełącznik „Pokaż profile testowe”. Pokazuje cztery lokalne pinezki z inicjałami, nazwami i opcjonalnym tytułem muzyki. Otwierają profil tylko do odczytu. Pinezki powstają w warstwie widoku, a konto, czat i publikowanie obecności korzystają z normalnego przepływu. Bez pozycji użyto punktu podglądu we Wrocławiu. Wyłączenie usuwa pinezki, a pełny restart domyślnie pozostawia opcję wyłączoną.
+
+Dwa testy UI na iOS 26.4 przeszły, w tym pojawienie się pinezek, otwarcie profilu i ukrycie pinezek. Debug 4 zainstalowano bez odinstalowania aplikacji na iPhonie 15 Pro i potwierdzono uruchomienie pakietu. Release skompilował się, a identyfikatory przełącznika i ekranu testowego nie występują w jego binarce. Zrzut z symulatora pokazuje częściowe nakładanie etykiet w gęstym układzie.
+
+Test przez rzeczywisty handler HTTP opublikował trzy syntetyczne profile w lokalnej bramce z modelem CloudKit. Odczyt zwrócił dwie pinezki w promieniu 3 km i zachował rozróżnienie profili z utworem i bez niego. Trzeci profil pozostał poza wynikiem. Przeszło 1139 testów bramki. W tej próbie nie zapisywano profili w działającym CloudKit Development.

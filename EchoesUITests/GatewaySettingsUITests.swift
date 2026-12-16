@@ -1,6 +1,36 @@
 import XCTest
 
 @MainActor final class GatewaySettingsUITests: XCTestCase {
+    func testMapTestProfilesCanBeOpenedAndRemovedFromTheMap() {
+        let app = XCUIApplication()
+        app.launchEnvironment["ECHOES_GATEWAY_COMMUNITY_UI_PREVIEW"] = "happy"
+        app.launch()
+        let menu = app.buttons["app.menu"]
+        XCTAssertTrue(menu.waitForExistence(timeout: 10))
+        let testMarker = app.buttons["map.profile.local-test-maja"]
+        XCTAssertFalse(testMarker.exists)
+        menu.tap()
+        let toggle = app.switches["app.menu.testProfiles"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        toggle.tap()
+        XCTAssertTrue(testMarker.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["map.profile.local-test-iga"].exists)
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "echoes-local-test-profiles"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+
+        testMarker.tap()
+        XCTAssertTrue(app.navigationBars["Profil testowy"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Echoes — Pink Floyd"].exists)
+        XCTAssertFalse(app.buttons["Zablokuj użytkownika"].exists)
+        app.buttons["map.testProfile.close"].tap()
+        menu.tap()
+        XCTAssertEqual(toggle.value as? String, "1")
+        toggle.tap()
+        XCTAssertTrue(testMarker.waitForNonExistence(timeout: 5))
+    }
+
     func testAccountCategoriesKeepFormsInsideThemedScreens() {
         let app = XCUIApplication()
         app.launchEnvironment["ECHOES_GATEWAY_COMMUNITY_UI_PREVIEW"] = "happy"

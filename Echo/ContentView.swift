@@ -13,11 +13,17 @@ private enum AppSheet: Identifiable {
     case chat
     case information(AppInformationPage)
     case profile(String)
+    #if DEBUG
+        case testProfile(NearbyProfile)
+    #endif
     var id: String {
         switch self {
         case .chat: "chat"
         case .information(let page): "information-" + page.rawValue
         case .profile(let id): "profile-" + id
+        #if DEBUG
+            case .testProfile(let profile): profile.id
+        #endif
         }
     }
 }
@@ -46,6 +52,9 @@ struct ContentView: View {
     @State private var showsInitialAttribution = true
     @State private var mapFailed = false
     @State private var mapRetry = UUID()
+    #if DEBUG
+        @State private var mapTestProfiles: [NearbyProfile] = []
+    #endif
 
     init(
         services: AppServices, usesNavigationStack: Bool = true,
@@ -117,7 +126,7 @@ struct ContentView: View {
         }
         .overlay(alignment: .leading) {
             if showsSidePanel {
-                AppSidePanel(close: { setSidePanel(false) }, select: openInformation)
+                sidePanel
                     .transition(reduceMotion ? .opacity : .move(edge: .leading).combined(with: .opacity))
                     .zIndex(1)
             }
@@ -139,6 +148,10 @@ struct ContentView: View {
                     UserProfileView(
                         userID: id, session: services.session, avatars: services.avatars,
                         reportServices: services)
+                #if DEBUG
+                    case .testProfile(let profile):
+                        MapTestProfileView(profile: profile)
+                #endif
                 }
                 if let presentationNotice {
                     Text("Dane syntetyczne").font(.caption).frame(maxWidth: .infinity)
@@ -220,6 +233,9 @@ struct ContentView: View {
                 withTransaction(transaction) {
                     showsSidePanel = false
                     sheet = nil
+                    #if DEBUG
+                        mapTestProfiles = []
+                    #endif
                 }
             }
         }
@@ -279,6 +295,51 @@ struct ContentView: View {
         }
     }
 
+    private var sidePanel: some View {
+        #if DEBUG
+            AppSidePanel(
+                close: { setSidePanel(false) }, select: openInformation,
+                testProfilesVisible: services.nativeEnvironment == .production
+                    ? nil
+                    : Binding(
+                        get: { !mapTestProfiles.isEmpty }, set: setTestProfilesVisible))
+        #else
+            AppSidePanel(close: { setSidePanel(false) }, select: openInformation)
+        #endif
+    }
+
+    #if DEBUG
+        private func setTestProfilesVisible(_ visible: Bool) {
+            guard communityAccessReady, services.hasAcceptedPrivacy, scenePhase == .active else { return }
+            selectTab(.map)
+            if visible {
+                let center = services.session.usableCoordinate ?? PreviewCommunityClient.center
+                mapTestProfiles = MapTestProfiles.around(center)
+                camera = Self.localCamera(center)
+            } else {
+                mapTestProfiles = []
+            }
+            setSidePanel(false)
+        }
+    #endif
+
+    private var mapUsers: [NearbyProfile] {
+        guard communityAccessReady else { return [] }
+        #if DEBUG
+            return services.session.users + mapTestProfiles
+        #else
+            return services.session.users
+        #endif
+    }
+
+    private var mapHasVisibleCenter: Bool {
+        #if DEBUG
+            hasCentered || !mapTestProfiles.isEmpty
+        #else
+            hasCentered
+        #endif
+    }
+
     private func openInformation(_ page: AppInformationPage) {
         guard communityAccessReady, scenePhase == .active else { return }
         setSidePanel(false)
@@ -295,16 +356,22 @@ struct ContentView: View {
     private var mapContent: some View {
         EchoesMapView(
             camera: $camera, failed: $mapFailed,
-            users: communityAccessReady ? services.session.users : [],
+            users: mapUsers,
             coordinate: services.hasAcceptedPrivacy ? services.session.usableCoordinate : nil,
             avatars: services.avatars, observe: observeRegion,
             openProfile: { id in
                 guard communityAccessReady, scenePhase == .active else { return }
+                #if DEBUG
+                    if let profile = mapTestProfiles.first(where: { $0.id == id }) {
+                        sheet = .testProfile(profile)
+                        return
+                    }
+                #endif
                 sheet = .profile(id)
             }
         )
         .id(mapRetry)
-        .opacity(hasCentered ? 1 : 0)
+        .opacity(mapHasVisibleCenter ? 1 : 0)
         .background(Color.meddleNavy)
         .overlay(alignment: .bottomLeading) {
             if showsInitialAttribution {

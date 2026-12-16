@@ -371,6 +371,34 @@ test("community composes real HTTP/policy/repository and owner cleanup survives 
   } finally { f.close(); }
 });
 
+test("community HTTP publishes and reads multiple synthetic map pins relative to the viewer", async () => {
+  const f = setup();
+  try {
+    const active = await withPublicRuntime(f, { community: true });
+    const viewer = await f.session("map-viewer");
+    const fixtures = [
+      { subject: "map-near-with-song", name: "Test Maja", latitude: 0.008, song: "Echoes — Pink Floyd" },
+      { subject: "map-near-no-song", name: "Test Iga", latitude: 0.017, song: "" },
+      { subject: "map-outside", name: "Test poza okolicą", latitude: 0.034, song: "" },
+    ];
+    for (const fixture of fixtures) {
+      const peer = await f.session(fixture.subject);
+      const result = await active.call("/v1/community/publish", {
+        requestID: randomUUID(), name: fixture.name, coordinate: { latitude: fixture.latitude, longitude: 0 },
+        song: fixture.song, songID: "", generation: 0, measuredAt: f.clock(),
+      }, peer.sessionToken);
+      assert.equal(result.status, 200, JSON.stringify(result.body));
+    }
+
+    const map = await active.call("/v1/community/nearby", { coordinate: { latitude: 0, longitude: 0 } }, viewer.sessionToken);
+    assert.equal(map.status, 200, JSON.stringify(map.body));
+    assert.deepEqual(map.body.users.map(({ name, song }) => ({ name, song })), [
+      { name: "Test Maja", song: "Echoes — Pink Floyd" },
+      { name: "Test Iga", song: "" },
+    ]);
+  } finally { f.close(); }
+});
+
 test("community policy configuration fails closed before traffic for malformed moderation or support", async () => {
   const f = setup();
   try {

@@ -26,6 +26,9 @@ enum AppInformationPage: String, CaseIterable, Identifiable {
 struct AppSidePanel: View {
     let close: () -> Void
     let select: (AppInformationPage) -> Void
+    #if DEBUG
+        var testProfilesVisible: Binding<Bool>? = nil
+    #endif
 
     var body: some View {
         GeometryReader { geometry in
@@ -49,6 +52,19 @@ struct AppSidePanel: View {
                         .accessibilityAddTraits(.isHeader)
                     ScrollView {
                         VStack(spacing: 10) {
+                            #if DEBUG
+                                if let testProfilesVisible {
+                                    Toggle(isOn: testProfilesVisible) {
+                                        Label("Pokaż profile testowe", systemImage: "person.2")
+                                            .font(.subheadline.weight(.semibold))
+                                    }
+                                    .padding(16)
+                                    .background(
+                                        Color.meddleTeal.opacity(0.10), in: RoundedRectangle(cornerRadius: 16)
+                                    )
+                                    .accessibilityIdentifier("app.menu.testProfiles")
+                                }
+                            #endif
                             ForEach(AppInformationPage.allCases) { page in
                                 Button {
                                     select(page)
