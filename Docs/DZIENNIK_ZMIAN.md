@@ -2968,3 +2968,9 @@ Zakładka Dom pokazuje trzy sekcje w ustalonej kolejności. Najpierw dzienne Top
 Źródło dla rankingu miesięcznego jest konfigurowane przez `MUSIC_CHARTS_MONTHLY_FEED_BASE_URL`. Dostawca zwraca JSON pod `/<kraj>/<RRRR-MM>.json`, gdzie kod w adresie jest pisany małymi literami. Odpowiedź zawiera `countryCode` wielkimi literami, `month`, `from`, `through`, `source`, `url` oraz posortowane `songs` z polami `id`, `title`, `artist` i `url`. Pokazujemy faktyczny okres danych. Apple pozwala wyświetlać zatwierdzone feedy, a miesięczny ranking potrzebuje osobnego źródła z prawem do publikacji. [Zasady Apple, punkt 4.5](https://developer.apple.com/app-store/review/guidelines/#apple-sites-and-services)
 
 Buildy iOS Simulator i Release, test zakładek w symulatorze oraz 1145 testów bramki przeszły. Nowy adapter odczytał po pięć rzeczywistych utworów z oficjalnych feedów Polski i Niemiec. Zmiana jest lokalnie zweryfikowana i wymaga osobnego wdrożenia Workera oraz nowego buildu TestFlight.
+
+## Zweryfikowany klucz światowego Top 5 — 16 grudnia 2026
+
+Zarejestrowano zatwierdzony klucz zastępczy dla istniejącego Media ID Echoes. Plik został pobrany z Safari i przeniesiony do prywatnego katalogu poza repozytorium. Jedno zapytanie do oficjalnej globalnej playlisty Apple Music z krótkotrwałym tokenem zwróciło HTTP 200 i pięć różnych utworów. Apple Developer potwierdził obecność nowego klucza. Strona szczegółów starego klucza zwróciła „Auth key not found” i starego wpisu nie było na liście. Prywatny plik pozostaje na Macu.
+
+Lokalny Echoes 1.0, build 3 dla bramki Production przeszedł archiwizację Release, eksport IPA i weryfikację podpisu Apple Distribution. W chwili wpisu nowa trasa rankingów pozostaje do wdrożenia w Cloudflare, a build do ewentualnego przesłania do TestFlight.
