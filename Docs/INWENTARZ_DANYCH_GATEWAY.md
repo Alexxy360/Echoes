@@ -39,7 +39,7 @@ Przed dystrybucją porównać końcowy kod i SDK po R-09, zagregowany raport pry
 
 Rzeczywisty odczyt trzech własnych rekordów potwierdził brak treści w CloudKit po 10 min/2 h, z zachowaniem minimalnych barier. [Dowód](evidence/ordinary-development-real-retention-result-20261207.json). Nie potwierdza usunięcia kopii historycznych ani pełnej pojemności Free. Teksty produktu należy uzgodnić z zakresem tych dowodów przed publikacją.
 
-Kontakt wsparcia pozostaje „później” zgodnie z decyzją właściciela. Nie tworzyć fikcyjnego adresu ani obiecywać obsługi bez operatora. Końcowy kontakt i opis procesu moderacji są potrzebne przed dystrybucją zgodnie z planem R-08/R-10.
+W „Pomoc i kontakt” aplikacja Development korzysta z publicznego adresu `echoes.support@proton.me` ustawionego w bramce. Skrzynka służy do pomocy i opinii. Użytkownicy mogą zgłaszać wiadomości przez menu czatu. Przed dystrybucją sprawdzić odbiór poczty oraz potwierdzić obsługę zgłoszeń zgodnie z planem R-08/R-10.
 
 ## Źródła w repozytorium
 

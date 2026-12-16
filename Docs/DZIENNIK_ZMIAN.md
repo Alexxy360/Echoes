@@ -2844,3 +2844,10 @@ Pomiar 53 odczytów zaczynał się po inicjalizacji lokalnego obiektu, na pustym
 Zastąpiono pozostałe sprawdzenia istnienia tabel wspólnym `sqlTableCount` korzystającym z `PRAGMA main.table_list`. Inicjalizacja, kontrole spójności rejestru i harmonogram retencji zachowują dotychczasowe warunki. Test lokalnego workerd odtwarza ponowną inicjalizację z zachowanymi tabelami zdjęć, 12 syntetycznymi rekordami rejestru i pięcioma grantami odnowienia. Na tej samej konfiguracji poprzedni kod zużył 364 odczyty przy starcie i 129 na alarm, łącznie 493. Poprawka zużyła 64 przy starcie i 129 na alarm, łącznie 193. Sprawdzenia tabel zużyły 300 odczytów przed poprawką i zero po niej. Alarm ponownie zaplanował się za 60 sekund, bez żądań do dostawców. Pełny zestaw backendu przeszedł 1138 testów, a przebieg tej próbki w zestawie zużył 197 odczytów, również bez odczytów z zapytań o istnienie tabel.
 
 Wyniki 193–197 dotyczą prób syntetycznych. Kolejny pomiar wersji aktywnej wymaga wdrożenia tej poprawki na Workers Free.
+
+
+## R-08 — kontakt wsparcia w Development (16 grudnia 2026)
+
+Właściciel podał `echoes.support@proton.me` jako publiczny kontakt Echoes. W istniejącej bramce `echoes-lifecycle-development` ustawiono `COMMUNITY_SUPPORT_URL` na `mailto:echoes.support@proton.me`. Panel pokazał zapisaną wartość i oba środowiska Development. Po aktualizacji `/health` zwróciło stan `ok` i protokół 1. Aplikacja używa wartości z konfiguracji bramki w „Pomoc i kontakt”.
+
+Lokalne testy HTTP przeszły 32 z 32, w tym jednorazowa próba z docelowym adresem potwierdziła HTTP 200 oraz dokładną wartość `supportURL` w odpowiedzi `/v1/community/config`. Skrzynka i odbiór na fizycznym iPhonie pozostają do sprawdzenia. Plan zapisuje kontakt również do użycia w przyszłej becie. Test dwóch kont pozostaje odłożony.

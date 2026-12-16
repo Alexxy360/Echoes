@@ -32,7 +32,7 @@
     "REPORT_REVIEWER_IDS_JSON": "[]",
     "AVATAR_REVIEWER_IDS_JSON": "[]",
     "AVATAR_UPLOAD_HOSTS_JSON": "[]",
-    "COMMUNITY_SUPPORT_URL": "",
+    "COMMUNITY_SUPPORT_URL": "mailto:echoes.support@proton.me",
     "COMMUNITY_BLOCKED_PHRASES_JSON": "[]",
     "CLOUDKIT_CONTAINER": "iCloud.mpvEcho.Echo",
     "CLOUDKIT_ENVIRONMENT": "development",
