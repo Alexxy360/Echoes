@@ -2949,3 +2949,12 @@ App Store Connect potwierdził instalację Echoes 1.0, build 2 na iPhonie 15 Pro
 ## R-10 — podstawowa próba buildu 2 na jednym iPhonie (16 grudnia 2026)
 
 Właściciel potwierdził mapę i pseudonim oraz zachowanie sesji i tego samego pseudonimu po całkowitym zamknięciu i ponownym uruchomieniu Echoes z TestFlight. Próba jednego konta przeszła. Wzajemna widoczność, czat i blokady dwóch zwykłych kont pozostają odłożone. [Wynik testu na iPhonie](PRZYGOTOWANIE_TESTFLIGHT_2026-12-15.md#16-grudnia--gotowość-buildu-2-do-testów-wewnętrznych).
+
+
+## R-10 — trzy tymczasowe pinezki w becie Production (16 grudnia 2026)
+
+Bramka może czasowo dołączyć trzy oznaczone pinezki do zwykłego odczytu mapy w Production. Aktywacja wymaga konfiguracji dla konkretnego checkpointu i okna do dwóch godzin. Sesja użytkownika, weryfikacja checkpointu, porównanie pól z inwentarzem oraz promień 3 km pozostają wymagane. W dostępnej wewnętrznie becie każdy zalogowany tester w zasięgu korzysta z tego samego zestawu. Pinezki nie są kontami. Ich rekordy nie uczestniczą w zwykłym indeksie obecności. Bramka ogranicza ważność odpowiedzi także do końca próby.
+
+Wdrożenie Workera `2ee05d09-9eb8-4820-9ea2-7f33a73fba08` przeszło porównanie wszystkich trzech modułów, istniejących pięciu wiązań sekretów, SQLite, trasy i odpowiedzi kontrolnych. Token Editor udostępniony wyłącznie temu Workerowi unieważniono. CloudKit Production potwierdził trzy nowe rekordy w okolicy Vendo Park w Nysie. Zatwierdzone okno zamyka się 16 grudnia o 16:13:41 czasu polskiego. Osobny uruchomiony proces ma po terminie sprawdzić aktualne tagi, usunąć tylko trzy rekordy próby i potwierdzić ich brak. W chwili wpisu sprzątanie czeka na termin.
+
+Przeszło 1142 lokalnych testów bramki. Nowy test sprawdza uwierzytelniony odczyt przez więcej niż jedno syntetyczne konto, promień 3 km, wykluczenie zmienionego rekordu i odcięcie po terminie. Właściciel potwierdził trzy pinezki na iPhonie po zwykłym odświeżeniu mapy w dotychczasowym TestFlight 1.0, build 2. Próba nie wymagała nowego pakietu iOS. Odbiór dwóch rzeczywistych zwykłych kont i czatu pozostaje odłożony.

@@ -43,14 +43,39 @@ export function createDevelopmentMapPresence({ configuration, manifest, client, 
   let inventory;
   try { inventory = developmentMapPresenceInventory(JSON.parse(manifest)); }
   catch { return undefined; }
-  const planned = new Map(inventory.records.map(record => [record.recordName, record]));
-  const active = viewerID => {
-    const now = clock();
-    if (now < inventory.startedAt || inventory.expiresAt !== null && now >= inventory.expiresAt) return false;
+  const soleObserver = viewerID => {
     try {
       const observers = storage.sql.exec("SELECT account_id FROM auth_accounts_v1 WHERE disabled=0 LIMIT 2").toArray();
       return observers.length === 1 && observers[0].account_id === viewerID;
     } catch { return false; }
+  };
+  return createMapPresence({ inventory, client, clock, isViewerAllowed: soleObserver });
+}
+
+const productionTestMaximum = 2 * 60 * 60 * 1000;
+
+/** During the internal beta, sessions admitted by the Production gateway use the same test inventory. */
+export function createProductionMapTest({ configuration, manifest, client, clock }) {
+  if (configuration.environment !== "production" || configuration.mode !== "application" ||
+      typeof manifest !== "string" || manifest.length > 4096) return undefined;
+  try {
+    const plan = JSON.parse(manifest);
+    if (!exactKeys(plan, ["checkpointName", "expiresAt", "inventory"]) ||
+        plan.checkpointName !== configuration.checkpointName || plan.inventory?.persistent !== true ||
+        plan.inventory.profiles?.length !== 3 || !Number.isSafeInteger(plan.expiresAt)) return undefined;
+    const inventory = developmentMapPresenceInventory(plan.inventory);
+    if (plan.expiresAt <= inventory.startedAt || plan.expiresAt - inventory.startedAt > productionTestMaximum ||
+        plan.expiresAt <= clock()) return undefined;
+    return createMapPresence({ inventory, client, clock, deadline: plan.expiresAt,
+      isViewerAllowed: viewerID => typeof viewerID === "string" && publicUUID.test(viewerID) });
+  } catch { return undefined; }
+}
+
+function createMapPresence({ inventory, client, clock, isViewerAllowed, deadline = inventory.expiresAt }) {
+  const planned = new Map(inventory.records.map(record => [record.recordName, record]));
+  const active = viewerID => {
+    const now = clock();
+    return now >= inventory.startedAt && (deadline === null || now < deadline) && isViewerAllowed(viewerID);
   };
   return Object.freeze({
     active,
@@ -75,7 +100,7 @@ export function createDevelopmentMapPresence({ configuration, manifest, client, 
         const { latitude, longitude } = fields.location.value;
         return [{ id: fields.accountID.value, name: fields.name.value, latitude, longitude,
           song: fields.song.value, songID: fields.songID.value, updatedAt,
-          expiresAt: updatedAt + lifetime, distanceMeters: Math.round(distanceMeters(coordinate, { latitude, longitude })) }];
+          expiresAt: deadline === null ? updatedAt + lifetime : Math.min(updatedAt + lifetime, deadline), distanceMeters: Math.round(distanceMeters(coordinate, { latitude, longitude })) }];
       });
     },
   });
