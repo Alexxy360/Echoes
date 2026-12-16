@@ -21,7 +21,8 @@ test("the normal nearby action returns approved Development pins only to the sin
     async lookup(names) {
       lookups++;
       assert.deepEqual(names, [near.recordName, tampered.recordName]);
-      return new Map([[near.recordName, near], [tampered.recordName, {
+      const appleLocation = { ...near.fields.location, value: { ...near.fields.location.value, horizontalAccuracy: 500 } };
+      return new Map([[near.recordName, { ...near, fields: { ...near.fields, location: appleLocation } }], [tampered.recordName, {
         ...tampered, fields: { ...tampered.fields, song: { type: "STRING", value: "Unexpected song" } },
       }]]);
     },
@@ -31,10 +32,9 @@ test("the normal nearby action returns approved Development pins only to the sin
   assert.equal(createDevelopmentMapPresence({ ...bindings, configuration: { ...configuration, mode: "development" } }), undefined);
   assert.equal(createDevelopmentMapPresence({ ...bindings, manifest: "{}" }), undefined);
   const developmentMap = createDevelopmentMapPresence(bindings);
-  const allCandidates = new Set([near.recordName, far.recordName, tampered.recordName, "unknown"]);
   const state = { begin() {}, assertActive() {}, blocked: () => blocked, async admitRead() {} };
   const repository = { beginRead: async ({ accessToken }) => ({ accountID: accessToken,
-    candidates: async () => ({ marker: null, records: new Map([...allCandidates].map(name => [name, true])) }),
+    candidates: async () => ({ marker: null, records: new Map() }),
     lookup: async () => [],
   }) };
   const coordinator = new CommunityCoordinator({ state, repository, developmentMap, clock: () => now,
@@ -48,6 +48,8 @@ test("the normal nearby action returns approved Development pins only to the sin
   const onMap = (await map(viewer))().users;
   assert.deepEqual(onMap.map(({ name, song }) => ({ name, song })), [{ name: "Test · Near", song: "Echoes" }]);
   assert.equal(onMap[0].expiresAt, expiresAt);
+  assert.deepEqual(Object.keys(onMap[0]).sort(),
+    ["distanceMeters", "expiresAt", "id", "latitude", "longitude", "name", "song", "songID", "updatedAt"]);
   const prepared = await map(viewer);
   observers = [viewer, unrelated];
   assert.deepEqual(prepared().users, []);
@@ -58,8 +60,41 @@ test("the normal nearby action returns approved Development pins only to the sin
   assert.equal(lookups, 2);
 
   now = startedAt;
-  allCandidates.delete(near.recordName);
-  blocked = [tampered.fields.accountID.value];
+  blocked = [near.fields.accountID.value, tampered.fields.accountID.value];
   assert.deepEqual((await map(viewer))().users, []);
   assert.equal(lookups, 2);
+});
+
+test("persistent Development pins use real record values after the ordinary presence deadline", async () => {
+  const viewer = randomUUID(), startedAt = 1_800_000_000_000;
+  const manifest = { persistent: true, startedAt, profiles: [{
+    accountID: randomUUID(), latitude: 50.466, longitude: 17.3435, name: "Test · Nysa", requestID: randomUUID(), song: "",
+  }] };
+  const { records: [stored], expiresAt } = developmentMapPresenceInventory(manifest);
+  assert.equal(expiresAt, null);
+  assert.equal(stored.fields.expiresAt.value, startedAt);
+  let now = startedAt + 86_400_000, lookupCalls = 0, missing = false, lookupFails = false;
+  const developmentMap = createDevelopmentMapPresence({ configuration: { environment: "development", mode: "application" },
+    manifest: JSON.stringify(manifest), storage: { sql: { exec: () => ({ toArray: () => [{ account_id: viewer }] }) } },
+    client: { async lookup(names) {
+      assert.deepEqual(names, [stored.recordName]);
+      lookupCalls++;
+      if (lookupFails) throw new Error("Unavailable provider");
+      return missing ? new Map() : new Map([[stored.recordName, stored]]);
+    } }, clock: () => now });
+  const coordinate = { latitude: 50.466, longitude: 17.3435 };
+  assert.deepEqual(await developmentMap.nearby(viewer, { ...coordinate, latitude: 51 }, []), []);
+  assert.equal(lookupCalls, 0);
+  const [pin] = await developmentMap.nearby(viewer, coordinate, []);
+  assert.equal(pin.name, "Test · Nysa");
+  assert.equal(pin.updatedAt, now);
+  assert.equal(pin.expiresAt, now + 600_000);
+  now += 86_400_000;
+  const [samePin] = await developmentMap.nearby(viewer, coordinate, []);
+  assert.equal(samePin.id, pin.id);
+  assert.equal(samePin.expiresAt, now + 600_000);
+  missing = true;
+  assert.deepEqual(await developmentMap.nearby(viewer, coordinate, []), []);
+  lookupFails = true;
+  assert.deepEqual(await developmentMap.nearby(viewer, coordinate, []), []);
 });

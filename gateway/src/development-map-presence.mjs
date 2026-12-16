@@ -6,7 +6,9 @@ const allowedProfileKeys = ["accountID", "latitude", "longitude", "name", "reque
 const exactKeys = (value, names) => plain(value) && Object.keys(value).sort().join() === names.join();
 
 export function developmentMapPresenceInventory(value) {
-  if (!exactKeys(value, ["profiles", "startedAt"]) || !Number.isSafeInteger(value.startedAt) ||
+  const persistent = value?.persistent === true;
+  if (!exactKeys(value, persistent ? ["persistent", "profiles", "startedAt"] : ["profiles", "startedAt"]) ||
+      !Number.isSafeInteger(value.startedAt) ||
       value.startedAt < 0 || !Number.isSafeInteger(value.startedAt + lifetime) ||
       !Array.isArray(value.profiles) || value.profiles.length < 1 || value.profiles.length > 4) {
     throw new Error("Invalid Development map inventory.");
@@ -27,9 +29,11 @@ export function developmentMapPresenceInventory(value) {
     }, startedAt);
     const fields = liveFields({ ...identity, requestID: profile.requestID, createdAt: startedAt,
       startedAt, payloadHash: inputHash(input) }, input);
+    // A persistent fixture is explicitly selected by the operator inventory, outside the live presence index.
+    if (persistent) fields.expiresAt.value = startedAt;
     return { recordName: identity.recordName, recordType: identity.recordType, fields };
   });
-  return { startedAt, expiresAt: startedAt + lifetime, records };
+  return { startedAt, expiresAt: persistent ? null : startedAt + lifetime, records };
 }
 
 /** An exact, read-only inventory of synthetic records. Ordinary presence keeps its registry checks. */
@@ -42,17 +46,19 @@ export function createDevelopmentMapPresence({ configuration, manifest, client, 
   const planned = new Map(inventory.records.map(record => [record.recordName, record]));
   const active = viewerID => {
     const now = clock();
-    if (now < inventory.startedAt || now >= inventory.expiresAt) return false;
-    const observers = storage.sql.exec("SELECT account_id FROM auth_accounts_v1 WHERE disabled=0 LIMIT 2").toArray();
-    return observers.length === 1 && observers[0].account_id === viewerID;
+    if (now < inventory.startedAt || inventory.expiresAt !== null && now >= inventory.expiresAt) return false;
+    try {
+      const observers = storage.sql.exec("SELECT account_id FROM auth_accounts_v1 WHERE disabled=0 LIMIT 2").toArray();
+      return observers.length === 1 && observers[0].account_id === viewerID;
+    } catch { return false; }
   };
   return Object.freeze({
     active,
     contains: id => inventory.records.some(record => record.fields.accountID.value === id),
-    async nearby(viewerID, coordinate, candidates, blocked, signal) {
+    async nearby(viewerID, coordinate, blocked, signal) {
       const names = inventory.records.filter(record => {
         const fields = record.fields;
-        return candidates.has(record.recordName) && !blocked.includes(fields.accountID.value) &&
+        return !blocked.includes(fields.accountID.value) &&
           distanceMeters(coordinate, fields.location.value) <= communityPolicy.radius;
       }).map(record => record.recordName);
       if (!names.length || !active(viewerID) || signal?.aborted) return [];
@@ -60,14 +66,16 @@ export function createDevelopmentMapPresence({ configuration, manifest, client, 
       try { found = await client.lookup(names, { signal }); }
       catch { return []; }
       if (!active(viewerID) || signal?.aborted) return [];
+      const updatedAt = inventory.expiresAt === null ? clock() : inventory.startedAt;
       return names.flatMap(name => {
         const record = found.get(name), expected = planned.get(name);
         if (record?.recordType !== expected.recordType || record.serverErrorCode || record.deleted ||
             !matchesFields(record.fields, expected.fields)) return [];
         const fields = record.fields;
-        return [{ id: fields.accountID.value, name: fields.name.value, ...fields.location.value,
-          song: fields.song.value, songID: fields.songID.value, updatedAt: fields.updatedAt.value,
-          expiresAt: fields.expiresAt.value, distanceMeters: Math.round(distanceMeters(coordinate, fields.location.value)) }];
+        const { latitude, longitude } = fields.location.value;
+        return [{ id: fields.accountID.value, name: fields.name.value, latitude, longitude,
+          song: fields.song.value, songID: fields.songID.value, updatedAt,
+          expiresAt: updatedAt + lifetime, distanceMeters: Math.round(distanceMeters(coordinate, { latitude, longitude })) }];
       });
     },
   });

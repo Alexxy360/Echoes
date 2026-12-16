@@ -11,23 +11,25 @@ import { ensureProtocolParent, publishProtocolPrivateJSON, readProtocolPrivateFi
 const scope = Object.freeze({ container: "iCloud.mpvEcho.Echo", environment: "development",
   keyID: "e601721628f60c732d866bf669dcea4c2dfc7e99cb7dc9f68643a5a778330b10" });
 const cleanupWindow = 30 * 60_000;
+const initialWriteWindow = 10 * 60_000;
 
 export async function prepareMapPresence(directory, latitude, longitude, now = Date.now()) {
   assert.ok(Number.isFinite(latitude) && Math.abs(latitude) <= 80 && Number.isFinite(longitude) && Math.abs(longitude) <= 179.8);
   const longitudeScale = Math.cos(latitude * Math.PI / 180);
   const profiles = [
-    ["Maja", "Echoes — Pink Floyd", 0.008, -0.010],
-    ["Olek", "Midnight City — M83", 0.008, 0.010],
-    ["Iga", "", -0.010, -0.006],
+    ["Maja", "Echoes — Pink Floyd", 0.006, -0.004],
+    ["Olek", "Midnight City — M83", 0.004, 0.006],
+    ["Iga", "", -0.007, -0.004],
     ["Poza okolicą", "", 0.050, 0],
   ].map(([name, song, north, east]) => ({
     accountID: randomUUID(), requestID: randomUUID(), name: "Test · " + name,
     latitude: latitude + north, longitude: longitude + east / longitudeScale, song,
   }));
-  const manifest = { startedAt: now, profiles };
+  const manifest = { persistent: true, startedAt: now, profiles };
   const { records, expiresAt } = developmentMapPresenceInventory(manifest);
   const distances = records.map(record => Math.round(distanceMeters({ latitude, longitude }, record.fields.location.value)));
-  assert.ok(distances.slice(0, 3).every(distance => distance <= 2000) && distances[3] > 4500);
+  const locations = new Set(records.map(record => JSON.stringify(record.fields.location.value)));
+  assert.ok(locations.size === 4 && distances.slice(0, 3).every(distance => distance <= 1300) && distances[3] > 4500);
   await ensureProtocolParent(directory);
   await publishProtocolPrivateJSON(join(directory, "manifest.json"), manifest);
   return { expiresAt, distances };
@@ -40,12 +42,14 @@ export async function publishOrCleanMapPresence(action, directory, signer,
   const manifest = JSON.parse(readProtocolPrivateFile(join(directory, "manifest.json"), 4096).bytes.toString("utf8"));
   const { records, startedAt, expiresAt } = developmentMapPresenceInventory(manifest);
   const expected = new Map(records.map(record => [record.recordName, record]));
+  const deadline = action === "seed" ? expiresAt ?? startedAt + initialWriteWindow
+    : expiresAt === null ? Infinity : expiresAt + cleanupWindow;
   const lookup = { records: records.map(({ recordName }) => ({ recordName })) };
   const isExact = row => row.recordType === expected.get(row.recordName).recordType &&
     validTag(row.recordChangeTag) && matchesFields(row.fields, expected.get(row.recordName).fields);
   const request = async (operation, body) => {
     const now = clock();
-    assert.ok(now >= startedAt && now < (action === "seed" ? expiresAt : expiresAt + cleanupWindow));
+    assert.ok(now >= startedAt && now < deadline);
     const response = await fetchImplementation(signer.request(operation, body, new Date(now)), { signal: AbortSignal.timeout(12_000) });
     assert.equal(response.status, 200, "CloudKit request failed");
     const result = await response.json();
@@ -61,8 +65,10 @@ export async function publishOrCleanMapPresence(action, directory, signer,
     assert.ok((await request("records/lookup", lookup)).every(row => row.serverErrorCode === "NOT_FOUND"), "Inventory must start empty");
     await publishProtocolPrivateJSON(issued, { issuedAt: clock() });
     assert.ok((await modify(records.map(record => ({ operationType: "create", record })))).every(isExact), "CloudKit create differs");
-    assert.ok((await request("records/lookup", lookup)).every(isExact), "CloudKit readback differs");
-    return { confirmed: records.length, expiresAt, calls: 3 };
+    const readback = await request("records/lookup", lookup);
+    assert.ok(readback.every(isExact), "CloudKit readback differs");
+    const locationFields = [...new Set(readback.flatMap(row => Object.keys(row.fields.location.value)))].sort();
+    return { confirmed: records.length, expiresAt, locationFields, calls: 3 };
   }
   readProtocolPrivateFile(issued, 4096);
   const found = (await request("records/lookup", lookup)).filter(row => row.serverErrorCode !== "NOT_FOUND");
@@ -72,7 +78,7 @@ export async function publishOrCleanMapPresence(action, directory, signer,
     const operations = found.map(({ recordName, recordType, recordChangeTag }) =>
       ({ operationType: "delete", record: { recordName, recordType, recordChangeTag } }));
     const now = clock();
-    assert.ok(now < expiresAt + cleanupWindow);
+    assert.ok(now < deadline);
     const response = await fetchImplementation(signer.request("records/modify", { atomic: false, operations }, new Date(now)),
       { signal: AbortSignal.timeout(12_000) });
     assert.equal(response.status, 200, "CloudKit cleanup request failed");

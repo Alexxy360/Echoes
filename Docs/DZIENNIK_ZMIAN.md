@@ -2885,3 +2885,12 @@ Dodano ograniczone narzędzie do przygotowania inwentarza, potwierdzenia zapisu 
 Zgodny ze sprawdzoną kompilacją moduł wdrożono na `echoes-lifecycle-development` w Workers Free jako wersję `1833bec3` przed czasowym włączeniem inwentarza. `/health` zwróciło 200. CloudKit Development potwierdził zapis i ponowny odczyt czterech rekordów. Zwykłe zapytanie regionalne od punktu publicznego w Nysie zwróciło trzy pinezki, wszystkie w promieniu 3 km. Czwarta pozostała poza wynikiem.
 
 W czasie próby bramka zarejestrowała co najmniej jedno zwykłe odświeżenie mapy aktywnego konta. Licznik potwierdza przyjęcie żądania, a odbiór pinezek na ekranie wymaga osobnego potwierdzenia z iPhone’a. Okno wygasło o 11:02 czasu polskiego. Odczyt po usunięciu potwierdził brak wszystkich czterech rekordów w CloudKit Development. W Cloudflare usunięto tymczasową zmienną testu, potwierdzono pięć istniejących sekretów i nadal aktywne środowisko Development. Końcowy `/health` zwrócił 200.
+
+
+## Trwałe pinezki z CloudKit Development (16 grudnia 2026)
+
+Po pierwszej próbie aktywny moduł miał sumę wcześniejszej wersji sprzed obsługi pinezek, mimo że edytor wcześniej pokazał wdrożenie nowego kodu. W drugiej próbie najpierw zapisano konfigurację, następnie otwarto świeży edytor i wdrożono kod. Po przeładowaniu panel nadal pokazywał inwentarz oraz aktywną wersję `70ca9732`, której moduł odpowiadał lokalnej kompilacji SHA-256 `e0ef00beef97f68ab784c1023a82ea32228bf591e4fc4ac21d950d7f9d097d17`. `/health` zwróciło 200 na Workers Free.
+
+Utworzono cztery nowe oznaczone rekordy CloudKit Development przy publicznym punkcie Vendo Park w Nysie, trzy w odległości około 825–900 m od punktu, czwarty około 5,7 km. Pinezki pozostają w bazie do wyłączenia próby. Bramka pobiera jawnie wskazane rekordy po sprawdzeniu sesji i jedynego aktywnego konta Development, stosuje filtr 3 km i zwraca standardową odpowiedź mapy. Przy każdym odczycie ustala dziesięciominutową ważność odpowiedzi dla klienta, bez odświeżania rekordów w CloudKit. Zwykła obecność nadal korzysta z rejestru i dotychczasowej retencji. Lokalny inwentarz pozwala później usunąć tylko rekordy tej próby po sprawdzeniu pól i aktualnych tagów.
+
+W zapisie i odczycie CloudKit potwierdzono cztery rekordy. Osobny odczyt nową logiką przy punkcie testu zwrócił `Test · Maja`, `Test · Olek` i `Test · Iga`, bez czwartej pinezki. Pełny zestaw bramki przeszedł 1141 testów. Wyświetlenie pinezek na fizycznym iPhonie pozostaje niepotwierdzone.

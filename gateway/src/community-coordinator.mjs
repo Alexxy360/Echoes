@@ -133,20 +133,18 @@ export class CommunityCoordinator {
       objectFields(body, ["coordinate"]); const coordinate = communityCoordinate(body.coordinate);
       await this.#state.admitRead(accountID, "nearby");
       const lease = await this.#repository.beginRead({ accessToken, signal }), cutoff = this.#clock(), found = new Map();
-      const testCandidates = this.#developmentMap?.active(accountID) ? new Set() : undefined;
       let marker = null, pages = 0;
       do {
         if (++pages > policy.maximumPages) throw new CommunityError("COMMUNITY_CAPACITY");
         const page = await lease.candidates({ kind: "presence", coordinate, cutoff, marker }); marker = page.marker;
-        if (testCandidates) for (const name of page.records.keys()) testCandidates.add(name);
         for (const item of await lease.lookup([...page.records.keys()], "presence")) found.set(item.context.recordName, item);
       } while (marker !== null);
       const selected = [...found.values()].filter(item => item.context.accountID !== accountID && this.#readable(lease, item, coordinate))
         .sort((a, b) => Math.round(distanceMeters(coordinate, a.input)) - Math.round(distanceMeters(coordinate, b.input)) || a.context.accountID.localeCompare(b.context.accountID)).slice(0, 100);
       const avatars = await this.#avatars?.prepare({ lease, ownerIDs: [...new Set(selected.map(item => item.context.accountID))], coordinate,
         presenceItems: new Map(selected.map(item => [item.context.accountID, item])) });
-      const fixtureUsers = testCandidates
-        ? await this.#developmentMap.nearby(accountID, coordinate, testCandidates, this.#state.blocked(accountID), signal)
+      const fixtureUsers = this.#developmentMap?.active(accountID)
+        ? await this.#developmentMap.nearby(accountID, coordinate, this.#state.blocked(accountID), signal)
         : [];
       return result(() => ({ users: selected.filter(item => this.#readable(lease, item, coordinate))
         .map(item => ({ id: item.context.accountID, name: item.input.name, latitude: item.input.latitude, longitude: item.input.longitude,
