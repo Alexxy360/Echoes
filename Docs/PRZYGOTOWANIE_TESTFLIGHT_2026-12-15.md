@@ -1,5 +1,23 @@
 # Echoes przed TestFlight
 
+## 16 grudnia — profil, podpis i eksport lokalny
+
+Profil „Echoes App Store Connect” dla `mpvEcho.Echo` utworzono na istniejącym Apple Distribution. Profil jest ważny do 18 maja 2027, a pliki skompilowano z `c85cebd` na Xcode 27.1. Ustawienia podpisu Release zmieniono wyłącznie w kopii wydania. `ARCHIVE SUCCEEDED` oraz `EXPORT SUCCEEDED` dotyczą lokalnego podpisania i eksportu 1.0, build 1. Kontrole potwierdziły podpis archiwum i IPA, profil App Store, wyłączony debug, Sign in with Apple, konkretne uprawnienie CloudKit Production, arm64, zgodność z dSYM archiwum oraz brak Firebase, znaczników lokalnych pinezek Debug i plików kluczy w IPA. Aplikacja w pakiecie nie ma aktywnego adresu bramki Production. Pliku nie wysłano do Apple.
+
+Pakiet z aktualnego kodu bramki ma nazwę `echoes-community-production`, wyłączoną trasę i flagi oraz własny identyfikator wdrożenia i oddzielną instancję SQLite w konfiguracji. Adres wsparcia to `echoes.support@proton.me`. Nie wdrożono usługi, nie przypisano kluczy ani nie uruchomiono checkpointu. Lokalny workerd z zablokowanym ruchem wychodzącym potwierdził `/health` HTTP 200 i odmowę logowania HTTP 503 z `GATEWAY_DISABLED`.
+
+Sprawdzono lokalny referencyjny eksport Development z 6 grudnia. Zawiera 14 typów i dwie role, a sześć podstawowych typów publicznych oraz indeksy mapy i czatu spełniają oczekiwania bramki. Aktualny odczyt schematów wymaga uwierzytelnienia w konsoli CloudKit. `cktool` zgłosił brak istniejącego tokenu zarządzania, więc nie uzyskano eksportu z serwera. Przed promocją wymagane jest porównanie świeżych schematów i uprawnień, w tym zakresu ról i typów diagnostycznych.
+
+Sumy SHA-256 lokalnych plików:
+
+| Plik | SHA-256 |
+| --- | --- |
+| Archiwum `.xcarchive.zip` | `f118c8aa12dacae1c33d3b6b42571f554fb844083eafd1ddac855f41a273a2eb` |
+| Eksport `Echoes.ipa` | `d03347ece6e4310d8339364c793d7df49b0a4e1bfdc86ef66f2fe1a613a2ccbb` |
+| Pakiet nieaktywnej bramki Production | `918f0164ca0c1667ed5548bc5a98caec9c9aed49833e79e5f60dcefd9bff7200` |
+
+## 15 grudnia — wcześniejsza regresja i przygotowanie
+
 15 grudnia 2026. Archiwum iOS powstało z czystego commitu `2a3a44a`. Poprawki z tej sesji dotyczą bramki i testów UI. Źródła aplikacji w archiwum odpowiadają najnowszym źródłom iOS.
 
 ## Regresja i Cloudflare

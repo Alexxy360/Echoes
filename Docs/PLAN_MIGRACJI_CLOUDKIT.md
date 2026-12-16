@@ -1,5 +1,7 @@
 # Plan migracji Echoes do CloudKit
 
+16 grudnia 2026 utworzono profil App Store Connect dla Echoes na dotychczasowym certyfikacie Apple Distribution. Podpisane archiwum i lokalny eksport IPA przeszły weryfikację CloudKit Production i Sign in with Apple. [Aktualny pakiet i warunki uruchomienia](PRZYGOTOWANIE_TESTFLIGHT_2026-12-15.md#16-grudnia--profil-podpis-i-eksport-lokalny). Otwarty pozostaje odczyt aktualnego schematu Production, konfiguracja docelowej bramki i zbudowanie działającej bety z jej adresem.
+
 15 grudnia 2026. [Końcowa regresja i przygotowanie TestFlight](PRZYGOTOWANIE_TESTFLIGHT_2026-12-15.md) obejmują archiwum Release, nieaktywną paczkę Production, lokalną poprawkę kosztu retencji i aktualny odczyt Workers Free. Do podpisu wymagany jest profil App Store, a przed działającą betą trzeba skonfigurować CloudKit Production i docelową bramkę. Odbiór dwóch kont pozostaje odłożony. 16 grudnia ustawiono `echoes.support@proton.me` jako kontakt wsparcia w Development. Last.fm zaplanowano po pierwszej becie.
 
 16 grudnia 2026 dodano lokalne profile testowe w menu mapy w Debug. Podpisany build 4 uruchomiono na iPhonie. Przełącznik testuje prezentację bez zapisu w chmurze. Oddzielny test HTTP bramki potwierdza publikację i odczyt syntetycznej obecności oraz granicę 3 km z lokalnym modelem CloudKit. Rzeczywisty odbiór aplikacyjny dwóch kont jest odłożony.
