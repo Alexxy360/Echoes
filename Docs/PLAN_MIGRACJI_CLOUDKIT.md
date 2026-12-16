@@ -224,6 +224,8 @@ Powiązany postęp CK-02h: przygotowano lokalny sterownik usunięcia konta, bez 
 
 ### CK-06 — odłączenie Firebase
 
+16 grudnia 2026 usunięto stary backend, konfigurację Firestore i testy emulatora z bieżącej gałęzi oraz CI. Kod i konfiguracja są dostępne w poprzednim commicie `112f401`. Regresja CI korzysta z bramki CloudKit i istniejących testów iOS. Los dawnego projektu Google Cloud pozostaje odrębną decyzją.
+
 [Audyt konkretnych miejsc przełączenia z2grudnia](PRZELACZENIE_KLIENTA_I_ODLACZENIE_FIREBASE.md):2pliki importujące Firebase,3produkty SDK,13pinów, osobne ograniczenia Development/Release i podpisy. Nie wdrożono jeszcze R-09; zachowane kryteria odbioru poniżej.
 
 [Mały etap przygotowawczy, 3 grudnia](PRZELACZENIE_KLIENTA_I_ODLACZENIE_FIREBASE.md): `AppServices` wymaga jawnego klienta i nie ma domyślnej fabryki Firebase; zwykły `EchoApp` nadal wskazuje Firebase. Release i 2/2 istniejące demonstracyjne UI poprawne, pełny następny CI wymagany. Nie zalicza to przełączenia lub odłączenia SDK.

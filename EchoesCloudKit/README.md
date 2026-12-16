@@ -1,6 +1,6 @@
 # EchoesCloudKit
 
-Natywna warstwa migracji Echoes: tożsamość Apple/iCloud, sesje bramki, prywatny pseudonim, obecność/czat, chronione zdjęcia, moderacja i trwałe usuwanie. Jest zależnością aplikacji. Pełne składanie zależności działa w kontrolowanym Debug; zwykły `AppServices` i Release nadal wybierają Firebase. Sam pakiet nie rejestruje usług Apple, nie wdraża backendu ani nie nadaje ról.
+Natywna warstwa migracji Echoes: tożsamość Apple/iCloud, sesje bramki, prywatny pseudonim, obecność/czat, chronione zdjęcia, moderacja i trwałe usuwanie. Jest zależnością aplikacji. Zwykły `AppServices` w Debug i Release używa tego pakietu oraz bramki Cloudflare. Debug łączy się z CloudKit Development, a Release wymaga skonfigurowanego CloudKit Production. Sam pakiet nie rejestruje usług Apple, nie wdraża backendu ani nie nadaje ról.
 
 [Bieżący odbiór i ograniczenia](../Docs/ODBIOR_MIGRACJI_STAN_I_KOLEJNOSC.md) są głównym źródłem stanu. [Plan](../Docs/PLAN_MIGRACJI_CLOUDKIT.md) i [dziennik](../Docs/DZIENNIK_ZMIAN.md) zachowują wyniki historyczne; ich dawne liczby testów nie opisują automatycznie bieżącego commitu.
 

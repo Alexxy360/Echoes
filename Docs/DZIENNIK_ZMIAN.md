@@ -2851,3 +2851,10 @@ Wyniki 193–197 dotyczą prób syntetycznych. Kolejny pomiar wersji aktywnej wy
 Właściciel podał `echoes.support@proton.me` jako publiczny kontakt Echoes. W istniejącej bramce `echoes-lifecycle-development` ustawiono `COMMUNITY_SUPPORT_URL` na `mailto:echoes.support@proton.me`. Panel pokazał zapisaną wartość i oba środowiska Development. Po aktualizacji `/health` zwróciło stan `ok` i protokół 1. Aplikacja używa wartości z konfiguracji bramki w „Pomoc i kontakt”.
 
 Lokalne testy HTTP przeszły 32 z 32, w tym jednorazowa próba z docelowym adresem potwierdziła HTTP 200 oraz dokładną wartość `supportURL` w odpowiedzi `/v1/community/config`. Skrzynka i odbiór na fizycznym iPhonie pozostają do sprawdzenia. Plan zapisuje kontakt również do użycia w przyszłej becie. Test dwóch kont pozostaje odłożony.
+
+
+## CK-06 — sprzątanie Firebase w repozytorium i CI (16 grudnia 2026)
+
+Usunięto stary backend Firebase, reguły i indeksy Firestore, ustawienia emulatora i jego testy. Workflow sprawdza bramkę CloudKit i istniejące zadania iOS. W głównym manifeście npm zachowano Prettier, a z lockfile usunięto drzewo narzędzi Firebase. Poprzedni kod i konfiguracja są w commicie `112f401`. Lokalny `GoogleService-Info.plist` przeniesiono do Kosza macOS; ignorowanie w Git i wykluczenie z paczki Xcode chronią też starsze kopie robocze.
+
+Przeszło 1138 testów bramki i 34 testy narzędzi. Sprawdzono zgodność głównego manifestu i lockfile oraz brak wywołań starego backendu w CI. W tym etapie sprzątanie objęło repozytorium i Maca. Projekt Google Cloud wymaga osobnego sprawdzenia zasobów.

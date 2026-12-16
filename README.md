@@ -1,6 +1,6 @@
 # Echoes
 
-Klient iOS korzysta z przepływu CloudKit i bramki Cloudflare. Zwykły start Debug i Release prowadzi do nowego ekranu konta. SDK Firebase oraz zapasowy anonimowy backend zostały usunięte z aplikacji. Dawnych danych Firebase nie przeniesiono ani nie usunięto.
+Klient iOS korzysta z przepływu CloudKit i bramki Cloudflare. Zwykły start Debug i Release prowadzi do nowego ekranu konta. SDK Firebase i zapasowe logowanie anonimowe usunięto z aplikacji. Historyczny backend, reguły i testy emulatora usunięto z bieżącej gałęzi i CI.
 
 Obecny priorytet to działające logowanie Apple, pseudonim, mapa, obecność, czat i usuwanie konta. Zdjęcia profilowe są wyłączone w natywnym przepływie na życzenie właściciela. Kod rozszerzeń pozostaje zachowany do późniejszego etapu.
 
@@ -8,7 +8,7 @@ Obecny priorytet to działające logowanie Apple, pseudonim, mapa, obecność, c
 
 ## Uruchamianie
 
-Otwórz `Echoes.xcodeproj`, schemat Echoes. Aplikacja używa lokalnych pakietów EchoesCore i EchoesCloudKit. GoogleService-Info.plist nie jest wymagany ani pakowany.
+Otwórz `Echoes.xcodeproj`, schemat Echoes. Aplikacja używa lokalnych pakietów EchoesCore i EchoesCloudKit.
 
 Zwykły Debug ma teraz podpisywaną konfigurację aktywnego CloudKit Development i istniejącej bramki Workers Free. Na iPhonie potwierdzono logowanie Apple, zapis/odczyt pseudonimu, mapę, widoczność, dwie wiadomości oraz zachowanie sesji i wiadomości po restarcie. [Dowód uruchomienia](Docs/evidence/ordinary-development-activation-result-20261207.json). Backend pozostaje aktywny bez krótkiego okna próby i bez stale włączonego Maca. Nie ma sekretów serwera w repozytorium lub aplikacji.
 
@@ -19,6 +19,8 @@ Interfejs bez logowania, lokalizacji i sieci można obejrzeć w Debug z `ECHOES_
 ## Sprawdzanie kodu
 
 ```sh
+npm --prefix gateway ci --ignore-scripts
+npm --prefix gateway test
 swift test --package-path EchoesCore
 swift test --package-path EchoesCloudKit
 python3 scripts/test_ci_ios.py
@@ -30,4 +32,4 @@ Zwykły [CI](.github/workflows/checks.yml) sprawdza pakiety, gateway, Release i 
 
 Testy UI używają osobnego nieaktywnego Info.plist, więc nie dziedziczą prawdziwej konfiguracji Development. Push zmieniający wyłącznie Markdown lub pliki dowodów JSON nie uruchamia ponownie całego CI; pull request pozostaje sprawdzany w całości. Zmiany schematów CloudKit nie są wyłączone tym filtrem.
 
-Prywatny pseudonim jest przechowywany w prywatnym iCloud użytkownika. Dane społecznościowe przechodzą przez bramkę; dokładna pozycja trafia do Cloudflare, a do CloudKit przybliżenie. Konto właściciela jest również administratorem w zaakceptowanym modelu Individual. Kontrolowane testy na rzeczywistych usługach i przygotowanie TestFlight pozostają do zakończenia. Historyczny backend Firebase i jego testy pozostają w repozytorium, ale nie są częścią klienta iOS.
+Prywatny pseudonim jest przechowywany w prywatnym iCloud użytkownika. Dane społecznościowe przechodzą przez bramkę; dokładna pozycja trafia do Cloudflare, a do CloudKit przybliżenie. Konto właściciela jest również administratorem w zaakceptowanym modelu Individual. Kontrolowane testy na rzeczywistych usługach i przygotowanie TestFlight pozostają do zakończenia.
