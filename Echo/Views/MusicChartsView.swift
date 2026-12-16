@@ -8,9 +8,6 @@ struct MusicChartsView: View {
     @State private var loadFailed = false
     @State private var latestRequest = UUID()
 
-    private static let globalPlaylist = URL(
-        string: "https://music.apple.com/playlist/top-100-global/pl.d25f5d1181894928af76c85c967f8f31")!
-
     private var country: String? {
         charts?.countryCode.flatMap { Locale(identifier: "pl_PL").localizedString(forRegionCode: $0) }
     }
@@ -37,7 +34,7 @@ struct MusicChartsView: View {
                 section("\(region) · Dzisiaj", chart: charts?.today)
                 section("\(region) · W tym miesiącu", chart: charts?.thisMonth,
                         unavailable: "Brak danych za ten miesiąc.")
-                section("Świat · Top 5", chart: charts?.world, fallbackLink: Self.globalPlaylist)
+                section("Świat · Top 5", chart: charts?.world, fallbackLink: MusicChartsClient.globalPlaylistURL)
             }
             .padding(20)
             .frame(maxWidth: 620)

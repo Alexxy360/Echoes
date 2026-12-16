@@ -65,7 +65,7 @@ import UIKit
                             "ECHOES_COMMUNITY_HTTP operation=\(event.operationPath) status=\(event.status) code=\(event.code.rawValue)\n".utf8))
                     #endif
                 }), activation: activation),
-            musicCharts: MusicChartsClient(origin: configuration.origin),
+            musicCharts: MusicChartsClient(origin: configuration.origin, usesNativeCatalog: true),
             avatarMutationAPI: GatewayAvatarMutationHTTPClient(
                 configuration: configuration, isEnabled: { activation.isActive() && avatars }),
             avatarPreviewAPI: GatewayAvatarOwnerPreviewHTTPClient(
