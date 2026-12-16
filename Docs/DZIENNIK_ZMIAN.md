@@ -2914,3 +2914,8 @@ W zatwierdzonym kontenerze `iCloud.mpvEcho.Echo` zespołu `22YC9RAP4P` konsola A
 ## R-10 — kandydat z docelowym adresem i preflight App Store Connect (16 grudnia 2026)
 
 Podpisany build 2 i jego lokalny IPA z konfiguracją Production przeszły weryfikację podpisu i ustawień. Przygotowano dokładne metadane odrębnej bramki z SQLite i zestawem wyłączonych flag. Przeszło 19 lokalnych testów izolacji. App Store Connect wyświetlił komunikat o aktualizacji Paid Apps Agreement przy tworzeniu rekordu Echoes. Rekord i działanie bramki pozostają do potwierdzenia. [Pakiet i ustalenia](PRZYGOTOWANIE_TESTFLIGHT_2026-12-15.md#16-grudnia--podpisany-kandydat-z-adresem-wydania).
+
+
+## R-10 — rekord Echoes i wdrożenie nieaktywnej bramki Production (16 grudnia 2026)
+
+App Store Connect ma rekord Echoes z pustą zakładką TestFlight. Apple przyjęło klucz CloudKit Production i podpisany odczyt wskazanego checkpointu zwrócił `NOT_FOUND`. Workers Free ma osobną usługę i oddzielne SQLite. Odczyt zwrotny potwierdził trzy moduły wdrożenia. Flagi, trasy i podglądy są wyłączone, a ograniczony token wdrożeniowy został unieważniony. Sekrety pozostają lokalne. Do użycia podpisanego buildu przez testerów potrzebne jest jeszcze uruchomienie i sprawdzenie bramki. [Przygotowanie TestFlight](PRZYGOTOWANIE_TESTFLIGHT_2026-12-15.md#16-grudnia--rekord-aplikacji-i-oddzielna-bramka-production).

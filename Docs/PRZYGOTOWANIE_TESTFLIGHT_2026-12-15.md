@@ -28,6 +28,16 @@ Zakres przygotowanego Workera obejmuje własne SQLite, oddzielną nazwę checkpo
 
 Signed-in App Store Connect nie ma jeszcze rekordu Echoes. Próba otwarcia formularza New App wyświetliła `Agreement Update` wskazujące zaktualizowaną Paid Applications Agreement. W Business Free Apps Agreement jest aktywna, a Paid Apps Agreement ma status `Active (New Agreement Available)`. Dalsza decyzja o umowie należy do właściciela konta. Aplikacji nie przesłano do Apple.
 
+## 16 grudnia — rekord aplikacji i oddzielna bramka Production
+
+Po przyjęciu umowy przez właściciela App Store Connect pokazuje obie umowy jako aktywne. Utworzono rekord Echoes dla iOS, `mpvEcho.Echo`, z językiem polskim, SKU `echoes-ios` i ograniczonym dostępem. Zakładka [TestFlight](https://appstoreconnect.apple.com/teams/3f4c3b35-57cf-4a39-89eb-4c46c7edf49d/apps/6848108925/testflight) pokazuje `No Builds`. Podpisany build 2 pozostaje lokalnie.
+
+Zarejestrowano odrębną parę klucza serwerowego w CloudKit Production. Apple przyjęło podpisany, precyzyjny odczyt wybranego checkpointu i zwróciło `NOT_FOUND`, zgodnie ze stanem przed inicjalizacją. Potwierdza to odczyt podpisanym kluczem. Uprawnienie do zapisu pozostaje do weryfikacji. Nie utworzono rekordów ani nie przypisano roli w Production.
+
+Na Workers Free utworzono `echoes-community-production` z nowym namespace SQLite. Tymczasowa trasa domyślnej odpowiedzi Hello World została wyłączona przed wdrożeniem właściwego kodu. Wersja `cc268408-4836-4337-a541-9d3a9d505aee` ma oddzielną instancję Production i wyłączone flagi funkcjonalne, trasę workers.dev i podglądy. Odczyt zwrotny potwierdził zgodność wszystkich trzech modułów, w tym dwóch WASM, z lokalnymi sumami SHA-256. Cloudflare nie otrzymało sekretów. Tymczasowy token wdrożeniowy ograniczony do tego Workera został unieważniony, a jego wpis zniknął z panelu. Dotychczasowy Worker Development pozostaje dostępny.
+
+Podpisany build wskazuje na adres nowej bramki. Gotowość dla testerów wymaga uruchomienia tej trasy, potwierdzenia zapisu i odczytu checkpointu oraz przejścia do wyzwania Apple. Wysyłka podpisanego buildu do TestFlight jest zatwierdzona po pomyślnej weryfikacji bramki. Zdjęcia, zaproszenia dla testerów i zgłoszenie do App Review są poza tym etapem.
+
 ## 15 grudnia — wcześniejsza regresja i przygotowanie
 
 15 grudnia 2026. Archiwum iOS powstało z czystego commitu `2a3a44a`. Poprawki z tej sesji dotyczą bramki i testów UI. Źródła aplikacji w archiwum odpowiadają najnowszym źródłom iOS.
