@@ -2944,3 +2944,8 @@ Na prośbę właściciela zaproszono tylko jego istniejące konto App Store Conn
 ## R-10 — potwierdzenie instalacji TestFlight i odczyt dawnych pinezek (16 grudnia 2026)
 
 App Store Connect potwierdził instalację Echoes 1.0, build 2 na iPhonie 15 Pro z iOS 27.2.1. Bramka Production odpowiedziała na `/health` HTTP 200. Odczyt kontrolny wykazał, że wszystkie cztery testowe rekordy pinezek zachowały się bez zmian w CloudKit Development. TestFlight używa osobnego Production. Właściciel potwierdził działanie mapy i pseudonimu. Potwierdzenie zachowania sesji i pseudonimu po całkowitym ponownym uruchomieniu pozostaje otwarte. Test dwóch kont pozostaje odłożony. [Wynik testów TestFlight](PRZYGOTOWANIE_TESTFLIGHT_2026-12-15.md#16-grudnia--gotowość-buildu-2-do-testów-wewnętrznych).
+
+
+## R-10 — podstawowa próba buildu 2 na jednym iPhonie (16 grudnia 2026)
+
+Właściciel potwierdził mapę i pseudonim oraz zachowanie sesji i tego samego pseudonimu po całkowitym zamknięciu i ponownym uruchomieniu Echoes z TestFlight. Próba jednego konta przeszła. Wzajemna widoczność, czat i blokady dwóch zwykłych kont pozostają odłożone. [Wynik testu na iPhonie](PRZYGOTOWANIE_TESTFLIGHT_2026-12-15.md#16-grudnia--gotowość-buildu-2-do-testów-wewnętrznych).
