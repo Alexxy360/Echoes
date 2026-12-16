@@ -10,6 +10,8 @@ Pakiet z aktualnego kodu bramki ma nazwę `echoes-community-production`, wyłąc
 
 Podgląd `Confirm Deployment` pokazał 13 tworzonych typów, 41 indeksów w pięciu grupach oraz dwie role. Zawiera trzy definicje zdjęć i dwie definicje diagnostyczne. Konsola przedstawia jeden zestaw bez wyboru pojedynczych typów. Publikacja schematu kopiuje definicje i indeksy, a istniejące rekordy Development pozostają w swoim środowisku. Typów i pól dodanych do Production nie można później usunąć. [Dokumentacja Apple](https://developer.apple.com/documentation/cloudkit/deploying-an-icloud-container-s-schema).
 
+Po zatwierdzeniu zakresu 16 grudnia Apple potwierdziło wdrożenie schematu do Production. Świeży eksport ma SHA-256 `64a263225972b9b9bd2c1956a9d4b4101e53e3ddd12f4c8dfc587db50aa2ac06` i jest bajtowo identyczny z zatwierdzonym Development. Porównanie potwierdziło 13 dodanych typów, 41 indeksów, dwie role, zgodne pola i uprawnienia oraz zachowany systemowy typ `Users`. Operacja obejmowała wyłącznie schemat. Następny etap to odrębna bramka z konfiguracją Production, jej checkpoint i podpisany build z docelowym adresem.
+
 Sumy SHA-256 lokalnych plików:
 
 | Plik | SHA-256 |

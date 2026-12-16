@@ -2904,3 +2904,8 @@ Apple utworzyło profil App Store Connect dla `mpvEcho.Echo` z istniejącym cert
 ## R-10 — porównanie rzeczywistych schematów CloudKit (16 grudnia 2026)
 
 Pobrano świeże eksporty obu środowisk, porównano wspólny `Users`, prawa typów Echoes i wymagane indeksy. Development odpowiada zatwierdzonej wersji z 6 grudnia, Production zawiera tylko `Users`. Podgląd Apple obejmuje 13 typów, 41 indeksów i dwie role. [Zakres i sumy kontrolne](PRZYGOTOWANIE_TESTFLIGHT_2026-12-15.md#16-grudnia--profil-podpis-i-eksport-lokalny).
+
+
+## R-10 — wdrożenie schematu CloudKit Production (16 grudnia 2026)
+
+W zatwierdzonym kontenerze `iCloud.mpvEcho.Echo` zespołu `22YC9RAP4P` konsola Apple zwróciła „Changes Deployed”. Świeży eksport Production ma SHA-256 `64a263225972b9b9bd2c1956a9d4b4101e53e3ddd12f4c8dfc587db50aa2ac06` i jest identyczny ze sprawdzonym Development. Przyjęto 13 typów, 41 indeksów i dwie role. Pola i prawa oraz istniejący `Users` porównano po wdrożeniu. Zakres obejmował definicje, bez operacji na rekordach, nowych kluczy, przypisywania ról, opłat i wysłania buildu. [Wynik w przygotowaniu TestFlight](PRZYGOTOWANIE_TESTFLIGHT_2026-12-15.md#16-grudnia--profil-podpis-i-eksport-lokalny).
