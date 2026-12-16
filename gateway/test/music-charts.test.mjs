@@ -15,6 +15,7 @@ function request(country, options = {}) {
 }
 
 function fixture(url, init) {
+  assert.equal(init.redirect, "manual");
   const countryCode = url.pathname.includes("/de/") ? "DE" : "PL";
   if (url.hostname === "licensed.example") {
     assert.equal(init.headers.Authorization, undefined);
@@ -89,4 +90,16 @@ test("uses the current local calendar month and withholds an invalid or unavaila
   assert.equal(unconfigured.today.songs.length, 5);
   assert.equal(unconfigured.thisMonth, null);
   assert.equal(unconfigured.world, null);
+});
+
+test("an upstream redirect produces no chart and makes no follow-up request", async () => {
+  const requests = [];
+  const options = { fetchFeed: (url, init) => {
+    assert.equal(init.redirect, "manual");
+    requests.push(url.hostname);
+    return Response.redirect("https://other.example/", 302);
+  } };
+  const charts = await (await musicChartsResponse(request("PL"), env, options)).json();
+  assert.deepEqual(charts, { countryCode: "PL", today: null, thisMonth: null, world: null });
+  assert.deepEqual(requests.sort(), ["api.music.apple.com", "licensed.example", "rss.marketingtools.apple.com"]);
 });

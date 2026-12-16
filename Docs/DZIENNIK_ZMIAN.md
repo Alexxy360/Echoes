@@ -2974,3 +2974,9 @@ Buildy iOS Simulator i Release, test zakładek w symulatorze oraz 1145 testów b
 Zarejestrowano zatwierdzony klucz zastępczy dla istniejącego Media ID Echoes. Plik został pobrany z Safari i przeniesiony do prywatnego katalogu poza repozytorium. Jedno zapytanie do oficjalnej globalnej playlisty Apple Music z krótkotrwałym tokenem zwróciło HTTP 200 i pięć różnych utworów. Apple Developer potwierdził obecność nowego klucza. Strona szczegółów starego klucza zwróciła „Auth key not found” i starego wpisu nie było na liście. Prywatny plik pozostaje na Macu.
 
 Lokalny Echoes 1.0, build 3 dla bramki Production przeszedł archiwizację Release, eksport IPA i weryfikację podpisu Apple Distribution. W chwili wpisu nowa trasa rankingów pozostaje do wdrożenia w Cloudflare, a build do ewentualnego przesłania do TestFlight.
+
+## Aktywne rankingi Polski i świata w Production — 16 grudnia 2026
+
+Na istniejącej bramce `echoes-community-production` na Workers Free uruchomiono `/v1/music-charts`. Wersja `ecd34016-bc06-49c0-9460-6d02a6789582` zachowała trasę i istniejące wiązania bramki. Pierwszy odczyt ujawnił, że data zgodności Workera wymaga ręcznej obsługi przekierowań. Poprawka odrzuca odpowiedzi przekierowujące bez wysyłania nagłówka autoryzacji do ich celu. Przeszło 1146 testów bramki.
+
+Publiczny odczyt po unieważnieniu tokenu wdrożeniowego nadal zwracał pięć utworów dla Polski i pięć ze światowej playlisty. `/health` zwróciło stan `ok`. Wdrożenie pozostaje aktywne. Token katalogu Apple Music podpisano na 180 dni i należy go odnowić przed 14 czerwca 2027. Prywatny klucz `.p8` pozostaje lokalnie. Brakuje źródła miesięcznego, a podpisany build 3 pozostaje lokalnie przygotowany do TestFlight.

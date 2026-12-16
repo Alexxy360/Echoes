@@ -46,7 +46,7 @@ function calendarDay(date, timeZone) {
 
 async function cached(cache, origin, key, read) {
   // Edge cache keys are selected on the server. They are never public route parameters.
-  const cacheKey = new Request(new URL(`/__echoes_cache/music-charts/v1/${key}`, origin));
+  const cacheKey = new Request(new URL(`/__echoes_cache/music-charts/v2/${key}`, origin));
   try {
     const hit = await cache?.match(cacheKey);
     if (hit) return await hit.json();
@@ -136,7 +136,7 @@ function httpsLink(value, host) {
 async function readFeed(fetchFeed, url, headers = {}) {
   const response = await fetchFeed(url, {
     headers: { Accept: "application/json", ...headers },
-    redirect: "error", signal: AbortSignal.timeout(6000),
+    redirect: "manual", signal: AbortSignal.timeout(6000),
   });
   if (!response.ok || !response.body || Number(response.headers.get("Content-Length")) > maxFeedBytes) {
     await response.body?.cancel();
