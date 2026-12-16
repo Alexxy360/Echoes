@@ -56,7 +56,7 @@ Po przetworzeniu Apple pokazało [build 2](https://appstoreconnect.apple.com/tea
 
 Po zgodzie właściciela zapisano w App Store Connect odpowiedź „None of the algorithms mentioned above” dla buildu 2. Status `Missing Compliance` zniknął. Build można wybrać do testów. W grupie [Echoes – testy wewnętrzne](https://appstoreconnect.apple.com/teams/3f4c3b35-57cf-4a39-89eb-4c46c7edf49d/apps/6848108925/testflight/groups/8938a58d-c200-42d7-b3f4-8967ded10343) widnieje Echoes 1.0, build 2 ze statusem `Ready to Test` i ważnością 90 dni w dniu weryfikacji. Grupa korzysta z ręcznego dodawania buildów.
 
-Po odświeżeniu potwierdzono polską notatkę „What to Test” z logowaniem Apple, pseudonimem, mapą, trybem duszka, czatem i kontaktem `echoes.support@proton.me`. W momencie weryfikacji grupa miała zero testerów. Instalacja z TestFlight i sprawdzenie pełnego przepływu na iPhonie pozostają do wykonania po zaproszeniu.
+Po odświeżeniu potwierdzono polską notatkę „What to Test” z logowaniem Apple, pseudonimem, mapą, trybem duszka, czatem i kontaktem `echoes.support@proton.me`. Po zgodzie właściciela wysłano jedno zaproszenie, wyłącznie na jego istniejące konto App Store Connect. Po odświeżeniu panel potwierdził jednego testera ze statusem `Invited` i jeden build w grupie. Instalacja z TestFlight i sprawdzenie pełnego przepływu na iPhonie czekają na przyjęcie zaproszenia.
 
 ## 15 grudnia — wcześniejsza regresja i przygotowanie
 

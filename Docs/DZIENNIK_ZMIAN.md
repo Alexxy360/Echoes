@@ -2934,3 +2934,8 @@ Xcode zwrócił potwierdzenie „Upload succeeded” dla podpisanego Echoes 1.0,
 ## R-10 — deklaracja szyfrowania i wewnętrzna grupa TestFlight (16 grudnia 2026)
 
 Zapisano zatwierdzoną deklarację szyfrowania dla Echoes 1.0, build 2. Utworzono grupę „Echoes – testy wewnętrzne” z ręczną dystrybucją i przypisano dokładnie build 2. Apple potwierdziło `Ready to Test`. Zapisano i odczytano ponownie polską notatkę testową z adresem pomocy. Grupa była pusta w chwili weryfikacji. [Przygotowanie TestFlight](PRZYGOTOWANIE_TESTFLIGHT_2026-12-15.md#16-grudnia--gotowość-buildu-2-do-testów-wewnętrznych).
+
+
+## R-10 — zaproszenie właściciela do TestFlight (16 grudnia 2026)
+
+Na prośbę właściciela zaproszono tylko jego istniejące konto App Store Connect do grupy „Echoes – testy wewnętrzne”. Po odświeżeniu panel potwierdził status `Invited`, jednego testera i jeden przypisany build 1.0 (2). [Grupa TestFlight](https://appstoreconnect.apple.com/teams/3f4c3b35-57cf-4a39-89eb-4c46c7edf49d/apps/6848108925/testflight/groups/8938a58d-c200-42d7-b3f4-8967ded10343).
