@@ -2984,3 +2984,7 @@ Publiczny odczyt po unieważnieniu tokenu wdrożeniowego nadal zwracał pięć u
 ## Rankingi w TestFlight 1.0 (3) — 16 grudnia 2026
 
 Xcode potwierdził przesłanie podpisanego buildu z bramką Production. Przed wysyłką `/v1/music-charts` zwróciło po pięć utworów dla Polski i świata. Po przetworzeniu zapisano odpowiedź dotyczącą szyfrowania systemowego oraz notatkę o testowaniu obu list w zakładce Dom. App Store Connect pokazuje status `Testing` dla buildu 1.0 (3) w grupie wewnętrznej z jednym testerem. Ranking miesięczny czeka na źródło danych. [Build w TestFlight](https://appstoreconnect.apple.com/teams/3f4c3b35-57cf-4a39-89eb-4c46c7edf49d/apps/6848108925/testflight/ios/5c7e2bad-bfb6-4b17-97f3-e6c7022137b9)
+
+## Pinezki testowe przy Parku Biznesu we Wrocławiu — 17 grudnia 2026
+
+Utworzono trzy oznaczone pinezki w CloudKit Production. Kontrolny odczyt zwrócił wszystkie trzy w odległości 667–786 m od przystanku Park Biznesu przy Wagonowej i zero poza zasięgiem. Cloudflare aktywował samą zmianę konfiguracji w wersji `363ec193` na 100% ruchu. Stan bramki i odczyt obu rankingów przeszły kontrolę. Okno kończy się o 12:10:50 czasu polskiego. Lokalne zadanie sprawdzi po terminie i usunie wyłącznie rekordy zgodne z nowym inwentarzem. Wyświetlenie na iPhonie pozostaje do sprawdzenia w TestFlight.
